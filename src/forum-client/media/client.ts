@@ -1,5 +1,6 @@
 import { createAlbums } from "./albums.js";
 import { createPaidAttachmentInspection } from "./paid-attachment.js";
+import { createPaidAttachmentPurchase } from "./paid-attachment-purchase.js";
 import { createAttachmentRetrieval } from "./retrieval.js";
 import { createMediaResources } from "./resources.js";
 import { mediaHost } from "./host.js";
@@ -13,6 +14,7 @@ export function createMediaClient(options: MediaClientOptions) {
     ...createAlbums(host),
     ...createAttachmentRetrieval(host),
     ...createPaidAttachmentInspection(host),
+    ...createPaidAttachmentPurchase(host),
     ...createMediaResources(host),
   };
 }

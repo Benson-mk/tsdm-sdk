@@ -13,7 +13,7 @@ The SDK's forum transport receives only canonical forum requests. Send them with
 | Smileys                   | `readSmileys()` reads the structured catalogue or falls back to the native script and parses its literal groups and entries. `readSmileyScript()` returns script text for inspection as data. Use `readMedia(item.url)` to retrieve an image.                                                                                                                                                                           |
 | Avatar and media          | `readAvatar(url)` reads an offered avatar and tries `/data/avatar/noavatar.svg` on a forum `404` or `410`. Call it without a URL for the fallback directly. `readMedia(url)` handles supported forum post, album and static media. `delivered` includes the bytes and content type. Use the existing [profile client and avatar editor handoff](profile.md) for the signed `rectavatar` upload and crop field contract. |
 | Restricted attachment     | `downloadAttachment(url)` uses the current member's offered link. A `delivered` result includes bytes and a filename hint when present. A denial or incomplete response has a failure result. A paid attachment can return a `browser-handoff` with the native purchase destination. The browser and user handle the purchase.                                                                                          |
-| Seller-priced attachment  | `inspectPaidAttachment({ threadId, attachmentId })` checks current access or reads the exact native seller quote without buying or downloading. IDs are positive decimal strings.                                                                                                                                                                                                                                        |
+| Seller-priced attachment  | Inspect terms with `inspectPaidAttachment`. Use `preparePaidAttachmentPurchase` and `purchasePaidAttachment` to review and approve one exact offer; `checkPaidAttachmentPurchase` checks access without spending. IDs are positive decimal strings. |
 | Credit charge             | A forum redirect to `attachcredit` can return `credit-required`. Loading that URL can deduct credits. Present the effect before asking for approval. Call `confirmAttachmentCredit(offer)` once on approval. `credit-confirmed` carries the forum message and an opaque continuation for `resumeAttachment(resume)`. A lost charge response is `unknown`.                                                               |
 | External storage or media | `external-handoff` contains an HTTPS destination and a credentialless GET contract. Use a separate host client with cookies, authorization, device and app headers, and the forum referrer omitted. Keep redirects manual and assess further destinations independently with the same separation.                                                                                                                       |
 
@@ -33,6 +33,74 @@ separate result.
 Inspection uses fresh GETs with `effect: false` and never follows a
 redirect, downloads a file, submits a form, or requests `attachcredit`.
 An offer is not a confirmation, a balance check, or an approval to buy.
+
+### Purchase one seller-priced attachment
+
+1. Call `preparePaidAttachmentPurchase({ threadId, attachmentId })` on the
+   client for the intended member. If the result is `purchase-ready`,
+   present its `review.attachment`, `review.amount` and `review.creditType`
+   and apply your own spending policy. Preparation makes only fresh reads.
+   Do not request approval if the result is `already-accessible`, or if
+   current access or exact terms could not be established.
+2. Only after explicit approval, call `purchasePaidAttachment(review, {
+   approved: true, review, attachment, amount, creditType })` with the exact
+   displayed terms. Capture the original `review` in the approval made
+   for that prompt and pass that same object in both places. Do not
+   substitute an equal-looking quote, a clone, or a newer review. The latest
+   preparation supersedes any previous review for the same member and attachment.
+   The original login must remain continuous. The SDK independently
+   rechecks access, the identity of the selection and the native quote
+   before it submits. `terms-changed` reports new known terms and means
+   **no payment was sent**; prepare and ask for new approval. Unknown
+   or hidden amount or currency, unexpected form, changed session and
+   prior access also send no payment.
+3. Keep the original `review` before you start the purchase. If you stop
+   waiting while the POST is still pending, call
+   `checkPaidAttachmentPurchase(review)` on the same client. A review
+   that has not reached dispatch cannot be used for recovery. If you
+   receive a `purchase-attempted` result, the effect may have reached
+   the forum; either its original `attempt` object or the original
+   `review` can check access. Recovery works for the original member
+   after signing in again, but each read requires a stable session.
+   It never sends payment, cancels an outstanding request, or determines
+   whether the outstanding request caused a debit.
+
+Read the fields independently:
+
+| Field | What it establishes |
+| --- | --- |
+| `acknowledgement: "acknowledged"` | The exact native purchase notice matched the attachment filename and signed destination; no link or script was followed. |
+| `acknowledgement: "refused"` | A recognized permission refusal with the original viewer and an exact return link. Most unmatched denials and bare HTTP failures are not definitive. |
+| `acknowledgement: "unrelated"` or `"ambiguous"` | The available notice was unrelated, or a qualified response was unavailable. Neither establishes that no payment occurred. Never retry an interrupted payment. |
+| `access: "verified"` | A fresh exact-thread result established access under the original member, regardless of the payment acknowledgement. Access can remain `not-verified`, which is not evidence of no debit. |
+| `debit: "unverified"` | Application acknowledgement, seller terms, and attachment access do not attribute an actual debit to an attempt. This operation does not compare balances or use an uncorrelated purchase record. |
+
+The access check uses a qualified structured attachment row or, when
+that row is absent, the exact visible native attachment anchor in a
+same-member thread's `posts[].body_html`. A visible contradiction in the
+rendered attachment row can invalidate otherwise complete structured
+evidence. Explicitly hidden markup neither establishes access or an offer
+nor contradicts a valid row. The same-origin signed `aid` must match the
+attachment, thread and member. The operation neither requests that link
+nor returns it. Obtain a current offered link separately for
+`downloadAttachment`. Delivery of bytes is separate from access, and
+`credit-required` from the download still needs separate approval.
+
+**Limits:** The SDK has no default spending cap. The final quote read is
+not an atomic server-enforced cap: the native POST contains no amount,
+currency or price version, and the forum can change the price between the
+read and the POST. Do not use this operation where an atomic cap is
+required. The SDK prevents overlapping attempts and further payment
+preparations for the same member and attachment on this client after
+dispatch, even after that member signs in again or the reply shows a
+refusal. Another member needs their own review and approval. This is
+in-memory, not durable
+idempotency: hosts must coordinate spending across clients, tabs,
+processes, and restarts and must not create a new client to retry an
+uncertain attempt. The transport must use a single attempt, never
+automatically follow redirects and never render the payment response.
+`tsdm-native=1` only bypasses the separate TSDM UI browser userscript.
+It is not part of the SDK's forum routes.
 
 ### Players embedded in a post
 
@@ -54,7 +122,9 @@ import {
   type MediaClientOptions,
   type MediaFile,
   type PaidAttachmentInspection,
+  type PaidAttachmentPurchaseReview,
   type PaidAttachmentTarget,
+  type PaidAttachmentTerms,
   type PostImageForm,
 } from "tsdm-sdk";
 
@@ -63,6 +133,18 @@ export function inspectAttachment(
   attachment: PaidAttachmentTarget,
 ): Promise<PaidAttachmentInspection> {
   return createMediaClient(host).inspectPaidAttachment(attachment);
+}
+
+export async function purchaseAttachment(
+  client: ReturnType<typeof createMediaClient>,
+  review: PaidAttachmentPurchaseReview,
+  approve: (attachment: PaidAttachmentTarget, terms: PaidAttachmentTerms) => Promise<boolean>,
+) {
+  const terms = Object.freeze({ amount: review.amount, creditType: review.creditType });
+  if (!(await approve(review.attachment, terms))) return { kind: "cancelled" } as const;
+  return client.purchasePaidAttachment(review, {
+    ...terms, approved: true, review, attachment: review.attachment,
+  });
 }
 
 export async function uploadPostImage(

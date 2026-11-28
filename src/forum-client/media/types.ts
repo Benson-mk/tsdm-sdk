@@ -140,6 +140,10 @@ export interface PaidAttachmentTarget {
   readonly threadId: string;
   readonly attachmentId: string;
 }
+export interface PaidAttachmentTerms {
+  readonly amount: number;
+  readonly creditType: "天使币";
+}
 export type PaidAttachmentInspection =
   | MediaFailure
   | (MediaBrowserHandoff & { reason: "purchase" })
@@ -150,6 +154,42 @@ export type PaidAttachmentInspection =
       amount: number;
       creditType: "天使币";
     };
+
+declare const purchaseReviewBrand: unique symbol;
+declare const purchaseAttemptBrand: unique symbol;
+export interface PaidAttachmentPurchaseReview extends PaidAttachmentTerms {
+  readonly attachment: PaidAttachmentTarget;
+  readonly [purchaseReviewBrand]: true;
+}
+export interface PaidAttachmentPurchaseApproval extends PaidAttachmentTerms {
+  readonly approved: true;
+  readonly review: PaidAttachmentPurchaseReview;
+  readonly attachment: PaidAttachmentTarget;
+}
+export interface PaidAttachmentPurchaseAttempt {
+  readonly attachment: PaidAttachmentTarget;
+  readonly [purchaseAttemptBrand]: true;
+}
+export type PaidAttachmentPurchasePreparation =
+  | Exclude<PaidAttachmentInspection, { kind: "offer" }>
+  | { kind: "purchase-ready"; review: PaidAttachmentPurchaseReview };
+export type PaidAttachmentPurchaseResult =
+  | Exclude<PaidAttachmentInspection, { kind: "offer" }>
+  | { kind: "terms-changed"; attachment: PaidAttachmentTarget; terms: PaidAttachmentTerms }
+  | {
+      kind: "purchase-attempted";
+      attachment: PaidAttachmentTarget;
+      attempt: PaidAttachmentPurchaseAttempt;
+      acknowledgement: "acknowledged" | "refused" | "unrelated" | "ambiguous";
+      access: "verified" | "not-verified" | "session-changed";
+      debit: "unverified";
+    };
+export type PaidAttachmentPurchaseCheck = MediaFailure | {
+  kind: "purchase-checked";
+  attachment: PaidAttachmentTarget;
+  access: "verified" | "not-verified";
+  debit: "unverified";
+};
 
 export interface SmileyGroup {
   id: string;

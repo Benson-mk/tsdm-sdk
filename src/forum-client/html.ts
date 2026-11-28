@@ -96,6 +96,27 @@ export function explicitlyHidden(node: Element) {
   );
 }
 
+export function hiddenInMarkup(node: Element) {
+  for (let current: Node | null = node; current && element(current); current = current.parentNode) {
+    if (explicitlyHidden(current) || ["template", "noscript"].includes(current.tagName))
+      return true;
+  }
+  return false;
+}
+
+export function visibleLabel(node: Element | undefined) {
+  function visibleText(part: Node): string {
+    if ("value" in part) return part.value;
+    if (element(part) &&
+        (explicitlyHidden(part) || ["script", "style", "template", "noscript"].includes(part.tagName)))
+      return "";
+    if (element(part) && part.tagName === "br") return " ";
+    const content = children(part).map(visibleText).join("");
+    return element(part) && ["div", "p"].includes(part.tagName) ? ` ${content} ` : content;
+  }
+  return node && !hiddenInMarkup(node) ? visibleText(node).replace(/\s+/g, " ").trim() : "";
+}
+
 function visibleSource(
   node: Element,
   tag: string,

@@ -9,6 +9,8 @@ import {
   element,
   hasClass,
   label,
+  visibleLabel,
+  type Element,
 } from "../html.js";
 import { query, structured } from "../posts/forms.js";
 import { decodeStructuredThread } from "../structured-thread.js";
@@ -34,6 +36,29 @@ import type {
 } from "./types.js";
 
 const deniedStatuses = new Set([401, 403, 404, 410, 429]);
+export const attachmentAccessRefusal = (message: string) =>
+  /^(?:抱歉，您没有权限下载本附件|抱歉，只有特定用户可以下载本站附件)$/.test(message);
+
+type QuoteForm = Extract<PaidAttachmentInspection, { kind: "offer" }> & {
+  action: URL;
+  form: Element;
+};
+
+export function paidThreadURL(origin: URL, threadId: string) {
+  return new URL(structured(query(new URL("/forum.php", origin).href, {
+    mod: "viewthread",
+    tid: threadId,
+  })));
+}
+
+export function paidQuoteURL(origin: URL, target: PaidAttachmentTarget) {
+  return new URL(query(new URL("/forum.php", origin).href, {
+    mod: "misc",
+    action: "attachpay",
+    aid: target.attachmentId,
+    tid: target.threadId,
+  }));
+}
 
 function hasCurrentAccess(
   page: Record<string, unknown>,
@@ -61,12 +86,12 @@ function hasCurrentAccess(
   );
 }
 
-function readQuote(
+export function readQuote(
   response: MediaResponse,
   url: URL,
   target: PaidAttachmentTarget,
   owner: MediaSession,
-): PaidAttachmentInspection {
+): Exclude<PaidAttachmentInspection, { kind: "offer" }> | QuoteForm {
   if (deniedStatuses.has(response.status))
     return refused(
       "The forum declined attachment inspection.",
@@ -87,7 +112,7 @@ function readQuote(
   if (
     notice &&
     hasClass(notice, "alert_error") &&
-    /^(?:抱歉，您没有权限下载本附件|抱歉，只有特定用户可以下载本站附件)$/.test(
+    attachmentAccessRefusal(
       label(descendants(notice, (node) => node.tagName === "p")[0]),
     )
   )
@@ -128,23 +153,23 @@ function readQuote(
 
   const prices = descendants(form, (node) => node.tagName === "tr")
     .map((row) =>
-      children(row).filter((cell) => element(cell) && cell.tagName === "td"),
+      children(row).filter((cell): cell is Element => element(cell) && cell.tagName === "td"),
     )
-    .filter(([key]) => /^售价(?:[（(]|$)/.test(label(key)));
+    .filter(([key]) => /^售价(?:[（(]|$)/.test(visibleLabel(key)));
   const [key, value] = prices[0] ?? [];
-  const amountLabel = label(value);
+  const amountLabel = visibleLabel(value);
   const amount = Number(amountLabel);
   if (
     prices.length !== 1 ||
     prices[0]?.length !== 2 ||
-    label(key) !== "售价(天使币)" ||
+    visibleLabel(key) !== "售价(天使币)" ||
     !/^[1-9]\d*$/.test(amountLabel) ||
     !Number.isSafeInteger(amount)
   )
     return unknown(
       "The forum did not provide complete, recognized attachment terms.",
     );
-  return { kind: "offer", attachment: target, amount, creditType: "天使币" };
+  return { kind: "offer", attachment: target, amount, creditType: "天使币", action, form };
 }
 
 export function createPaidAttachmentInspection(host: MediaHost) {
@@ -166,10 +191,7 @@ export function createPaidAttachmentInspection(host: MediaHost) {
         return refused("Sign in to inspect attachment terms.", "login");
 
       const identity = { threadId, attachmentId };
-      const endpoint = new URL("/forum.php", host.origin).href;
-      const threadURL = new URL(
-        structured(query(endpoint, { mod: "viewthread", tid: threadId })),
-      );
+      const threadURL = paidThreadURL(host.origin, threadId);
       const thread = await host.request(threadURL, original);
       if (!host.current(original)) return sessionChanged;
       if (thread.kind !== "response")
@@ -206,19 +228,15 @@ export function createPaidAttachmentInspection(host: MediaHost) {
           return { kind: "already-accessible", attachment: identity };
       }
 
-      const quoteURL = new URL(
-        query(endpoint, {
-          mod: "misc",
-          action: "attachpay",
-          aid: attachmentId,
-          tid: threadId,
-        }),
-      );
+      const quoteURL = paidQuoteURL(host.origin, identity);
       const quote = await host.request(quoteURL, original);
       if (!host.current(original)) return sessionChanged;
       if (quote.kind !== "response")
         return quote.kind === "session-changed" ? quote : purchaseHandoff(quoteURL);
-      return readQuote(quote.response, quoteURL, identity, original);
+      const terms = readQuote(quote.response, quoteURL, identity, original);
+      return terms.kind === "offer"
+        ? { kind: "offer", attachment: identity, amount: terms.amount, creditType: terms.creditType }
+        : terms;
     },
   };
 }
