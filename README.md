@@ -32,18 +32,18 @@
 - [Manage moderator access and forum settings](docs/moderator-settings.md)
 - [Use the administrator API under its own session](docs/admin.md)
 
-## Install the published 0.1.2 release
+## Install version 0.2.0
 
 Use Node.js 26.x and npm. From a new project directory, install the versioned GitHub Release asset and import the ESM entry from `tsdm-sdk`.
 
 ```sh
 npm init -y
-npm install --save-exact --engine-strict https://github.com/Benson-mk/tsdm-sdk/releases/download/v0.1.2/tsdm-sdk-0.1.2.tgz
+npm install --save-exact --engine-strict https://github.com/Benson-mk/tsdm-sdk/releases/download/v0.2.0/tsdm-sdk-0.2.0.tgz
 ```
 
-The tarball includes TypeScript declarations usable without DOM types, this README, and the notices for bundled `parse5` and `entities`. This checkout builds the local 0.2.0 candidate. Run `npm ci` and `npm run pack:sdk` in the checkout, then install `dist/tsdm-sdk-0.2.0.tgz` by absolute path from a separate Node.js 26 project. The board and thread diagnostic examples below describe the checkout candidate.
+The tarball includes TypeScript declarations usable without DOM types, this README, and the notices for bundled `parse5` and `entities`. To build the same version locally, run `npm ci` and `npm run pack:sdk` in the checkout, then install `dist/tsdm-sdk-0.2.0.tgz` by absolute path from a separate Node.js 26 project.
 
-The immutable release includes `release.json`, which records the release tag, source commit and archive SHA-256. Compare it with `shasum -a 256 tsdm-sdk-0.1.2.tgz` before installing an archived download. Commit the consumer's `package.json` and `package-lock.json` to pin a published release. [Installation and distribution decision](https://github.com/Benson-mk/tsdm-sdk/issues/6#issuecomment-6977558151)
+The immutable release includes `release.json`, which records the release tag, source commit and archive SHA-256. Compare it with `shasum -a 256 tsdm-sdk-0.2.0.tgz` before installing an archived download. Commit the consumer's `package.json` and `package-lock.json` to pin a published release. [Installation and distribution decision](https://github.com/Benson-mk/tsdm-sdk/issues/6#issuecomment-6977558151)
 
 ## License
 

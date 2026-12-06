@@ -1,4 +1,22 @@
-# tsdm-sdk 0.2.0 local review qualification
+# tsdm-sdk 0.2.0 release qualification
+
+## Hosted preview
+
+The [December 6, 2026 preview](https://github.com/Benson-mk/tsdm-sdk/actions/runs/47632285167) built commit `33ab8bf8167ec5d0d6cfb7401c66ec6632f3c5bf`. The downloaded `tsdm-sdk-0.2.0.tgz`, `release.json` and `install.json` agreed on SHA-256 `24683c7da024c70d102386a10bb577ffa43e5d3f4a4bd7fd9e82e5fdd406c679`. The hosted build used Node.js 26.13.1, npm 11.20.0 and TypeScript 6.0.3. Its strict installed-consumer check passed.
+
+| Check against the downloaded archive | Result |
+| --- | --- |
+| Installed SDK and discovery, replies, members including online queries, notice journey and diagnostics, quiet polling, messages, trades and moderation | All nine runners passed locally on Node.js 26.0.0. |
+| Python and curl examples from the packed board/thread, member and notice guides | All three loopback runners passed. |
+| Signed-out board 17 followed by a thread returned by that board | Blocked at the first GET. On December 6, 2026 Hong Kong time, the installed README example returned `site-challenge` for `https://www.tsdm39.com/forum.php?mod=forumdisplay&fid=17`, request ID `a65a337c2fd79796-VIE`. The example exited before dispatching a thread read. |
+
+On December 6, 2026, the maintainer approved publication of this exact `0.2.0` candidate with a one-time exception for the incomplete live guest journey under ADR 0007. The challenge above is the observed live outcome.
+
+To repeat the hosted checks, download the `sdk-47632285167-1` artifact from the preview run. Use its archive as `archive` in the reproduction commands below, and run `node scripts/check-installed-trades.mjs "$archive"` and `node scripts/check-installed-moderation.mjs "$archive"` as additional regressions. For the live check, install that archive in a clean Node.js 26 project, copy the first TypeScript example from its README to `check-live-guest.ts`, and run `node --use-system-ca --use-env-proxy check-live-guest.ts https://www.tsdm39.com 17` on the configured proxy host. A passing run records both guest reads and the thread ID.
+
+The hosted replay revalidated the changed public reads, member and notice operations, and adjacent reply, discovery, message, trade and moderation journeys. For unaffected operations, the [0.1.2 record](../0.1.2/README.md) identifies the prior media qualification and the per-operation 0.1.1 and 0.1.0 baselines. This release adds read classifications and opt-in queries. Other effect paths continue to use their existing dispatch and response contracts. Live quiet availability, presence effects and permission-scoped online visibility remain unverified.
+
+## Earlier local review candidate
 
 The local candidate `tsdm-sdk-0.2.0.tgz` was built from review base `6488e6f` with the final #59 review changes. SHA-256 `fcb444152cede197bb6f0935d4ca01fe164fab70f215b66c8565262389fbf130`. The [controlled receipt](review.json) records the inputs and results for that exact archive. Older per-ticket qualification records describe earlier archives.
 
@@ -50,4 +68,4 @@ node tests/release-notes.mjs
 
 ## Publication and deployment
 
-This record covers the local build and controlled requests. The historical published `0.1.2` guest read is documented separately in [its release record](../0.1.2/README.md). Live board/thread diagnostics, interactive recovery, authenticated online visibility, quiet availability and effects on presence remain unverified for `0.2.0`. Publication qualification still requires the hosted archive’s exact digest and the live guest check under ADR 0007.
+This record covers the local build and controlled requests. The historical published `0.1.2` guest read is documented separately in [its release record](../0.1.2/README.md). Live board/thread diagnostics, interactive recovery, authenticated online visibility, quiet availability and effects on presence remain unverified for `0.2.0`. The hosted preview results above supersede the local digest for publication. The one-time publication exception is recorded with the hosted results above.
