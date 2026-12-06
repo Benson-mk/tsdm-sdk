@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { createForumClient } from "tsdm-sdk";
+import { createForumClient, type BoardReadResult, type ThreadReadResult } from "tsdm-sdk";
 
 const [deployment, boardId] = process.argv.slice(2);
 assert.ok(
@@ -38,15 +38,30 @@ const client = createForumClient({
         contentType: response.headers.get("content-type") ?? "",
         body: redirect ? "" : await response.text(),
         redirect: redirect ? "opaque" : "none",
+        headers: {
+          "cf-mitigated": response.headers.get("cf-mitigated") ?? undefined,
+          "retry-after": response.headers.get("retry-after") ?? undefined,
+          "cf-ray": response.headers.get("cf-ray") ?? undefined,
+        },
       };
     },
   },
 });
 
+function reportFailure(result: BoardReadResult | ThreadReadResult) {
+  if (result.kind === "board" || result.kind === "thread" || result.kind === "document-navigation") return;
+  console.error(JSON.stringify({
+    kind: result.kind,
+    sourceURL: result.sourceURL,
+    ...result.diagnostics,
+  }));
+}
+
 const listing = await client.readBoard(
   `${origin}/forum.php?mod=forumdisplay&fid=${boardId}`,
   { representation: "native" },
 );
+reportFailure(listing);
 assert.equal(
   listing.kind,
   "board",
@@ -59,6 +74,7 @@ const row = listing.board.threads.find(
 );
 assert.ok(row, "The board returned no eligible thread");
 const opened = await client.readThread(row.url, { representation: "native" });
+reportFailure(opened);
 assert.equal(
   opened.kind,
   "thread",

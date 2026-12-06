@@ -4,7 +4,7 @@
 
 Use Node.js 26.x with the installed `tsdm-sdk` tarball. See the task index for installation commands. Supply the forum origin and a host transport that sends fresh GETs with the intended forum session. Keep that session continuous when following pages or loading a chart. Guide views, tags and rankings can be available to guests. Personal activity and saved drafts need an authenticated member session. Other members’ listings, rankings, search and statistics depend on the forum’s settings and the viewer’s permissions.
 
-These reads and handoffs leave posts and drafts as they are. A new search is an explicit GET with `searchsubmit=yes`. It can consume quota or credits even if the response is lost. Opening a result thread can count as a view. On `login`, `permission`, `challenge`, `expired` or `throttle`, inspect the returned message. A continuation never submits a new search. Choose to submit again only after reviewing the effect and any restriction.
+These reads and handoffs leave posts and drafts as they are. A new search is an explicit GET with `searchsubmit=yes`. It can consume quota or credits even if the response is lost. Opening a result thread can count as a view. For board and thread reads, inspect the failed GET’s diagnostics on `site-challenge` or `limited` and let the host decide when to call the read again. [Board and thread recovery](../README.md#read-a-public-board-and-open-a-thread) On `login`, `permission`, `challenge`, `expired` or `throttle`, inspect the returned message. A continuation never submits a new search. Choose to submit again only after reviewing the effect and any restriction.
 
 ## TypeScript with the public SDK
 

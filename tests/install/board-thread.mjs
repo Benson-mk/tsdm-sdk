@@ -49,11 +49,11 @@ function setup(name, ...answers) {
         requests.push(request);
         const answer = answers.shift();
         assert.ok(answer, "no unplanned GET");
-        const { body, ...options } = answer;
+        const { body, omitRedirect, ...options } = answer;
         return {
           status: 200,
           url,
-          redirect: "none",
+          ...(!omitRedirect && { redirect: "none" }),
           contentType:
             typeof body === "string" ? "text/html" : "application/json",
           body: typeof body === "string" ? body : JSON.stringify(body),
@@ -294,6 +294,290 @@ for (const [name, url, fixtureName, page, total, expected] of [
   const result = await run.client.readThread(thread(9199345), structured);
   assert.equal(resultOf(result, "thread").posts.length, 9);
   run.done(result, { posts: 9 });
+}
+for (const [status, kind, expectedRoutes] of [
+  [403, "permission", ["present"]],
+  [429, "limited", ["present"]],
+  [503, "incomplete", ["present", undefined]],
+]) {
+  for (const withHeaders of [false, true]) {
+    const response = {
+      status,
+      body: "",
+      omitRedirect: true,
+      ...(withHeaders && {
+        headers: {
+          "cf-mitigated": "challenge",
+          "cf-ray": "abcdef-HKG",
+          "retry-after": "17",
+        },
+      }),
+    };
+    const run = setup(
+      `Header diagnostics require redirect evidence: ${status}, headers ${withHeaders}`,
+      ...expectedRoutes.map(() => response),
+    );
+    const result = await run.client.readBoard(board(12));
+    assert.equal(result.kind, kind);
+    assert.equal(Object.hasOwn(result, "diagnostics"), false);
+    assert.deepEqual(
+      run.requests.map(({ query }) => query.tsdmapp),
+      expectedRoutes,
+    );
+    run.done(result, { status, kind, withHeaders });
+  }
+}
+{
+  const blocked = {
+    status: 503,
+    body: "",
+    headers: { "cf-mitigated": "challenge", "cf-ray": "abcdef-HKG" },
+  };
+  const run = setup(
+    "Homepage preserves legacy failures and fallback",
+    blocked,
+    { body: json("index_v5_guest") },
+    { ...blocked, status: 403 },
+    { ...blocked, status: 429 },
+  );
+  const recovered = await run.client.readHomepage();
+  assert.equal(recovered.kind, "homepage");
+  const denied = await run.client.readHomepage();
+  assert.equal(denied.kind, "permission");
+  assert.equal(Object.hasOwn(denied, "diagnostics"), false);
+  const limited = await run.client.readHomepage();
+  assert.equal(limited.kind, "limited");
+  assert.equal(Object.hasOwn(limited, "diagnostics"), false);
+  assert.deepEqual(
+    run.requests.map(({ query }) => query.tsdmapp),
+    ["present", undefined, "present", "present"],
+  );
+  run.done(recovered, {
+    recovered: recovered.kind,
+    denied: denied.kind,
+    limited: limited.kind,
+  });
+}
+for (const [operation, destination, status, options, fixtureName, success] of [
+  ["readBoard", board(12), 403, structured, "forum_v2_fid12", "board"],
+  ["readThread", thread(1120), 503, structured, "thread_v3_long_p1", "thread"],
+  ["readBoard", board(12), 503, native, "forum_v2_fid12", "board"],
+  ["readThread", thread(1120), 403, native, "thread_v3_long_p1", "thread"],
+]) {
+  const diagnostics = {
+    requestId: "abcdef-HKG",
+    retryAfter: { kind: "delay", seconds: 17 },
+  };
+  const run = setup(
+    `${operation} ${options.representation}: HTTP ${status} challenge and deliberate fresh read`,
+    {
+      status,
+      body: { ok: 0, login: 1 },
+      headers: {
+        "CF-Mitigated": [" challenge "],
+        "Retry-After": "17",
+        "CF-Ray": "abcdef-HKG",
+      },
+    },
+    { body: json(fixtureName) },
+  );
+  const result = await run.client[operation](destination, options);
+  assert.equal(result.kind, "site-challenge");
+  assert.equal(result.sourceURL, destination);
+  assert.deepEqual(result.account, { kind: "unknown" });
+  assert.deepEqual(result.diagnostics, diagnostics);
+  assert.equal(run.requests.length, 1);
+  const recovered = await run.client[operation](destination, structured);
+  assert.equal(recovered.kind, success);
+  assert.equal(run.requests.length, 2);
+  assert.equal(
+    run.requests[0].query.tsdmapp,
+    options === structured ? "present" : undefined,
+  );
+  assert.equal(run.requests[1].query.tsdmapp, "present");
+  run.done(result, {
+    status,
+    kind: result.kind,
+    diagnostics,
+    freshRead: recovered.kind,
+  });
+}
+for (const [operation, destination] of [
+  ["readBoard", board(12)],
+  ["readThread", thread(1120)],
+]) {
+  for (const options of [structured, native]) {
+    const run = setup(
+      `${operation} ${options.representation}: ordinary HTTP failures`,
+      { status: 403, body: "forbidden", headers: { "CF-Ray": "aaa-HKG" } },
+      { status: 403, body: "forbidden" },
+      { status: 429, body: "slow down" },
+      {
+        status: 429,
+        body: "slow down",
+        headers: {
+          "retry-after": "Sun, 06 Dec 2026 10:00:00 GMT",
+          "cf-ray": "bbb-HKG",
+        },
+      },
+    );
+    const refused = await run.client[operation](destination, options);
+    assert.equal(refused.kind, "permission");
+    assert.deepEqual(refused.diagnostics, { requestId: "aaa-HKG" });
+    const bare403 = await run.client[operation](destination, options);
+    assert.equal(bare403.kind, "permission");
+    assert.equal(bare403.diagnostics, undefined);
+    const bare = await run.client[operation](destination, options);
+    assert.equal(bare.kind, "limited");
+    assert.equal(bare.diagnostics, undefined);
+    const limited = await run.client[operation](destination, options);
+    assert.equal(limited.kind, "limited");
+    assert.equal(limited.sourceURL, destination);
+    assert.deepEqual(limited.diagnostics, {
+      requestId: "bbb-HKG",
+      retryAfter: { kind: "date", at: "2026-12-06T10:00:00.000Z" },
+    });
+    assert.deepEqual(
+      run.requests.map(({ query }) => query.tsdmapp),
+      Array(4).fill(options === structured ? "present" : undefined),
+    );
+    run.done(limited, {
+      forbidden: refused.kind,
+      bare403: bare403.kind,
+      bare429: bare.kind,
+      retry429: limited.diagnostics,
+    });
+  }
+}
+{
+  const unavailable = {
+    status: 503,
+    body: "unavailable",
+    headers: { "cf-ray": "aaa-HKG", "retry-after": "5" },
+  };
+  const run = setup(
+    "Plain 503 retains fallback and request-local diagnostics",
+    unavailable,
+    { body: json("forum_v2_fid12") },
+    unavailable,
+    { status: 429, body: "limited", headers: { "cf-ray": "bbb-HKG" } },
+    unavailable,
+    { body: "no view" },
+    { body: "no view" },
+    unavailable,
+    { status: 503, body: "unavailable" },
+    { body: "no view" },
+    {
+      ...unavailable,
+      headers: { "cf-mitigated": "challenge", "cf-ray": "ccc-HKG" },
+    },
+  );
+  const recovered = await run.client.readBoard(board(12));
+  assert.equal(recovered.kind, "board");
+  assert.equal(recovered.diagnostics, undefined);
+  const limited = await run.client.readBoard(board(12));
+  assert.equal(limited.kind, "limited");
+  assert.deepEqual(limited.diagnostics, { requestId: "bbb-HKG" });
+  const unresolved = await run.client.readBoard(board(12));
+  assert.equal(unresolved.kind, "incomplete");
+  assert.equal(unresolved.diagnostics, undefined);
+  const failed = await run.client.readBoard(board(12));
+  assert.equal(failed.kind, "incomplete");
+  assert.deepEqual(failed.diagnostics, {
+    requestId: "aaa-HKG",
+    retryAfter: { kind: "delay", seconds: 5 },
+  });
+  const bare = await run.client.readBoard(board(12), native);
+  assert.equal(bare.kind, "incomplete");
+  assert.equal(bare.diagnostics, undefined);
+  const challenged = await run.client.readBoard(board(12));
+  assert.equal(challenged.kind, "site-challenge");
+  assert.deepEqual(challenged.diagnostics, { requestId: "ccc-HKG" });
+  const both = ["present", undefined];
+  assert.deepEqual(
+    run.requests.map(({ query }) => query.tsdmapp),
+    [...both, ...both, ...both, ...both, undefined, ...both],
+  );
+  run.done(failed, {
+    recovered: recovered.kind,
+    fallbackRateLimit: limited.diagnostics,
+    missingDiagnostics: unresolved.kind,
+    final503: failed.diagnostics,
+    bare503: bare.kind,
+    fallbackChallenge: challenged.diagnostics,
+  });
+}
+{
+  const run = setup(
+    "Repeated and malformed headers preserve the legacy body challenge",
+    {
+      status: 503,
+      body: "<title>Just a moment</title>",
+      headers: {
+        "cf-mitigated": ["challenge", "challenge"],
+        "CF-Ray": "bad id",
+        "Retry-After": "2, 8",
+      },
+    },
+  );
+  const result = await run.client.readThread(thread(1120));
+  assert.equal(result.kind, "challenge");
+  assert.equal(result.diagnostics, undefined);
+  assert.equal(run.requests.length, 1);
+  run.done(result, result.kind);
+}
+{
+  const challenge = {
+    status: 503,
+    body: "blocked",
+    headers: { "cf-mitigated": "challenge", "cf-ray": "aaa-HKG" },
+  };
+  const run = setup(
+    "Failure metadata requires qualified response URL and redirect evidence",
+    { ...challenge, url: "https://elsewhere.test/forum.php" },
+    { ...challenge, url: board(13), redirect: "none" },
+    { ...challenge, url: board(13), redirect: "followed" },
+    { ...challenge, url: "bad URL" },
+    { ...challenge, url: "", redirect: "opaque" },
+    {
+      ...challenge,
+      url: thread(1125, "&page=1#pid200010"),
+      redirect: "followed",
+    },
+    {
+      ...challenge,
+      url: thread(1125, "&page=1#pid200011"),
+      redirect: "followed",
+    },
+    { ...challenge, url: thread(1125, "&page=1"), redirect: "followed" },
+  );
+  for (let i = 0; i < 4; i++) {
+    const result = await run.client.readBoard(board(12));
+    assert.equal(result.kind, "invalid");
+    assert.equal(result.diagnostics, undefined);
+  }
+  const opaque = await run.client.readThread(exact(200010));
+  assert.equal(opaque.kind, "document-navigation");
+  assert.equal(opaque.diagnostics, undefined);
+  const followed = await run.client.readThread(exact(200010));
+  assert.equal(followed.kind, "site-challenge");
+  assert.equal(followed.sourceURL, thread(1125, "&page=1#pid200010"));
+  assert.deepEqual(followed.diagnostics, { requestId: "aaa-HKG" });
+  const mismatch = await run.client.readThread(exact(200010, 1125));
+  assert.equal(mismatch.kind, "invalid");
+  assert.equal(mismatch.diagnostics, undefined);
+  const missing = await run.client.readThread(exact(200010, 1125));
+  assert.equal(missing.kind, "invalid");
+  assert.equal(Object.hasOwn(missing, "diagnostics"), false);
+  assert.equal(run.requests.length, 8);
+  assert.ok(run.requests.every(({ query }) => query.tsdmapp === "present"));
+  run.done(followed, {
+    invalidBoardResponses: 4,
+    opaque: opaque.kind,
+    followed: followed.diagnostics,
+    mismatchedPid: mismatch.kind,
+    missingPid: missing.kind,
+  });
 }
 for (const [name, answer, kind] of [
   ["Login", { body: json("thread_v3_denied_guest") }, "login"],

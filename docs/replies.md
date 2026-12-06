@@ -44,7 +44,7 @@ Use the canonical exact URL `forum.php?mod=redirect&goto=findpost&ptid=…&pid=�
 
 ## Direct HTTP with Python `requests`
 
-Use one `requests.Session` with the original member’s cookies throughout an action. Keep the same origin and session, preserve the form’s hidden fields and selected successful controls, and send only after review. Schema 16 gives the form and its `submit.url`. Schema 13 gives the write result, including explicit moderation (`post_reply_mod_succeed`), refusal (for example `post_flood_ctrl`), form redisplay (`kind: page` with `document`), or an acknowledgement with IDs or a link. A plain HTTP redirect supplies a candidate destination. A lost or undecodable response can leave the effect uncertain. Keep the draft and start the read-only check separately.
+Use one `requests.Session` with the original member’s cookies throughout an action. Keep the same origin and session, preserve the form’s hidden fields and selected successful controls, and send only after review. Schema 16 gives the form and its `submit.url`. Schema 13 gives the write result, including explicit moderation (`post_reply_mod_succeed`), refusal (for example `post_flood_ctrl`), form redisplay (`kind: page` with `document`), or an acknowledgement with IDs or a link. A plain HTTP redirect supplies a candidate destination. A lost or undecodable response, including a site challenge returned after dispatch, can leave the effect uncertain. Keep the draft and start the read-only check separately. Interactive verification leaves reconciliation of the dispatched reply to the host.
 
 ```python
 from urllib.parse import parse_qs, urljoin, urlsplit

@@ -1,0 +1,636 @@
+{
+  "base": "6488e6f",
+  "baselineArchiveSHA256": "3c31fd770c76075858c94a9e01ac79f7f1646fb9456cd688119438fc02c959c7",
+  "candidate": {
+    "archive": "tsdm-sdk-0.2.0.tgz",
+    "sha256": "fcb444152cede197bb6f0935d4ca01fe164fab70f215b66c8565262389fbf130",
+    "integrity": "sha512-QSWzSTbwruWrcB7RIGD9P5YPuQKDcwsUZYKvBSq42TcK4IhCdqgDMYuDfPVjz8mIRwK03uulH/AikBy8BO0Epw==",
+    "node": "v26.0.0",
+    "npm": "11.12.1",
+    "typescript": "Version 6.0.3",
+    "typecheck": "strict NodeNext, ES2023, types: [], noEmit",
+    "bytes": 442675
+  },
+  "inputsSHA256": {
+    "package-lock.json": "1fd8cdda62c4315bf59f21248ddd36c488edb7abee2f80c42a8349a6a6cf2ec2",
+    "README.md": "29cd0a5cc2bc9d9fd0c61a234e46af9fd5e2d0dcc4cd341f8b49164500bd993d",
+    "INSTALL.md": "66136e7f2796ae755230b05b53f8169cf62b806442ffbe9bb6f45e6f49a80795",
+    "docs/members.md": "ebf4efa13b661450ba96a4d617c0a395381c1ae29b182686e4b1711b8434c09d",
+    "docs/notices.md": "20d5b5f59c566c2826f904459509d06801d46c4e5f84284f166b41a98a0b336b",
+    "tests/install/board-thread.mjs": "72530b35afca881bf281ba1cb510432d827ac2f7d1a4ad092d7118cc858d162c",
+    "tests/install/board-thread-pins.json": "60cb656521a9e3c9da0e5ac5819140f8352f5c16df66e54d29d3a4642a61b36b",
+    "tests/install/discovery-pins.json": "bb7b900990f5b8218c7b2cd605ded036ab47d3eee2a59f316b347bb3fca0e713",
+    "tests/install/types.ts": "8f10032fcc5c1b93e4bc9f8f82805eb046aadf71007b48fae0795c279e1f3cd9",
+    "tests/install/online-members.mts": "af01571d6dcca98511f46ae4f074ceeb8c7232bdab1d1955c27a343b6e90aa5d",
+    "tests/install/replies.mjs": "6d1780e41d1921b9904781a76f19b9ae330fabe79aa74931b93ed93881c1db51",
+    "tests/notices/diagnostics.mts": "68b84816dc9c3ba4f42b89a0d9875284df9097ebb3607bc83470de97ebd7c4ce",
+    "tests/notices/quiet.mts": "4ff86b0335c5e1d56a12e806e7cb12082534d64e5462f1436f4198e6e355f7ef",
+    "evidence/members/upstream-pins.json": "d7d48cf6229c225feeb20622018f7961fbda77612e439990a9e76bbd0914a3e9",
+    "evidence/notices/upstream-pins.json": "ec32d3f2041d779c05d693cc5c02d83faa714288d031d79ab6f9ef4b5e475ce6",
+    "evidence/replies/upstream-pins.json": "7c440962a179db7c37a4a27891001f56383ab59496446387b11876fd25092cbe",
+    "evidence/board-thread/check-direct-guide.py": "1816f2a3f4afcd0b09d6e2dad5f186e629e0f4fd29b13f1ed92bf420fd25c73d",
+    "evidence/members/check-direct-guide.py": "8f991328312af7ff7948698d0385a5f5839510df187853f07d0b38976b123e5d",
+    "evidence/notices/check-direct-guide.py": "99c549f4e1bad2f044458ad6bc7f931705319bf10b0503b16b0dd4040d6a4d4d",
+    "scripts/check-live-guest.ts": "764999f1271369da7570614d6eaae06839749fbe5b19f3ecca9041782eb84184"
+  },
+  "upstream": {
+    "statusContract": "3ec8772714d2000f77dc68e0f7e62a8e195be34c",
+    "boardThread": "02df67e39ded906def5b868e8f8311ba735b316c"
+  },
+  "passed": {
+    "boardThread": 52,
+    "discovery": 31,
+    "onlineMembers": 138,
+    "noticeDiagnostics": 23,
+    "quietNotices": 44,
+    "legacyMemberJourney": true,
+    "noticeJourney": true,
+    "replyJourney": true,
+    "messageJourney": true,
+    "guestGuideTypecheck": true,
+    "releaseNoteRehearsal": true
+  },
+  "reviewObservations": {
+    "boardAndThread": [
+      {
+        "name": "Header diagnostics require redirect evidence: 403, headers false",
+        "observed": {
+          "status": 403,
+          "kind": "permission",
+          "withHeaders": false
+        },
+        "requests": [
+          {
+            "path": "/forum.php",
+            "query": {
+              "mod": "forumdisplay",
+              "fid": "12",
+              "tsdmapp": "present",
+              "nodoc": "1"
+            }
+          }
+        ]
+      },
+      {
+        "name": "Header diagnostics require redirect evidence: 403, headers true",
+        "observed": {
+          "status": 403,
+          "kind": "permission",
+          "withHeaders": true
+        },
+        "requests": [
+          {
+            "path": "/forum.php",
+            "query": {
+              "mod": "forumdisplay",
+              "fid": "12",
+              "tsdmapp": "present",
+              "nodoc": "1"
+            }
+          }
+        ]
+      },
+      {
+        "name": "Header diagnostics require redirect evidence: 429, headers false",
+        "observed": {
+          "status": 429,
+          "kind": "limited",
+          "withHeaders": false
+        },
+        "requests": [
+          {
+            "path": "/forum.php",
+            "query": {
+              "mod": "forumdisplay",
+              "fid": "12",
+              "tsdmapp": "present",
+              "nodoc": "1"
+            }
+          }
+        ]
+      },
+      {
+        "name": "Header diagnostics require redirect evidence: 429, headers true",
+        "observed": {
+          "status": 429,
+          "kind": "limited",
+          "withHeaders": true
+        },
+        "requests": [
+          {
+            "path": "/forum.php",
+            "query": {
+              "mod": "forumdisplay",
+              "fid": "12",
+              "tsdmapp": "present",
+              "nodoc": "1"
+            }
+          }
+        ]
+      },
+      {
+        "name": "Header diagnostics require redirect evidence: 503, headers false",
+        "observed": {
+          "status": 503,
+          "kind": "incomplete",
+          "withHeaders": false
+        },
+        "requests": [
+          {
+            "path": "/forum.php",
+            "query": {
+              "mod": "forumdisplay",
+              "fid": "12",
+              "tsdmapp": "present",
+              "nodoc": "1"
+            }
+          },
+          {
+            "path": "/forum.php",
+            "query": {
+              "mod": "forumdisplay",
+              "fid": "12"
+            }
+          }
+        ]
+      },
+      {
+        "name": "Header diagnostics require redirect evidence: 503, headers true",
+        "observed": {
+          "status": 503,
+          "kind": "incomplete",
+          "withHeaders": true
+        },
+        "requests": [
+          {
+            "path": "/forum.php",
+            "query": {
+              "mod": "forumdisplay",
+              "fid": "12",
+              "tsdmapp": "present",
+              "nodoc": "1"
+            }
+          },
+          {
+            "path": "/forum.php",
+            "query": {
+              "mod": "forumdisplay",
+              "fid": "12"
+            }
+          }
+        ]
+      },
+      {
+        "name": "Homepage preserves legacy failures and fallback",
+        "observed": {
+          "recovered": "homepage",
+          "denied": "permission",
+          "limited": "limited"
+        },
+        "requests": [
+          {
+            "path": "/forum.php",
+            "query": {
+              "tsdmapp": "present",
+              "nodoc": "1"
+            }
+          },
+          {
+            "path": "/forum.php",
+            "query": {}
+          },
+          {
+            "path": "/forum.php",
+            "query": {
+              "tsdmapp": "present",
+              "nodoc": "1"
+            }
+          },
+          {
+            "path": "/forum.php",
+            "query": {
+              "tsdmapp": "present",
+              "nodoc": "1"
+            }
+          }
+        ]
+      },
+      {
+        "name": "Failure metadata requires qualified response URL and redirect evidence",
+        "observed": {
+          "invalidBoardResponses": 4,
+          "opaque": "document-navigation",
+          "followed": {
+            "requestId": "aaa-HKG"
+          },
+          "mismatchedPid": "invalid",
+          "missingPid": "invalid"
+        },
+        "requests": [
+          {
+            "path": "/forum.php",
+            "query": {
+              "mod": "forumdisplay",
+              "fid": "12",
+              "tsdmapp": "present",
+              "nodoc": "1"
+            }
+          },
+          {
+            "path": "/forum.php",
+            "query": {
+              "mod": "forumdisplay",
+              "fid": "12",
+              "tsdmapp": "present",
+              "nodoc": "1"
+            }
+          },
+          {
+            "path": "/forum.php",
+            "query": {
+              "mod": "forumdisplay",
+              "fid": "12",
+              "tsdmapp": "present",
+              "nodoc": "1"
+            }
+          },
+          {
+            "path": "/forum.php",
+            "query": {
+              "mod": "forumdisplay",
+              "fid": "12",
+              "tsdmapp": "present",
+              "nodoc": "1"
+            }
+          },
+          {
+            "path": "/forum.php",
+            "query": {
+              "mod": "redirect",
+              "goto": "findpost",
+              "pid": "200010",
+              "tsdmapp": "present",
+              "nodoc": "1"
+            }
+          },
+          {
+            "path": "/forum.php",
+            "query": {
+              "mod": "redirect",
+              "goto": "findpost",
+              "pid": "200010",
+              "tsdmapp": "present",
+              "nodoc": "1"
+            }
+          },
+          {
+            "path": "/forum.php",
+            "query": {
+              "mod": "redirect",
+              "goto": "findpost",
+              "ptid": "1125",
+              "pid": "200010",
+              "tsdmapp": "present",
+              "nodoc": "1"
+            }
+          },
+          {
+            "path": "/forum.php",
+            "query": {
+              "mod": "redirect",
+              "goto": "findpost",
+              "ptid": "1125",
+              "pid": "200010",
+              "tsdmapp": "present",
+              "nodoc": "1"
+            }
+          }
+        ]
+      }
+    ],
+    "onlineMembers": {
+      "continuation contradicts visible total": {
+        "result": {
+          "kind": "incomplete",
+          "phase": "list"
+        },
+        "get": [
+          "https://controlled.example.invalid/plugin.php?id=tsdmapp%3Aapi&action=status",
+          "https://controlled.example.invalid/plugin.php?id=tsdmapp%3Aapi&action=online&scope=members"
+        ]
+      },
+      "online flag outside a status advertisement": {
+        "result": {
+          "kind": "unavailable",
+          "phase": "capability"
+        },
+        "get": [
+          "https://controlled.example.invalid/plugin.php?id=tsdmapp%3Aapi&action=status"
+        ]
+      },
+      "non-array action advertisement": {
+        "result": {
+          "kind": "unavailable",
+          "phase": "capability"
+        },
+        "get": [
+          "https://controlled.example.invalid/plugin.php?id=tsdmapp%3Aapi&action=status"
+        ]
+      },
+      "capability structured busy": {
+        "result": {
+          "kind": "rate-limited",
+          "phase": "capability"
+        },
+        "get": [
+          "https://controlled.example.invalid/plugin.php?id=tsdmapp%3Aapi&action=status"
+        ]
+      },
+      "capability structured busy with metadata": {
+        "result": {
+          "kind": "rate-limited",
+          "phase": "capability",
+          "diagnostics": {
+            "retryAfter": {
+              "kind": "delay",
+              "seconds": 3
+            },
+            "requestId": "1122334455667788-HKG"
+          }
+        },
+        "get": [
+          "https://controlled.example.invalid/plugin.php?id=tsdmapp%3Aapi&action=status"
+        ]
+      },
+      "list structured busy": {
+        "result": {
+          "kind": "rate-limited",
+          "phase": "list"
+        },
+        "get": [
+          "https://controlled.example.invalid/plugin.php?id=tsdmapp%3Aapi&action=status",
+          "https://controlled.example.invalid/plugin.php?id=tsdmapp%3Aapi&action=online&scope=members"
+        ]
+      },
+      "list structured busy with metadata": {
+        "result": {
+          "kind": "rate-limited",
+          "phase": "list",
+          "diagnostics": {
+            "retryAfter": {
+              "kind": "delay",
+              "seconds": 3
+            },
+            "requestId": "1122334455667788-HKG"
+          }
+        },
+        "get": [
+          "https://controlled.example.invalid/plugin.php?id=tsdmapp%3Aapi&action=status",
+          "https://controlled.example.invalid/plugin.php?id=tsdmapp%3Aapi&action=online&scope=members"
+        ]
+      },
+      "capability busy: {\"uid\":35}": {
+        "result": {
+          "kind": "session-changed",
+          "phase": "capability"
+        },
+        "get": [
+          "https://controlled.example.invalid/plugin.php?id=tsdmapp%3Aapi&action=status"
+        ]
+      },
+      "list busy: {\"uid\":35}": {
+        "result": {
+          "kind": "session-changed",
+          "phase": "list"
+        },
+        "get": [
+          "https://controlled.example.invalid/plugin.php?id=tsdmapp%3Aapi&action=status",
+          "https://controlled.example.invalid/plugin.php?id=tsdmapp%3Aapi&action=online&scope=members"
+        ]
+      },
+      "list busy: {\"uid\":34,\"scope\":\"friends\"}": {
+        "result": {
+          "kind": "invalid-response",
+          "phase": "list"
+        },
+        "get": [
+          "https://controlled.example.invalid/plugin.php?id=tsdmapp%3Aapi&action=status",
+          "https://controlled.example.invalid/plugin.php?id=tsdmapp%3Aapi&action=online&scope=members"
+        ]
+      },
+      "list busy: {\"uid\":34,\"scope\":\"members\",\"page\":2}": {
+        "result": {
+          "kind": "invalid-response",
+          "phase": "list"
+        },
+        "get": [
+          "https://controlled.example.invalid/plugin.php?id=tsdmapp%3Aapi&action=status",
+          "https://controlled.example.invalid/plugin.php?id=tsdmapp%3Aapi&action=online&scope=members"
+        ]
+      },
+      "friends online flag outside a status advertisement": {
+        "result": {
+          "kind": "unavailable",
+          "phase": "capability"
+        },
+        "get": [
+          "https://controlled.example.invalid/plugin.php?id=tsdmapp%3Aapi&action=status"
+        ]
+      },
+      "uids online flag outside a status advertisement": {
+        "result": {
+          "kind": "unavailable",
+          "phase": "capability"
+        },
+        "get": [
+          "https://controlled.example.invalid/plugin.php?id=tsdmapp%3Aapi&action=status"
+        ]
+      }
+    },
+    "notices": {
+      "plugin busy without UID": {
+        "stop": "rate-limited",
+        "diagnostics": {
+          "retryAfter": {
+            "kind": "delay",
+            "seconds": 3
+          },
+          "requestId": "aaa-HKG"
+        },
+        "rowIds": [],
+        "nextSince": 100,
+        "acknowledgement": "not-dispatched",
+        "get": [
+          "https://controlled.example.invalid/plugin.php?id=tsdmapp%3Aapi&action=notify&since=100&limit=200"
+        ]
+      },
+      "plugin busy continuation": {
+        "stop": "rate-limited",
+        "diagnostics": {
+          "retryAfter": {
+            "kind": "delay",
+            "seconds": 4
+          },
+          "requestId": "bbb-HKG"
+        },
+        "rowIds": [
+          "8",
+          "7"
+        ],
+        "nextSince": 100,
+        "acknowledgement": "not-dispatched",
+        "get": [
+          "https://controlled.example.invalid/plugin.php?id=tsdmapp%3Aapi&action=notify&since=100&limit=200",
+          "https://controlled.example.invalid/plugin.php?id=tsdmapp%3Aapi&action=notify&limit=200&before=100_7"
+        ]
+      },
+      "plugin busy for another viewer": {
+        "stop": "session-changed",
+        "diagnostics": null,
+        "rowIds": [
+          "8",
+          "7"
+        ],
+        "nextSince": 100,
+        "acknowledgement": "not-dispatched",
+        "get": [
+          "https://controlled.example.invalid/plugin.php?id=tsdmapp%3Aapi&action=notify&since=100&limit=200",
+          "https://controlled.example.invalid/plugin.php?id=tsdmapp%3Aapi&action=notify&limit=200&before=100_7"
+        ]
+      },
+      "plugin busy for another action": {
+        "stop": "invalid-response",
+        "diagnostics": null,
+        "rowIds": [],
+        "nextSince": 100,
+        "acknowledgement": "not-dispatched",
+        "get": [
+          "https://controlled.example.invalid/plugin.php?id=tsdmapp%3Aapi&action=notify&since=100&limit=200"
+        ]
+      }
+    },
+    "reply": {
+      "expected": "site challenge during reply dispatch",
+      "observed": "uncertain",
+      "requests": [
+        "GET",
+        "POST"
+      ]
+    }
+  },
+  "directExamples": {
+    "boardThread": {
+      "python": "2 9199345",
+      "curl": [
+        "200",
+        "200"
+      ],
+      "requests": [
+        [
+          "forumdisplay",
+          "2"
+        ],
+        [
+          "viewthread",
+          "9199345"
+        ],
+        [
+          "forumdisplay",
+          "2"
+        ],
+        [
+          "viewthread",
+          "9199345"
+        ]
+      ],
+      "diagnostics": [
+        {
+          "status": 503,
+          "python": "site-challenge",
+          "headers": {
+            "CF-Ray": "abcdef-HKG",
+            "Retry-After": "17",
+            "cf-mitigated": "challenge"
+          },
+          "pythonRequests": [
+            [
+              "forumdisplay",
+              "2"
+            ]
+          ],
+          "curlRequests": [
+            [
+              "forumdisplay",
+              "2"
+            ]
+          ]
+        },
+        {
+          "status": 429,
+          "python": "limited",
+          "headers": {
+            "CF-Ray": "fedcba-HKG",
+            "Retry-After": "17"
+          },
+          "pythonRequests": [
+            [
+              "forumdisplay",
+              "2"
+            ],
+            [
+              "viewthread",
+              "9199345"
+            ]
+          ],
+          "curlRequests": [
+            [
+              "viewthread",
+              "9199345"
+            ]
+          ]
+        }
+      ]
+    },
+    "memberCases": 14,
+    "memberScopeCases": 13,
+    "memberRequestCount": 138,
+    "snapshot": [
+      {
+        "method": "GET",
+        "path": "/plugin.php",
+        "query": {
+          "id": "tsdmapp:api",
+          "action": "status"
+        },
+        "body": {},
+        "ajax": "XMLHttpRequest",
+        "session": "controlled=fictional"
+      },
+      {
+        "method": "GET",
+        "path": "/plugin.php",
+        "query": {
+          "id": "tsdmapp:api",
+          "action": "online",
+          "scope": "members"
+        },
+        "body": {},
+        "ajax": "XMLHttpRequest",
+        "session": "controlled=fictional"
+      }
+    ],
+    "memberSnippetsSHA256": {
+      "python": "495d0f3762f4a0a0fe2dedc6fe9c36206c7e6f465dd83b2340bda2fd20e48323",
+      "curl": "6e50bdf138ceacea9c7b4049e2e9b45808e047daefa00d33f8adb99952b03bc7"
+    },
+    "noticeCasesPerLanguage": {
+      "python": 23,
+      "sh": 23
+    },
+    "noticeSnippetsSHA256": {
+      "python": "cdc4ba12d0c6eda62bbe9b5900203b429113a059a0369184a74da91ff800d92a",
+      "sh": "dd559039a710fbd20d75fbc58aa706b98bbf596805b7e6a59446b559edf0873d"
+    }
+  },
+  "liveForumRequests": 0
+}

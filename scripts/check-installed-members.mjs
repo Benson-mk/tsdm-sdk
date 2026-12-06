@@ -16,6 +16,8 @@ assert.match(process.version, /^v26\./);
 const archive = resolve(process.argv[2] ?? "dist/tsdm-sdk-0.1.0.tgz");
 const root = fileURLToPath(new URL("../", import.meta.url));
 const digest = (bytes) => createHash("sha256").update(bytes).digest("hex");
+const online = process.argv[3] === "--online";
+const onlineInput = join(root, "tests/install/online-members.mts");
 const input = join(root, "tests/install/members.mjs");
 const pins = JSON.parse(
   readFileSync(join(root, "evidence/members/upstream-pins.json"), "utf8"),
@@ -52,8 +54,17 @@ try {
     lock.packages["node_modules/tsdm-sdk"].integrity,
     "sha512-" + createHash("sha512").update(bytes).digest("base64"),
   );
+  const tsc = join(root, "node_modules/typescript/bin/tsc");
+  let onlineResults;
+  if (online) {
+    copyFileSync(onlineInput, join(cwd, "online-members.mts"));
+    onlineResults = JSON.parse(run(process.execPath, ["online-members.mts"]));
+    run(process.execPath, [tsc, "--module", "NodeNext", "--lib", "ES2023", "--strict",
+      "--exactOptionalPropertyTypes", "--noEmit", "--typeRoots", join(root, "node_modules/@types"),
+      "--types", "node", "online-members.mts"]);
+  }
   let guideCheck;
-  if (process.argv.length < 4) {
+  if (online || process.argv.length < 4) {
     const installed = join(cwd, "node_modules/tsdm-sdk");
     const readme = readFileSync(join(installed, "README.md"), "utf8");
     const guide = readFileSync(join(installed, "docs/members.md"), "utf8");
@@ -81,8 +92,8 @@ try {
         files: ["members-guide.ts"],
       }),
     );
-    const tsc = join(root, "node_modules/typescript/bin/tsc");
     run(process.execPath, [tsc, "--project", "tsconfig.json"]);
+    run(process.execPath, ["members-guide.ts"]);
     guideCheck = {
       links: "checked in archive",
       declarations: run(process.execPath, [tsc, "--version"]).trim(),
@@ -91,7 +102,7 @@ try {
     };
   }
   const results = JSON.parse(
-    run(process.execPath, ["members.mjs", ...process.argv.slice(3)]),
+    run(process.execPath, ["members.mjs", ...(online ? [] : process.argv.slice(3))]),
   );
   console.log(
     JSON.stringify(
@@ -106,6 +117,11 @@ try {
           verifiedFiles: upstream ? Object.keys(pins.sha256).length : 0,
         },
         guideCheck,
+        ...(online && {
+          runnerSHA256: digest(readFileSync(fileURLToPath(import.meta.url))),
+          onlineInputsSHA256: digest(readFileSync(onlineInput)),
+          onlineResults,
+        }),
         results,
       },
       null,

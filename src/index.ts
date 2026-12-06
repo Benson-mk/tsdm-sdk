@@ -151,6 +151,7 @@ import type {
   Homepage,
   HostResponse as HistoricalResponse,
   Post as HistoricalPost,
+  ReadFailureDiagnostics,
   Thread as HistoricalThread,
 } from "./forum-client/types.js";
 
@@ -166,6 +167,8 @@ export type {
   ForumLink,
   Pagination,
   ThreadHistory,
+  ReadFailureDiagnostics,
+  ReadRetryAfter,
 } from "./forum-client/types.js";
 
 export interface HostResponse extends HistoricalResponse {
@@ -193,13 +196,23 @@ export interface BoardReadOptions extends ReadOptions {
 }
 
 type ReadContext = { account: Account; sourceURL: string };
-type ReadFailure =
-  | { kind: "document-navigation"; message: string; destination: string }
-  | { kind: FailureKind; message: string };
+type ReadNavigation = {
+  kind: "document-navigation";
+  message: string;
+  destination: string;
+};
+type ReadFailure = ReadNavigation | { kind: FailureKind; message: string };
+type BoardThreadReadFailure =
+  | ReadNavigation
+  | {
+      kind: FailureKind | "site-challenge";
+      message: string;
+      diagnostics?: ReadFailureDiagnostics;
+    };
 export type ThreadReadResult = ReadContext &
-  ({ kind: "thread"; thread: Thread } | ReadFailure);
+  ({ kind: "thread"; thread: Thread } | BoardThreadReadFailure);
 export type BoardReadResult = ReadContext &
-  ({ kind: "board"; board: Board } | ReadFailure);
+  ({ kind: "board"; board: Board } | BoardThreadReadFailure);
 export type HomepageReadResult = ReadContext &
   ({ kind: "homepage"; homepage: Homepage } | ReadFailure);
 
@@ -240,7 +253,10 @@ export function createForumClient({
         request,
         options,
       );
-      if (result.kind === "homepage" || "message" in result) return result;
+      if (
+        result.kind === "homepage" ||
+        (result.kind !== "site-challenge" && "message" in result)
+      ) return result;
       return {
         kind: "invalid",
         account: result.account,
@@ -330,6 +346,10 @@ export type {
 
 export { createMemberClient } from "./forum-client/member-client.js";
 export type {
+  OnlineMember, OnlineMemberCounts, OnlineMembersFailure, OnlineMembersPage,
+  OnlineMembersQuery, OnlineMembersResult, OnlineMembersSelection,
+} from "./forum-client/member-online.js";
+export type {
   MemberClient,
   MemberClientOptions,
   SendFriendRequest,
@@ -357,6 +377,8 @@ export type {
 export { createNoticeClient } from "./forum-client/notice-client.js";
 export type {
   NoticeAcknowledgement,
+  NoticePollPolicy,
+  NoticePollRoute,
   PollUnreadNoticesOptions,
   UnreadNotice,
   UnreadNoticePoll,

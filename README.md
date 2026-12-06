@@ -32,7 +32,7 @@
 - [Manage moderator access and forum settings](docs/moderator-settings.md)
 - [Use the administrator API under its own session](docs/admin.md)
 
-## Install version 0.1.2
+## Install the published 0.1.2 release
 
 Use Node.js 26.x and npm. From a new project directory, install the versioned GitHub Release asset and import the ESM entry from `tsdm-sdk`.
 
@@ -41,7 +41,7 @@ npm init -y
 npm install --save-exact --engine-strict https://github.com/Benson-mk/tsdm-sdk/releases/download/v0.1.2/tsdm-sdk-0.1.2.tgz
 ```
 
-The tarball includes TypeScript declarations usable without DOM types, this README, and the notices for bundled `parse5` and `entities`. To build the tarball from the SDK checkout, run `npm ci` and `npm run pack:sdk`. The build writes `dist/tsdm-sdk-0.1.2.tgz`. If `0.1.2` is awaiting publication, use the [published releases](https://github.com/Benson-mk/tsdm-sdk/releases) to install an available version.
+The tarball includes TypeScript declarations usable without DOM types, this README, and the notices for bundled `parse5` and `entities`. This checkout builds the local 0.2.0 candidate. Run `npm ci` and `npm run pack:sdk` in the checkout, then install `dist/tsdm-sdk-0.2.0.tgz` by absolute path from a separate Node.js 26 project. The board and thread diagnostic examples below describe the checkout candidate.
 
 The immutable release includes `release.json`, which records the release tag, source commit and archive SHA-256. Compare it with `shasum -a 256 tsdm-sdk-0.1.2.tgz` before installing an archived download. Commit the consumer's `package.json` and `package-lock.json` to pin a published release. [Installation and distribution decision](https://github.com/Benson-mk/tsdm-sdk/issues/6#issuecomment-6977558151)
 
@@ -59,7 +59,7 @@ In the clean project where you installed the tarball, save the following as `che
 
 ```ts
 import assert from "node:assert/strict";
-import { createForumClient } from "tsdm-sdk";
+import { createForumClient, type BoardReadResult, type ThreadReadResult } from "tsdm-sdk";
 
 const [deployment, boardId] = process.argv.slice(2);
 assert.ok(
@@ -98,15 +98,30 @@ const client = createForumClient({
         contentType: response.headers.get("content-type") ?? "",
         body: redirect ? "" : await response.text(),
         redirect: redirect ? "opaque" : "none",
+        headers: {
+          "cf-mitigated": response.headers.get("cf-mitigated") ?? undefined,
+          "retry-after": response.headers.get("retry-after") ?? undefined,
+          "cf-ray": response.headers.get("cf-ray") ?? undefined,
+        },
       };
     },
   },
 });
 
+function reportFailure(result: BoardReadResult | ThreadReadResult) {
+  if (result.kind === "board" || result.kind === "thread" || result.kind === "document-navigation") return;
+  console.error(JSON.stringify({
+    kind: result.kind,
+    sourceURL: result.sourceURL,
+    ...result.diagnostics,
+  }));
+}
+
 const listing = await client.readBoard(
   `${origin}/forum.php?mod=forumdisplay&fid=${boardId}`,
   { representation: "native" },
 );
+reportFailure(listing);
 assert.equal(
   listing.kind,
   "board",
@@ -119,6 +134,7 @@ const row = listing.board.threads.find(
 );
 assert.ok(row, "The board returned no eligible thread");
 const opened = await client.readThread(row.url, { representation: "native" });
+reportFailure(opened);
 assert.equal(
   opened.kind,
   "thread",
@@ -158,6 +174,10 @@ The SDK reads structured thread schemas 3 and later when the returned thread ID 
 
 The host supplies the origin and the session-bound GET transport. Keep the session continuous across the read, honor `fresh`, and supply the actual response URL. Report a redirect as `followed` after the host has resolved it, or `opaque` when the destination is unavailable. A `document-navigation` result offers the original destination to the host for deliberate navigation. `account.kind` can be `unknown`.
 
+Supply the failed request’s `cf-mitigated`, `Retry-After`, and `CF-Ray` headers when the transport has them. Header names are case-insensitive. Pass repeated values as arrays if the transport exposes them. The SDK qualifies the response URL and redirect evidence before reading diagnostics. A transport that omits redirect evidence receives the legacy result without header diagnostics. A qualified 403 or 503 with `cf-mitigated: challenge` returns `site-challenge`. A recognized verification page without the marker can still return `challenge`. HTTP 429 returns `limited`. An ordinary 403 can still return `permission`, and an unresolved plain 503 can use the normal fallback and end as `incomplete`.
+
+Read `diagnostics` on failure for the request’s optional `requestId` and `retryAfter`. A delay is expressed in seconds, and a date is returned in UTC ISO 8601 format. `site-challenge`, `challenge`, and `limited` end the read without another GET. The host can offer interactive verification and explicitly repeat the read after verification, or use `retryAfter` to decide when to make a fresh read after a rate limit. For an interrupted submission, use its existing effect result and reconciliation flow. [Check an uncertain reply](docs/replies.md#publish-an-ordinary-reply-and-check-an-uncertain-send)
+
 The SDK first checks supported structured responses and usable HTML in the same response. It can make one native fallback GET with the original target, page, filters and order. `{ representation: "native" }` starts with a single native GET. Inspect `kind` before displaying results. `incomplete` means the response did not establish a usable view, and `invalid` includes a conflicting resource or post identity.
 
 ### Python `requests`
@@ -177,8 +197,18 @@ board_id = os.environ.get("BOARD_ID", "17")
 
 def read(url, **kwargs):
     response = requests.get(url, timeout=20, allow_redirects=False, **kwargs)
-    if response.status_code != 200:
-        raise SystemExit(f"GET returned HTTP {response.status_code}")
+    if response.url != response.request.url or response.history:
+        raise SystemExit("The response did not match the forum request")
+    status = response.status_code
+    if status != 200:
+        mitigated = response.headers.get("cf-mitigated", "").strip()
+        reason = (
+            "site-challenge" if status in (403, 503) and mitigated == "challenge"
+            else "limited" if status == 429
+            else f"HTTP {status}"
+        )
+        details = {name: response.headers[name] for name in ("Retry-After", "CF-Ray") if name in response.headers}
+        raise SystemExit(f"GET {reason} ({status}) {details}")
     return BeautifulSoup(response.content, "html.parser")
 
 
@@ -209,10 +239,12 @@ FORUM_ORIGIN=https://www.tsdm39.com
 BOARD_ID=17
 curl -q --fail --silent --show-error --get --max-time 20 \
   "$FORUM_ORIGIN/forum.php" --data-urlencode mod=forumdisplay \
-  --data-urlencode "fid=$BOARD_ID" --output board.html --write-out '%{http_code}\n'
+  --data-urlencode "fid=$BOARD_ID" --dump-header board.headers --output board.html --write-out '%{http_code}\n'
 # Set THREAD_URL to the same-origin viewthread href in board.html after checking HTTP 200.
 curl -q --fail --silent --show-error --max-time 20 \
-  "$THREAD_URL" --output thread.html --write-out '%{http_code}\n'
+  "$THREAD_URL" --dump-header thread.headers --output thread.html --write-out '%{http_code}\n'
 ```
+
+Inspect the status and headers for each individual request. Treat 403 or 503 with `cf-mitigated: challenge` as a verification stop. Treat 429 as a rate-limit stop. `Retry-After` can be a delay in seconds or an HTTP date, and `CF-Ray` identifies that request. Leave redirects to the host and stop the journey on any non-200 status. Resume with a deliberate fresh GET after verification or the chosen wait.
 
 On a deployment that supports structured reads, add `tsdmapp=json&nodoc=1` to a direct request. Compare `forum.fid` or `thread.tid` with the intended ID and inspect the corresponding `threads` or `posts` list. The native commands above work with returned HTML and leave cookies and redirects to the caller.

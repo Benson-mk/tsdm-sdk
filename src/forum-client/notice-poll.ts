@@ -4,7 +4,9 @@ import {
   integer, noticeJSON, numericId, object,
   type NoticeFailure, type NoticeHost, type NoticeSession,
 } from "./notice-transport.js";
-import type { ContentNode } from "./types.js";
+import { classifyReadFailure, readFailureDiagnostics } from "./read-failure.js";
+import { parseReadPayload } from "./structured-read.js";
+import type { ContentNode, HostResponse, ReadFailureDiagnostics } from "./types.js";
 
 export interface UnreadNotice {
   readonly id: string;
@@ -16,19 +18,25 @@ export interface UnreadNotice {
   readonly ignoreTarget: NoticeIgnoreTarget | null;
 }
 
+export type NoticePollPolicy = "regular" | "quiet-required" | "quiet-with-fallback";
+export type NoticePollRoute = "none" | "regular" | "quiet" | "regular-fallback";
+
 export interface PollUnreadNoticesOptions {
   since: number;
   coverage?: "window" | "account";
   maxPages?: number;
+  policy?: NoticePollPolicy;
 }
 
 export interface UnreadNoticePoll {
+  readonly route: NoticePollRoute;
   readonly memberId: string | null;
   readonly rows: readonly UnreadNotice[];
   readonly window: "unknown" | "partial" | "complete";
   readonly accountCoverage: "unproven" | "exhausted";
-  readonly stop: NoticeFailure | "session-required" | "invalid-input" |
+  readonly stop: NoticeFailure | "site-challenge" | "quiet-unavailable" | "session-required" | "invalid-input" |
     "window-boundary" | "exhausted" | "legacy-incomplete" | "page-limit" | "invalid-cursor";
+  readonly diagnostics?: ReadFailureDiagnostics;
   readonly forumUnreadCount: number | null;
   readonly nextSince: number;
 }
@@ -65,10 +73,43 @@ function unreadRows(value: unknown, origin: string): UnreadNotice[] | null {
   return rows;
 }
 
-function actionURL(origin: string, action: "notify" | "seen"): URL {
+function actionURL(origin: string, action: "notify" | "seen", quiet = false): URL {
+  if (action === "notify" && quiet) {
+    return new URL("/source/plugin/tsdmapp/poll.php?action=notify", origin);
+  }
   const url = new URL("/plugin.php", origin);
   url.search = new URLSearchParams({ id: "tsdmapp:api", action }).toString();
   return url;
+}
+
+function pollPage(response: HostResponse, memberId: string, firstQuiet: boolean):
+  | { kind: "json"; data: Record<string, unknown> }
+  | { kind: NoticeFailure | "site-challenge" | "quiet-unavailable"; diagnostics?: ReadFailureDiagnostics } {
+  const failure = classifyReadFailure(response);
+  if (failure) {
+    if (firstQuiet && response.status === 404) return { ...failure, kind: "quiet-unavailable" };
+    return failure;
+  }
+  const decoded = noticeJSON(response);
+  const busy = decoded.kind === "rate-limited";
+  const evidence = busy
+    ? parseReadPayload(response)
+    : firstQuiet && decoded.kind === "unsupported"
+      ? decoded.unsupportedAction
+      : undefined;
+  if (!evidence) return decoded;
+
+  const { uid, action, login } = evidence;
+  if (login === 1 || numericId(uid) === "0") return { kind: "refused" };
+  if ((action !== undefined && action !== "notify") || (login !== undefined && login !== 0)) {
+    return { kind: "invalid-response" };
+  }
+  if (uid !== undefined && numericId(uid) !== memberId) {
+    return { kind: numericId(uid) === null ? "invalid-response" : "session-changed" };
+  }
+  if (!busy) return { kind: "quiet-unavailable" };
+  const diagnostics = readFailureDiagnostics(response.headers, true);
+  return { kind: "rate-limited", ...(diagnostics && { diagnostics }) };
 }
 
 export function noticePolling(host: NoticeHost) {
@@ -83,7 +124,9 @@ export function noticePolling(host: NoticeHost) {
     return () => { effectInFlight = false; };
   }
 
-  async function pollUnreadNotices({ since, coverage = "window", maxPages = maxDefaultPages }: PollUnreadNoticesOptions): Promise<UnreadNoticePoll> {
+  async function pollUnreadNotices({
+    since, coverage = "window", maxPages = maxDefaultPages, policy = "regular",
+  }: PollUnreadNoticesOptions): Promise<UnreadNoticePoll> {
     const started = revision;
     const canAcknowledge = !effectInFlight;
     const session = host.session();
@@ -97,15 +140,21 @@ export function noticePolling(host: NoticeHost) {
     let boundary = false;
     let before: string | null = null;
     let cursorTail: UnreadNotice | undefined;
+    let route: NoticePollRoute = "none";
 
-    function finish(stop: UnreadNoticePoll["stop"]): UnreadNoticePoll {
+    function finish(
+      stop: UnreadNoticePoll["stop"],
+      diagnostics?: ReadFailureDiagnostics,
+    ): UnreadNoticePoll {
       const exhausted = stop === "exhausted";
       const result: UnreadNoticePoll = {
+        route,
         memberId: session?.memberId ?? null,
         rows: [...rows.values()],
         window: exhausted || boundary ? "complete" : accepted ? "partial" : "unknown",
         accountCoverage: exhausted ? "exhausted" : "unproven",
         stop,
+        ...(diagnostics && { diagnostics }),
         forumUnreadCount: count,
         nextSince: (exhausted || stop === "window-boundary") && time !== null
           ? Math.max(time, since) : since,
@@ -116,20 +165,29 @@ export function noticePolling(host: NoticeHost) {
       return result;
     }
 
-    if (!integer(since, 0) || !integer(maxPages, 1) || !["window", "account"].includes(coverage)) {
+    if (!integer(since, 0) || !integer(maxPages, 1) || !["window", "account"].includes(coverage) ||
+      !["regular", "quiet-required", "quiet-with-fallback"].includes(policy)) {
       return finish("invalid-input");
     }
     if (!session) return finish("session-required");
 
+    let quiet = policy !== "regular";
     while (accepted < maxPages) {
-      const url = actionURL(host.origin, "notify");
+      const url = actionURL(host.origin, "notify", quiet);
       if (before === null) url.searchParams.set("since", String(since));
       url.searchParams.set("limit", String(pageSize));
       if (before !== null) url.searchParams.set("before", before);
       const response = await host.request(url.href, session);
+      if (!("dispatched" in response)) {
+        route = quiet ? "quiet" : policy === "regular" ? "regular" : "regular-fallback";
+      }
       if (response.kind !== "response") return finish(response.kind);
-      const decoded = noticeJSON(response.response);
-      if (decoded.kind !== "json") return finish(decoded.kind);
+      const decoded = pollPage(response.response, session.memberId, quiet && accepted === 0);
+      if (decoded.kind === "quiet-unavailable" && policy === "quiet-with-fallback") {
+        quiet = false;
+        continue;
+      }
+      if (decoded.kind !== "json") return finish(decoded.kind, decoded.diagnostics);
       const { data } = decoded;
       const returnedId = numericId(data.uid);
       if (returnedId !== session.memberId) return finish(returnedId === null ? "invalid-response" : "session-changed");

@@ -75,7 +75,7 @@ export function noticeHost(options: NoticeClientOptions) {
     body?: string,
     effect?: boolean,
   ) {
-    if (!current(expected)) return { kind: "session-changed" } as const;
+    if (!current(expected)) return { kind: "session-changed", dispatched: false } as const;
     let response;
     try {
       response = await options.transport.request(
@@ -98,7 +98,7 @@ export function noticeHost(options: NoticeClientOptions) {
 
 export function noticeJSON(response: HostResponse):
   | { kind: "json"; data: Record<string, unknown> }
-  | { kind: NoticeFailure } {
+  | { kind: NoticeFailure; unsupportedAction?: Record<string, unknown> } {
   if (response.status === 429) return { kind: "rate-limited" };
   if (response.status === 401 || response.status === 403) return { kind: "refused" };
   if (response.status < 200 || response.status >= 300) return { kind: "invalid-response" };
@@ -111,7 +111,8 @@ export function noticeJSON(response: HostResponse):
   if (!data) return { kind: "invalid-response" };
   if (data.ok === 0) {
     if (data.error === "busy") return { kind: "rate-limited" };
-    if (data.error === "action" || data.error === "off") return { kind: "unsupported" };
+    if (data.error === "action") return { kind: "unsupported", unsupportedAction: data };
+    if (data.error === "off") return { kind: "unsupported" };
     return { kind: "refused" };
   }
   return data.ok === 1 ? { kind: "json", data } : { kind: "invalid-response" };

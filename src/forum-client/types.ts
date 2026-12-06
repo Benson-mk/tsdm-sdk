@@ -4,7 +4,18 @@ export interface HostResponse {
   contentType: string;
   body: string;
   redirect?: "opaque" | "followed" | "none";
+  /** Response headers from this request. Preserve repeated fields as arrays when possible. */
+  headers?: Readonly<Record<string, string | readonly string[] | undefined>>;
 }
+export type ReadRetryAfter =
+  | { readonly kind: "delay"; readonly seconds: number }
+  | { readonly kind: "date"; readonly at: string };
+
+export interface ReadFailureDiagnostics {
+  readonly retryAfter?: ReadRetryAfter;
+  readonly requestId?: string;
+}
+
 export interface FileResponse {
   status: number;
   url: string;
