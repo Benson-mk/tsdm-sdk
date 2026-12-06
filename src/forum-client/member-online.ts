@@ -5,11 +5,22 @@ import { classifyReadFailure, readFailureDiagnostics } from "./read-failure.js";
 import { parseReadPayload } from "./structured-read.js";
 import type { ReadFailureDiagnostics } from "./types.js";
 
-export interface OnlineMembersQuery {
+type OnlineMembersPageQuery = {
   readonly accountId: string;
   readonly scope?: "members";
   readonly page?: number;
-}
+  readonly uids?: never;
+};
+
+type OnlineMembersSelectionQuery = {
+  readonly accountId: string;
+  readonly page?: never;
+} & (
+  | { readonly scope: "friends"; readonly uids?: never }
+  | { readonly scope: "uids"; readonly uids: readonly string[] }
+);
+
+export type OnlineMembersQuery = OnlineMembersPageQuery | OnlineMembersSelectionQuery;
 
 export interface OnlineMember extends MemberIdentity {
   readonly groupId: string | null;
@@ -24,17 +35,24 @@ export interface OnlineMemberCounts {
   readonly invisible: number | null;
 }
 
-export interface OnlineMembersPage {
+interface OnlineMemberList {
   readonly kind: "online-members";
-  readonly scope: "members";
   readonly accountId: string;
+  readonly counts: OnlineMemberCounts;
+  readonly seeInvisible: boolean | null;
+  readonly members: readonly OnlineMember[];
+}
+
+export interface OnlineMembersPage extends OnlineMemberList {
+  readonly scope: "members";
   readonly page: number;
   readonly perPage: number;
   readonly nextPage: number | null;
   readonly total: number | null;
-  readonly counts: OnlineMemberCounts;
-  readonly seeInvisible: boolean | null;
-  readonly members: readonly OnlineMember[];
+}
+
+export interface OnlineMembersSelection extends OnlineMemberList {
+  readonly scope: "friends" | "uids";
 }
 
 export type OnlineMembersFailure = {
@@ -44,7 +62,7 @@ export type OnlineMembersFailure = {
   readonly diagnostics?: ReadFailureDiagnostics;
 };
 
-export type OnlineMembersResult = OnlineMembersPage | OnlineMembersFailure;
+export type OnlineMembersResult = OnlineMembersPage | OnlineMembersSelection | OnlineMembersFailure;
 
 type OnlineRead = { kind: "data"; data: Record<string, unknown> } | OnlineMembersFailure;
 
@@ -137,11 +155,36 @@ export function createOnlineMemberRead({ origin, session, transport }: MemberCli
   }
 
   const capabilityURL = new URL("/plugin.php?id=tsdmapp%3Aapi&action=status", origin);
-  return async function readOnlineMembers({
-    accountId, scope = "members", page = 1,
+  function readOnlineMembers(input: OnlineMembersPageQuery): Promise<OnlineMembersPage | OnlineMembersFailure>;
+  function readOnlineMembers(input: OnlineMembersSelectionQuery): Promise<OnlineMembersSelection | OnlineMembersFailure>;
+  function readOnlineMembers(input: OnlineMembersQuery): Promise<OnlineMembersResult>;
+  async function readOnlineMembers({
+    accountId, scope = "members", page: requestedPage, uids,
   }: OnlineMembersQuery): Promise<OnlineMembersResult> {
-    if (typeof accountId !== "string" || !positive(accountId) || scope !== "members" || !integer(page)) {
-      return { kind: "invalid-input", phase: "input" };
+    const invalid = { kind: "invalid-input", phase: "input" } as const;
+    if (typeof accountId !== "string" || !positive(accountId) ||
+      (scope !== "members" && scope !== "friends" && scope !== "uids")) return invalid;
+    const page = requestedPage === undefined ? 1 : requestedPage;
+    const route = new URL("/plugin.php?id=tsdmapp%3Aapi&action=online", origin);
+    route.searchParams.set("scope", scope);
+    let selectedIds: ReadonlySet<string> | undefined;
+    if (scope === "members") {
+      if (!integer(page) || uids !== undefined) return invalid;
+      if (page > 1) route.searchParams.set("page", String(page));
+    } else if (scope === "friends") {
+      if (requestedPage !== undefined || uids !== undefined) return invalid;
+    } else {
+      if (requestedPage !== undefined || !Array.isArray(uids)) return invalid;
+      const length = uids.length;
+      if (length < 1 || length > 100) return invalid;
+      const selected: string[] = [];
+      for (let index = 0; index < length; index++) {
+        const id: unknown = uids[index];
+        if (typeof id !== "string" || !positive(id)) return invalid;
+        selected.push(id);
+      }
+      route.searchParams.set("uids", selected.join(","));
+      selectedIds = new Set(selected);
     }
     const continuity = session();
     if (!continuity) return { kind: "login", phase: "input" };
@@ -153,27 +196,37 @@ export function createOnlineMemberRead({ origin, session, transport }: MemberCli
       return { kind: "invalid-response", phase: "capability" };
     }
     if (status.online !== 1) return { kind: "unavailable", phase: "capability" };
-    const route = new URL("/plugin.php?id=tsdmapp%3Aapi&action=online&scope=members", origin);
-    if (page > 1) route.searchParams.set("page", String(page));
     const list = await read("list", continuity, accountId, route);
     if (list.kind !== "data") return list;
     const data = list.data;
-    if (data.type !== "online" || data.schema !== 79 || data.scope !== scope || data.page !== page) {
+    if (data.type !== "online" || data.schema !== 79 || data.scope !== scope ||
+      (scope === "members" && data.page !== page)) {
       return { kind: "invalid-response", phase: "list" };
     }
-    const perPage = integer(data.perpage);
-    const total = optionalNumber(data.total);
+    const incomplete = { kind: "incomplete", phase: "list" } as const;
+    if (scope !== "members" && ((data.has_more !== undefined && data.has_more !== 0) ||
+      (data.page !== undefined && data.page !== 1))) return incomplete;
     const seeInvisible = optionalFlag(data.see_invisible);
-    if (!perPage || total === undefined || seeInvisible === undefined || (data.has_more !== 0 && data.has_more !== 1)) {
-      return { kind: "incomplete", phase: "list" };
-    }
+    if (seeInvisible === undefined) return incomplete;
     const members = onlineMembers(data.members, seeInvisible);
     const counts = onlineCounts(data.counts, seeInvisible);
+    if (!members || !counts) return incomplete;
+    const requestedIds = selectedIds;
+    if (requestedIds && members.some(({ id }) => !requestedIds.has(id))) {
+      return { kind: "invalid-response", phase: "list" };
+    }
+    const common = { kind: "online-members" as const, accountId, counts, seeInvisible, members };
+    if (scope !== "members") return { ...common, scope };
+
+    const perPage = integer(data.perpage);
+    const total = optionalNumber(data.total);
+    if (!perPage || total === undefined || (data.has_more !== 0 && data.has_more !== 1)) return incomplete;
     const nextPage = data.has_more === 1 ? page + 1 : null;
     if (
-      !members || !counts || members.length > perPage || (total !== null && total < members.length) ||
+      members.length > perPage || (total !== null && total < members.length) ||
       (nextPage !== null && (!members.length || !Number.isSafeInteger(nextPage)))
-    ) return { kind: "incomplete", phase: "list" };
-    return { kind: "online-members", scope, accountId, page, perPage, nextPage, total, counts, seeInvisible, members };
-  };
+    ) return incomplete;
+    return { ...common, scope, page, perPage, nextPage, total };
+  }
+  return readOnlineMembers;
 }

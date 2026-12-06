@@ -338,7 +338,7 @@ export type {
 export { createMemberClient } from "./forum-client/member-client.js";
 export type {
   OnlineMember, OnlineMemberCounts, OnlineMembersFailure, OnlineMembersPage,
-  OnlineMembersQuery, OnlineMembersResult,
+  OnlineMembersQuery, OnlineMembersResult, OnlineMembersSelection,
 } from "./forum-client/member-online.js";
 export type {
   MemberClient,

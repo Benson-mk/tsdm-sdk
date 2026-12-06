@@ -1,4 +1,4 @@
-import { createOnlineMemberRead, type OnlineMembersQuery, type OnlineMembersResult } from "./member-online.js";
+import { createOnlineMemberRead } from "./member-online.js";
 import { createFavoriteEffects } from "./member-favorites.js";
 import { createFriendEffects } from "./member-effects.js";
 import {
@@ -81,7 +81,7 @@ export type FavoriteEffectResult =
   | { kind: "added" | "already-saved" | "removed"; recordId: string };
 
 export interface MemberClient {
-  readOnlineMembers(input: OnlineMembersQuery): Promise<OnlineMembersResult>;
+  readOnlineMembers: ReturnType<typeof createOnlineMemberRead>;
   loadMentionCandidates(accountId: string): Promise<MentionCandidates>;
   searchMentionMembers(
     accountId: string,

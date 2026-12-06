@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { createMemberClient, type MemberRequest, type HostResponse,
-  type OnlineMembersFailure, type OnlineMembersQuery, type OnlineMembersResult } from "tsdm-sdk";
+  type OnlineMembersFailure, type OnlineMembersQuery, type OnlineMembersResult, type OnlineMembersSelection } from "tsdm-sdk";
 
 const origin = "https://controlled.example.invalid";
 const options = { accountId: "34", scope: "members" } as const satisfies OnlineMembersQuery;
@@ -15,14 +15,17 @@ const fixture = (body: unknown, status = 200): HostResponse => ({
 const observed: Record<string, unknown> = {};
 const get = (url: string) => ({ url, request: { method: "GET", fresh: true, effect: false, session: "fixture-login" } });
 
-function controlled(responses: readonly (HostResponse | (() => HostResponse))[], continuity: string | null = "fixture-login") {
+function controlled(
+  responses: readonly (HostResponse | (() => HostResponse | Promise<HostResponse>))[],
+  continuity: string | null = "fixture-login",
+) {
   const requests: { url: string; request: MemberRequest }[] = [];
   const member = createMemberClient({ origin, session: () => continuity, transport: {
     async request(url, request) {
       const responder = responses[requests.length];
       requests.push({ url, request });
       assert.ok(responder, "Unexpected dispatch");
-      const response = typeof responder === "function" ? responder() : responder;
+      const response = typeof responder === "function" ? await responder() : responder;
       return { ...response, url: response.url || url };
     },
   } });
@@ -200,10 +203,168 @@ for (const [name, input, continuity, kind] of [
   observed[name] = { result, requests: host.requests };
 }
 const invalidScope = controlled([]);
-// @ts-expect-error this release supports only the paginated members scope
-const invalidScopeResult = await invalidScope.member.readOnlineMembers({ ...options, scope: "friends" });
+// @ts-expect-error unknown scopes are excluded from the public query
+const invalidScopeResult = await invalidScope.member.readOnlineMembers({ ...options, scope: "everyone" });
 assert.deepEqual(invalidScopeResult, { kind: "invalid-input", phase: "input" });
 assert.deepEqual(invalidScope.requests, []);
 observed["unsupported input scope"] = { result: invalidScopeResult, requests: invalidScope.requests };
+
+const scopeURL = origin + "/plugin.php?id=tsdmapp%3Aapi&action=online&scope=";
+const selectedPage = { ok: 1, uid: 34, type: "online", schema: 79, scope: "uids", members: [row] };
+const ids = ["204", "205"];
+const mutationQuery = { accountId: "34", scope: "uids", uids: ids } as const satisfies OnlineMembersQuery;
+const mutation = controlled([async () => { await Promise.resolve(); return fixture(status); }, fixture(selectedPage)]);
+const pending = mutation.member.readOnlineMembers(mutationQuery);
+ids.splice(0, ids.length, ...Array.from({ length: 101 }, () => "999"));
+const snapshot = await pending;
+assert.deepEqual(snapshot, {
+  kind: "online-members", scope: "uids", accountId: "34",
+  counts: { members: null, guests: null, invisible: null }, seeInvisible: null,
+  members: [{ id: "204", name: "Fictional Birch", groupId: "10", groupTitle: "Member",
+    lastActivity: 1794534100, invisible: false }],
+});
+assert.deepEqual(mutation.requests, [statusURL, scopeURL + "uids&uids=204%2C205"].map(get));
+observed["selected IDs are snapshotted before awaiting status"] = { result: snapshot, requests: mutation.requests };
+
+const originalSelection = ["204"];
+const mutatedList = controlled([fixture(status), async () => {
+  await Promise.resolve();
+  originalSelection.push("999");
+  return fixture({ ...selectedPage, members: [row, { ...row, uid: 999 }] });
+}]);
+const mismatchedSelection = await mutatedList.member.readOnlineMembers({ ...mutationQuery, uids: originalSelection });
+assert.deepEqual(mismatchedSelection, { kind: "invalid-response", phase: "list" });
+assert.deepEqual(mutatedList.requests, [statusURL, scopeURL + "uids&uids=204"].map(get));
+observed["membership is checked against the original selection during list mutation"] = {
+  result: mismatchedSelection, requests: mutatedList.requests,
+};
+
+const hundred = Array.from({ length: 100 }, (_, index) => String(200 + index));
+const bounded = controlled([fixture(status), fixture(selectedPage)]);
+const batch: OnlineMembersSelection | OnlineMembersFailure = await bounded.member.readOnlineMembers({
+  ...mutationQuery, uids: hundred,
+});
+assert.equal(batch.kind, "online-members");
+assert.equal(batch.scope, "uids");
+assert.deepEqual(batch.members.map(({ id }) => id), ["204"]);
+assert.deepEqual(bounded.requests, [statusURL, scopeURL + "uids&uids=" + encodeURIComponent(hundred.join(","))].map(get));
+observed["100 positive IDs use one list request and can return a subset"] = { result: batch, requests: bounded.requests };
+
+const sparse = new Array<string>(2);
+sparse[1] = "204";
+for (const [name, uids] of [
+  ["empty batch", []], ["101 IDs", [...hundred, "300"]],
+  ["101 repeated IDs", Array.from({ length: 101 }, () => "204")],
+  ["zero UID", ["204", "0"]], ["negative UID", ["-1"]], ["signed UID", ["+1"]],
+  ["padded UID", ["0204"]], ["decimal UID", ["2.5"]], ["comma in UID", ["204,205"]],
+  ["blank UID", [" "]], ["sparse batch", sparse],
+] as const) {
+  const host = controlled([]);
+  const result = await host.member.readOnlineMembers({ ...mutationQuery, uids });
+  assert.deepEqual(result, { kind: "invalid-input", phase: "input" }, name);
+  assert.deepEqual(host.requests, [], name);
+  observed[name] = { result, requests: host.requests };
+}
+
+const duplicateRequest = controlled([fixture(status), fixture(selectedPage)]);
+const distinctReply = await duplicateRequest.member.readOnlineMembers({ ...mutationQuery, uids: ["204", "204"] });
+assert.equal(distinctReply.kind, "online-members");
+assert.deepEqual(duplicateRequest.requests, [statusURL, scopeURL + "uids&uids=204%2C204"].map(get));
+observed["repeated input IDs count toward the bound and retain their wire order"] = {
+  result: distinctReply, requests: duplicateRequest.requests,
+};
+
+const unpaged = controlled([]);
+// @ts-expect-error a selected-ID query cannot carry a page
+const invalidPageOnSelection = await unpaged.member.readOnlineMembers({ ...mutationQuery, uids: ["204"], page: 1 });
+// @ts-expect-error a selected-ID query requires an ID list
+const missingIds = await unpaged.member.readOnlineMembers({ accountId: "34", scope: "uids" });
+// @ts-expect-error SDK member IDs use decimal strings
+const numberId = await unpaged.member.readOnlineMembers({ ...mutationQuery, uids: [204] });
+for (const result of [invalidPageOnSelection, missingIds, numberId]) {
+  assert.deepEqual(result, { kind: "invalid-input", phase: "input" });
+}
+assert.deepEqual(unpaged.requests, []);
+observed["public selected-query shape and runtime guards agree"] = { result: invalidPageOnSelection, requests: unpaged.requests };
+
+const friendsQuery = { accountId: "34", scope: "friends" } as const satisfies OnlineMembersQuery;
+const friends = controlled([fixture(status), fixture({ ...selectedPage, scope: "friends", see_invisible: 1,
+  counts: { invisible: 5 }, members: [hidden] })]);
+const friendsResult: OnlineMembersSelection | OnlineMembersFailure = await friends.member.readOnlineMembers(friendsQuery);
+assert.equal(friendsResult.kind, "online-members");
+assert.equal(friendsResult.scope, "friends");
+assert.equal(friendsResult.seeInvisible, true);
+assert.equal(friendsResult.counts.invisible, 5);
+assert.deepEqual(friendsResult.members.map(({ id, invisible }) => ({ id, invisible })), [{ id: "205", invisible: true }]);
+// @ts-expect-error a non-paginated result exposes no continuation
+assert.equal(friendsResult.nextPage, undefined);
+assert.deepEqual(friends.requests, [statusURL, scopeURL + "friends"].map(get));
+observed["friends uses the non-paginated view and qualified permission"] = { result: friendsResult, requests: friends.requests };
+
+for (const [query, url] of [
+  [friendsQuery, scopeURL + "friends"],
+  [{ ...mutationQuery, uids: ["204", "205"] }, scopeURL + "uids&uids=204%2C205"],
+] as const) {
+  const listed = { ...selectedPage, scope: query.scope };
+  const host = controlled([fixture(status), fixture({ ...listed, members: [] })]);
+  const result = await host.member.readOnlineMembers(query);
+  assert.deepEqual(result, { kind: "online-members", scope: query.scope, accountId: "34",
+    counts: { members: null, guests: null, invisible: null }, seeInvisible: null, members: [] });
+  assert.deepEqual(host.requests, [statusURL, url].map(get));
+  observed[`${query.scope} qualified empty with unknown visibility`] = { result, requests: host.requests };
+
+  const checks: readonly [string, "capability" | "list", HostResponse, OnlineMembersFailure["kind"],
+    OnlineMembersFailure["diagnostics"]?][] = [
+    ["capability missing", "capability", fixture({ ...status, online: 0 }), "unavailable"],
+    ["capability viewer missing", "capability", fixture({ ...status, uid: undefined }), "invalid-response"],
+    ["capability wrong viewer", "capability", fixture({ ...status, uid: 35 }), "session-changed"],
+    ["capability wrong origin", "capability", { ...fixture(status), url: "https://elsewhere.invalid/status" }, "invalid-response"],
+    ["capability challenge", "capability", html(503, { "cf-mitigated": "challenge", "cf-ray": "1122334455667788-HKG" }),
+      "site-challenge", { requestId: "1122334455667788-HKG" }],
+    ["list viewer missing", "list", fixture({ ...listed, uid: undefined }), "invalid-response"],
+    ["list wrong viewer", "list", fixture({ ...listed, uid: 35 }), "session-changed"],
+    ["list scope missing", "list", fixture({ ...listed, scope: undefined }), "invalid-response"],
+    ["list wrong scope", "list", fixture({ ...listed, scope: query.scope === "friends" ? "uids" : "friends" }), "invalid-response"],
+    ["list wrong URL", "list", { ...fixture(listed), url: scopeURL + "members" }, "invalid-response"],
+    ["list redirected", "list", { ...fixture(listed), redirect: "opaque" }, "invalid-response"],
+    ["list rate limit", "list", html(429, { "Retry-After": "5", "Cf-Ray": "2233445566778899-HKG" }),
+      "rate-limited", { requestId: "2233445566778899-HKG", retryAfter: { kind: "delay", seconds: 5 } }],
+    ["malformed row", "list", fixture({ ...listed, members: [{ uid: 204 }] }), "incomplete"],
+    ["unqualified invisible row", "list", fixture({ ...listed, members: [hidden] }), "incomplete"],
+    ["unqualified continuation", "list", fixture({ ...listed, has_more: 1 }), "incomplete"],
+    ["unexpected subsequent page", "list", fixture({ ...listed, page: 2 }), "incomplete"],
+  ];
+  for (const [name, phase, reply, kind, diagnostics] of checks) {
+    const host = controlled(phase === "capability" ? [reply] : [fixture(status), reply]);
+    const result = await host.member.readOnlineMembers(query);
+    assert.deepEqual(result, { kind, phase, ...(diagnostics && { diagnostics }) }, name);
+    assert.deepEqual(host.requests, (phase === "capability" ? [statusURL] : [statusURL, url]).map(get), name);
+    observed[`${query.scope} ${name}`] = { result, requests: host.requests };
+  }
+  for (const phase of ["capability", "list"] as const) {
+    const replace = () => {
+      host.useSession("renewed-login");
+      return fixture(phase === "capability" ? status : listed);
+    };
+    const host = controlled(phase === "capability" ? [replace] : [fixture(status), replace]);
+    const result = await host.member.readOnlineMembers(query);
+    assert.deepEqual(result, { kind: "session-changed", phase });
+    assert.deepEqual(host.requests, (phase === "capability" ? [statusURL] : [statusURL, url]).map(get));
+    observed[`${query.scope} continuity changes during ${phase}`] = { result, requests: host.requests };
+  }
+}
+
+const incompatibleOptions = controlled([]);
+// @ts-expect-error friends is an unpaged scope
+const friendsWithPage = await incompatibleOptions.member.readOnlineMembers({ ...friendsQuery, page: 1 });
+// @ts-expect-error only the selected-UID scope uses an ID list
+const friendsWithIds = await incompatibleOptions.member.readOnlineMembers({ ...friendsQuery, uids: ["204"] });
+// @ts-expect-error only the selected-UID scope uses an ID list
+const membersWithIds = await incompatibleOptions.member.readOnlineMembers({ ...options, uids: ["204"] });
+for (const result of [friendsWithPage, friendsWithIds, membersWithIds]) {
+  assert.deepEqual(result, { kind: "invalid-input", phase: "input" });
+}
+assert.deepEqual(incompatibleOptions.requests, []);
+observed["scope-specific public fields and runtime guards agree"] = { result: friendsWithPage, requests: incompatibleOptions.requests };
 
 console.log(JSON.stringify(observed));

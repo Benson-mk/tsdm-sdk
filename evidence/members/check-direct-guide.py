@@ -198,6 +198,54 @@ def main():
                                 "body": {}, "ajax": "XMLHttpRequest", "session": "controlled=fictional"}, (name, call)
             online_observed[name] = {"result": python_result, "perLanguageTrace": trace[:len(wire)]}
 
+        scoped_observed = {}
+        batch = [str(200 + index) for index in range(100)]
+        scoped_cases = [
+            ("friends visible rows", "friends", None, status,
+             {"see_invisible": 1, "members": [hidden]}, ["205"], True, True),
+            ("friends qualified empty", "friends", None, status, {}, [], True, True),
+            ("selected UID absent from visible results", "uids", ["204", "205"], status,
+             {"members": [member]}, ["204"], True, True),
+            ("selected UID qualified empty", "uids", ["204"], status, {}, [], True, True),
+            ("100 IDs", "uids", batch, status, {"members": [member]}, ["204"], True, True),
+            ("101 IDs", "uids", [*batch, "300"], status, {}, None, False, False),
+            ("missing ID", "uids", [], status, {}, None, False, False),
+            ("invalid ID", "uids", ["0"], status, {}, None, False, False),
+            ("unsupported friends capability", "friends", None, {**status, "online": 0}, {}, None, True, False),
+            ("wrong selected viewer", "uids", ["204"], status, {"uid": 102}, None, True, True),
+            ("wrong response scope", "friends", None, status, {"scope": "uids"}, None, True, True),
+            ("unqualified friends continuation", "friends", None, status, {"has_more": 1}, None, True, True),
+            ("out-of-set row", "uids", ["204"], status, {"members": [member, hidden], "see_invisible": 1},
+             None, True, True),
+        ]
+        for name, scope, uids, capability, fields, ids, expected_status, expected_list in scoped_cases:
+            page = {**online, "scope": scope, **fields}
+            if "has_more" not in fields:
+                del page["has_more"]
+            del page["page"], page["perpage"]
+            forum.online_plan = {"status": (200, capability), "online": (200, page)}
+            start = len(forum.received)
+            wire = [{"id": "tsdmapp:api", "action": "status"}] if expected_status else []
+            if expected_list:
+                wire.append({"id": "tsdmapp:api", "action": "online", "scope": scope})
+                if uids is not None:
+                    wire[-1]["uids"] = ",".join(uids)
+            try:
+                python_result = helpers["online_members"](session, root, "101", scope=scope, uids=uids)
+            except ValueError:
+                python_result = None
+            shell_result = subprocess.run(["sh", "-c", shell + '\nonline_members "$@"', "online_members",
+                                           "101", scope, *(uids or [])], env=env, capture_output=True, timeout=20)
+            curl_result = json.loads(shell_result.stdout) if shell_result.returncode == 0 else None
+            answer = {"scope": scope, "visibleMemberIds": ids} if ids is not None else None
+            assert python_result == curl_result == answer, (name, python_result, shell_result)
+            assert bool(shell_result.stdout) == (answer is not None), (name, shell_result)
+            trace = forum.received[start:]
+            for call, fields in zip(trace, wire * 2, strict=True):
+                assert call == {"method": "GET", "path": "/plugin.php", "query": fields,
+                                "body": {}, "ajax": "XMLHttpRequest", "session": "controlled=fictional"}, (name, call)
+            scoped_observed[name] = {"result": python_result, "perLanguageTrace": trace[:len(wire)]}
+
         print(json.dumps({
             "evidence": "packaged direct HTTP helpers against a controlled loopback forum",
             "archiveSHA256": hashlib.sha256(archive.read_bytes()).hexdigest(),
@@ -206,6 +254,7 @@ def main():
             "expected": "each exchange twice, once per language, with exact query, form body and fixture session",
             "observed": expected[::2],
             "online": online_observed,
+            "onlineScopes": scoped_observed,
             "snippetSHA256": {"python": hashlib.sha256(python.encode()).hexdigest(),
                               "curl": hashlib.sha256(shell.encode()).hexdigest()},
             "requestCount": len(forum.received),
