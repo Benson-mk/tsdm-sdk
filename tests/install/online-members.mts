@@ -6,7 +6,7 @@ const origin = "https://controlled.example.invalid";
 const options = { accountId: "34", scope: "members" } as const satisfies OnlineMembersQuery;
 const statusURL = origin + "/plugin.php?id=tsdmapp%3Aapi&action=status";
 const listURL = origin + "/plugin.php?id=tsdmapp%3Aapi&action=online&scope=members";
-const status = { ok: 1, api: 1, version: "4.2.0", uid: 34, online: 1 };
+const status = { ok: 1, api: 1, version: "4.2.0", uid: 34, actions: ["status", "online"], online: 1 };
 const page = { ok: 1, uid: 34, type: "online", schema: 79, scope: "members", page: 1,
   perpage: 50, has_more: 0, members: [] };
 const fixture = (body: unknown, status = 200): HostResponse => ({
@@ -48,7 +48,7 @@ const paged = controlled([
   fixture(status), fixture({ ...page, members: [row], has_more: 1, total: 4, see_invisible: 0,
     counts: { members: 400, guests: null, invisible: 7 } }),
   fixture(status), fixture({ ...page, members: [{ uid: "206", username: "Fictional Elm" }], page: 2,
-    counts: { guests: 0 } }),
+    total: 3, counts: { guests: 0 } }),
 ]);
 const first = await paged.member.readOnlineMembers({ accountId: "34" });
 assert.deepEqual(first, {
@@ -62,7 +62,7 @@ assert.equal(first.nextPage, 2);
 const second = await paged.member.readOnlineMembers({ ...options, page: first.nextPage });
 assert.deepEqual(second, {
   kind: "online-members", scope: "members", accountId: "34", page: 2, perPage: 50, nextPage: null,
-  total: null, counts: { members: null, guests: 0, invisible: null }, seeInvisible: null,
+  total: 3, counts: { members: null, guests: 0, invisible: null }, seeInvisible: null,
   members: [{ id: "206", name: "Fictional Elm", groupId: null, groupTitle: null, lastActivity: null, invisible: null }],
 });
 assert.deepEqual(paged.requests, [statusURL, listURL, statusURL, listURL + "&page=2"].map(get));
@@ -91,6 +91,7 @@ for (const [name, fields] of [
   ["invalid last activity", { members: [{ ...row, lastactivity: -1 }] }],
   ["invalid row visibility", { members: [{ ...row, invisible: "1" }] }],
   ["invalid viewer permission flag", { see_invisible: true }],
+  ["continuation contradicts visible total", { members: [row], total: 1, has_more: 1 }],
   ["invalid optional total", { total: -1 }],
   ["invalid count", { counts: { members: 0.1 } }],
   ["invalid counts container", { counts: [] }],
@@ -108,6 +109,8 @@ for (const [name, fields] of [
 }
 
 for (const [name, override, kind] of [
+  ["online flag outside a status advertisement", { actions: undefined }, "unavailable"],
+  ["non-array action advertisement", { actions: "online" }, "unavailable"],
   ["capability missing", { online: undefined }, "unavailable"],
   ["capability disabled", { online: 0 }, "unavailable"],
   ["invalid capability flag", { online: "1" }, "invalid-response"],
@@ -189,6 +192,21 @@ for (const phase of ["capability", "list"] as const) {
   assert.deepEqual(result, { kind: "session-changed", phase });
   assert.deepEqual(replaced.requests, (phase === "capability" ? [statusURL] : [statusURL, listURL]).map(get));
   observed[`continuity replaced during ${phase}`] = { result, requests: replaced.requests };
+}
+
+for (const [phase, fields, kind] of [
+  ["capability", { uid: 35 }, "session-changed"],
+  ["list", { uid: 35 }, "session-changed"],
+  ["list", { uid: 34, scope: "friends" }, "invalid-response"],
+  ["list", { uid: 34, scope: "members", page: 2 }, "invalid-response"],
+] as const) {
+  const response = { ...fixture({ ok: 0, error: "busy", ...fields }),
+    headers: { "retry-after": "3", "cf-ray": "abcdef-HKG" } };
+  const host = controlled(phase === "capability" ? [response] : [fixture(status), response]);
+  const result = await host.member.readOnlineMembers(options);
+  assert.deepEqual(result, { kind, phase });
+  assert.deepEqual(host.requests, (phase === "capability" ? [statusURL] : [statusURL, listURL]).map(get));
+  observed[`${phase} busy: ${JSON.stringify(fields)}`] = { result, requests: host.requests };
 }
 
 for (const [name, input, continuity, kind] of [
@@ -315,6 +333,7 @@ for (const [query, url] of [
 
   const checks: readonly [string, "capability" | "list", HostResponse, OnlineMembersFailure["kind"],
     OnlineMembersFailure["diagnostics"]?][] = [
+    ["online flag outside a status advertisement", "capability", fixture({ ...status, actions: undefined }), "unavailable"],
     ["capability missing", "capability", fixture({ ...status, online: 0 }), "unavailable"],
     ["capability viewer missing", "capability", fixture({ ...status, uid: undefined }), "invalid-response"],
     ["capability wrong viewer", "capability", fixture({ ...status, uid: 35 }), "session-changed"],

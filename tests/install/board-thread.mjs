@@ -49,11 +49,11 @@ function setup(name, ...answers) {
         requests.push(request);
         const answer = answers.shift();
         assert.ok(answer, "no unplanned GET");
-        const { body, ...options } = answer;
+        const { body, omitRedirect, ...options } = answer;
         return {
           status: 200,
           url,
-          redirect: "none",
+          ...(!omitRedirect && { redirect: "none" }),
           contentType:
             typeof body === "string" ? "text/html" : "application/json",
           body: typeof body === "string" ? body : JSON.stringify(body),
@@ -295,6 +295,69 @@ for (const [name, url, fixtureName, page, total, expected] of [
   assert.equal(resultOf(result, "thread").posts.length, 9);
   run.done(result, { posts: 9 });
 }
+for (const [status, kind, expectedRoutes] of [
+  [403, "permission", ["present"]],
+  [429, "limited", ["present"]],
+  [503, "incomplete", ["present", undefined]],
+]) {
+  for (const withHeaders of [false, true]) {
+    const response = {
+      status,
+      body: "",
+      omitRedirect: true,
+      ...(withHeaders && {
+        headers: {
+          "cf-mitigated": "challenge",
+          "cf-ray": "abcdef-HKG",
+          "retry-after": "17",
+        },
+      }),
+    };
+    const run = setup(
+      `Header diagnostics require redirect evidence: ${status}, headers ${withHeaders}`,
+      ...expectedRoutes.map(() => response),
+    );
+    const result = await run.client.readBoard(board(12));
+    assert.equal(result.kind, kind);
+    assert.equal(Object.hasOwn(result, "diagnostics"), false);
+    assert.deepEqual(
+      run.requests.map(({ query }) => query.tsdmapp),
+      expectedRoutes,
+    );
+    run.done(result, { status, kind, withHeaders });
+  }
+}
+{
+  const blocked = {
+    status: 503,
+    body: "",
+    headers: { "cf-mitigated": "challenge", "cf-ray": "abcdef-HKG" },
+  };
+  const run = setup(
+    "Homepage preserves legacy failures and fallback",
+    blocked,
+    { body: json("index_v5_guest") },
+    { ...blocked, status: 403 },
+    { ...blocked, status: 429 },
+  );
+  const recovered = await run.client.readHomepage();
+  assert.equal(recovered.kind, "homepage");
+  const denied = await run.client.readHomepage();
+  assert.equal(denied.kind, "permission");
+  assert.equal(Object.hasOwn(denied, "diagnostics"), false);
+  const limited = await run.client.readHomepage();
+  assert.equal(limited.kind, "limited");
+  assert.equal(Object.hasOwn(limited, "diagnostics"), false);
+  assert.deepEqual(
+    run.requests.map(({ query }) => query.tsdmapp),
+    ["present", undefined, "present", "present"],
+  );
+  run.done(recovered, {
+    recovered: recovered.kind,
+    denied: denied.kind,
+    limited: limited.kind,
+  });
+}
 for (const [operation, destination, status, options, fixtureName, success] of [
   ["readBoard", board(12), 403, structured, "forum_v2_fid12", "board"],
   ["readThread", thread(1120), 503, structured, "thread_v3_long_p1", "thread"],
@@ -486,6 +549,7 @@ for (const [operation, destination] of [
       url: thread(1125, "&page=1#pid200011"),
       redirect: "followed",
     },
+    { ...challenge, url: thread(1125, "&page=1"), redirect: "followed" },
   );
   for (let i = 0; i < 4; i++) {
     const result = await run.client.readBoard(board(12));
@@ -502,13 +566,17 @@ for (const [operation, destination] of [
   const mismatch = await run.client.readThread(exact(200010, 1125));
   assert.equal(mismatch.kind, "invalid");
   assert.equal(mismatch.diagnostics, undefined);
-  assert.equal(run.requests.length, 7);
+  const missing = await run.client.readThread(exact(200010, 1125));
+  assert.equal(missing.kind, "invalid");
+  assert.equal(Object.hasOwn(missing, "diagnostics"), false);
+  assert.equal(run.requests.length, 8);
   assert.ok(run.requests.every(({ query }) => query.tsdmapp === "present"));
   run.done(followed, {
     invalidBoardResponses: 4,
     opaque: opaque.kind,
     followed: followed.diagnostics,
     mismatchedPid: mismatch.kind,
+    missingPid: missing.kind,
   });
 }
 for (const [name, answer, kind] of [

@@ -32,7 +32,7 @@
 - [Manage moderator access and forum settings](docs/moderator-settings.md)
 - [Use the administrator API under its own session](docs/admin.md)
 
-## Install version 0.1.2
+## Install the published 0.1.2 release
 
 Use Node.js 26.x and npm. From a new project directory, install the versioned GitHub Release asset and import the ESM entry from `tsdm-sdk`.
 
@@ -41,7 +41,7 @@ npm init -y
 npm install --save-exact --engine-strict https://github.com/Benson-mk/tsdm-sdk/releases/download/v0.1.2/tsdm-sdk-0.1.2.tgz
 ```
 
-The tarball includes TypeScript declarations usable without DOM types, this README, and the notices for bundled `parse5` and `entities`. To build the tarball from the SDK checkout, run `npm ci` and `npm run pack:sdk`. The build writes `dist/tsdm-sdk-0.1.2.tgz`. If `0.1.2` is awaiting publication, use the [published releases](https://github.com/Benson-mk/tsdm-sdk/releases) to install an available version.
+The tarball includes TypeScript declarations usable without DOM types, this README, and the notices for bundled `parse5` and `entities`. This checkout builds the local 0.2.0 candidate. Run `npm ci` and `npm run pack:sdk` in the checkout, then install `dist/tsdm-sdk-0.2.0.tgz` by absolute path from a separate Node.js 26 project. The board and thread diagnostic examples below describe the checkout candidate.
 
 The immutable release includes `release.json`, which records the release tag, source commit and archive SHA-256. Compare it with `shasum -a 256 tsdm-sdk-0.1.2.tgz` before installing an archived download. Commit the consumer's `package.json` and `package-lock.json` to pin a published release. [Installation and distribution decision](https://github.com/Benson-mk/tsdm-sdk/issues/6#issuecomment-6977558151)
 
@@ -174,7 +174,7 @@ The SDK reads structured thread schemas 3 and later when the returned thread ID 
 
 The host supplies the origin and the session-bound GET transport. Keep the session continuous across the read, honor `fresh`, and supply the actual response URL. Report a redirect as `followed` after the host has resolved it, or `opaque` when the destination is unavailable. A `document-navigation` result offers the original destination to the host for deliberate navigation. `account.kind` can be `unknown`.
 
-Supply the failed request’s `cf-mitigated`, `Retry-After`, and `CF-Ray` headers when the transport has them. Header names are case-insensitive. Pass repeated values as arrays if the transport exposes them. The SDK qualifies the response URL and redirect evidence before reading diagnostics. A qualified 403 or 503 with `cf-mitigated: challenge` returns `site-challenge`. A recognized verification page without the marker can still return `challenge`. HTTP 429 returns `limited`. An ordinary 403 can still return `permission`, and an unresolved plain 503 can use the normal fallback and end as `incomplete`.
+Supply the failed request’s `cf-mitigated`, `Retry-After`, and `CF-Ray` headers when the transport has them. Header names are case-insensitive. Pass repeated values as arrays if the transport exposes them. The SDK qualifies the response URL and redirect evidence before reading diagnostics. A transport that omits redirect evidence receives the legacy result without header diagnostics. A qualified 403 or 503 with `cf-mitigated: challenge` returns `site-challenge`. A recognized verification page without the marker can still return `challenge`. HTTP 429 returns `limited`. An ordinary 403 can still return `permission`, and an unresolved plain 503 can use the normal fallback and end as `incomplete`.
 
 Read `diagnostics` on failure for the request’s optional `requestId` and `retryAfter`. A delay is expressed in seconds, and a date is returned in UTC ISO 8601 format. `site-challenge`, `challenge`, and `limited` end the read without another GET. The host can offer interactive verification and explicitly repeat the read after verification, or use `retryAfter` to decide when to make a fresh read after a rate limit. For an interrupted submission, use its existing effect result and reconciliation flow. [Check an uncertain reply](docs/replies.md#publish-an-ordinary-reply-and-check-an-uncertain-send)
 

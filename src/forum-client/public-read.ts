@@ -77,9 +77,8 @@ function qualifiedFailureURL(
   const pid = query.get("pid");
   const landedPid = /^#pid([1-9]\d*)$/.exec(actual.url.hash)?.[1];
   if (tid && tid !== actual.url.searchParams.get("tid")) return false;
-  if (pid && landedPid && pid !== landedPid) return false;
-  // Without an expected thread, the landing must identify the exact requested post.
-  return Boolean(tid || (pid && pid === landedPid));
+  if (pid) return pid === landedPid;
+  return tid !== null;
 }
 export function failure(
   kind: "invalid" | "incomplete" | "network",
@@ -281,7 +280,11 @@ export async function publicRead(
       // Representation flags are dispatch metadata, never navigation destinations.
       const responseURL = representationURL(actualURL.href);
       const normalized = { ...response, url: responseURL.href };
-      const diagnosticStatus = [403, 429, 503].includes(response.status);
+      // Legacy hosts can omit redirect evidence. Their bodies retain legacy interpretation.
+      const diagnosticStatus =
+        route.kind !== "directory" &&
+        response.redirect !== undefined &&
+        [403, 429, 503].includes(response.status);
       if (
         diagnosticStatus && !qualifiedFailureURL(response, url, route, responseURL)
       )

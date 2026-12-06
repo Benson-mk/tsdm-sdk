@@ -63,7 +63,19 @@ const cases: {
   afterPage?: boolean;
   redirect?: HostResponse["redirect"];
   wrongURL?: boolean;
+  payload?: Record<string, unknown>;
 }[] = [
+  { name: "plugin busy without UID", status: 200, stop: "rate-limited",
+    payload: { ok: 0, error: "busy" }, headers: { "retry-after": "3", "cf-ray": "aaa-HKG" },
+    diagnostics: { retryAfter: { kind: "delay", seconds: 3 }, requestId: "aaa-HKG" } },
+  { name: "plugin busy continuation", status: 200, stop: "rate-limited", afterPage: true,
+    payload: { ok: 0, error: "busy", uid: 34, action: "notify" },
+    headers: { "retry-after": "4", "cf-ray": "bbb-HKG" },
+    diagnostics: { retryAfter: { kind: "delay", seconds: 4 }, requestId: "bbb-HKG" } },
+  { name: "plugin busy for another viewer", status: 200, stop: "session-changed", afterPage: true,
+    payload: { ok: 0, error: "busy", uid: 35 }, headers: { "retry-after": "3", "cf-ray": "aaa-HKG" } },
+  { name: "plugin busy for another action", status: 200, stop: "invalid-response",
+    payload: { ok: 0, error: "busy", action: "seen" }, headers: { "retry-after": "3", "cf-ray": "aaa-HKG" } },
   { name: "legacy 403", status: 403, stop: "refused" },
   { name: "legacy 503", status: 503, stop: "invalid-response" },
   { name: "legacy 429", status: 429, stop: "rate-limited" },
@@ -103,6 +115,7 @@ for (const test of cases) {
     })] : []),
     (url) => ({
       ...legacyResponse(test.wrongURL ? origin + "/other.php" : url, test.status),
+      ...(test.payload && { contentType: "application/json", body: JSON.stringify(test.payload) }),
       ...(test.redirect && { redirect: test.redirect }),
       ...(test.headers && { headers: test.headers }),
     }),

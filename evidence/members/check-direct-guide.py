@@ -9,6 +9,7 @@ import re
 import subprocess
 import sys
 import tarfile
+from tempfile import TemporaryDirectory
 from threading import Thread
 from urllib.parse import parse_qsl, urlsplit
 
@@ -34,6 +35,8 @@ class Forum(BaseHTTPRequestHandler):
         if url.path == "/plugin.php" and query.get("id") == "tsdmapp:api":
             action = query.get("action")
             status, data = self.server.online_plan.get(action, (400, {}))
+            if action == "status" and self.server.replace_cookie_jar:
+                self.server.replace_cookie_jar()
             if isinstance(data, str):
                 content_type = "text/html"
                 answer = data.encode()
@@ -79,13 +82,22 @@ def main():
     forum = ThreadingHTTPServer(("127.0.0.1", 0), Forum)
     forum.received = []
     forum.online_plan = {}
+    forum.replace_cookie_jar = None
     thread = Thread(target=forum.serve_forever, daemon=True)
     thread.start()
     root = f"http://127.0.0.1:{forum.server_port}"
     session = requests.Session()
     session.trust_env = False
     session.cookies.set("controlled", "fictional")
-    env = {**os.environ, "FORUM_ORIGIN": root, "FORUM_COOKIE_JAR": "controlled=fictional", "NO_PROXY": "127.0.0.1", "no_proxy": "127.0.0.1"}
+    cookies = TemporaryDirectory(prefix="member-guide-")
+    jar = Path(cookies.name, "forum.cookies")
+
+    def write_cookie(value):
+        jar.write_text(f"# Netscape HTTP Cookie File\n127.0.0.1\tFALSE\t/\tFALSE\t0\tcontrolled\t{value}\n")
+        jar.chmod(0o600)
+
+    write_cookie("fictional")
+    env = {**os.environ, "FORUM_ORIGIN": root, "FORUM_COOKIE_JAR": str(jar), "TMPDIR": cookies.name, "NO_PROXY": "127.0.0.1", "no_proxy": "127.0.0.1"}
     expected = []
 
     def shell_call(command, *args):
@@ -154,18 +166,33 @@ def main():
         exchange("POST", "home.php", {"op": "redirect"})
         assert forum.received == expected
 
-        status = {"ok": 1, "uid": 101, "api": 1, "version": "4.2.0", "online": 1}
+        status = {"ok": 1, "uid": 101, "api": 1, "version": "4.2.0", "actions": ["status", "online"], "online": 1}
         member = {"uid": 204, "username": "Fictional Birch", "invisible": 0}
         hidden = {"uid": 205, "username": "Fictional Ash", "invisible": 1}
         online = {"ok": 1, "type": "online", "schema": 79, "scope": "members", "uid": 101,
                   "page": 1, "perpage": 50, "has_more": 0, "members": []}
+        forum.online_plan = {"status": (200, status), "online": (200, online)}
+        forum.replace_cookie_jar = lambda: write_cookie("replacement")
+        start = len(forum.received)
+        assert json.loads(shell_call("online_members", "101"))["visibleMemberIds"] == []
+        snapshot_trace = forum.received[start:]
+        assert [row["query"]["action"] for row in snapshot_trace] == ["status", "online"]
+        assert [row["session"] for row in snapshot_trace] == ["controlled=fictional"] * 2, snapshot_trace
+        forum.replace_cookie_jar = None
+        write_cookie("fictional")
+        assert list(Path(cookies.name).iterdir()) == [jar]
         cases = [
             ("first page", 1, (200, status), (200, {**online, "has_more": 1, "members": [member]}),
              {"page": 1, "nextPage": 2, "visibleMemberIds": ["204"]}, True),
             ("privileged second page", 2, (200, status), (200, {**online, "page": 2,
-              "see_invisible": 1, "members": [hidden]}), {"page": 2, "nextPage": None, "visibleMemberIds": ["205"]}, True),
+              "see_invisible": 1, "total": 3, "members": [hidden]}), {"page": 2, "nextPage": None, "visibleMemberIds": ["205"]}, True),
             ("valid empty", 1, (200, status), (200, online),
              {"page": 1, "nextPage": None, "visibleMemberIds": []}, True),
+            ("online flag without a status action array", 1,
+             (200, {key: value for key, value in status.items() if key != "actions"}), (200, online), None, False),
+            ("contradictory total and continuation", 1, (200, status),
+             (200, {**online, "members": [member], "total": 1, "has_more": 1}), None, True),
+            ("zero numeric UID", 1, (200, status), (200, {**online, "members": [{**member, "uid": 0}]}), None, True),
             ("missing capability", 1, (200, {**status, "online": 0}), (200, online), None, False),
             ("wrong capability viewer", 1, (200, {**status, "uid": 102}), (200, online), None, False),
             ("capability redirected", 1, (302, status), (200, online), None, False),
@@ -246,6 +273,7 @@ def main():
                                 "body": {}, "ajax": "XMLHttpRequest", "session": "controlled=fictional"}, (name, call)
             scoped_observed[name] = {"result": python_result, "perLanguageTrace": trace[:len(wire)]}
 
+        assert list(Path(cookies.name).iterdir()) == [jar]
         print(json.dumps({
             "evidence": "packaged direct HTTP helpers against a controlled loopback forum",
             "archiveSHA256": hashlib.sha256(archive.read_bytes()).hexdigest(),
@@ -254,6 +282,7 @@ def main():
             "expected": "each exchange twice, once per language, with exact query, form body and fixture session",
             "observed": expected[::2],
             "online": online_observed,
+            "shellSessionSnapshot": snapshot_trace,
             "onlineScopes": scoped_observed,
             "snippetSHA256": {"python": hashlib.sha256(python.encode()).hexdigest(),
                               "curl": hashlib.sha256(shell.encode()).hexdigest()},
@@ -261,6 +290,7 @@ def main():
             "redirectsFollowed": 0,
         }, ensure_ascii=False, indent=2))
     finally:
+        cookies.cleanup()
         forum.shutdown()
         forum.server_close()
         thread.join()

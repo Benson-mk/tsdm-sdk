@@ -85,7 +85,7 @@ export function memberTools(
 
 ## Browse structured online members
 
-Call `readOnlineMembers({ accountId })` on the signed-in Member Client. Every call reads fresh `status` and requires `online: 1` for the expected viewer before requesting schema 79 for `scope: "members"`. The status and list must identify the same viewer, and both requests use the same host session. Use `nextPage` for a new call with the same account. Each page is an observation at request time, so members can move between pages as their activity changes.
+Call `readOnlineMembers({ accountId })` on the signed-in Member Client. Every call reads fresh `status` and requires an `actions` array and `online: 1` for the expected viewer before requesting schema 79 for `scope: "members"`. The status and list must identify the same viewer, and both requests use the same host session. Use `nextPage` for a new call with the same account. Each page is an observation at request time, so members can move between pages as their activity changes. The visible `total`, when provided, must allow the returned rows and any advertised continuation. It is independent of the live counts.
 
 Use `scope: "friends"` for the viewer's visible online friends. Use `scope: "uids"` with `uids: ["204", "205"]` for a selected batch of 1–100 positive decimal ID strings. Only the `"members"` scope uses `page`. The SDK validates the whole batch before dispatch and uses a copy of the IDs for both the request and its response checks. A successful selected result can contain fewer IDs than requested. A missing UID means only that it is absent from the returned visible list. Its offline or hidden status remains unknown. Friends and selected-UID results have no paging fields.
 
@@ -103,7 +103,7 @@ Set `FORUM_ORIGIN` to the forum origin. Use the current account's authenticated 
 | Own or another member's friends | GET `home.php`                     | `mod=space`, `do=friend`, `uid=OWNER_UID`, optional `page`                 | Schema 10 `owner`, `friends`, paging and, for the owner, `groups`, or native friend rows.                      |
 | Friends in a group              | GET `home.php`                     | Same as own friends plus `group=GID`                                       | The matching scope and rows.                                                                                   |
 | Visitors                        | GET `home.php`                     | `mod=space`, `do=friend`, `view=visitor`, optional `page`                  | The signed-in account's visitor view. Anonymous rows have no usable identity.                                  |
-| Structured online members       | GET `plugin.php`                   | `id=tsdmapp:api`, `action=status`, followed by `action=online` with `scope=members`, `scope=friends`, or `scope=uids`. For members after page one include `page`. For selected UIDs include comma-separated `uids`. | Qualified status with `online: 1`, then a schema 79 list for the expected viewer and scope. |
+| Structured online members       | GET `plugin.php`                   | `id=tsdmapp:api`, `action=status`, followed by `action=online` with `scope=members`, `scope=friends`, or `scope=uids`. For members after page one include `page`. For selected UIDs include comma-separated `uids`. | Qualified status with an `actions` array and `online: 1`, then a schema 79 list for the expected viewer and scope. |
 | Native online members           | GET `home.php`                     | `mod=space`, `do=friend`, `view=online`, `type=member`, optional `page`    | Online member rows or a forum refusal.                                                                         |
 | Recent mentions and friends     | POST `plugin.php?id=atplus:search` | Form body `op=init`                                                        | Plugin JSON `recent` and `friends`. This POST reads.                                                           |
 | Search mention candidates       | POST `plugin.php?id=atplus:search` | Form body `op=search`, `q=NAME_OR_UID`                                     | Plugin JSON `list`. This POST reads.                                                                           |
@@ -112,7 +112,7 @@ Set `FORUM_ORIGIN` to the forum origin. Use the current account's authenticated 
 
 For the three page families, try `tsdmapp=json&nodoc=1`, inspect a supplied `document` if applicable and use the native route when the representation is unavailable. A refusal ends the read. Check the returned scope, target and viewer before using results.
 
-The direct `online_members` helpers below return qualified member IDs and either paging or scope information. Hold the same cookie jar and continuity for both GETs, and discard the result if the host's session changes. For a qualified page, follow `nextPage` by invoking the helper again. Inspect `cf-mitigated`, `Retry-After`, and `CF-Ray` on the failed response when handling non-200s in your adapter. The member client provides the typed failure and full field qualification. To choose the native read separately, send `mod=space&do=friend&view=online&type=member` to `home.php`.
+The direct `online_members` helpers below return qualified member IDs and either paging or scope information. Keep the Python session exclusive to the original login for both GETs and discard the result if its continuity changes. The shell helper copies a private, stable source jar at the start of the call and uses that copy for both GETs. Supply the original jar as a file, and write session changes by replacing the file atomically. For a qualified page, follow `nextPage` by invoking the helper again. Inspect `cf-mitigated`, `Retry-After`, and `CF-Ray` on the failed response when handling non-200s in your adapter. The member client provides the typed failure and full field qualification. To choose the native read separately, send `mod=space&do=friend&view=online&type=member` to `home.php`.
 
 ## Direct HTTP forms
 
@@ -184,7 +184,8 @@ def online_members(session, origin, account_id, number=None, *, scope="members",
         query["uids"] = ",".join(selected)
         requested = set(selected)
     status = get("status")
-    if (type(status.get("online")) is not int or status["online"] != 1
+    if (not isinstance(status.get("actions"), list)
+            or type(status.get("online")) is not int or status["online"] != 1
             or not positive_int(status.get("api"))
             or not isinstance(status.get("version"), str) or not status["version"].strip()):
         raise ValueError("Online capability unavailable")
@@ -195,11 +196,15 @@ def online_members(session, origin, account_id, number=None, *, scope="members",
         raise ValueError("Unqualified online list")
     if scope == "members":
         size, more = data.get("perpage"), data.get("has_more")
+        total = data.get("total")
         if (not positive_int(data.get("page")) or data["page"] != number
                 or not positive_int(size) or len(rows) > size
                 or type(more) is not int or more not in (0, 1)
                 or (more and (not rows or not positive_int(number + 1)))):
             raise ValueError("Unqualified online page")
+        if total is not None and (type(total) is not int or not 0 <= total <= 9007199254740991
+                or total < len(rows) + more):
+            raise ValueError("Unqualified visible total")
     else:
         more, reported_page = data.get("has_more", 0), data.get("page", 1)
         if type(more) is not int or more != 0 or type(reported_page) is not int or reported_page != 1:
@@ -257,7 +262,9 @@ get_page() {
 }
 
 online_get() (
-  raw=$(curl --silent --show-error --max-time 15 --cookie "$FORUM_COOKIE_JAR" \
+  cookie_file=$1
+  shift
+  raw=$(curl -q --silent --show-error --max-time 15 --cookie "$cookie_file" \
     --header 'X-Requested-With: XMLHttpRequest' --write-out '\n%{http_code}' \
     --get "$FORUM_ORIGIN/plugin.php" --data-urlencode 'id=tsdmapp:api' "$@") || exit
   newline='
@@ -288,26 +295,38 @@ online_members() (
   jq -en --arg account "$account" --arg number "$number" '
     ($account | test("^[1-9][0-9]*$")) and
     ($number | test("^[1-9][0-9]*$") and (tonumber <= 9007199254740991))' >/dev/null || exit
-  status=$(online_get --data-urlencode 'action=status') || exit
+  umask u=rwx,go=
+  snapshot=$(mktemp -d "${TMPDIR:-/tmp}/tsdm-online.XXXXXXXX") || exit
+  trap 'rm -f -- "$snapshot/cookies"; rmdir -- "$snapshot"' 0
+  trap 'exit 1' HUP INT TERM
+  cat < "$FORUM_COOKIE_JAR" > "$snapshot/cookies" || exit
+  status=$(online_get "$snapshot/cookies" --data-urlencode 'action=status') || exit
   printf '%s\n' "$status" | jq -es --arg account "$account" '
     length == 1 and (.[0] | .ok == 1 and .login != 1 and (.uid | tostring) == $account and .online == 1 and
+    (.actions | type == "array") and
     (.api | type == "number" and . > 0 and floor == . and . <= 9007199254740991) and
     (.version | type == "string" and test("[^[:space:]]")))' >/dev/null || exit
   set -- --data-urlencode 'action=online' --data-urlencode "scope=$scope"
   if [ "$number" != 1 ]; then set -- "$@" --data-urlencode "page=$number"; fi
   if [ "$scope" = uids ]; then set -- "$@" --data-urlencode "uids=$uids"; fi
-  data=$(online_get "$@") || exit
+  data=$(online_get "$snapshot/cookies" "$@") || exit
   printf '%s\n' "$data" | jq -ces --arg account "$account" --argjson page "$number" --arg scope "$scope" --arg uids "$uids" '
     def posint: type == "number" and . > 0 and floor == . and . <= 9007199254740991;
+    def positive_uid:
+      if type == "number" then posint
+      elif type == "string" then test("^[1-9][0-9]*$")
+      else false end;
     select(length == 1) | .[0] |
     select(.ok == 1 and .login != 1 and (.uid | tostring) == $account and .type == "online" and
       .schema == 79 and .scope == $scope and (.members | type == "array")) |
     select(if $scope == "members" then .page == $page and (.perpage | posint) and
       (.has_more == 0 or .has_more == 1) and (.members | length) <= .perpage and
-      (.has_more == 0 or ((.members | length) > 0 and (.page + 1 | posint)))
+      (.has_more == 0 or ((.members | length) > 0 and (.page + 1 | posint))) and
+      (.total == null or ((.total == 0 or (.total | posint)) and
+        (.total >= (.members | length) + .has_more)))
       else ((has("has_more") | not) or .has_more == 0) and ((has("page") | not) or .page == 1) end) |
     .see_invisible as $permission |
-    select(all(.members[]; ((.uid | posint) or (.uid | strings | test("^[1-9][0-9]*$"))) and
+    select(all(.members[]; (.uid | positive_uid) and
       (.username | type == "string" and test("[^[:space:]]")) and
       (.invisible == null or .invisible == 0 or (.invisible == 1 and $permission == 1)))) |
     [.members[].uid | tostring] as $ids | select(($ids | unique | length) == ($ids | length)) |

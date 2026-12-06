@@ -48,6 +48,10 @@ if (
   void [retry, requestId];
 }
 if (homepage.kind === "homepage") void homepage.homepage.activities;
+if (homepage.kind === "limited") {
+  // @ts-expect-error The homepage retains its original failure contract.
+  void homepage.diagnostics;
+}
 const result = await read;
 if (result.kind === "thread") {
   const post = result.thread.posts[0];

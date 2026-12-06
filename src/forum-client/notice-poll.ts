@@ -4,7 +4,8 @@ import {
   integer, noticeJSON, numericId, object,
   type NoticeFailure, type NoticeHost, type NoticeSession,
 } from "./notice-transport.js";
-import { classifyReadFailure } from "./read-failure.js";
+import { classifyReadFailure, readFailureDiagnostics } from "./read-failure.js";
+import { parseReadPayload } from "./structured-read.js";
 import type { ContentNode, HostResponse, ReadFailureDiagnostics } from "./types.js";
 
 export interface UnreadNotice {
@@ -90,9 +91,15 @@ function pollPage(response: HostResponse, memberId: string, firstQuiet: boolean)
     return failure;
   }
   const decoded = noticeJSON(response);
-  if (!firstQuiet || decoded.kind !== "unsupported" || !decoded.unsupportedAction) return decoded;
+  const busy = decoded.kind === "rate-limited";
+  const evidence = busy
+    ? parseReadPayload(response)
+    : firstQuiet && decoded.kind === "unsupported"
+      ? decoded.unsupportedAction
+      : undefined;
+  if (!evidence) return decoded;
 
-  const { uid, action, login } = decoded.unsupportedAction;
+  const { uid, action, login } = evidence;
   if (login === 1 || numericId(uid) === "0") return { kind: "refused" };
   if ((action !== undefined && action !== "notify") || (login !== undefined && login !== 0)) {
     return { kind: "invalid-response" };
@@ -100,7 +107,9 @@ function pollPage(response: HostResponse, memberId: string, firstQuiet: boolean)
   if (uid !== undefined && numericId(uid) !== memberId) {
     return { kind: numericId(uid) === null ? "invalid-response" : "session-changed" };
   }
-  return { kind: "quiet-unavailable" };
+  if (!busy) return { kind: "quiet-unavailable" };
+  const diagnostics = readFailureDiagnostics(response.headers, true);
+  return { kind: "rate-limited", ...(diagnostics && { diagnostics }) };
 }
 
 export function noticePolling(host: NoticeHost) {

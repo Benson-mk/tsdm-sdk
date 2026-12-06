@@ -14,7 +14,7 @@ For a qualified HTTP 403 or 503, `stop: "site-challenge"` means the edge marked 
 
 Forward the failed request's `cf-mitigated`, `retry-after`, and `cf-ray` as optional `HostResponse.headers`, along with its actual URL, status and redirect evidence. A Fetch adapter can use `headers: Object.fromEntries(response.headers)` or forward only these three fields. Use a single string or a one-element array for a single field value. Preserve repeated fields as arrays when available. Names are case-insensitive. Repeated, ambiguous or malformed values are ignored independently. Transports may omit `headers`.
 
-`poll.diagnostics?.requestId` contains the qualified failed HTTP request's `cf-ray` when usable. `poll.diagnostics?.retryAfter` is either `{ kind: "delay", seconds }` for a nonnegative integer delay or `{ kind: "date", at }` for a standard IMF-fixdate converted to an ISO timestamp. Retry guidance is available on challenges, HTTP 429, and HTTP 503. On a failed continuation, use these diagnostics for that request and keep any accepted rows and the prior `nextSince`. The host chooses whether and when to poll again.
+`poll.diagnostics?.requestId` contains the qualified failed HTTP request's `cf-ray` when usable. `poll.diagnostics?.retryAfter` is either `{ kind: "delay", seconds }` for a nonnegative integer delay or `{ kind: "date", at }` for a standard IMF-fixdate converted to an ISO timestamp. Retry guidance is available on challenges, HTTP 429, HTTP 503, and a structured plugin `busy` response that matches any viewer and action it identifies. On a failed continuation, use these diagnostics for that request and keep any accepted rows and the prior `nextSince`. The host chooses whether and when to poll again.
 
 ## Select the polling route
 

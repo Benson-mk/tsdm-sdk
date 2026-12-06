@@ -137,8 +137,19 @@ export function createOnlineMemberRead({ origin, session, transport }: MemberCli
       return { ...failure, phase };
     }
     const data = response.status === 200 ? parseReadPayload(response) : null;
-    if (data?.login === 1 || (data?.ok === 0 && data.error === "login")) return { kind: "login", phase };
     if (data?.ok === 0) {
+      if (data.uid !== undefined && data.uid !== 0 && data.uid !== "0") {
+        const viewer = positive(data.uid);
+        if (!viewer) return { kind: "invalid-response", phase };
+        if (viewer !== accountId) return { kind: "session-changed", phase };
+      }
+      if (phase === "list" && (
+        (data.scope !== undefined && data.scope !== route.searchParams.get("scope")) ||
+        (data.page !== undefined && data.page !== Number(route.searchParams.get("page") ?? 1))
+      )) return { kind: "invalid-response", phase };
+      if (data.login === 1 || data.error === "login" || data.uid === 0 || data.uid === "0") {
+        return { kind: "login", phase };
+      }
       if (data.error === "busy") {
         const diagnostics = readFailureDiagnostics(response.headers, true);
         return { kind: "rate-limited", phase, ...(diagnostics && { diagnostics }) };
@@ -146,6 +157,7 @@ export function createOnlineMemberRead({ origin, session, transport }: MemberCli
       if (data.error === "action" || data.error === "off") return { kind: "unavailable", phase };
       if (data.error === "permission") return { kind: "refused", phase };
     }
+    if (data?.login === 1) return { kind: "login", phase };
     if (!data || data.ok !== 1) return { kind: "invalid-response", phase };
     if (data.uid === 0 || data.uid === "0") return { kind: "login", phase };
     const viewer = positive(data.uid);
@@ -195,7 +207,8 @@ export function createOnlineMemberRead({ origin, session, transport }: MemberCli
       (status.online !== undefined && status.online !== 0 && status.online !== 1)) {
       return { kind: "invalid-response", phase: "capability" };
     }
-    if (status.online !== 1) return { kind: "unavailable", phase: "capability" };
+    if (!Array.isArray(status.actions) || status.online !== 1)
+      return { kind: "unavailable", phase: "capability" };
     const list = await read("list", continuity, accountId, route);
     if (list.kind !== "data") return list;
     const data = list.data;
@@ -222,8 +235,10 @@ export function createOnlineMemberRead({ origin, session, transport }: MemberCli
     const total = optionalNumber(data.total);
     if (!perPage || total === undefined || (data.has_more !== 0 && data.has_more !== 1)) return incomplete;
     const nextPage = data.has_more === 1 ? page + 1 : null;
+    // Compare with this response's visible rows without inferring the size of earlier pages.
+    const minimumTotal = members.length + (nextPage === null ? 0 : 1);
     if (
-      members.length > perPage || (total !== null && total < members.length) ||
+      members.length > perPage || (total !== null && total < minimumTotal) ||
       (nextPage !== null && (!members.length || !Number.isSafeInteger(nextPage)))
     ) return incomplete;
     return { ...common, scope, page, perPage, nextPage, total };
