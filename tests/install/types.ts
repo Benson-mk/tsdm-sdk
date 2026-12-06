@@ -8,6 +8,8 @@ import {
   type NoticeClientOptions,
   type ContentNode,
   type ForumTransport,
+  type HostResponse,
+  type ReadRetryAfter,
   type ThreadReadResult,
 } from "tsdm-sdk";
 // @ts-expect-error Historical write types are outside this installed contract.
@@ -15,7 +17,17 @@ import type { ThreadAttempt } from "tsdm-sdk";
 // @ts-expect-error Historical runtime helpers are outside this installed contract.
 import { postPermalink } from "tsdm-sdk";
 
-declare const transport: ForumTransport;
+const transport: ForumTransport = {
+  async request(url): Promise<HostResponse> {
+    return {
+      status: 503,
+      url,
+      redirect: "none",
+      contentType: "text/plain",
+      body: "unavailable",
+    };
+  },
+};
 const client = createForumClient({ origin: "https://forum.test", transport });
 const read: Promise<ThreadReadResult> = client.readThread(
   "https://forum.test/forum.php?mod=viewthread&tid=9199345",
@@ -26,6 +38,15 @@ const board = await client.readBoard(
 );
 const homepage = await client.readHomepage();
 if (board.kind === "board") void board.board.threads[0]?.preview;
+if (
+  board.kind === "site-challenge" ||
+  board.kind === "limited" ||
+  board.kind === "permission"
+) {
+  const retry: ReadRetryAfter | undefined = board.diagnostics?.retryAfter;
+  const requestId: string | undefined = board.diagnostics?.requestId;
+  void [retry, requestId];
+}
 if (homepage.kind === "homepage") void homepage.homepage.activities;
 const result = await read;
 if (result.kind === "thread") {

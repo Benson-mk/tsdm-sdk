@@ -6,9 +6,10 @@ import {
   label,
   safeURL,
 } from "./html.js";
+import { classifyReadFailure } from "./read-failure.js";
 import { decodeBoard } from "./read-board.js";
 import { decodeThread } from "./read-thread.js";
-import { cleanURL, routeFor } from "./routes.js";
+import { cleanURL, routeFor, safeURL as absoluteForumURL } from "./routes.js";
 import {
   decodeStructured,
   parseReadPayload,
@@ -16,7 +17,12 @@ import {
   structuredFailure,
   type StructuredRead,
 } from "./structured-read.js";
-import type { Account, ForumLink, HostResponse } from "./types.js";
+import type {
+  Account,
+  ForumLink,
+  HostResponse,
+  ReadFailureDiagnostics,
+} from "./types.js";
 
 const terminal = new Set([
   "limited",
@@ -28,8 +34,53 @@ const terminal = new Set([
 
 type NativeRead =
   ReturnType<typeof decodeBoard> | ReturnType<typeof decodeThread>;
-export type PublicRead = StructuredRead | NativeRead;
+export type PublicRead = (
+  | StructuredRead
+  | NativeRead
+  | {
+      kind: "site-challenge";
+      message: string;
+      account: Account;
+      sourceURL: string;
+    }
+) & { diagnostics?: ReadFailureDiagnostics };
 
+function representationURL(value: string): URL {
+  const url = new URL(cleanURL(value));
+  url.searchParams.delete("nodoc");
+  url.searchParams.delete("tsdmpreview");
+  return url;
+}
+
+function sameRequestURL(left: string, right: string): boolean {
+  // Fragments are client-side selectors and are not sent in HTTP requests.
+  return left.split("#", 1)[0] === right.split("#", 1)[0];
+}
+
+function qualifiedFailureURL(
+  response: HostResponse,
+  dispatched: string,
+  requested: NonNullable<ReturnType<typeof routeFor>>,
+  responseURL: URL,
+): boolean {
+  if (response.redirect === "none")
+    return sameRequestURL(response.url, dispatched);
+  if (response.redirect !== "followed") return false;
+  const actual = routeFor(responseURL.href);
+  if (!actual) return false;
+  if (sameRequestURL(actual.url.href, cleanURL(requested.url.href)))
+    return true;
+  if (requested.kind !== "redirect" || actual.kind !== "thread") return false;
+
+  const query = requested.url.searchParams;
+  const tid = query.get("ptid") ?? query.get("tid");
+  const pid = query.get("pid");
+  const landedPid = /^#pid([1-9]\d*)$/.exec(actual.url.hash)?.[1];
+  if (tid && tid !== actual.url.searchParams.get("tid")) return false;
+  if (pid && landedPid && pid !== landedPid) return false;
+  // Without an expected thread, the landing must identify the exact requested post.
+  return Boolean(tid || (pid && pid === landedPid));
+}
 export function failure(
   kind: "invalid" | "incomplete" | "network",
   message: string,
@@ -220,17 +271,39 @@ export async function publicRead(
           destination: nativeURL,
           message: "Open the original destination in the native forum.",
         };
-      if (new URL(response.url).origin !== origin)
+      const actualURL = absoluteForumURL(response.url);
+      if (!actualURL || actualURL.origin !== origin)
         return failure(
           "invalid",
           "The forum response came from a different origin.",
           nativeURL,
         );
       // Representation flags are dispatch metadata, never navigation destinations.
-      const responseURL = new URL(cleanURL(response.url));
-      responseURL.searchParams.delete("nodoc");
-      responseURL.searchParams.delete("tsdmpreview");
+      const responseURL = representationURL(actualURL.href);
       const normalized = { ...response, url: responseURL.href };
+      const diagnosticStatus = [403, 429, 503].includes(response.status);
+      if (
+        diagnosticStatus && !qualifiedFailureURL(response, url, route, responseURL)
+      )
+        return failure(
+          "invalid",
+          "The failure response did not match the forum request.",
+          nativeURL,
+        );
+      const httpFailure = diagnosticStatus
+        ? classifyReadFailure(response)
+        : undefined;
+      const diagnostics = httpFailure?.diagnostics;
+      const detail = diagnostics ? { diagnostics, sourceURL: responseURL.href } : {};
+      if (httpFailure?.kind === "site-challenge") {
+        return {
+          kind: "site-challenge",
+          message: "The forum requires interactive verification.",
+          account: { kind: "unknown" },
+          sourceURL: responseURL.href,
+          ...detail,
+        };
+      }
       const payload = parseReadPayload(normalized);
       if (payload && normalized.status >= 200 && normalized.status < 300) {
         const refusal = structuredFailure(
@@ -254,7 +327,7 @@ export async function publicRead(
         ) ||
         terminal.has(result.kind)
       )
-        return result;
+        return "message" in result ? { ...result, ...detail } : result;
       if (
         result.kind === "invalid" &&
         /different origin|did not match|requested post was absent/.test(
@@ -263,12 +336,15 @@ export async function publicRead(
       )
         return result;
       if (url === nativeURL)
-        return failure(
-          "incomplete",
-          "The response did not establish a usable view.",
-          nativeURL,
-          result.account,
-        );
+        return {
+          ...failure(
+            "incomplete",
+            "The response did not establish a usable view.",
+            nativeURL,
+            result.account,
+          ),
+          ...detail,
+        };
     }
   } catch {
     return failure(

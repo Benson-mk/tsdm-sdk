@@ -151,6 +151,7 @@ import type {
   Homepage,
   HostResponse as HistoricalResponse,
   Post as HistoricalPost,
+  ReadFailureDiagnostics,
   Thread as HistoricalThread,
 } from "./forum-client/types.js";
 
@@ -197,7 +198,11 @@ export interface BoardReadOptions extends ReadOptions {
 type ReadContext = { account: Account; sourceURL: string };
 type ReadFailure =
   | { kind: "document-navigation"; message: string; destination: string }
-  | { kind: FailureKind; message: string };
+  | {
+      kind: FailureKind | "site-challenge";
+      message: string;
+      diagnostics?: ReadFailureDiagnostics;
+    };
 export type ThreadReadResult = ReadContext &
   ({ kind: "thread"; thread: Thread } | ReadFailure);
 export type BoardReadResult = ReadContext &

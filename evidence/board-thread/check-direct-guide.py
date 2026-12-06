@@ -16,6 +16,7 @@ fixtures = {
     ("viewthread", "9199345"): "thread_plain.html",
 }
 observed = []
+blocked = {}
 
 class Guides(BaseHTTPRequestHandler):
     def do_GET(self):
@@ -27,6 +28,14 @@ class Guides(BaseHTTPRequestHandler):
             self.send_error(400)
             return
         observed.append(route)
+        if route in blocked:
+            status, headers = blocked[route]
+            self.send_response(status)
+            for key, value in headers.items():
+                self.send_header(key, value)
+            self.end_headers()
+            self.wfile.write(b"<title>Unavailable</title>")
+            return
         body = (fixture_root / "tsdmapp" / name).read_bytes()
         self.send_response(200)
         self.send_header("content-type", "text/html; charset=utf-8")
@@ -54,6 +63,33 @@ with ThreadingHTTPServer(("127.0.0.1", 0), Guides) as server, tempfile.Temporary
         assert Path(directory, "thread.html").read_bytes() == (fixture_root / "tsdmapp/thread_plain.html").read_bytes()
         assert board == (fixture_root / "tsdmapp/forum_fid2.html").read_bytes()
         assert observed == list(fixtures) * 2
-        print(json.dumps({"python": python, "curl": [board_status, thread_status], "requests": observed}))
+        success = observed.copy()
+        diagnostics = []
+        board_route, thread_route = fixtures
+        for status, route, reason, ray in [
+            (503, board_route, "site-challenge", "abcdef-HKG"),
+            (429, thread_route, "limited", "fedcba-HKG"),
+        ]:
+            headers = {"CF-Ray": ray, "Retry-After": "17"}
+            if status == 503:
+                headers["cf-mitigated"] = "challenge"
+            blocked[route] = (status, headers)
+            observed.clear()
+            stopped = subprocess.run([sys.executable, "-c", examples["python"]], env=env, text=True, capture_output=True)
+            assert stopped.returncode == 1, stopped.stderr
+            assert f"GET {reason} ({status})" in stopped.stderr, stopped.stderr
+            assert all(value in stopped.stderr for value in (ray, "17")), stopped.stderr
+            assert observed == ([board_route] if route == board_route else [board_route, thread_route]), observed
+            python_requests = observed.copy()
+            observed.clear()
+            curl_step = first if route == board_route else "# Set THREAD_URL" + second
+            stopped_curl = subprocess.run(["sh", "-ec", curl_step], cwd=directory, env=env, text=True, capture_output=True)
+            assert stopped_curl.returncode == 22 and stopped_curl.stdout.strip() == str(status), stopped_curl
+            dump = Path(directory, "board.headers" if route == board_route else "thread.headers").read_text()
+            assert all(f"{key}: {value}" in dump for key, value in headers.items()), dump
+            assert observed == [route], observed
+            diagnostics.append({"status": status, "python": reason, "headers": headers, "pythonRequests": python_requests, "curlRequests": observed.copy()})
+            blocked.clear()
+        print(json.dumps({"python": python, "curl": [board_status, thread_status], "requests": success, "diagnostics": diagnostics}))
     finally:
         server.shutdown()

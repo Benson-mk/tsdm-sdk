@@ -344,6 +344,36 @@ results.push({
   observed: nativeSent.kind,
   postURL: nativeSent.postURL,
 });
+{
+  const start = trace.length;
+  const prepared = await prepare();
+  assert.equal(prepared.kind, "prepared");
+  receive = (url, request) => {
+    assert.equal(request.method, "POST");
+    return {
+      url,
+      status: 503,
+      redirect: "none",
+      contentType: "text/html",
+      body: "<title>Just a moment</title>",
+      headers: { "cf-mitigated": "challenge", "cf-ray": "abcdef-HKG" },
+    };
+  };
+  const interrupted = await client.publishReply(prepared.form, { message });
+  assert.equal(interrupted.kind, "uncertain");
+  assert.ok(interrupted.attempt);
+  assert.equal(
+    (await client.publishReply(prepared.form, { message })).kind,
+    "unavailable",
+  );
+  const requests = trace.slice(start).map(({ request }) => request.method);
+  assert.deepEqual(requests, ["GET", "POST"]);
+  results.push({
+    expected: "site challenge during reply dispatch",
+    observed: interrupted.kind,
+    requests,
+  });
+}
 const recoveryStart = trace.length;
 const threadPage = `${origin}/forum.php?mod=viewthread&tid=90`;
 const publications = [];
