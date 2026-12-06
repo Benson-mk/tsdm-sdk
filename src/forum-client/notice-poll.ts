@@ -4,7 +4,8 @@ import {
   integer, noticeJSON, numericId, object,
   type NoticeFailure, type NoticeHost, type NoticeSession,
 } from "./notice-transport.js";
-import type { ContentNode } from "./types.js";
+import { classifyReadFailure } from "./read-failure.js";
+import type { ContentNode, ReadFailureDiagnostics } from "./types.js";
 
 export interface UnreadNotice {
   readonly id: string;
@@ -27,8 +28,9 @@ export interface UnreadNoticePoll {
   readonly rows: readonly UnreadNotice[];
   readonly window: "unknown" | "partial" | "complete";
   readonly accountCoverage: "unproven" | "exhausted";
-  readonly stop: NoticeFailure | "session-required" | "invalid-input" |
+  readonly stop: NoticeFailure | "site-challenge" | "session-required" | "invalid-input" |
     "window-boundary" | "exhausted" | "legacy-incomplete" | "page-limit" | "invalid-cursor";
+  readonly diagnostics?: ReadFailureDiagnostics;
   readonly forumUnreadCount: number | null;
   readonly nextSince: number;
 }
@@ -98,7 +100,10 @@ export function noticePolling(host: NoticeHost) {
     let before: string | null = null;
     let cursorTail: UnreadNotice | undefined;
 
-    function finish(stop: UnreadNoticePoll["stop"]): UnreadNoticePoll {
+    function finish(
+      stop: UnreadNoticePoll["stop"],
+      diagnostics?: ReadFailureDiagnostics,
+    ): UnreadNoticePoll {
       const exhausted = stop === "exhausted";
       const result: UnreadNoticePoll = {
         memberId: session?.memberId ?? null,
@@ -106,6 +111,7 @@ export function noticePolling(host: NoticeHost) {
         window: exhausted || boundary ? "complete" : accepted ? "partial" : "unknown",
         accountCoverage: exhausted ? "exhausted" : "unproven",
         stop,
+        ...(diagnostics && { diagnostics }),
         forumUnreadCount: count,
         nextSince: (exhausted || stop === "window-boundary") && time !== null
           ? Math.max(time, since) : since,
@@ -128,6 +134,8 @@ export function noticePolling(host: NoticeHost) {
       if (before !== null) url.searchParams.set("before", before);
       const response = await host.request(url.href, session);
       if (response.kind !== "response") return finish(response.kind);
+      const failure = classifyReadFailure(response.response);
+      if (failure) return finish(failure.kind, failure.diagnostics);
       const decoded = noticeJSON(response.response);
       if (decoded.kind !== "json") return finish(decoded.kind);
       const { data } = decoded;

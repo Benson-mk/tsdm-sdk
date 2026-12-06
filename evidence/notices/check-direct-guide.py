@@ -53,7 +53,7 @@ class FixtureHandler(BaseHTTPRequestHandler):
         if index >= len(self.server.plan):
             self.send_error(400)
             return
-        expected, status, body = self.server.plan[index]
+        expected, status, body, *headers = self.server.plan[index]
         if (actual != expected or len(query_pairs) != len(actual["query"])
                 or len(field_pairs) != len(actual["fields"])):
             self.send_error(400)
@@ -66,6 +66,8 @@ class FixtureHandler(BaseHTTPRequestHandler):
             return
         self.send_response(status)
         self.send_header("Content-Type", "application/json")
+        for name, value in headers:
+            self.send_header(name, value)
         self.end_headers()
         self.wfile.write(json.dumps(body).encode())
 
@@ -76,12 +78,16 @@ class FixtureHandler(BaseHTTPRequestHandler):
         pass
 
 
-def run_case(server, command, flag, env, cases, output, success=True):
+def run_case(server, command, flag, env, cases, output, success=True, diagnostics=()):
     server.trace = []
     server.plan = cases
     result = subprocess.run(command + flag, env=env, capture_output=True, text=True, timeout=30)
-    expected = {"success": success, "stdout": output, "trace": [item[0] for item in cases]}
-    observed = {"success": result.returncode == 0, "stdout": result.stdout.splitlines(), "trace": server.trace}
+    stops = {"site-challenge", "rate-limited", "refused", "invalid-response"}
+    expected = {"success": success, "stdout": output, "trace": [item[0] for item in cases],
+                "diagnostics": list(diagnostics)}
+    observed = {"success": result.returncode == 0, "stdout": result.stdout.splitlines(), "trace": server.trace,
+                "diagnostics": [line for line in result.stderr.splitlines()
+                                if line in stops or line.startswith(("Retry-After: ", "CF-Ray: "))]}
     assert expected == observed, (command, expected, observed, result.stderr)
     return {"expected": expected, "observed": observed}
 
@@ -102,7 +108,7 @@ with HTTPServer(("127.0.0.1", 0), FixtureHandler) as server, TemporaryDirectory(
             file.write_text(snippet)
             snippets[language] = sha256(snippet.encode()).hexdigest()
             command = [executable, str(file)]
-            check = lambda flag, plan, output, success=True: run_case(server, command, flag, env, plan, output, success)
+            check = lambda flag, plan, output, success=True, diagnostics=(): run_case(server, command, flag, env, plan, output, success, diagnostics)
             results[language] = {
                 "poll": check([], scans, rows),
                 "deliberate acknowledgement": check(confirm, scans + [(seen_post, 200, successful)], rows + ["cleared"]),
@@ -112,7 +118,13 @@ with HTTPServer(("127.0.0.1", 0), FixtureHandler) as server, TemporaryDirectory(
                 "replayed terminal page": check(confirm, scans[:1] + [(continuation_get, 200, {**first, "has_more": 0, "next": ""})], [], False),
                 "terminal continuation token": check(confirm, scans[:1] + [(continuation_get, 200, {**last, "next": cursor})], [], False),
                 "uncovered unread total": check(confirm, [(initial_get, 200, {**first, "counts": {"notice": 221}}), scans[1]], [], False),
-                "rate-limited continuation": check(confirm, scans[:1] + [(continuation_get, 429, {"ok": 0})], [], False),
+                "rate-limited continuation": check(confirm, scans[:1] + [(continuation_get, 429, {"ok": 0})], [], False,
+                    ("rate-limited",)),
+                "challenged continuation": check(confirm, scans[:1] + [(continuation_get, 503, None,
+                    ("CF-Mitigated", "challenge"), ("Retry-After", "12"), ("Cf-Ray", "aabbccdd00112233-HKG"))], [], False,
+                    ("site-challenge", "Retry-After: 12", "CF-Ray: aabbccdd00112233-HKG")),
+                "challenged acknowledgement": check(confirm, scans + [(seen_post, 403, None,
+                    ("CF-Mitigated", "challenge"))], rows + ["unknown-effect"]),
                 "wrong continuation account": check(confirm, scans[:1] + [(continuation_get, 200, {**last, "uid": 35})], [], False),
             }
     finally:

@@ -10,6 +10,12 @@ Use Node.js 26 and the installed `tsdm-sdk` package. For member operations, the 
 
 The default window scan can stop when it sees a strictly older unread row. For account-wide coverage, request `coverage: "account"`. The SDK follows the supplied cursors through an explicit last page or checks that a legacy response contains the reported number of distinct unread rows. The default budget is ten pages. Set `maxPages` explicitly if the host can afford more requests. A continuation can hit a plugin rate limit, so space requests in the host transport if the deployment requires it. Polling dispatches only `notify` GETs.
 
+For a qualified HTTP 403 or 503, `stop: "site-challenge"` means the edge marked the response as a challenge. Let the member complete interactive verification in a host-managed browser or WebView. Then let the host deliberately start a fresh poll with the applicable session and retained lower bound. A plain 403 yields `refused`, a plain 503 yields `invalid-response`, and HTTP 429 yields `rate-limited` even when the server gives no retry time. The SDK stops at the failed request.
+
+Forward the failed request's `cf-mitigated`, `retry-after`, and `cf-ray` as optional `HostResponse.headers`, along with its actual URL, status and redirect evidence. A Fetch adapter can use `headers: Object.fromEntries(response.headers)` or forward only these three fields. Use a single string or a one-element array for a single field value. Preserve repeated fields as arrays when available. Names are case-insensitive. Repeated, ambiguous or malformed values are ignored independently. Transports may omit `headers`.
+
+`poll.diagnostics?.requestId` contains the qualified failed HTTP request's `cf-ray` when usable. `poll.diagnostics?.retryAfter` is either `{ kind: "delay", seconds }` for a nonnegative integer delay or `{ kind: "date", at }` for a standard IMF-fixdate converted to an ISO timestamp. Retry guidance is available on challenges, HTTP 429, and HTTP 503. On a failed continuation, use these diagnostics for that request and keep any accepted rows and the prior `nextSince`. The host chooses whether and when to poll again.
+
 ## Acknowledge all unread notices
 
 Show the member the scope of the action and ask for a separate choice. Acknowledgement can clear older notices outside the displayed time window. Keep the original poll object on the same SDK client. After `accountCoverage: "exhausted"` and the member's choice, call `acknowledgeAllUnreadNotices(poll)`. A usable first-page forum time and form hash and continuous session are required. A terminal page must have an empty or absent `next`. A nonempty terminal continuation must advance past the incoming cursor and contribute an unread ID. A known first-page total must be covered before sending `seen`. `cleared` is explicit forum confirmation for that account. `newer-unread` means the forum left notices unread because one arrived or was flagged unread again. `unknown-effect` means the dispatch may have cleared the notices. Start a fresh poll and get a fresh deliberate choice before trying again. `not-dispatched` means the SDK made no acknowledgement request for that call.
@@ -74,6 +80,8 @@ For native forms, `prepareNativeNoticeIgnoreForm(target)` returns the add form d
 
 The runnable examples below use a controlled loopback origin, Python `requests` or Bash with curl and jq, and synthetic account 34. They send actual HTTP requests to the local fixture service. The installed SDK offers the full result and session contract above. These direct examples demonstrate the wire requests with bounded fixture inputs. For a forum integration, use the host's authenticated HTTPS session, validate the returned account on each step, keep the previous lower bound on failure, and handle rate limits and uncertain effects as above. Never forward a session cookie or form fields to a redirected origin.
 
+For a failed GET, inspect response headers before decoding the body. `cf-mitigated: challenge` on HTTP 403 or 503 calls for host-managed interactive verification. HTTP 429 calls for host-controlled waiting and a new poll if the host chooses to retry. Keep `Retry-After` from the failed response for retry guidance and `cf-ray` for support. Python's `response.raw.headers.getlist(name)` preserves repeated fields. In curl, `--dump-header` captures the fields independently of the response body. These examples print a single usable field value per name and leave retry timing to the host. A failed `seen` response remains an uncertain effect.
+
 Both examples default to observing a two-page unread list. `--acknowledge` is the deliberate choice to mark the entire fixture account's unread notices read, with the first page's `time` and `formhash`. A valid run prints `26771 26545` and, when the flag is used, `cleared`. Follow the server's cursor. Omit `pm` from the POST. A missing, lost or ambiguous response leaves the effect unknown. Run a fresh scan and make another deliberate choice before any retry.
 
 ### Python requests
@@ -100,7 +108,27 @@ with requests.Session() as session:
         response = session.request(method, origin + "/plugin.php", params=query, data=fields,
                                    allow_redirects=False, timeout=10)
         if response.status_code != 200:
-            raise RuntimeError(f"HTTP {response.status_code}")
+            status = response.status_code
+            if method == "GET" and 400 <= status < 600:
+                def single_header(name):
+                    values = response.raw.headers.getlist(name)
+                    if len(values) == 1 and re.fullmatch(r"[\t -~]+", values[0]):
+                        return values[0].strip()
+                    return ""
+
+                challenge = status in (403, 503) and single_header("cf-mitigated") == "challenge"
+                reason = ("site-challenge" if challenge else "rate-limited" if status == 429
+                          else "refused" if status in (401, 403) else "invalid-response")
+                print(reason, file=sys.stderr)
+                retry = single_header("retry-after")
+                ray = single_header("cf-ray")
+                if (challenge or status in (429, 503)) and re.fullmatch(
+                    r"[0-9]+|[A-Za-z]{3}, [^,]+ GMT", retry
+                ):
+                    print(f"Retry-After: {retry}", file=sys.stderr)
+                if re.fullmatch(r"[a-zA-Z0-9]+(?:-[a-zA-Z0-9]+)*", ray):
+                    print(f"CF-Ray: {ray}", file=sys.stderr)
+            raise RuntimeError(f"HTTP {status}")
         data = response.json()
         if data.get("ok") != 1 or data.get("uid") != 34:
             raise ValueError("Unqualified response")
@@ -168,18 +196,52 @@ set -eu
 [[ $# == 0 || ( $# == 1 && $1 == --acknowledge ) ]]
 api="$NOTICE_FIXTURE_ORIGIN/plugin.php?id=tsdmapp%3Aapi"
 request() {
-  local output status
+  local method=$1 output headers status
+  shift
   output=$(mktemp)
-  status=$(curl --noproxy '*' --silent --show-error --max-time 10 -o "$output" -w '%{http_code}' "$@") || status=000
-  if [[ $status == 200 ]]; then cat "$output"; fi
-  rm -f "$output"
+  headers=$(mktemp)
+  status=$(curl --noproxy '*' --silent --show-error --max-time 10 --dump-header "$headers" \
+    -o "$output" -w '%{http_code}' "$@") || status=000
+  if [[ $status == 200 ]]; then
+    cat "$output"
+  elif [[ $method == GET && $status == [45][0-9][0-9] ]]; then
+    LC_ALL=C awk -v status="$status" '
+      /^HTTP\// { for (name in count) delete count[name]; next }
+      {
+        colon = index($0, ":")
+        if (!colon) next
+        name = tolower(substr($0, 1, colon - 1))
+        value = substr($0, colon + 1)
+        sub(/\r$/, "", value)
+        sub(/^[ \t]+/, "", value)
+        sub(/[ \t]+$/, "", value)
+        count[name]++
+        field[name] = value
+      }
+      END {
+        challenge = ((status == 403 || status == 503) && count["cf-mitigated"] == 1 && field["cf-mitigated"] == "challenge")
+        reason = "invalid-response"
+        if (challenge) reason = "site-challenge"
+        else if (status == 429) reason = "rate-limited"
+        else if (status == 401 || status == 403) reason = "refused"
+        print reason
+        retry = field["retry-after"]
+        if ((challenge || status == 429 || status == 503) && count["retry-after"] == 1 &&
+            retry ~ /^[ -~]+$/ && (retry ~ /^[0-9]+$/ || retry ~ /^[A-Za-z][A-Za-z][A-Za-z], [^,]+ GMT$/))
+          print "Retry-After: " retry
+        ray = field["cf-ray"]
+        if (count["cf-ray"] == 1 && ray ~ /^[a-zA-Z0-9]+(-[a-zA-Z0-9]+)*$/)
+          print "CF-Ray: " ray
+      }' "$headers" >&2
+  fi
+  rm -f "$output" "$headers"
   [[ $status == 200 ]]
 }
-first=$(request "$api&action=notify&since=1793491200&limit=200")
+first=$(request GET "$api&action=notify&since=1793491200&limit=200")
 cursor=$(jq -er 'select(.ok == 1 and .uid == 34 and .has_more == 1) |
   .next as $next | [.notices[] | select(.new == 1)] | last |
   select($next == "\(.dateline)_\(.id)") | $next' <<<"$first")
-last=$(request --get --data-urlencode "before=$cursor" "$api&action=notify&limit=200")
+last=$(request GET --get --data-urlencode "before=$cursor" "$api&action=notify&limit=200")
 printf '%s\n' "$first" "$last" | jq -ers '
   select(.[1].ok == 1 and .[1].uid == 34 and .[1].has_more == 0
     and (.[1].next == null or .[1].next == "")) |
@@ -197,7 +259,7 @@ printf '%s\n' "$first" "$last" | jq -ers '
 if [[ ${1:-} == --acknowledge ]]; then
   hash=$(jq -er '.formhash | strings | select(length > 0)' <<<"$first")
   time=$(jq -er '.time | numbers | select(. > 0 and floor == .)' <<<"$first")
-  if result=$(request --data-urlencode "formhash=$hash" --data-urlencode "notice=$time" "$api&action=seen"); then
+  if result=$(request POST --data-urlencode "formhash=$hash" --data-urlencode "notice=$time" "$api&action=seen"); then
     jq -er 'if .ok == 1 and .uid == 34 and .newer == 1 then "newer-unread"
       elif .ok == 1 and .uid == 34 and .notice == 1 and (.newer // 0) == 0 then "cleared"
       else "unknown-effect" end' <<<"$result" || printf '%s\n' unknown-effect

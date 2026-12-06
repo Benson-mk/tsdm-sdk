@@ -166,6 +166,8 @@ export type {
   ForumLink,
   Pagination,
   ThreadHistory,
+  ReadFailureDiagnostics,
+  ReadRetryAfter,
 } from "./forum-client/types.js";
 
 export interface HostResponse extends HistoricalResponse {
