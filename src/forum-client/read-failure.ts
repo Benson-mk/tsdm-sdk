@@ -29,6 +29,16 @@ function parseRetryAfter(value: string | undefined): ReadRetryAfter | undefined 
   }
 }
 
+/** Extract metadata after a qualified response establishes a failure. */
+export function readFailureDiagnostics(
+  headers: HostResponse["headers"], withRetry: boolean,
+): ReadFailureDiagnostics | undefined {
+  const retryAfter = withRetry ? parseRetryAfter(singleHeader(headers, "retry-after")) : undefined;
+  const ray = singleHeader(headers, "cf-ray");
+  const requestId = ray && /^[a-z\d]+(?:-[a-z\d]+)*$/i.test(ray) ? ray : undefined;
+  if (retryAfter || requestId) return { ...(retryAfter && { retryAfter }), ...(requestId && { requestId }) };
+}
+
 /** Classify a response after the caller has qualified its URL, redirects and session. */
 export function classifyReadFailure({ status, headers }: HostResponse): HttpReadFailure | undefined {
   if (status < 400 || status >= 600) return;
@@ -43,11 +53,6 @@ export function classifyReadFailure({ status, headers }: HostResponse): HttpRead
     kind = "invalid-response";
   }
 
-  const retryAfter = status === 429 || status === 503 || kind === "site-challenge"
-    ? parseRetryAfter(singleHeader(headers, "retry-after"))
-    : undefined;
-  const ray = singleHeader(headers, "cf-ray");
-  const requestId = ray && /^[a-z\d]+(?:-[a-z\d]+)*$/i.test(ray) ? ray : undefined;
-  if (retryAfter === undefined && requestId === undefined) return { kind };
-  return { kind, diagnostics: { ...(retryAfter && { retryAfter }), ...(requestId && { requestId }) } };
+  const diagnostics = readFailureDiagnostics(headers, status === 429 || status === 503 || kind === "site-challenge");
+  return { kind, ...(diagnostics && { diagnostics }) };
 }

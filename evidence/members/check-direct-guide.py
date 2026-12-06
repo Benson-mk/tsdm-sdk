@@ -31,7 +31,15 @@ class Forum(BaseHTTPRequestHandler):
         answer = b""
         status = 200
         content_type = "application/json"
-        if url.path == "/misc.php":
+        if url.path == "/plugin.php" and query.get("id") == "tsdmapp:api":
+            action = query.get("action")
+            status, data = self.server.online_plan.get(action, (400, {}))
+            if isinstance(data, str):
+                content_type = "text/html"
+                answer = data.encode()
+            else:
+                answer = json.dumps(data).encode()
+        elif url.path == "/misc.php":
             content_type = "text/xml"
             answer = b"<root><![CDATA[Fictional Birch]]></root>"
         elif query.get("op") == "redirect":
@@ -70,6 +78,7 @@ def main():
     exec(compile(python, "members-guide.md", "exec"), helpers)
     forum = ThreadingHTTPServer(("127.0.0.1", 0), Forum)
     forum.received = []
+    forum.online_plan = {}
     thread = Thread(target=forum.serve_forever, daemon=True)
     thread.start()
     root = f"http://127.0.0.1:{forum.server_port}"
@@ -144,13 +153,61 @@ def main():
         assert shell_call("submit_form", "home.php?op=redirect") == b""
         exchange("POST", "home.php", {"op": "redirect"})
         assert forum.received == expected
+
+        status = {"ok": 1, "uid": 101, "api": 1, "version": "4.2.0", "online": 1}
+        member = {"uid": 204, "username": "Fictional Birch", "invisible": 0}
+        hidden = {"uid": 205, "username": "Fictional Ash", "invisible": 1}
+        online = {"ok": 1, "type": "online", "schema": 79, "scope": "members", "uid": 101,
+                  "page": 1, "perpage": 50, "has_more": 0, "members": []}
+        cases = [
+            ("first page", 1, (200, status), (200, {**online, "has_more": 1, "members": [member]}),
+             {"page": 1, "nextPage": 2, "visibleMemberIds": ["204"]}, True),
+            ("privileged second page", 2, (200, status), (200, {**online, "page": 2,
+              "see_invisible": 1, "members": [hidden]}), {"page": 2, "nextPage": None, "visibleMemberIds": ["205"]}, True),
+            ("valid empty", 1, (200, status), (200, online),
+             {"page": 1, "nextPage": None, "visibleMemberIds": []}, True),
+            ("missing capability", 1, (200, {**status, "online": 0}), (200, online), None, False),
+            ("wrong capability viewer", 1, (200, {**status, "uid": 102}), (200, online), None, False),
+            ("capability redirected", 1, (302, status), (200, online), None, False),
+            ("wrong list viewer", 1, (200, status), (200, {**online, "uid": 102}), None, True),
+            ("wrong list page", 2, (200, status), (200, online), None, True),
+            ("unqualified invisible row", 1, (200, status), (200, {**online, "members": [hidden]}), None, True),
+            ("malformed row", 1, (200, status), (200, {**online, "members": [{"uid": 204}]}), None, True),
+            ("challenge HTML", 1, (200, status), (403, "<html><title>Just a moment</title></html>"), None, True),
+        ]
+        online_observed = {}
+        for name, number, capability, listed, answer, expected_list in cases:
+            forum.online_plan = {"status": capability, "online": listed}
+            start = len(forum.received)
+            query = {"id": "tsdmapp:api", "action": "online", "scope": "members"}
+            if number > 1:
+                query["page"] = str(number)
+            wire = [{"id": "tsdmapp:api", "action": "status"}] + ([query] if expected_list else [])
+            try:
+                python_result = helpers["online_members"](session, root, "101", number)
+            except ValueError:
+                python_result = None
+            shell_result = subprocess.run(["sh", "-c", shell + '\nonline_members "$@"', "online_members",
+                                           "101", str(number)], env=env, capture_output=True, timeout=20)
+            curl_result = json.loads(shell_result.stdout) if shell_result.returncode == 0 else None
+            assert python_result == curl_result == answer, (name, python_result, shell_result)
+            assert bool(shell_result.stdout) == (answer is not None), (name, shell_result)
+            trace = forum.received[start:]
+            for call, fields in zip(trace, wire * 2, strict=True):
+                assert call == {"method": "GET", "path": "/plugin.php", "query": fields,
+                                "body": {}, "ajax": "XMLHttpRequest", "session": "controlled=fictional"}, (name, call)
+            online_observed[name] = {"result": python_result, "perLanguageTrace": trace[:len(wire)]}
+
         print(json.dumps({
             "evidence": "packaged direct HTTP helpers against a controlled loopback forum",
             "archiveSHA256": hashlib.sha256(archive.read_bytes()).hexdigest(),
             "python": sys.version.split()[0], "requests": requests.__version__,
             "curl": subprocess.check_output(["curl", "--version"], text=True).splitlines()[0],
             "expected": "each exchange twice, once per language, with exact query, form body and fixture session",
-            "observed": forum.received[::2],
+            "observed": expected[::2],
+            "online": online_observed,
+            "snippetSHA256": {"python": hashlib.sha256(python.encode()).hexdigest(),
+                              "curl": hashlib.sha256(shell.encode()).hexdigest()},
             "requestCount": len(forum.received),
             "redirectsFollowed": 0,
         }, ensure_ascii=False, indent=2))

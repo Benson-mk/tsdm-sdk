@@ -64,6 +64,7 @@ const manifest = {
     "forum-client/member-reads.d.ts",
     "forum-client/member-profile-types.d.ts",
     "forum-client/member-client.d.ts",
+    "forum-client/member-online.d.ts",
     "forum-client/discovery.d.ts",
     "forum-client/discovery/",
     "forum-client/spaces/",
@@ -215,6 +216,7 @@ for (const declaration of [
   "forum-client/member-reads.d.ts",
   "forum-client/member-profile-types.d.ts",
   "forum-client/member-client.d.ts",
+  "forum-client/member-online.d.ts",
   "forum-client/discovery.d.ts",
   ...["client", "model"].map((name) => `forum-client/spaces/${name}.d.ts`),
   ...["types", "lists", "search", "activity", "statistics"].map(
