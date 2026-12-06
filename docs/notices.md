@@ -16,13 +16,21 @@ Forward the failed request's `cf-mitigated`, `retry-after`, and `cf-ray` as opti
 
 `poll.diagnostics?.requestId` contains the qualified failed HTTP request's `cf-ray` when usable. `poll.diagnostics?.retryAfter` is either `{ kind: "delay", seconds }` for a nonnegative integer delay or `{ kind: "date", at }` for a standard IMF-fixdate converted to an ISO timestamp. Retry guidance is available on challenges, HTTP 429, and HTTP 503. On a failed continuation, use these diagnostics for that request and keep any accepted rows and the prior `nextSince`. The host chooses whether and when to poll again.
 
+## Select the polling route
+
+Pass `policy: "regular"` to use `/plugin.php?id=tsdmapp:api&action=notify`. Omitting `policy` also uses this route. A regular poll may update the member's visible presence, last-visit time, or online time.
+
+Pass `policy: "quiet-required"` to use the plugin 4.2 quiet endpoint at `/source/plugin/tsdmapp/poll.php?action=notify`. The upstream contract describes this endpoint as avoiding those presence updates. A qualified first-page 404 or a structured `ok: 0, error: "action"` response with consistent viewer and action evidence yields `quiet-unavailable`. Pass `policy: "quiet-with-fallback"` only when the member accepts the possible presence effects of regular polling. This policy allows one regular-route attempt after definite first-page unavailability. The SDK begins directly with `notify` on the selected route. It binds the whole scan to the same origin and continuous session.
+
+`poll.route` reports `none` before any dispatch, `regular` for a regular poll, `quiet` when only the quiet route was attempted, or `regular-fallback` after a regular request was sent following the quiet probe. `maxPages` limits accepted pages. An authorized fallback can add one request to that budget. A challenge, rate limit, refusal, session change, network failure, ambiguous response, or unsupported continuation ends the poll on its current route. Use the returned coverage, accepted rows, and retained `nextSince` to continue later. Quiet-route availability and presence effects on the live deployment remain unverified.
+
 ## Acknowledge all unread notices
 
-Show the member the scope of the action and ask for a separate choice. Acknowledgement can clear older notices outside the displayed time window. Keep the original poll object on the same SDK client. After `accountCoverage: "exhausted"` and the member's choice, call `acknowledgeAllUnreadNotices(poll)`. A usable first-page forum time and form hash and continuous session are required. A terminal page must have an empty or absent `next`. A nonempty terminal continuation must advance past the incoming cursor and contribute an unread ID. A known first-page total must be covered before sending `seen`. `cleared` is explicit forum confirmation for that account. `newer-unread` means the forum left notices unread because one arrived or was flagged unread again. `unknown-effect` means the dispatch may have cleared the notices. Start a fresh poll and get a fresh deliberate choice before trying again. `not-dispatched` means the SDK made no acknowledgement request for that call.
+Show the member the scope of the action and ask for a separate choice. Acknowledgement can clear older notices outside the displayed time window. Keep the original poll object on the same SDK client. After `accountCoverage: "exhausted"` and the member's choice, call `acknowledgeAllUnreadNotices(poll)`. A usable forum time and form hash from the first accepted page and the same continuous session are required. The separately chosen `seen` POST uses the regular plugin route, including after a quiet scan, so it may update presence. A terminal page must have an empty or absent `next`. A nonempty terminal continuation must advance past the incoming cursor and contribute an unread ID. A known first-page total must be covered before sending `seen`. `cleared` is explicit forum confirmation for that account. `newer-unread` means the forum left notices unread because one arrived or was flagged unread again. `unknown-effect` means the dispatch may have cleared the notices. Start a fresh poll and get a fresh deliberate choice before trying again. `not-dispatched` means the SDK made no acknowledgement request for that call.
 
 ### TypeScript with the installed SDK
 
-Save this as `notice-guide.ts` in the project that installed the tarball. Run `node notice-guide.ts` to print the unread rows and coverage. Run `node notice-guide.ts --acknowledge` to exercise the separate acknowledgement against the in-memory fixture. Both runs use synthetic data and make zero network requests.
+Save this as `notice-guide.ts` in the project that installed the tarball. Run `node notice-guide.ts` to print the unread rows and coverage. Pass `--quiet-required` to exercise the quiet route and `--acknowledge` to exercise the separate acknowledgement. The example uses an in-memory fixture and makes zero network requests.
 
 ```ts
 import assert from "node:assert/strict";
@@ -30,6 +38,7 @@ import { createNoticeClient } from "tsdm-sdk";
 
 const origin = "https://controlled.example.invalid";
 const session = { memberId: "34", continuity: "fixture-login" };
+const policy = process.argv.includes("--quiet-required") ? "quiet-required" : "regular";
 const notices = createNoticeClient({
   origin,
   session: () => session,
@@ -41,7 +50,10 @@ const notices = createNoticeClient({
       assert.equal(request.fresh, true);
       let body;
       if (request.method === "GET") {
-        assert.equal(target.href, origin + "/plugin.php?id=tsdmapp%3Aapi&action=notify&since=1793491200&limit=200");
+        const path = policy === "quiet-required"
+          ? "/source/plugin/tsdmapp/poll.php?action=notify"
+          : "/plugin.php?id=tsdmapp%3Aapi&action=notify";
+        assert.equal(target.href, origin + path + "&since=1793491200&limit=200");
         body = {
           ok: 1, uid: 34, time: 1794534229, formhash: "fixture-first",
           notices: [{ id: 26771, dateline: 1794278273, new: 1, text: "Fixture notice" }],
@@ -57,8 +69,9 @@ const notices = createNoticeClient({
   },
 });
 
-const poll = await notices.pollUnreadNotices({ since: 1793491200, coverage: "account" });
+const poll = await notices.pollUnreadNotices({ since: 1793491200, coverage: "account", policy });
 console.log(poll.rows.map(({ id }) => id), poll.window, poll.accountCoverage);
+if (policy === "quiet-required") console.log(`route=${poll.route}`);
 if (process.argv.includes("--acknowledge") && poll.accountCoverage === "exhausted") {
   console.log((await notices.acknowledgeAllUnreadNotices(poll)).kind);
 }
@@ -82,13 +95,14 @@ The runnable examples below use a controlled loopback origin, Python `requests` 
 
 For a failed GET, inspect response headers before decoding the body. `cf-mitigated: challenge` on HTTP 403 or 503 calls for host-managed interactive verification. HTTP 429 calls for host-controlled waiting and a new poll if the host chooses to retry. Keep `Retry-After` from the failed response for retry guidance and `cf-ray` for support. Python's `response.raw.headers.getlist(name)` preserves repeated fields. In curl, `--dump-header` captures the fields independently of the response body. These examples print a single usable field value per name and leave retry timing to the host. A failed `seen` response remains an uncertain effect.
 
-Both examples default to observing a two-page unread list. `--acknowledge` is the deliberate choice to mark the entire fixture account's unread notices read, with the first page's `time` and `formhash`. A valid run prints `26771 26545` and, when the flag is used, `cleared`. Follow the server's cursor. Omit `pm` from the POST. A missing, lost or ambiguous response leaves the effect unknown. Run a fresh scan and make another deliberate choice before any retry.
+Both examples default to observing a two-page unread list on the regular route. Pass `--quiet-required` to use the quiet endpoint exclusively or `--quiet-with-fallback` to allow a regular poll on definite first-page unavailability. The opt-in examples print `route=quiet` or `route=regular-fallback` on success. A strict unavailable quiet route prints `quiet-unavailable` and stops. A regular fallback and a deliberate acknowledgement may update presence. `--acknowledge` is the deliberate choice to mark the entire fixture account's unread notices read, with the first page's `time` and `formhash`. A successful scan prints `26771 26545` and, when the acknowledgement flag is used, `cleared`. Follow the server's cursor. Omit `pm` from the POST. A missing, lost or ambiguous response leaves the effect unknown. Run a fresh scan and make another deliberate choice before any retry.
 
 ### Python requests
 
 Save as `notice-http.py`. Set `NOTICE_FIXTURE_ORIGIN` to the fixture service and run `python3 notice-http.py`. Use `python3 notice-http.py --acknowledge` for a separately chosen effect.
 
 ```python
+import argparse
 import os
 import re
 import sys
@@ -97,16 +111,28 @@ import requests
 
 origin = os.environ["NOTICE_FIXTURE_ORIGIN"]
 assert re.fullmatch(r"http://127\.0\.0\.1:[0-9]+", origin)
-assert sys.argv[1:] in ([], ["--acknowledge"])
+parser = argparse.ArgumentParser()
+policy = parser.add_mutually_exclusive_group()
+policy.add_argument("--quiet-required", action="store_true")
+policy.add_argument("--quiet-with-fallback", action="store_true")
+parser.add_argument("--acknowledge", action="store_true")
+options = parser.parse_args()
+quiet = options.quiet_required or options.quiet_with_fallback
+route = "quiet" if quiet else "regular"
 since = 1793491200
-params = {"id": "tsdmapp:api", "action": "notify", "since": since, "limit": 200}
+params = {"action": "notify", "since": since, "limit": 200}
 
 with requests.Session() as session:
     session.trust_env = False
 
-    def api(method, query, fields=None):
-        response = session.request(method, origin + "/plugin.php", params=query, data=fields,
+    def api(method, query, fields=None, *, use_quiet=False, probe=False):
+        path = "/source/plugin/tsdmapp/poll.php" if use_quiet else "/plugin.php"
+        if not use_quiet:
+            query = {"id": "tsdmapp:api", **query}
+        response = session.request(method, origin + path, params=query, data=fields,
                                    allow_redirects=False, timeout=10)
+        if probe and response.status_code == 404:
+            return None
         if response.status_code != 200:
             status = response.status_code
             if method == "GET" and 400 <= status < 600:
@@ -130,7 +156,13 @@ with requests.Session() as session:
                     print(f"CF-Ray: {ray}", file=sys.stderr)
             raise RuntimeError(f"HTTP {status}")
         data = response.json()
-        if data.get("ok") != 1 or data.get("uid") != 34:
+        if (probe and isinstance(data, dict) and type(data.get("ok")) is int
+                and data["ok"] == 0 and data.get("error") == "action"
+                and ("uid" not in data or (type(data["uid"]) in (int, str) and str(data["uid"]) == "34"))
+                and ("login" not in data or (type(data["login"]) is int and data["login"] == 0))
+                and data.get("action", "notify") == "notify"):
+            return None
+        if not isinstance(data, dict) or data.get("ok") != 1 or data.get("uid") != 34:
             raise ValueError("Unqualified response")
         return data
 
@@ -138,7 +170,13 @@ with requests.Session() as session:
     incoming = None
     oldest = float("inf")
     for index in range(10):
-        page = api("GET", params)
+        page = api("GET", params, use_quiet=quiet, probe=quiet and index == 0)
+        if page is None:
+            if not options.quiet_with_fallback:
+                sys.exit("quiet-unavailable")
+            quiet = False
+            route = "regular-fallback"
+            page = api("GET", params)
         if index == 0:
             first = page
         assert page["has_more"] in (0, 1)
@@ -170,12 +208,14 @@ with requests.Session() as session:
     else:
         raise RuntimeError("Page budget exhausted")
 
+    if route != "regular":
+        print(f"route={route}")
     print(*ids)
-    if sys.argv[1:] == ["--acknowledge"]:
+    if options.acknowledge:
         assert first["formhash"] and first["time"] > 0
         outcome = "unknown-effect"
         try:
-            result = api("POST", {"id": "tsdmapp:api", "action": "seen"},
+            result = api("POST", {"action": "seen"},
                          {"formhash": first["formhash"], "notice": first["time"]})
             if result.get("newer") == 1:
                 outcome = "newer-unread"
@@ -193,15 +233,43 @@ Save as `notice-http.sh` and run `bash notice-http.sh` or explicitly choose `bas
 ```sh
 set -eu
 [[ $NOTICE_FIXTURE_ORIGIN =~ ^http://127\.0\.0\.1:[0-9]+$ ]]
-[[ $# == 0 || ( $# == 1 && $1 == --acknowledge ) ]]
+policy=regular
+acknowledge=no
+for flag in "$@"; do
+  case $flag in
+    --acknowledge) acknowledge=yes ;;
+    --quiet-required|--quiet-with-fallback)
+      [[ $policy == regular ]] || exit 2
+      policy=$flag ;;
+    *) exit 2 ;;
+  esac
+done
 api="$NOTICE_FIXTURE_ORIGIN/plugin.php?id=tsdmapp%3Aapi"
+regular="$api&action=notify"
+notify=$regular
+route=regular
+probe=no
+if [[ $policy != regular ]]; then
+  notify="$NOTICE_FIXTURE_ORIGIN/source/plugin/tsdmapp/poll.php?action=notify"
+  route=quiet
+  probe=yes
+fi
 request() {
-  local method=$1 output headers status
-  shift
+  local method=$1 probe=$2 output headers status
+  shift 2
   output=$(mktemp)
   headers=$(mktemp)
   status=$(curl --noproxy '*' --silent --show-error --max-time 10 --dump-header "$headers" \
     -o "$output" -w '%{http_code}' "$@") || status=000
+  if [[ $probe == yes ]] && { [[ $status == 404 ]] || {
+    [[ $status == 200 ]] && jq -e 'type == "object" and .ok == 0 and .error == "action"
+      and ((has("uid") | not) or .uid == 34 or .uid == "34")
+      and ((has("action") | not) or .action == "notify")
+      and ((has("login") | not) or .login == 0)' "$output" >/dev/null 2>&1
+  }; }; then
+    rm -f "$output" "$headers"
+    return 44
+  fi
   if [[ $status == 200 ]]; then
     cat "$output"
   elif [[ $method == GET && $status == [45][0-9][0-9] ]]; then
@@ -237,12 +305,24 @@ request() {
   rm -f "$output" "$headers"
   [[ $status == 200 ]]
 }
-first=$(request GET "$api&action=notify&since=1793491200&limit=200")
+if first=$(request GET "$probe" "$notify&since=1793491200&limit=200"); then
+  :
+else
+  status=$?
+  [[ $status == 44 ]] || exit "$status"
+  if [[ $policy == --quiet-required ]]; then
+    printf '%s\n' quiet-unavailable >&2
+    exit 1
+  fi
+  notify=$regular
+  route=regular-fallback
+  first=$(request GET no "$notify&since=1793491200&limit=200")
+fi
 cursor=$(jq -er 'select(.ok == 1 and .uid == 34 and .has_more == 1) |
   .next as $next | [.notices[] | select(.new == 1)] | last |
   select($next == "\(.dateline)_\(.id)") | $next' <<<"$first")
-last=$(request GET --get --data-urlencode "before=$cursor" "$api&action=notify&limit=200")
-printf '%s\n' "$first" "$last" | jq -ers '
+last=$(request GET no --get --data-urlencode "before=$cursor" "$notify&limit=200")
+rows=$(printf '%s\n' "$first" "$last" | jq -ers '
   select(.[1].ok == 1 and .[1].uid == 34 and .[1].has_more == 0
     and (.[1].next == null or .[1].next == "")) |
   .[0].counts.notice as $total |
@@ -255,11 +335,13 @@ printf '%s\n' "$first" "$last" | jq -ers '
   select($total == null or (($rows | map(.id) | unique | length) >= $total)) |
   ($rows | map(.dateline)) as $times |
   select($times == ($times | sort | reverse)) |
-  [$rows[] | select(.dateline >= 1793491200) | .id] | unique | reverse | join(" ")'
-if [[ ${1:-} == --acknowledge ]]; then
+  [$rows[] | select(.dateline >= 1793491200) | .id] | unique | reverse | join(" ")')
+if [[ $route != regular ]]; then printf 'route=%s\n' "$route"; fi
+printf '%s\n' "$rows"
+if [[ $acknowledge == yes ]]; then
   hash=$(jq -er '.formhash | strings | select(length > 0)' <<<"$first")
   time=$(jq -er '.time | numbers | select(. > 0 and floor == .)' <<<"$first")
-  if result=$(request POST --data-urlencode "formhash=$hash" --data-urlencode "notice=$time" "$api&action=seen"); then
+  if result=$(request POST no --data-urlencode "formhash=$hash" --data-urlencode "notice=$time" "$api&action=seen"); then
     jq -er 'if .ok == 1 and .uid == 34 and .newer == 1 then "newer-unread"
       elif .ok == 1 and .uid == 34 and .notice == 1 and (.newer // 0) == 0 then "cleared"
       else "unknown-effect" end' <<<"$result" || printf '%s\n' unknown-effect

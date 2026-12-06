@@ -359,6 +359,8 @@ export type {
 export { createNoticeClient } from "./forum-client/notice-client.js";
 export type {
   NoticeAcknowledgement,
+  NoticePollPolicy,
+  NoticePollRoute,
   PollUnreadNoticesOptions,
   UnreadNotice,
   UnreadNoticePoll,

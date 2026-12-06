@@ -35,6 +35,10 @@ initial_get = {"method": "GET", "path": "/plugin.php", "query": {
 continuation_get = {"method": "GET", "path": "/plugin.php", "query": {
     "id": "tsdmapp:api", "action": "notify", "limit": "200", "before": cursor,
 }, "fields": {}}
+quiet_path = "/source/plugin/tsdmapp/poll.php"
+quiet_initial = {**initial_get, "path": quiet_path, "query": {k: v for k, v in initial_get["query"].items() if k != "id"}}
+quiet_continuation = {**continuation_get, "path": quiet_path,
+                      "query": {k: v for k, v in continuation_get["query"].items() if k != "id"}}
 seen_post = {"method": "POST", "path": "/plugin.php", "query": {
     "id": "tsdmapp:api", "action": "seen",
 }, "fields": {"formhash": "fixture-first", "notice": "1794534229"}}
@@ -65,11 +69,11 @@ class FixtureHandler(BaseHTTPRequestHandler):
             self.close_connection = True
             return
         self.send_response(status)
-        self.send_header("Content-Type", "application/json")
+        self.send_header("Content-Type", "text/html" if isinstance(body, str) else "application/json")
         for name, value in headers:
             self.send_header(name, value)
         self.end_headers()
-        self.wfile.write(json.dumps(body).encode())
+        self.wfile.write((body if isinstance(body, str) else json.dumps(body)).encode())
 
     do_GET = respond
     do_POST = respond
@@ -82,7 +86,7 @@ def run_case(server, command, flag, env, cases, output, success=True, diagnostic
     server.trace = []
     server.plan = cases
     result = subprocess.run(command + flag, env=env, capture_output=True, text=True, timeout=30)
-    stops = {"site-challenge", "rate-limited", "refused", "invalid-response"}
+    stops = {"site-challenge", "rate-limited", "refused", "invalid-response", "quiet-unavailable"}
     expected = {"success": success, "stdout": output, "trace": [item[0] for item in cases],
                 "diagnostics": list(diagnostics)}
     observed = {"success": result.returncode == 0, "stdout": result.stdout.splitlines(), "trace": server.trace,
@@ -92,6 +96,11 @@ def run_case(server, command, flag, env, cases, output, success=True, diagnostic
     return {"expected": expected, "observed": observed}
 
 
+challenge_html = "<html><head><title>Just a moment...</title></head><body>Verify</body></html>"
+quiet_scan = [(quiet_initial, 200, first), (quiet_continuation, 200, last)]
+missing = (quiet_initial, 404, "<h1>Script not found</h1>")
+prefer = ["--quiet-with-fallback"]
+strict = ["--quiet-required"]
 scans = [(initial_get, 200, first), (continuation_get, 200, last)]
 rows = ["26771 26545"]
 confirm = ["--acknowledge"]
@@ -125,6 +134,24 @@ with HTTPServer(("127.0.0.1", 0), FixtureHandler) as server, TemporaryDirectory(
                     ("site-challenge", "Retry-After: 12", "CF-Ray: aabbccdd00112233-HKG")),
                 "challenged acknowledgement": check(confirm, scans + [(seen_post, 403, None,
                     ("CF-Mitigated", "challenge"))], rows + ["unknown-effect"]),
+                "quiet multipage": check(strict, quiet_scan, ["route=quiet"] + rows),
+                "strict quiet unavailable": check(strict, [missing], [], False, ("quiet-unavailable",)),
+                "quiet 404 fallback": check(prefer, [missing] + scans, ["route=regular-fallback"] + rows),
+                "quiet action fallback": check(prefer, [(quiet_initial, 200, {"ok": 0, "error": "action"})] + scans,
+                    ["route=regular-fallback"] + rows),
+                "quiet plugin off stops": check(prefer, [(quiet_initial, 200, {"ok": 0, "error": "off"})], [], False),
+                "offered fallback stops for wrong viewer": check(prefer, [(quiet_initial, 200,
+                    {"ok": 0, "error": "action", "uid": 35})], [], False),
+                "quiet challenge HTML stops first page": check(prefer + confirm, [(quiet_initial, 403, challenge_html,
+                    ("CF-Mitigated", "challenge"))], [], False, ("site-challenge",)),
+                "quiet ambiguous HTML stops first page": check(prefer, [(quiet_initial, 200, challenge_html)], [], False),
+                "quiet challenge HTML stops continuation": check(prefer + confirm, quiet_scan[:1] + [(quiet_continuation,
+                    503, challenge_html, ("CF-Mitigated", "challenge"), ("Retry-After", "12"))], [], False,
+                    ("site-challenge", "Retry-After: 12")),
+                "quiet 404 stops continuation": check(prefer, quiet_scan[:1] + [(quiet_continuation, 404, "missing")],
+                    [], False, ("invalid-response",)),
+                "quiet acknowledgement stays regular": check(strict + confirm, quiet_scan + [(seen_post, 200, successful)],
+                    ["route=quiet"] + rows + ["cleared"]),
                 "wrong continuation account": check(confirm, scans[:1] + [(continuation_get, 200, {**last, "uid": 35})], [], False),
             }
     finally:

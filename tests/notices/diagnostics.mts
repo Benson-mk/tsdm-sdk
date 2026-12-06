@@ -34,7 +34,7 @@ for (const status of [403, 503]) {
   })]);
   const poll = await client.pollUnreadNotices({ since });
   assert.deepEqual(poll, {
-    memberId: "34", rows: [], window: "unknown", accountCoverage: "unproven",
+    route: "regular", memberId: "34", rows: [], window: "unknown", accountCoverage: "unproven",
     stop: "site-challenge", forumUnreadCount: null, nextSince: since,
   });
   assert.deepEqual(requests, [{ url: initial, request: { fresh: true, session, method: "GET" } }]);
