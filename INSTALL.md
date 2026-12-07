@@ -14,10 +14,10 @@ To verify an archived download, compare `shasum -a 256 tsdm-sdk-0.2.0.tgz` with 
 
 ## Install from a local build
 
-Run `npm ci` and `npm run pack:sdk` in this SDK checkout. From a separate Node.js 26 project, install the resulting tarball by absolute path.
+Run `npm ci` and `npm run pack:sdk` in this SDK checkout. From a separate Node.js 26 project, install the resulting versioned tarball by absolute path. This checkout builds the local 0.3.0 candidate.
 
 ```sh
-npm install --save-exact --engine-strict /absolute/path/to/tsdm-sdk/dist/tsdm-sdk-0.2.0.tgz
+npm install --save-exact --engine-strict /absolute/path/to/tsdm-sdk/dist/tsdm-sdk-0.3.0.tgz
 ```
 
 See the [0.2.0 migration notes](docs/releases/notes/v0.2.0.md) before recompiling existing callers.

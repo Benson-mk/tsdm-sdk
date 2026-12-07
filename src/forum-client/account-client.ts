@@ -11,7 +11,8 @@ import {
   type AccountStep,
 } from "./account-forms.js";
 import { attr, descendants, documentFrom, fragmentFrom } from "./html.js";
-import type { HostResponse } from "../index.js";
+import { classifyReadFailure } from "./read-failure.js";
+import type { HostResponse, ReadFailureDiagnostics } from "./types.js";
 
 export type AccountRequest = { fresh: true; session: string } & (
   | {
@@ -37,6 +38,17 @@ export type SessionIdentity =
 export type AccountFailure = {
   kind: "invalid" | "session-changed" | "unavailable" | "rate-limited";
 };
+export type SignInChallenge = {
+  readonly kind: "site-challenge";
+  readonly diagnostics?: ReadFailureDiagnostics;
+} & (
+  | { readonly stage: "initial-identity" | "login-form"; readonly loginDispatch: "none" }
+  | { readonly stage: "login-submit" | "final-identity"; readonly loginDispatch: "possible" }
+);
+export interface ReadIdentityOptions {
+  /** Use final-identity only to confirm a session after a possible credential POST. */
+  stage?: "initial-identity" | "final-identity";
+}
 export type LogoutResult =
   | AccountFailure
   | AccountEffectFailure
@@ -117,6 +129,7 @@ export type AccountChangeResult =
   AccountFailure | AccountEffectFailure | { kind: "changed" | "unverified" };
 export type AccountEffectFailure = { kind: "uncertain" } | { kind: "refused" };
 export type LoginResult =
+  | SignInChallenge
   | AccountFailure
   | AccountEffectFailure
   | {
@@ -182,6 +195,23 @@ function uid(value: unknown): string | null {
 function flag(value: unknown): value is 0 | 1 {
   return value === 0 || value === 1;
 }
+
+function qualifiedChallenge(response: HostResponse) {
+  const failure = classifyReadFailure(response);
+  return failure?.kind === "site-challenge"
+    ? { kind: "site-challenge" as const, ...(failure.diagnostics && { diagnostics: failure.diagnostics }) }
+    : undefined;
+}
+
+function identityChallenge(response: HostResponse, stage: NonNullable<ReadIdentityOptions["stage"]>): SignInChallenge | undefined {
+  const challenge = qualifiedChallenge(response);
+  if (!challenge) return;
+  return stage === "final-identity"
+    ? { ...challenge, stage, loginDispatch: "possible" }
+    : { ...challenge, stage, loginDispatch: "none" };
+}
+
+type IdentityEvidence = { identity: SessionIdentity; formHash: string };
 
 export function createAccountClient({
   origin,
@@ -294,11 +324,20 @@ export function createAccountClient({
     return result.kind === "response" ? decodeStatus(result.response) : result;
   }
 
+  function identity(expected: string | null, needsHash?: boolean): Promise<AccountFailure | IdentityEvidence>;
+  function identity(expected: string | null, needsHash: false, stage: NonNullable<ReadIdentityOptions["stage"]>): Promise<AccountFailure | IdentityEvidence | SignInChallenge>;
   async function identity(
     expected: string | null,
     needsHash = false,
-  ): Promise<AccountFailure | { identity: SessionIdentity; formHash: string }> {
-    const served = await status(expected);
+    stage?: ReadIdentityOptions["stage"],
+  ): Promise<AccountFailure | IdentityEvidence | SignInChallenge> {
+    const result = await request(statusURL, expected);
+    if (stage && result.kind === "response") {
+      const challenge = identityChallenge(result.response, stage);
+      if (challenge) return challenge;
+      if (result.response.status === 429) return { kind: "rate-limited" };
+    }
+    const served = result.kind === "response" ? decodeStatus(result.response) : result;
     if (
       "public" in served &&
       (!needsHash || served.formHash || served.public.identity.kind === "guest")
@@ -310,6 +349,11 @@ export function createAccountClient({
       new URL("/home.php?mod=spacecp", base),
       expected,
     );
+    if (stage && page.kind === "response") {
+      const challenge = identityChallenge(page.response, stage);
+      if (challenge) return challenge;
+      if (page.response.status === 429) return { kind: "rate-limited" };
+    }
     if (page.kind === "response" && page.response.status === 200) {
       const doc = documentFrom(page.response.body);
       const id = nativeIdentity(page.response.body, base);
@@ -578,8 +622,10 @@ export function createAccountClient({
           : nativeChangeResult(body),
       };
     },
-    async readIdentity(): Promise<SessionIdentity | AccountFailure> {
-      const result = await identity(session());
+    async readIdentity({ stage = "initial-identity" }: ReadIdentityOptions = {}): Promise<
+      SessionIdentity | AccountFailure | SignInChallenge
+    > {
+      const result = await identity(session(), false, stage);
       return "identity" in result ? result.identity : result;
     },
     async logout(expectedMemberId: string): Promise<LogoutResult> {
@@ -618,7 +664,7 @@ export function createAccountClient({
       }
     },
     async openLoginForm(): Promise<
-      LoginForm | AccountBrowserHandoff | AccountFailure
+      LoginForm | AccountBrowserHandoff | AccountFailure | SignInChallenge
     > {
       activeLogin = undefined;
       const generation = ++loginGeneration;
@@ -631,6 +677,8 @@ export function createAccountClient({
       if (!expected || session() !== expected || loginGeneration !== generation)
         return { kind: "session-changed" };
       if (result.response.status === 429) return { kind: "rate-limited" };
+      const challenge = qualifiedChallenge(result.response);
+      if (challenge) return { ...challenge, stage: "login-form", loginDispatch: "none" };
       const doc = fragmentFrom(unwrap(result.response.body));
       for (const form of descendants(
         doc,
@@ -740,6 +788,10 @@ export function createAccountClient({
         data.set("seccodeverify", credentials.verificationCode!);
       }
       const result = await request(pending.action, pending.session, true, data);
+      if (result.kind === "response" && session() === pending.session) {
+        const challenge = qualifiedChallenge(result.response);
+        if (challenge) return { ...challenge, stage: "login-submit", loginDispatch: "possible" };
+      }
       if (
         result.kind !== "response" ||
         result.response.status !== 200 ||

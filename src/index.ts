@@ -324,6 +324,8 @@ export type {
   LoginCredentials,
   LoginForm,
   LoginResult,
+  ReadIdentityOptions,
+  SignInChallenge,
   LogoutResult,
   SessionIdentity,
 } from "./forum-client/account-client.js";

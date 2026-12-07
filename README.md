@@ -41,7 +41,7 @@ npm init -y
 npm install --save-exact --engine-strict https://github.com/Benson-mk/tsdm-sdk/releases/download/v0.2.0/tsdm-sdk-0.2.0.tgz
 ```
 
-The tarball includes TypeScript declarations usable without DOM types, this README, and the notices for bundled `parse5` and `entities`. To build the same version locally, run `npm ci` and `npm run pack:sdk` in the checkout, then install `dist/tsdm-sdk-0.2.0.tgz` by absolute path from a separate Node.js 26 project.
+The tarball includes TypeScript declarations usable without DOM types, this README, and the notices for bundled `parse5` and `entities`. To build this checkout locally, run `npm ci` and `npm run pack:sdk`, then install the versioned tarball printed by npm by absolute path from a separate Node.js 26 project.
 
 The immutable release includes `release.json`, which records the release tag, source commit and archive SHA-256. Compare it with `shasum -a 256 tsdm-sdk-0.2.0.tgz` before installing an archived download. Commit the consumer's `package.json` and `package-lock.json` to pin a published release. [Installation and distribution decision](https://github.com/Benson-mk/tsdm-sdk/issues/6#issuecomment-6977558151)
 
