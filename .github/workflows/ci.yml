@@ -60,7 +60,15 @@ jobs:
           source_commit=$(git rev-parse HEAD)
           artifact="$RUNNER_TEMP/sdk"
           archive="tsdm-sdk-$version.tgz"
-          digest=$(jq -er '.sha256' "$artifact/install.json")
+          checksum=$(sha256sum -- "dist/$archive")
+          digest=${checksum%% *}
+          jq -e --arg archive "$archive" --arg digest "$digest" \
+            '.archive == $archive and .sha256 == $digest' "$artifact/install.json" > /dev/null ||
+            { echo "::error::The clean install receipt must identify the candidate archive."; exit 1; }
+          jq -e --arg archive "$archive" --arg version "$version" --arg digest "$digest" \
+            '.archive == $archive and .version == $version and .sha256 == $digest and
+             .legacyTypecheck == true and .diagnosticsTypecheck == true' "$artifact/sign-in.json" > /dev/null ||
+            { echo "::error::The sign-in receipt must identify the candidate archive and verify both TypeScript callers."; exit 1; }
           if [[ "$GITHUB_EVENT_NAME" == push && "$GITHUB_REF" == refs/tags/* ]]; then
             [[ "$GITHUB_REF" == "refs/tags/$tag" ]] ||
               { echo "::error::The release tag must match $tag."; exit 1; }

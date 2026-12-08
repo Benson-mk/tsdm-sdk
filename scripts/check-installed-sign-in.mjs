@@ -10,13 +10,18 @@ import {
 } from "node:fs";
 import { createServer, request } from "node:https";
 import { tmpdir } from "node:os";
-import { basename, join, resolve } from "node:path";
+import { basename, dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 assert.match(process.version, /^v26\./);
 const script = fileURLToPath(import.meta.url);
 if (process.argv[2] !== "--consumer") {
-  assert.equal(process.argv.length, 3, "Pass the versioned SDK tarball");
+  assert.ok(
+    [3, 4].includes(process.argv.length),
+    "Pass the versioned SDK tarball and optional --legacy",
+  );
+  const legacy = process.argv[3] === "--legacy";
+  assert.ok(process.argv.length === 3 || legacy);
   const archive = resolve(process.argv[2]);
   const cwd = mkdtempSync(join(tmpdir(), "tsdm-sign-in-consumer-"));
   try {
@@ -40,10 +45,40 @@ if (process.argv[2] !== "--consumer") {
       { cwd },
     );
     copyFileSync(script, join(cwd, "sign-in.mjs"));
-    const child = spawnSync(process.execPath, ["sign-in.mjs", "--consumer"], {
-      cwd,
-      encoding: "utf8",
-    });
+    const typeConsumers = ["sign-in-legacy.ts"];
+    if (!legacy) typeConsumers.push("sign-in-diagnostics.ts");
+    for (const consumer of typeConsumers) {
+      copyFileSync(
+        join(dirname(script), "../tests/install", consumer),
+        join(cwd, consumer),
+      );
+    }
+    const compiler = spawnSync(
+      process.execPath,
+      [
+        join(dirname(script), "../node_modules/typescript/bin/tsc"),
+        "--ignoreConfig",
+        "--strict",
+        "--noEmit",
+        "--module",
+        "NodeNext",
+        "--lib",
+        "ES2023",
+        ...typeConsumers,
+      ],
+      { cwd, encoding: "utf8" },
+    );
+    if (compiler.error) throw compiler.error;
+    if (compiler.status !== 0)
+      process.stderr.write(compiler.stdout + compiler.stderr);
+    const child = spawnSync(
+      process.execPath,
+      ["sign-in.mjs", "--consumer", ...(legacy ? ["--legacy"] : [])],
+      {
+        cwd,
+        encoding: "utf8",
+      },
+    );
     if (child.error) throw child.error;
     if (child.stderr) process.stderr.write(child.stderr);
     const bytes = readFileSync(archive);
@@ -64,13 +99,15 @@ if (process.argv[2] !== "--consumer") {
           sha256: createHash("sha256").update(bytes).digest("hex"),
           integrity,
           node: process.version,
+          legacyTypecheck: compiler.status === 0,
+          ...(!legacy && { diagnosticsTypecheck: compiler.status === 0 }),
           scenarios: JSON.parse(child.stdout),
         },
         null,
         2,
       ),
     );
-    process.exitCode = child.status ?? 1;
+    process.exitCode = compiler.status === 0 && child.status === 0 ? 0 : 1;
   } finally {
     rmSync(cwd, { recursive: true, force: true });
   }
@@ -86,11 +123,16 @@ if (process.argv[2] !== "--consumer") {
     status: 503,
     headers: { "CF-Mitigated": "challenge", "CF-Ray": "abcd-Fixture" },
   };
-  const end = (stage, loginDispatch) => ({
-    kind: "site-challenge",
-    stage,
-    loginDispatch,
-    diagnostics: { requestId: "abcd-Fixture" },
+  const legacy = process.argv[3] === "--legacy";
+  const end = (outcome, stage, loginDispatch) => ({
+    ...outcome,
+    ...(!legacy && {
+      challenge: {
+        stage,
+        loginDispatch,
+        diagnostics: { requestId: "abcd-Fixture" },
+      },
+    }),
   });
   const loginForm =
     '<form name="login" method="post" action="/member.php?mod=logging&amp;action=login&amp;loginsubmit=yes&amp;handlekey=login&amp;loginhash=fictional"><input name="formhash" value="abcdef12"></form>';
@@ -106,8 +148,8 @@ if (process.argv[2] !== "--consumer") {
     {
       name: "initial status challenge",
       faults: { "initial-status": challenge },
-      expected: end("initial-identity", "none"),
-      order: healthyOrder.slice(0, 1),
+      expected: end({ kind: "unavailable" }, "initial-identity", "none"),
+      order: ["GET initial-status", "GET initial-native"],
     },
     {
       name: "initial native identity challenge",
@@ -115,19 +157,62 @@ if (process.argv[2] !== "--consumer") {
         "initial-status": { status: 503 },
         "initial-native": challenge,
       },
-      expected: end("initial-identity", "none"),
+      expected: end({ kind: "unavailable" }, "initial-identity", "none"),
+      order: ["GET initial-status", "GET initial-native"],
+    },
+    {
+      name: "status challenge with native guest and host stopping before credentials",
+      faults: {
+        "initial-status": challenge,
+        "initial-native": {
+          status: 200,
+          body: "<script>var discuz_uid = '0';</script>",
+        },
+      },
+      stopOnRecoveredChallenge: true,
+      expected: end({ kind: "guest" }, "initial-identity", "none"),
+      order: ["GET initial-status", "GET initial-native"],
+    },
+    {
+      name: "rate-limited status with native guest",
+      faults: {
+        "initial-status": { status: 429 },
+        "initial-native": {
+          status: 200,
+          body: "<script>var discuz_uid = '0';</script>",
+        },
+      },
+      identityOnly: true,
+      expected: { kind: "guest" },
+      order: ["GET initial-status", "GET initial-native"],
+    },
+    {
+      name: "rate-limited status with native identity challenge",
+      faults: {
+        "initial-status": { status: 429 },
+        "initial-native": challenge,
+      },
+      expected: end({ kind: "rate-limited" }, "initial-identity", "none"),
       order: ["GET initial-status", "GET initial-native"],
     },
     {
       name: "login form challenge",
       faults: { "login-form": { ...challenge, status: 403 } },
-      expected: end("login-form", "none"),
+      expected: end(
+        {
+          kind: "browser",
+          reason: "login",
+          destination: "/member.php?mod=logging&action=login",
+        },
+        "login-form",
+        "none",
+      ),
       order: healthyOrder.slice(0, 2),
     },
     {
       name: "credential POST challenge",
       faults: { "login-submit": challenge },
-      expected: end("login-submit", "possible"),
+      expected: end({ kind: "uncertain" }, "login-submit", "possible"),
       order: healthyOrder.slice(0, 3),
     },
     {
@@ -148,18 +233,30 @@ if (process.argv[2] !== "--consumer") {
       name: "final identity rate limit",
       faults: { "final-status": { status: 429 } },
       expected: { kind: "rate-limited" },
-      order: healthyOrder,
+      order: [...healthyOrder, "GET final-native"],
     },
     {
       name: "final status challenge",
       faults: { "final-status": challenge },
-      expected: end("final-identity", "possible"),
-      order: healthyOrder,
+      expected: end({ kind: "unavailable" }, "final-identity", "possible"),
+      order: [...healthyOrder, "GET final-native"],
     },
     {
       name: "final native identity challenge",
       faults: { "final-status": { status: 503 }, "final-native": challenge },
-      expected: end("final-identity", "possible"),
+      expected: end({ kind: "unavailable" }, "final-identity", "possible"),
+      order: [...healthyOrder, "GET final-native"],
+    },
+    {
+      name: "final status challenge with successful native identity",
+      faults: {
+        "final-status": challenge,
+        "final-native": {
+          status: 200,
+          body: "<script>var discuz_uid = '31';</script>",
+        },
+      },
+      expected: end({ kind: "member", id: "31" }, "final-identity", "possible"),
       order: [...healthyOrder, "GET final-native"],
     },
     {
@@ -183,7 +280,7 @@ if (process.argv[2] !== "--consumer") {
         "initial-status": { status: 429, headers: { "Retry-After": "5" } },
       },
       expected: { kind: "rate-limited" },
-      order: ["GET initial-status"],
+      order: ["GET initial-status", "GET initial-native"],
     },
   ];
   const directory = mkdtempSync(join(tmpdir(), "tsdm-sign-in-tls-"));
@@ -213,7 +310,14 @@ if (process.argv[2] !== "--consumer") {
     );
     const key = readFileSync(join(directory, "key.pem"));
     const cert = readFileSync(join(directory, "cert.pem"));
-    for (const { name, faults, expected, order } of scenarios) {
+    for (const {
+      name,
+      faults,
+      expected,
+      order,
+      identityOnly,
+      stopOnRecoveredChallenge,
+    } of scenarios) {
       const requests = [];
       let loginPosts = 0;
       let expectedPost = false;
@@ -255,7 +359,7 @@ if (process.argv[2] !== "--consumer") {
         const fault = faults[route];
         outgoing
           .writeHead(fault?.status ?? 200, fault?.headers)
-          .end(fault ? "<html>Fixture response</html>" : body);
+          .end(fault?.body ?? (fault ? "<html>Fixture response</html>" : body));
       });
       await new Promise((ready, reject) =>
         server.once("error", reject).listen(0, "127.0.0.1", ready),
@@ -308,7 +412,10 @@ if (process.argv[2] !== "--consumer") {
         });
         async function signIn() {
           const initial = await client.readIdentity();
-          if (initial.kind !== "guest") return initial;
+          if (initial.kind !== "guest" || identityOnly) return initial;
+          // On the legacy run, observe the same read without a diagnostic-aware host.
+          if (stopOnRecoveredChallenge && (legacy || initial.challenge))
+            return initial;
           const form = await client.openLoginForm();
           if (form.kind !== "login-form") return form;
           const submitted = await client.submitLogin(form, credentials);
@@ -324,7 +431,12 @@ if (process.argv[2] !== "--consumer") {
         ).length;
         let pass = true;
         try {
-          assert.deepEqual(outcome, expected);
+          const publicOutcome =
+            outcome.kind === "browser" &&
+            outcome.destination === origin + expected.destination
+              ? { ...outcome, destination: expected.destination }
+              : outcome;
+          assert.deepEqual(publicOutcome, expected);
           assert.deepEqual(requests, order);
           assert.equal(loginPosts, expectedPosts);
           assert.equal(expectedPost, expectedPosts === 1);
@@ -335,9 +447,7 @@ if (process.argv[2] !== "--consumer") {
         results.push({
           name,
           kind: outcome.kind,
-          stage: outcome.stage,
-          loginDispatch: outcome.loginDispatch,
-          diagnostics: outcome.diagnostics,
+          challenge: outcome.challenge,
           requests,
           loginPosts,
           pass,

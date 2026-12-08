@@ -49,7 +49,7 @@ export async function signIn(
   if (result.identity.id !== intendedId)
     return { kind: "wrong-account" } as const;
   const identity = await client.readIdentity({ stage: "final-identity" });
-  if (identity.kind === "site-challenge") return identity;
+  if (identity.kind !== "member" && identity.challenge) return identity;
   return identity.kind === "member" && identity.id === intendedId
     ? result
     : ({ kind: "unverified" } as const);
@@ -101,16 +101,16 @@ export function signOut(client: Client, memberId: string) {
 
 ### Site challenges during ordinary sign-in
 
-Forward the response headers from the original request, including `CF-Mitigated`, `CF-Ray`, and `Retry-After` when present. A same-URL, non-redirected HTTP 403 or 503 with `CF-Mitigated: challenge`, under the same session, returns `kind: "site-challenge"`. Optional `diagnostics` describe that response. An identity check stops at a qualified challenge from either the status route or the native fallback. HTTP 429 on either identity route returns `rate-limited` and stops the check.
+Forward the response headers from the original request, including `CF-Mitigated`, `CF-Ray`, and `Retry-After` when present. A same-URL, non-redirected HTTP 403 or 503 with `CF-Mitigated: challenge`, under the same session, can add optional `challenge` evidence to the ordinary result. The existing result kinds, browser destination, failure meanings, and native identity fallback still apply. The challenge may be present even when the fallback successfully establishes identity.
 
-| Call | `stage` on challenge | `loginDispatch` |
+| Call | `challenge.stage` | `challenge.loginDispatch` |
 | --- | --- | --- |
 | `readIdentity()` before submission | `initial-identity` | `none` |
 | `openLoginForm()` | `login-form` | `none` |
 | `submitLogin(form, credentials)` | `login-submit` | `possible` |
 | `readIdentity({ stage: "final-identity" })` after possible dispatch | `final-identity` | `possible` |
 
-The host supplies the identity check’s role because it owns the attempt and its cookie jar. Select `final-identity` when confirming after a credential POST, including after an `uncertain` submission result. `possible` leaves the submission’s effect unresolved. For other outcomes after dispatch, retain that uncertainty separately from the result of the identity read. The SDK consumes the submitted form and issues no duplicate POST. If challenged, stop ordinary sign-in and let the user decide how to continue.
+`challenge.diagnostics` can describe the first qualified challenge in the operation. The host supplies the identity check’s role because it owns the attempt and its cookie jar. Select `final-identity` when confirming after a credential POST, including after an `uncertain` submission result. `possible` leaves the submission’s effect unresolved. For other outcomes after dispatch, retain that uncertainty separately from the result of the identity read. The SDK consumes the submitted form and issues no duplicate POST.
 
 ## Direct HTTP with Python requests or curl
 

@@ -1,0 +1,18 @@
+{"name":"attended navigation protocol","outcome":"board-and-thread","evidence":"operator-attested-fresh-navigation","archiveSha256":"00955bbb50352685f9b6dbcc4cab6c38635a0b166f118202a2e402d7f661d2b4"}
+{"name":"saved documents","outcome":"board-and-thread","evidence":"offline-document-replay","archiveSha256":"00955bbb50352685f9b6dbcc4cab6c38635a0b166f118202a2e402d7f661d2b4"}
+{"name":"files fresh","outcome":"board-and-thread","evidence":"operator-attested-fresh-navigation","archiveSha256":"00955bbb50352685f9b6dbcc4cab6c38635a0b166f118202a2e402d7f661d2b4"}
+{"name":"files already-visible board","outcome":"board-and-thread","evidence":"operator-attested-visible-documents","archiveSha256":"00955bbb50352685f9b6dbcc4cab6c38635a0b166f118202a2e402d7f661d2b4"}
+{"name":"files cached board","outcome":"board-and-thread","evidence":"operator-attested-visible-documents","archiveSha256":"00955bbb50352685f9b6dbcc4cab6c38635a0b166f118202a2e402d7f661d2b4"}
+{"name":"files wrong run","outcome":"wrong-request","evidence":"operator-attested-visible-documents","archiveSha256":"00955bbb50352685f9b6dbcc4cab6c38635a0b166f118202a2e402d7f661d2b4"}
+{"name":"files wrong tab on thread","outcome":"wrong-tab","evidence":"operator-attested-visible-documents","archiveSha256":"00955bbb50352685f9b6dbcc4cab6c38635a0b166f118202a2e402d7f661d2b4"}
+{"name":"different URL","outcome":"wrong-url","evidence":"operator-attested-fresh-navigation","archiveSha256":"00955bbb50352685f9b6dbcc4cab6c38635a0b166f118202a2e402d7f661d2b4"}
+{"name":"different tab on thread","outcome":"wrong-tab","evidence":"operator-attested-fresh-navigation","archiveSha256":"00955bbb50352685f9b6dbcc4cab6c38635a0b166f118202a2e402d7f661d2b4"}
+{"name":"different tab on board","outcome":"wrong-tab","evidence":"operator-attested-fresh-navigation","archiveSha256":"00955bbb50352685f9b6dbcc4cab6c38635a0b166f118202a2e402d7f661d2b4"}
+{"name":"previous board navigation","outcome":"not-fresh","evidence":"operator-attested-fresh-navigation","archiveSha256":"00955bbb50352685f9b6dbcc4cab6c38635a0b166f118202a2e402d7f661d2b4"}
+{"name":"old saved transcript presented as attended","outcome":"wrong-request","evidence":"operator-attested-fresh-navigation","archiveSha256":"00955bbb50352685f9b6dbcc4cab6c38635a0b166f118202a2e402d7f661d2b4"}
+{"name":"not visibly guest","outcome":"not-public-guest","evidence":"operator-attested-fresh-navigation","archiveSha256":"00955bbb50352685f9b6dbcc4cab6c38635a0b166f118202a2e402d7f661d2b4"}
+{"name":"challenge","outcome":"non-public-response","evidence":"operator-attested-fresh-navigation","archiveSha256":"00955bbb50352685f9b6dbcc4cab6c38635a0b166f118202a2e402d7f661d2b4"}
+{"name":"SDK sees no guest marker","outcome":"board-unverified","evidence":"operator-attested-fresh-navigation","archiveSha256":"00955bbb50352685f9b6dbcc4cab6c38635a0b166f118202a2e402d7f661d2b4"}
+{"name":"different visible post text","outcome":"readable-post-unverified","evidence":"operator-attested-fresh-navigation","archiveSha256":"00955bbb50352685f9b6dbcc4cab6c38635a0b166f118202a2e402d7f661d2b4"}
+{"name":"operator cancels","outcome":"cancelled","evidence":"operator-attested-fresh-navigation","archiveSha256":"00955bbb50352685f9b6dbcc4cab6c38635a0b166f118202a2e402d7f661d2b4"}
+{"name":"handoff closes","outcome":"input-closed","evidence":"operator-attested-fresh-navigation","archiveSha256":"00955bbb50352685f9b6dbcc4cab6c38635a0b166f118202a2e402d7f661d2b4"}

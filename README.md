@@ -53,6 +53,12 @@ The SDK's first-party code is licensed under the [MIT License](./LICENSE). Bundl
 
 Use a signed-out session and a public board. This journey sends two GETs on the same HTTPS origin and records the IDs of the board and the thread it opened from that listing. The forum may count the thread view. The example omits credentials and stops at redirects, access refusals and verification challenges.
 
+### Operator-attended browser documents
+
+Use the public-document bookmark from the SDK checkout to explicitly share a visible page from your existing signed-out Chrome tab. The checker emits the exact board URL and then a thread URL decoded from the shared board. Use the same tab for both pages and click the bookmark yourself for each share. Browser verification stays in Chrome. The checker sends no network requests to the forum.
+
+The repository guide `docs/guest-document-handoff.md` shows how to create the bookmark and pass the two local download files to the checker. A capture from a page that was already open is recorded as visible-document evidence. Fresh navigation and offline replay have distinct receipt labels.
+
 ### TypeScript with the installed SDK
 
 In the clean project where you installed the tarball, save the following as `check-live-guest.ts`. Run `node check-live-guest.ts https://www.tsdm39.com 17`. On a host configured to use an HTTP proxy through environment variables, run `node --use-env-proxy check-live-guest.ts https://www.tsdm39.com 17`.

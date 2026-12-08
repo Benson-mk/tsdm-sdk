@@ -1,5 +1,6 @@
 import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
+import { posix } from "node:path";
 
 const [manifestPath, mode, ...extra] = process.argv.slice(2);
 if (!manifestPath || (mode && mode !== "--preview") || extra.length) {
@@ -28,7 +29,13 @@ const repository = assetUrl.slice(0, -assetPath.length);
 const source = `${repository}/blob/${sourceCommit}`;
 const summaryPath = `docs/releases/notes/${tag}.md`;
 const summary = existsSync(summaryPath)
-  ? readFileSync(summaryPath, "utf8").trim()
+  ? readFileSync(summaryPath, "utf8").trim().replace(
+      /\]\((\.{1,2}\/[A-Za-z0-9_./-]+(?:#[A-Za-z0-9_-]+)?)\)/g,
+      (link, target) => {
+        const path = posix.join(posix.dirname(summaryPath), target);
+        return path.startsWith("../") ? link : `](${source}/${path})`;
+      },
+    )
   : "";
 if (!summary && mode !== "--preview") {
   throw new Error(`Write the version summary in ${summaryPath}`);

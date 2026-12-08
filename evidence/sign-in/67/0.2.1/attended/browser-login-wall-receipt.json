@@ -1,0 +1,36 @@
+{
+  "recordedAt": "2026-12-08T22:22:02+08:00",
+  "scope": "browser-only public UI",
+  "sameTab": true,
+  "orderedObservations": [
+    {
+      "route": "previously rendered thread",
+      "threadId": "627746",
+      "visiblePostId": "35837971",
+      "readableExcerptMatched": true,
+      "freshNavigation": false
+    },
+    {
+      "route": "findpost",
+      "requestedThreadId": "627746",
+      "requestedPostId": "35837971",
+      "access": "explicit login requirement",
+      "wallElement": "main#loginwall",
+      "heading": "欢迎回来",
+      "membersOnlyText": true,
+      "sameOriginLoginLink": true,
+      "postListVisible": false
+    },
+    {
+      "route": "board",
+      "boardId": "17",
+      "access": "explicit login requirement",
+      "membersOnlyText": true,
+      "boardListingVisible": false
+    }
+  ],
+  "networkStatus": null,
+  "installedMcpQualification": false,
+  "browserLoginAttempts": 0,
+  "userActions": 0
+}
