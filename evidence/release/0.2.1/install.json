@@ -1,7 +1,7 @@
 {
   "archive": "tsdm-sdk-0.2.1.tgz",
-  "sha256": "f62f3ec29d915c87a52b8ccca85bdbc2010676648821b1162e6eee09e4e75e78",
-  "integrity": "sha512-gjxwQfNar5+6Gir2Hxw61CjBgCe9C/7HvGMILQyawXdvdLcoC6RpAB7NcPrRml1Nn0DZthPH9gidCpGeZF+Pdg==",
+  "sha256": "5ea4deb08c4c6500062763a31a890889f836efd6630c0bf78794322284a23959",
+  "integrity": "sha512-V+ZUkkAuWHkN0YUohwh6SuFnkyHnGdWhNIiIs2KN49xWP2d0Rpe0Nos2dfQrgCXpahfqCHHtn1Bad+XjKr2zjQ==",
   "node": "v26.13.1",
   "npm": "11.20.0",
   "typescript": "Version 6.0.3",
