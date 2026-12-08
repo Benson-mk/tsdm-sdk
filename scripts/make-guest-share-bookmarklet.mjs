@@ -159,27 +159,29 @@ export function shareGuestDocument() {
             "'": "&#39;",
           })[c],
       );
-    const linkMatches = (anchor, kind, key, value) => {
-      if (!anchor?.href) return false;
-      const target = new URL(anchor.href);
-      if (
-        target.origin !== url.origin ||
-        target.username ||
-        target.password ||
-        !/^[1-9]\d*$/.test(value ?? "")
-      )
-        return false;
-      if (target.pathname === "/forum.php")
-        return (
-          target.searchParams.get("mod") === kind &&
-          target.searchParams.get(key) === value
-        );
+    const linkIdentity = (anchor, kind, key) => {
+      if (!anchor?.href) return;
+      let target;
+      try {
+        target = new URL(anchor.href);
+      } catch {
+        return;
+      }
+      if (target.origin !== url.origin || target.username || target.password)
+        return;
+      if (target.pathname === "/forum.php") {
+        if (target.searchParams.get("mod") !== kind) return;
+        const id = target.searchParams.get(key);
+        return /^[1-9]\d*$/.test(id ?? "") ? id : undefined;
+      }
       const rewritten =
         kind === "viewthread"
           ? /^\/thread-([1-9]\d*)-\d+-\d+\.html$/
           : /^\/forum-([1-9]\d*)-\d+\.html$/;
-      return rewritten.exec(target.pathname)?.[1] === value;
+      return rewritten.exec(target.pathname)?.[1];
     };
+    const linkMatches = (anchor, kind, key, value) =>
+      /^[1-9]\d*$/.test(value ?? "") && linkIdentity(anchor, kind, key) === value;
     const target = request.threadTarget;
     if (
       target !== undefined &&
@@ -249,14 +251,15 @@ export function shareGuestDocument() {
     } else {
       const heading = document.querySelector("#postlist #thread_subject");
       const tid = url.searchParams.get("tid");
-      const identity =
-        linkMatches(heading, stage, "tid", tid) ||
-        linkMatches(
-          document.querySelector('link[rel="canonical"]'),
-          stage,
-          "tid",
-          tid,
-        );
+      const subjectId = linkIdentity(heading, stage, "tid");
+      const canonicalId = linkIdentity(
+        document.querySelector('link[rel="canonical"]'),
+        stage,
+        "tid",
+      );
+      if (subjectId && canonicalId && subjectId !== canonicalId)
+        throw new Error("The subject and canonical links disagree on the thread ID.");
+      const identity = (subjectId ?? canonicalId) === tid;
       const message = [
         ...document.querySelectorAll('#postlist [id^="postmessage_"]'),
       ].find((node) => {

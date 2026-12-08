@@ -50,9 +50,9 @@ export async function signIn(
     return { kind: "wrong-account" } as const;
   const identity = await client.readIdentity({ stage: "final-identity" });
   if (identity.kind !== "member" && identity.challenge) return identity;
-  return identity.kind === "member" && identity.id === intendedId
-    ? result
-    : ({ kind: "unverified" } as const);
+  if (identity.kind !== "member" || identity.id !== intendedId)
+    return { kind: "unverified" } as const;
+  return identity.challenge ? { ...result, challenge: identity.challenge } : result;
 }
 
 export async function changeSetting(

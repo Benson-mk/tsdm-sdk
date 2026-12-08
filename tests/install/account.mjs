@@ -65,6 +65,7 @@ function scenario(steps) {
           body: step.body,
           contentType: "",
           redirect: step.redirect ?? "none",
+          headers: step.responseHeaders,
         };
       },
     },
@@ -810,6 +811,67 @@ for (const [change, method, values, refused, succeeded] of [
     ["guest", "signed-in", "changed", "signed-out"],
     [status.identity.kind, login.kind, setting.kind, logout.kind],
   );
+  done();
+}
+for (const { operation, loginId, nativeId, expected } of [
+  {
+    operation: "guide keeps challenge evidence on successful native confirmation",
+    loginId: "31",
+    nativeId: "31",
+    expected: {
+      kind: "signed-in",
+      identity: { kind: "member", id: "31", name: "fictional-member" },
+      challenge: {
+        stage: "final-identity",
+        loginDispatch: "possible",
+        diagnostics: {
+          requestId: "fictional-ray",
+          retryAfter: { kind: "delay", seconds: 7 },
+        },
+      },
+    },
+  },
+  {
+    operation: "guide refuses a different UID from native confirmation",
+    loginId: "31",
+    nativeId: "32",
+    expected: { kind: "unverified" },
+  },
+  {
+    operation: "guide refuses a different UID from the login callback",
+    loginId: "32",
+    expected: { kind: "wrong-account" },
+  },
+]) {
+  const { client, done } = scenario([
+    { path: loginPath, body: challenged },
+    {
+      path: loginSubmit,
+      method: "POST",
+      effect: true,
+      fields,
+      body: ajax(
+        `<script>succeedhandle_login('/', 'Welcome', {'username':'fictional-member','uid':'${loginId}'});</script>`,
+      ),
+    },
+    ...(nativeId === undefined ? [] : [
+      {
+        path: statusPath,
+        status: 403,
+        responseHeaders: {
+          "CF-Mitigated": "challenge",
+          "CF-Ray": "fictional-ray",
+          "Retry-After": "7",
+        },
+        body: "<title>Just a moment</title>",
+      },
+      {
+        path: settingsPath,
+        body: `<head><script>var STYLEID = '2', discuz_uid = '${nativeId}';</script></head>`,
+      },
+    ]),
+  ]);
+  record(operation, expected, await signIn(client, "31", async () => credentials));
   done();
 }
 {

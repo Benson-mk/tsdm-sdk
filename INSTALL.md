@@ -2,15 +2,15 @@
 
 Use Node.js 26.x and npm. The package exposes ESM through `import { createForumClient } from "tsdm-sdk"` and includes TypeScript declarations. A strict TypeScript 6.0.3 consumer was checked with `module: "NodeNext"`, `lib: ["ES2023"]`, and `types: []`. The SDK needs no browser DOM types. The host supplies the transport and any session state required for the operation.
 
-## Install version 0.2.0
+## Install version 0.2.1
 
 Use the versioned GitHub Release URL in an npm project.
 
 ```sh
-npm install --save-exact --engine-strict https://github.com/Benson-mk/tsdm-sdk/releases/download/v0.2.0/tsdm-sdk-0.2.0.tgz
+npm install --save-exact --engine-strict https://github.com/Benson-mk/tsdm-sdk/releases/download/v0.2.1/tsdm-sdk-0.2.1.tgz
 ```
 
-To verify an archived download, compare `shasum -a 256 tsdm-sdk-0.2.0.tgz` with `sha256` in the accompanying `release.json`. Retain both files if you need to verify the download later.
+To verify an archived download, compare `shasum -a 256 tsdm-sdk-0.2.1.tgz` with `sha256` in the accompanying `release.json`. Retain both files if you need to verify the download later.
 
 ## Install from a local build
 

@@ -57,7 +57,7 @@ function publicCapture(
   event,
   storage,
   approve = true,
-  { wallStatus, boardHrefs = [returnedHref] } = {},
+  { wallStatus, boardHrefs = [returnedHref], subjectHref = returnedHref, canonicalHref } = {},
 ) {
   const { origin: captureOrigin, searchParams } = new URL(event.url);
   const isBoard = searchParams.get("mod") === "forumdisplay";
@@ -67,8 +67,7 @@ function publicCapture(
     innerText: "Example board",
   });
   const threadHeading = element({
-    href: thread.replace(origin, captureOrigin),
-    getAttribute: (name) => (name === "href" ? returnedHref : null),
+    href: subjectHref ? new URL(subjectHref, captureOrigin).href : undefined,
     innerText: "Example thread",
   });
   const rows = boardHrefs.map((href) => {
@@ -151,6 +150,12 @@ function publicCapture(
           return element({});
         if (selector === "#postlist #thread_subject" && !isBoard && !isWall)
           return threadHeading;
+        if (selector === 'link[rel="canonical"]' && canonicalHref)
+          return {
+            href: URL.canParse(canonicalHref, captureOrigin)
+              ? new URL(canonicalHref, captureOrigin).href
+              : canonicalHref,
+          };
         if (selector === "#thread_subject")
           return element({ innerText: "Unrelated footer" });
         return null;
@@ -266,9 +271,47 @@ async function directFirstCases() {
   }));
   try {
     for (const {
-      name, http, browser = [], boardHrefs, outcome, expectedRestriction, sdkOutcome,
+      name, http, browser = [], boardHrefs, outcome, expectedRestriction,
+      sdkOutcome, threadIdentity, captureError,
     } of [
       ...restrictionCases,
+      {
+        name: "matching subject rejects a conflicting canonical thread ID",
+        http: [[403, "site-challenge"]],
+        browser: [200, 200],
+        threadIdentity: { canonicalHref: "/thread-84-1-1.html" },
+        captureError: /subject and canonical links disagree/i,
+        outcome: "cancelled",
+      },
+      {
+        name: "matching canonical rejects a conflicting subject thread ID",
+        http: [[403, "site-challenge"]],
+        browser: [200, 200],
+        threadIdentity: { subjectHref: alternateHref, canonicalHref: returnedHref },
+        captureError: /subject and canonical links disagree/i,
+        outcome: "cancelled",
+      },
+      {
+        name: "canonical link alone establishes the visible thread identity",
+        http: [[403, "site-challenge"]],
+        browser: [200, 200],
+        threadIdentity: { subjectHref: null, canonicalHref: "/thread-42-1-1.html" },
+        outcome: "board-and-thread",
+      },
+      {
+        name: "matching subject and canonical accept the same thread ID",
+        http: [[403, "site-challenge"]],
+        browser: [200, 200],
+        threadIdentity: { canonicalHref: "/thread-42-1-1.html" },
+        outcome: "board-and-thread",
+      },
+      {
+        name: "valid subject establishes identity when the canonical URL is unusable",
+        http: [[403, "site-challenge"]],
+        browser: [200, 200],
+        threadIdentity: { canonicalHref: "https://[" },
+        outcome: "board-and-thread",
+      },
       {
         name: "qualified board challenge continues through the same chosen tab",
         http: [[403, "site-challenge"]],
@@ -391,12 +434,20 @@ async function directFirstCases() {
           const control = browser[stage];
           assert.ok(control, "unexpected browser request");
           const wallStatus = control === 200 ? undefined : Number(control.slice(5));
-          const capture = { wallStatus, boardHrefs };
+          const capture = { wallStatus, boardHrefs, ...threadIdentity };
           if (wallStatus !== undefined) {
             const declined = publicCapture(event, storage, false, capture);
             assert.equal(declined.downloaded, false);
           }
           const shared = publicCapture(event, storage, true, capture);
+          if (stage === 1 && captureError) {
+            assert.equal(shared.downloaded, false);
+            assert.equal(shared.captured, undefined);
+            assert.match(shared.alerts[0], captureError);
+            observed.push(event);
+            child.stdin.write("cancel\n");
+            continue;
+          }
           assert.deepEqual(shared.alerts, []);
           assert.equal(shared.downloaded, true);
           const payload = JSON.parse(await shared.captured.text());
