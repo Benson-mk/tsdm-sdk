@@ -1,0 +1,251 @@
+{
+  "archive": "tsdm-sdk-0.2.1.tgz",
+  "version": "0.2.1",
+  "sha256": "5ea4deb08c4c6500062763a31a890889f836efd6630c0bf78794322284a23959",
+  "integrity": "sha512-V+ZUkkAuWHkN0YUohwh6SuFnkyHnGdWhNIiIs2KN49xWP2d0Rpe0Nos2dfQrgCXpahfqCHHtn1Bad+XjKr2zjQ==",
+  "node": "v26.13.1",
+  "legacyTypecheck": true,
+  "diagnosticsTypecheck": true,
+  "scenarios": [
+    {
+      "name": "initial status challenge",
+      "kind": "unavailable",
+      "challenge": {
+        "diagnostics": {
+          "requestId": "abcd-Fixture"
+        },
+        "stage": "initial-identity",
+        "loginDispatch": "none"
+      },
+      "requests": [
+        "GET initial-status",
+        "GET initial-native"
+      ],
+      "loginPosts": 0,
+      "pass": true
+    },
+    {
+      "name": "initial native identity challenge",
+      "kind": "unavailable",
+      "challenge": {
+        "diagnostics": {
+          "requestId": "abcd-Fixture"
+        },
+        "stage": "initial-identity",
+        "loginDispatch": "none"
+      },
+      "requests": [
+        "GET initial-status",
+        "GET initial-native"
+      ],
+      "loginPosts": 0,
+      "pass": true
+    },
+    {
+      "name": "status challenge with native guest and host stopping before credentials",
+      "kind": "guest",
+      "challenge": {
+        "diagnostics": {
+          "requestId": "abcd-Fixture"
+        },
+        "stage": "initial-identity",
+        "loginDispatch": "none"
+      },
+      "requests": [
+        "GET initial-status",
+        "GET initial-native"
+      ],
+      "loginPosts": 0,
+      "pass": true
+    },
+    {
+      "name": "rate-limited status with native guest",
+      "kind": "guest",
+      "requests": [
+        "GET initial-status",
+        "GET initial-native"
+      ],
+      "loginPosts": 0,
+      "pass": true
+    },
+    {
+      "name": "rate-limited status with native identity challenge",
+      "kind": "rate-limited",
+      "challenge": {
+        "diagnostics": {
+          "requestId": "abcd-Fixture"
+        },
+        "stage": "initial-identity",
+        "loginDispatch": "none"
+      },
+      "requests": [
+        "GET initial-status",
+        "GET initial-native"
+      ],
+      "loginPosts": 0,
+      "pass": true
+    },
+    {
+      "name": "login form challenge",
+      "kind": "browser",
+      "challenge": {
+        "diagnostics": {
+          "requestId": "abcd-Fixture"
+        },
+        "stage": "login-form",
+        "loginDispatch": "none"
+      },
+      "requests": [
+        "GET initial-status",
+        "GET login-form"
+      ],
+      "loginPosts": 0,
+      "pass": true
+    },
+    {
+      "name": "credential POST challenge",
+      "kind": "uncertain",
+      "challenge": {
+        "diagnostics": {
+          "requestId": "abcd-Fixture"
+        },
+        "stage": "login-submit",
+        "loginDispatch": "possible"
+      },
+      "requests": [
+        "GET initial-status",
+        "GET login-form",
+        "POST login-submit"
+      ],
+      "loginPosts": 1,
+      "pass": true
+    },
+    {
+      "name": "plain 503 after credential dispatch",
+      "kind": "uncertain",
+      "requests": [
+        "GET initial-status",
+        "GET login-form",
+        "POST login-submit"
+      ],
+      "loginPosts": 1,
+      "pass": true
+    },
+    {
+      "name": "rate limit after credential dispatch",
+      "kind": "uncertain",
+      "requests": [
+        "GET initial-status",
+        "GET login-form",
+        "POST login-submit"
+      ],
+      "loginPosts": 1,
+      "pass": true
+    },
+    {
+      "name": "final identity rate limit",
+      "kind": "rate-limited",
+      "requests": [
+        "GET initial-status",
+        "GET login-form",
+        "POST login-submit",
+        "GET final-status",
+        "GET final-native"
+      ],
+      "loginPosts": 1,
+      "pass": true
+    },
+    {
+      "name": "final status challenge",
+      "kind": "unavailable",
+      "challenge": {
+        "diagnostics": {
+          "requestId": "abcd-Fixture"
+        },
+        "stage": "final-identity",
+        "loginDispatch": "possible"
+      },
+      "requests": [
+        "GET initial-status",
+        "GET login-form",
+        "POST login-submit",
+        "GET final-status",
+        "GET final-native"
+      ],
+      "loginPosts": 1,
+      "pass": true
+    },
+    {
+      "name": "final native identity challenge",
+      "kind": "unavailable",
+      "challenge": {
+        "diagnostics": {
+          "requestId": "abcd-Fixture"
+        },
+        "stage": "final-identity",
+        "loginDispatch": "possible"
+      },
+      "requests": [
+        "GET initial-status",
+        "GET login-form",
+        "POST login-submit",
+        "GET final-status",
+        "GET final-native"
+      ],
+      "loginPosts": 1,
+      "pass": true
+    },
+    {
+      "name": "final status challenge with successful native identity",
+      "kind": "member",
+      "challenge": {
+        "diagnostics": {
+          "requestId": "abcd-Fixture"
+        },
+        "stage": "final-identity",
+        "loginDispatch": "possible"
+      },
+      "requests": [
+        "GET initial-status",
+        "GET login-form",
+        "POST login-submit",
+        "GET final-status",
+        "GET final-native"
+      ],
+      "loginPosts": 1,
+      "pass": true
+    },
+    {
+      "name": "healthy sign-in",
+      "kind": "member",
+      "requests": [
+        "GET initial-status",
+        "GET login-form",
+        "POST login-submit",
+        "GET final-status"
+      ],
+      "loginPosts": 1,
+      "pass": true
+    },
+    {
+      "name": "plain 503",
+      "kind": "unavailable",
+      "requests": [
+        "GET initial-status",
+        "GET initial-native"
+      ],
+      "loginPosts": 0,
+      "pass": true
+    },
+    {
+      "name": "rate limit",
+      "kind": "rate-limited",
+      "requests": [
+        "GET initial-status",
+        "GET initial-native"
+      ],
+      "loginPosts": 0,
+      "pass": true
+    }
+  ]
+}

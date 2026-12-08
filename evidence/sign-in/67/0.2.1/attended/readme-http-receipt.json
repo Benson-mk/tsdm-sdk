@@ -1,0 +1,15 @@
+{
+  "sdkVersion": "0.2.1",
+  "archiveSha256": "00955bbb50352685f9b6dbcc4cab6c38635a0b166f118202a2e402d7f661d2b4",
+  "exampleSha256": "764999f1271369da7570614d6eaae06839749fbe5b19f3ecca9041782eb84184",
+  "source": "operator-reported execution of verified verbatim installed README example",
+  "transport": "direct-http",
+  "session": "signed-out",
+  "origin": "https://www.tsdm39.com",
+  "board": "17",
+  "failurePhase": "board",
+  "outcome": "site-challenge",
+  "forumHttpStatus": null,
+  "thread": null,
+  "exitCode": 1
+}

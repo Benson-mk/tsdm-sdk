@@ -1,0 +1,169 @@
+{
+  "archive": "tsdm-sdk-0.3.0.tgz",
+  "version": "0.3.0",
+  "sha256": "1c2f4947111494b7183c34d386093dd4e22751ece8462a5eff8cff08fc0453c5",
+  "integrity": "sha512-kZusANE6dBEMzr6oaTxm1mBb9W/7WK6vKpCezAqLatTz7eGniRYoteTVdH0AGAi4Y6tlv8lJZ+40i/sG1WLUag==",
+  "node": "v26.0.0",
+  "scenarios": [
+    {
+      "name": "initial status challenge",
+      "kind": "site-challenge",
+      "stage": "initial-identity",
+      "loginDispatch": "none",
+      "diagnostics": {
+        "requestId": "abcd-Fixture"
+      },
+      "requests": [
+        "GET initial-status"
+      ],
+      "loginPosts": 0,
+      "pass": true
+    },
+    {
+      "name": "initial native identity challenge",
+      "kind": "site-challenge",
+      "stage": "initial-identity",
+      "loginDispatch": "none",
+      "diagnostics": {
+        "requestId": "abcd-Fixture"
+      },
+      "requests": [
+        "GET initial-status",
+        "GET initial-native"
+      ],
+      "loginPosts": 0,
+      "pass": true
+    },
+    {
+      "name": "login form challenge",
+      "kind": "site-challenge",
+      "stage": "login-form",
+      "loginDispatch": "none",
+      "diagnostics": {
+        "requestId": "abcd-Fixture"
+      },
+      "requests": [
+        "GET initial-status",
+        "GET login-form"
+      ],
+      "loginPosts": 0,
+      "pass": true
+    },
+    {
+      "name": "credential POST challenge",
+      "kind": "site-challenge",
+      "stage": "login-submit",
+      "loginDispatch": "possible",
+      "diagnostics": {
+        "requestId": "abcd-Fixture"
+      },
+      "requests": [
+        "GET initial-status",
+        "GET login-form",
+        "POST login-submit"
+      ],
+      "loginPosts": 1,
+      "pass": true
+    },
+    {
+      "name": "plain 503 after credential dispatch",
+      "kind": "uncertain",
+      "requests": [
+        "GET initial-status",
+        "GET login-form",
+        "POST login-submit"
+      ],
+      "loginPosts": 1,
+      "pass": true
+    },
+    {
+      "name": "rate limit after credential dispatch",
+      "kind": "uncertain",
+      "requests": [
+        "GET initial-status",
+        "GET login-form",
+        "POST login-submit"
+      ],
+      "loginPosts": 1,
+      "pass": true
+    },
+    {
+      "name": "final identity rate limit",
+      "kind": "rate-limited",
+      "requests": [
+        "GET initial-status",
+        "GET login-form",
+        "POST login-submit",
+        "GET final-status"
+      ],
+      "loginPosts": 1,
+      "pass": true
+    },
+    {
+      "name": "final status challenge",
+      "kind": "site-challenge",
+      "stage": "final-identity",
+      "loginDispatch": "possible",
+      "diagnostics": {
+        "requestId": "abcd-Fixture"
+      },
+      "requests": [
+        "GET initial-status",
+        "GET login-form",
+        "POST login-submit",
+        "GET final-status"
+      ],
+      "loginPosts": 1,
+      "pass": true
+    },
+    {
+      "name": "final native identity challenge",
+      "kind": "site-challenge",
+      "stage": "final-identity",
+      "loginDispatch": "possible",
+      "diagnostics": {
+        "requestId": "abcd-Fixture"
+      },
+      "requests": [
+        "GET initial-status",
+        "GET login-form",
+        "POST login-submit",
+        "GET final-status",
+        "GET final-native"
+      ],
+      "loginPosts": 1,
+      "pass": true
+    },
+    {
+      "name": "healthy sign-in",
+      "kind": "member",
+      "requests": [
+        "GET initial-status",
+        "GET login-form",
+        "POST login-submit",
+        "GET final-status"
+      ],
+      "loginPosts": 1,
+      "pass": true
+    },
+    {
+      "name": "plain 503",
+      "kind": "unavailable",
+      "requests": [
+        "GET initial-status",
+        "GET initial-native"
+      ],
+      "loginPosts": 0,
+      "pass": true
+    },
+    {
+      "name": "rate limit",
+      "kind": "rate-limited",
+      "requests": [
+        "GET initial-status"
+      ],
+      "loginPosts": 0,
+      "pass": true
+    }
+  ]
+}

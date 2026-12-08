@@ -1,0 +1,20 @@
+{
+  "observedAt": "2026-12-07T18:23:58.942Z",
+  "origin": "https://www.tsdm39.com",
+  "board": "17",
+  "session": "signed-out",
+  "archiveSha256": "1c2f4947111494b7183c34d386093dd4e22751ece8462a5eff8cff08fc0453c5",
+  "outcome": "site-challenge",
+  "thread": null,
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/forum.php",
+      "mod": "forumdisplay",
+      "board": "17",
+      "thread": null,
+      "status": 403
+    }
+  ],
+  "exitCode": 1
+}

@@ -1,0 +1,42 @@
+{
+  "previewRun": "48082340208",
+  "sourceCommit": "a37d6e3fc96b0d7b49d799eda8f88cdc9649282d",
+  "archiveSha256": "f62f3ec29d915c87a52b8ccca85bdbc2010676648821b1162e6eee09e4e75e78",
+  "baselineSha256": "24683c7da024c70d102386a10bb577ffa43e5d3f4a4bd7fd9e82e5fdd406c679",
+  "upstreamFixtureCommit": "02df67e39ded906def5b868e8f8311ba735b316c",
+  "sdk": {
+    "node": "v26.0.0",
+    "npm": "11.12.1",
+    "typescript": "Version 6.0.3",
+    "cleanInstall": "pass",
+    "publicImport": "pass",
+    "strictDeclarations": "pass",
+    "readmeExampleCompiled": true,
+    "readmeExampleExecuted": false,
+    "candidateSignInPassed": 16,
+    "publishedBaselineSignInPassed": 16,
+    "bothLegacyCallersCompiled": true,
+    "candidateDiagnosticCallerCompiled": true,
+    "sameLegacyResultsAndRequestOrder": true,
+    "sameAsHostedReceipt": true,
+    "challengeStages": [
+      "initial-identity",
+      "login-form",
+      "login-submit",
+      "final-identity"
+    ],
+    "challengedCredentialPost": {
+      "kind": "uncertain",
+      "posts": 1
+    },
+    "account": 78,
+    "profile": 62,
+    "memberGroups": 11,
+    "online": 138,
+    "boardThread": 52,
+    "discovery": 31,
+    "trades": 68,
+    "moderation": 110,
+    "documentHandoff": 18
+  }
+}

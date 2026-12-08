@@ -48,10 +48,11 @@ export async function signIn(
   if (result.kind !== "signed-in") return result;
   if (result.identity.id !== intendedId)
     return { kind: "wrong-account" } as const;
-  const identity = await client.readIdentity();
-  return identity.kind === "member" && identity.id === intendedId
-    ? result
-    : ({ kind: "unverified" } as const);
+  const identity = await client.readIdentity({ stage: "final-identity" });
+  if (identity.kind !== "member" && identity.challenge) return identity;
+  if (identity.kind !== "member" || identity.id !== intendedId)
+    return { kind: "unverified" } as const;
+  return identity.challenge ? { ...result, challenge: identity.challenge } : result;
 }
 
 export async function changeSetting(
@@ -97,6 +98,19 @@ export function signOut(client: Client, memberId: string) {
 - Surface `loginForm.registration` and `loginForm.lostPassword` as browser links. For `verification-image`, fetch and render the image from `destination` in the indicated `session` and let the user supply the answer. A `browser` result gives the host a URL for the user to continue. Other account checks may require an email or phone code in the browser. Browser completion belongs to the user. Read identity again before using the resulting session.
 - The account change form keys are `newpassword` and `renewpassword`, `email`, or `questionidnew` and `answernew`. Use the exact fields and offered choices returned for that form. An empty question choice means keep the existing question and answer when offered. `changed` means the forum explicitly reported the change. Follow any additional delivery or activation instructions presented by the forum in its account center. `refused` means the forum reported a refusal. A refused, unverified, or lost response consumes the form. To make a new attempt, obtain fresh forms after reviewing the outcome and getting the user's approval.
 - `logout(memberId)` sends a logout GET only for the requested member and checks for returned guest identity. `already-guest` entails no logout dispatch. `unverified` means the received evidence did not establish the requested effect. `uncertain` means a request may have reached the server without a trustworthy result. For login or logout, check fresh identity after the forum's rate limit permits it. For a setting, consult the signed-in account center and let the user decide how to proceed. Status cannot establish the stored password or answer.
+
+### Site challenges during ordinary sign-in
+
+Forward the response headers from the original request, including `CF-Mitigated`, `CF-Ray`, and `Retry-After` when present. A same-URL, non-redirected HTTP 403 or 503 with `CF-Mitigated: challenge`, under the same session, can add optional `challenge` evidence to the ordinary result. The existing result kinds, browser destination, failure meanings, and native identity fallback still apply. The challenge may be present even when the fallback successfully establishes identity.
+
+| Call | `challenge.stage` | `challenge.loginDispatch` |
+| --- | --- | --- |
+| `readIdentity()` before submission | `initial-identity` | `none` |
+| `openLoginForm()` | `login-form` | `none` |
+| `submitLogin(form, credentials)` | `login-submit` | `possible` |
+| `readIdentity({ stage: "final-identity" })` after possible dispatch | `final-identity` | `possible` |
+
+`challenge.diagnostics` can describe the first qualified challenge in the operation. The host supplies the identity check’s role because it owns the attempt and its cookie jar. Select `final-identity` when confirming after a credential POST, including after an `uncertain` submission result. `possible` leaves the submission’s effect unresolved. For other outcomes after dispatch, retain that uncertainty separately from the result of the identity read. The SDK consumes the submitted form and issues no duplicate POST.
 
 ## Direct HTTP with Python requests or curl
 

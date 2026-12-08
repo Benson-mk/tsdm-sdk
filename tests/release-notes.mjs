@@ -1,12 +1,6 @@
 import assert from "node:assert/strict";
 import { execFileSync, spawnSync } from "node:child_process";
-import {
-  cpSync,
-  mkdirSync,
-  mkdtempDisposableSync,
-  readFileSync,
-  writeFileSync,
-} from "node:fs";
+import { cpSync, mkdirSync, mkdtempDisposableSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -57,7 +51,13 @@ assert.equal(incomplete.status, 0, incomplete.stderr);
 assert.match(incomplete.stdout, /Release summary pending/);
 assert.match(incomplete.stdout, /Release qualification pending/);
 
-writeFileSync(notesPath, "## 0.1.1: restore native reads\n\nReviewed release summary.\n");
+const summary = "## 0.1.1: restore native reads\n\nReviewed release summary.";
+writeFileSync(notesPath, [
+  summary,
+  "",
+  "[Account guide](../../account.md#sign-in) · [Local evidence](../../../evidence/sign-in/67/README.md)",
+  "",
+].join("\n"));
 const unqualified = render();
 assert.notEqual(unqualified.status, 0);
 assert.match(unqualified.stderr, /Record release qualification/);
@@ -65,7 +65,9 @@ mkdirSync(join(cwd, "evidence/release/0.1.1"), { recursive: true });
 writeFileSync(join(cwd, "evidence/release/0.1.1/README.md"), "Qualified archive.\n");
 const prepared = render();
 assert.equal(prepared.status, 0, prepared.stderr);
-assert.ok(prepared.stdout.startsWith(readFileSync(notesPath, "utf8")));
+assert.ok(prepared.stdout.startsWith(summary));
+assert.ok(prepared.stdout.includes(`[Account guide](${repository}/blob/${sourceCommit}/docs/account.md#sign-in)`));
+assert.ok(prepared.stdout.includes(`[Local evidence](${repository}/blob/${sourceCommit}/evidence/sign-in/67/README.md)`));
 assert.match(prepared.stdout, /### New features\n\n- feat: support a new format/);
 assert.match(prepared.stdout, /### Fixes\n\n- fix\(reads\): restore \\\[native\\\] fallback/);
 assert.match(prepared.stdout, /### Documentation\n\n- docs: clarify installation/);

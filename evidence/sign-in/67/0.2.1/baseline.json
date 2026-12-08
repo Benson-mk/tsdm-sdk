@@ -1,0 +1,187 @@
+{
+  "archive": "tsdm-sdk-0.2.0.tgz",
+  "version": "0.2.0",
+  "sha256": "24683c7da024c70d102386a10bb577ffa43e5d3f4a4bd7fd9e82e5fdd406c679",
+  "integrity": "sha512-sNbxKTcEWjVh7xf1vopwptiA/LZpitG47dvIV9LlxK1BOr0TokQegSXISY+k9BSgYAib63sGxMTvQX6KtjMW+Q==",
+  "node": "v26.0.0",
+  "legacyTypecheck": true,
+  "scenarios": [
+    {
+      "name": "initial status challenge",
+      "kind": "unavailable",
+      "requests": [
+        "GET initial-status",
+        "GET initial-native"
+      ],
+      "loginPosts": 0,
+      "pass": true
+    },
+    {
+      "name": "initial native identity challenge",
+      "kind": "unavailable",
+      "requests": [
+        "GET initial-status",
+        "GET initial-native"
+      ],
+      "loginPosts": 0,
+      "pass": true
+    },
+    {
+      "name": "status challenge with native guest and host stopping before credentials",
+      "kind": "guest",
+      "requests": [
+        "GET initial-status",
+        "GET initial-native"
+      ],
+      "loginPosts": 0,
+      "pass": true
+    },
+    {
+      "name": "rate-limited status with native guest",
+      "kind": "guest",
+      "requests": [
+        "GET initial-status",
+        "GET initial-native"
+      ],
+      "loginPosts": 0,
+      "pass": true
+    },
+    {
+      "name": "rate-limited status with native identity challenge",
+      "kind": "rate-limited",
+      "requests": [
+        "GET initial-status",
+        "GET initial-native"
+      ],
+      "loginPosts": 0,
+      "pass": true
+    },
+    {
+      "name": "login form challenge",
+      "kind": "browser",
+      "requests": [
+        "GET initial-status",
+        "GET login-form"
+      ],
+      "loginPosts": 0,
+      "pass": true
+    },
+    {
+      "name": "credential POST challenge",
+      "kind": "uncertain",
+      "requests": [
+        "GET initial-status",
+        "GET login-form",
+        "POST login-submit"
+      ],
+      "loginPosts": 1,
+      "pass": true
+    },
+    {
+      "name": "plain 503 after credential dispatch",
+      "kind": "uncertain",
+      "requests": [
+        "GET initial-status",
+        "GET login-form",
+        "POST login-submit"
+      ],
+      "loginPosts": 1,
+      "pass": true
+    },
+    {
+      "name": "rate limit after credential dispatch",
+      "kind": "uncertain",
+      "requests": [
+        "GET initial-status",
+        "GET login-form",
+        "POST login-submit"
+      ],
+      "loginPosts": 1,
+      "pass": true
+    },
+    {
+      "name": "final identity rate limit",
+      "kind": "rate-limited",
+      "requests": [
+        "GET initial-status",
+        "GET login-form",
+        "POST login-submit",
+        "GET final-status",
+        "GET final-native"
+      ],
+      "loginPosts": 1,
+      "pass": true
+    },
+    {
+      "name": "final status challenge",
+      "kind": "unavailable",
+      "requests": [
+        "GET initial-status",
+        "GET login-form",
+        "POST login-submit",
+        "GET final-status",
+        "GET final-native"
+      ],
+      "loginPosts": 1,
+      "pass": true
+    },
+    {
+      "name": "final native identity challenge",
+      "kind": "unavailable",
+      "requests": [
+        "GET initial-status",
+        "GET login-form",
+        "POST login-submit",
+        "GET final-status",
+        "GET final-native"
+      ],
+      "loginPosts": 1,
+      "pass": true
+    },
+    {
+      "name": "final status challenge with successful native identity",
+      "kind": "member",
+      "requests": [
+        "GET initial-status",
+        "GET login-form",
+        "POST login-submit",
+        "GET final-status",
+        "GET final-native"
+      ],
+      "loginPosts": 1,
+      "pass": true
+    },
+    {
+      "name": "healthy sign-in",
+      "kind": "member",
+      "requests": [
+        "GET initial-status",
+        "GET login-form",
+        "POST login-submit",
+        "GET final-status"
+      ],
+      "loginPosts": 1,
+      "pass": true
+    },
+    {
+      "name": "plain 503",
+      "kind": "unavailable",
+      "requests": [
+        "GET initial-status",
+        "GET initial-native"
+      ],
+      "loginPosts": 0,
+      "pass": true
+    },
+    {
+      "name": "rate limit",
+      "kind": "rate-limited",
+      "requests": [
+        "GET initial-status",
+        "GET initial-native"
+      ],
+      "loginPosts": 0,
+      "pass": true
+    }
+  ]
+}

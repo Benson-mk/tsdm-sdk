@@ -32,18 +32,18 @@
 - [Manage moderator access and forum settings](docs/moderator-settings.md)
 - [Use the administrator API under its own session](docs/admin.md)
 
-## Install version 0.2.0
+## Install version 0.2.1
 
 Use Node.js 26.x and npm. From a new project directory, install the versioned GitHub Release asset and import the ESM entry from `tsdm-sdk`.
 
 ```sh
 npm init -y
-npm install --save-exact --engine-strict https://github.com/Benson-mk/tsdm-sdk/releases/download/v0.2.0/tsdm-sdk-0.2.0.tgz
+npm install --save-exact --engine-strict https://github.com/Benson-mk/tsdm-sdk/releases/download/v0.2.1/tsdm-sdk-0.2.1.tgz
 ```
 
-The tarball includes TypeScript declarations usable without DOM types, this README, and the notices for bundled `parse5` and `entities`. To build the same version locally, run `npm ci` and `npm run pack:sdk` in the checkout, then install `dist/tsdm-sdk-0.2.0.tgz` by absolute path from a separate Node.js 26 project.
+The tarball includes TypeScript declarations usable without DOM types, this README, and the notices for bundled `parse5` and `entities`. To build this checkout locally, run `npm ci` and `npm run pack:sdk`, then install the versioned tarball printed by npm by absolute path from a separate Node.js 26 project.
 
-The immutable release includes `release.json`, which records the release tag, source commit and archive SHA-256. Compare it with `shasum -a 256 tsdm-sdk-0.2.0.tgz` before installing an archived download. Commit the consumer's `package.json` and `package-lock.json` to pin a published release. [Installation and distribution decision](https://github.com/Benson-mk/tsdm-sdk/issues/6#issuecomment-6977558151)
+The immutable release includes `release.json`, which records the release tag, source commit and archive SHA-256. Compare it with `shasum -a 256 tsdm-sdk-0.2.1.tgz` before installing an archived download. Commit the consumer's `package.json` and `package-lock.json` to pin a published release. [Installation and distribution decision](https://github.com/Benson-mk/tsdm-sdk/issues/6#issuecomment-6977558151)
 
 ## License
 
@@ -51,9 +51,22 @@ The SDK's first-party code is licensed under the [MIT License](./LICENSE). Bundl
 
 ## Read a public board and open a thread
 
-Use a signed-out session and a public board. This journey sends two GETs on the same HTTPS origin and records the IDs of the board and the thread it opened from that listing. The forum may count the thread view. The example omits credentials and stops at redirects, access refusals and verification challenges.
+Use a signed-out session and a public board. The guest check starts with ordinary SDK GETs on one HTTPS origin. It checks the board and opens a thread returned by that board. The forum may count the thread view.
 
-### TypeScript with the installed SDK
+### Run the guest check from the SDK checkout
+
+Use Node.js 26 and pass the exact tarball you want to qualify. The checker installs it in a clean temporary npm project and imports `tsdm-sdk` from that installation.
+
+```sh
+node scripts/check-live-guest-browser.mjs --direct-first \
+  /absolute/path/to/tsdm-sdk-0.2.1.tgz https://www.tsdm39.com 17
+```
+
+Only the SDK's `site-challenge` result offers an attended browser handoff in the same process. Permission and login refusals end the check. Follow `docs/guest-document-handoff.md` in the SDK checkout to set up the public-document bookmark, navigate the exact emitted URLs in your existing signed-out Chrome tab, and share each page yourself. The receipt records the direct requests and any browser observations.
+
+For a deployment and board where the maintainer expects signed-out access to be restricted, use the separate `--expect-signed-out-restriction` check in `docs/guest-document-handoff.md`. It verifies the refusal with one credential-free board GET. Its receipt records the restriction only.
+
+### Standalone TypeScript HTTP example with the installed SDK
 
 In the clean project where you installed the tarball, save the following as `check-live-guest.ts`. Run `node check-live-guest.ts https://www.tsdm39.com 17`. On a host configured to use an HTTP proxy through environment variables, run `node --use-env-proxy check-live-guest.ts https://www.tsdm39.com 17`.
 

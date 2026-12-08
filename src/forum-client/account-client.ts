@@ -11,7 +11,8 @@ import {
   type AccountStep,
 } from "./account-forms.js";
 import { attr, descendants, documentFrom, fragmentFrom } from "./html.js";
-import type { HostResponse } from "../index.js";
+import { classifyReadFailure } from "./read-failure.js";
+import type { HostResponse, ReadFailureDiagnostics } from "./types.js";
 
 export type AccountRequest = { fresh: true; session: string } & (
   | {
@@ -37,6 +38,18 @@ export type SessionIdentity =
 export type AccountFailure = {
   kind: "invalid" | "session-changed" | "unavailable" | "rate-limited";
 };
+export type SignInChallenge = {
+  readonly diagnostics?: ReadFailureDiagnostics;
+} & (
+  | { readonly stage: "initial-identity" | "login-form"; readonly loginDispatch: "none" }
+  | { readonly stage: "login-submit" | "final-identity"; readonly loginDispatch: "possible" }
+);
+type SignInChallengeEvidence = { readonly challenge?: SignInChallenge };
+
+export interface ReadIdentityOptions {
+  /** Use final-identity only to confirm a session after a possible credential POST. */
+  stage?: "initial-identity" | "final-identity";
+}
 export type LogoutResult =
   | AccountFailure
   | AccountEffectFailure
@@ -116,13 +129,14 @@ export type AccountChangeOpenResult =
 export type AccountChangeResult =
   AccountFailure | AccountEffectFailure | { kind: "changed" | "unverified" };
 export type AccountEffectFailure = { kind: "uncertain" } | { kind: "refused" };
-export type LoginResult =
+export type LoginResult = SignInChallengeEvidence & (
   | AccountFailure
   | AccountEffectFailure
   | {
       kind: "signed-in";
       identity: { kind: "member"; id: string; name: string };
-    };
+    }
+);
 
 const switches = [
   "nodoc",
@@ -182,6 +196,15 @@ function uid(value: unknown): string | null {
 function flag(value: unknown): value is 0 | 1 {
   return value === 0 || value === 1;
 }
+
+function qualifiedChallenge(response: HostResponse) {
+  const failure = classifyReadFailure(response);
+  return failure?.kind === "site-challenge"
+    ? (failure.diagnostics ? { diagnostics: failure.diagnostics } : {})
+    : undefined;
+}
+
+type IdentityEvidence = { identity: SessionIdentity; formHash: string };
 
 export function createAccountClient({
   origin,
@@ -297,8 +320,11 @@ export function createAccountClient({
   async function identity(
     expected: string | null,
     needsHash = false,
-  ): Promise<AccountFailure | { identity: SessionIdentity; formHash: string }> {
-    const served = await status(expected);
+    observe?: (response: HostResponse) => void,
+  ): Promise<AccountFailure | IdentityEvidence> {
+    const result = await request(statusURL, expected);
+    if (result.kind === "response") observe?.(result.response);
+    const served = result.kind === "response" ? decodeStatus(result.response) : result;
     if (
       "public" in served &&
       (!needsHash || served.formHash || served.public.identity.kind === "guest")
@@ -310,6 +336,7 @@ export function createAccountClient({
       new URL("/home.php?mod=spacecp", base),
       expected,
     );
+    if (page.kind === "response") observe?.(page.response);
     if (page.kind === "response" && page.response.status === 200) {
       const doc = documentFrom(page.response.body);
       const id = nativeIdentity(page.response.body, base);
@@ -578,9 +605,21 @@ export function createAccountClient({
           : nativeChangeResult(body),
       };
     },
-    async readIdentity(): Promise<SessionIdentity | AccountFailure> {
-      const result = await identity(session());
-      return "identity" in result ? result.identity : result;
+    async readIdentity({ stage = "initial-identity" }: ReadIdentityOptions = {}): Promise<
+      (SessionIdentity | AccountFailure) & SignInChallengeEvidence
+    > {
+      let observed: ReturnType<typeof qualifiedChallenge>;
+      const result = await identity(session(), false, (response) => {
+        observed ??= qualifiedChallenge(response);
+      });
+      if ("kind" in result && result.kind === "session-changed") return result;
+      const challenge: SignInChallenge | undefined = observed && (
+        stage === "final-identity"
+          ? { ...observed, stage, loginDispatch: "possible" }
+          : { ...observed, stage, loginDispatch: "none" }
+      );
+      const outcome = "identity" in result ? result.identity : result;
+      return challenge ? { ...outcome, challenge } : outcome;
     },
     async logout(expectedMemberId: string): Promise<LogoutResult> {
       const expected = session();
@@ -618,7 +657,7 @@ export function createAccountClient({
       }
     },
     async openLoginForm(): Promise<
-      LoginForm | AccountBrowserHandoff | AccountFailure
+      (LoginForm | AccountBrowserHandoff | AccountFailure) & SignInChallengeEvidence
     > {
       activeLogin = undefined;
       const generation = ++loginGeneration;
@@ -631,6 +670,11 @@ export function createAccountClient({
       if (!expected || session() !== expected || loginGeneration !== generation)
         return { kind: "session-changed" };
       if (result.response.status === 429) return { kind: "rate-limited" };
+      const challenge = qualifiedChallenge(result.response);
+      if (challenge) return {
+        kind: "browser", reason: "login", destination: loginPage.href,
+        challenge: { ...challenge, stage: "login-form", loginDispatch: "none" },
+      };
       const doc = fragmentFrom(unwrap(result.response.body));
       for (const form of descendants(
         doc,
@@ -740,6 +784,13 @@ export function createAccountClient({
         data.set("seccodeverify", credentials.verificationCode!);
       }
       const result = await request(pending.action, pending.session, true, data);
+      if (result.kind === "response" && session() === pending.session) {
+        const challenge = qualifiedChallenge(result.response);
+        if (challenge) return {
+          kind: "uncertain",
+          challenge: { ...challenge, stage: "login-submit", loginDispatch: "possible" },
+        };
+      }
       if (
         result.kind !== "response" ||
         result.response.status !== 200 ||

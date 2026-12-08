@@ -1,0 +1,23 @@
+{
+  "observedAt": "2026-12-07T19:25:47.492Z",
+  "origin": "https://www.tsdm39.com",
+  "board": "17",
+  "archive": "tsdm-sdk-0.2.1.tgz",
+  "sdkVersion": "0.2.1",
+  "archiveSha256": "aef616ab7cdc46f84628a8018fb002a2418974a004e8d86c4bc4140ae79f77d1",
+  "node": "v26.0.0",
+  "chromeVersion": "158.0.8127.108",
+  "transport": "visible-chrome",
+  "session": "fresh-signed-out",
+  "requests": [
+    {
+      "route": "forumdisplay",
+      "method": "GET",
+      "initialChallengeStatus": 403,
+      "status": 403
+    }
+  ],
+  "outcome": "site-challenge",
+  "failurePhase": "board",
+  "error": "AssertionError"
+}

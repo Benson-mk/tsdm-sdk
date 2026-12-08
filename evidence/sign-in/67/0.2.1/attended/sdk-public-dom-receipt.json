@@ -1,0 +1,24 @@
+{
+  "version": "0.2.1",
+  "archiveSha256": "00955bbb50352685f9b6dbcc4cab6c38635a0b166f118202a2e402d7f661d2b4",
+  "source": "agent-observed public DOM in existing Chrome tab",
+  "forumHttpStatus": null,
+  "forumRedirectChain": null,
+  "reads": [
+    {
+      "route": "forumdisplay",
+      "documentSha256": "845f0d2afd4e84cab78780151fff7ea433b18b8d10d5c24865b2ba28b5aa20ca"
+    },
+    {
+      "route": "viewthread",
+      "documentSha256": "2db57f5dc388dad9e38cf04aa3529a140104b1626b79f04bc30b86c1a9bd568a"
+    }
+  ],
+  "board": "17",
+  "thread": "627746",
+  "post": "35837971",
+  "viewer": "guest",
+  "matchedCharacters": 14,
+  "outcome": "board-and-thread",
+  "observedAt": "2026-12-07T19:53:06.449Z"
+}
