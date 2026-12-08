@@ -1,26 +1,52 @@
-# Read public guest documents with the installed SDK
+# Check a public board and its linked thread with the installed SDK
 
-Agree on a time and the existing signed-out tab with the person operating Chrome. The operator chooses their own profile and tab, takes care of any site verification in Chrome, and approves sharing each public page. This tool runs a temporary clean npm installation of the specified SDK tarball. The browser remains open and independent of that installation.
+Use Node.js 26 from the SDK checkout. The checker installs the specified tarball in a temporary clean npm project, verifies its integrity and uses the installed `tsdm-sdk` public import. Its first read uses ordinary, credential-free HTTPS with manual redirect handling.
 
-## Share each page from your existing Chrome tab
+```sh
+node scripts/check-live-guest-browser.mjs --direct-first \
+  /absolute/path/to/tsdm-sdk-0.2.1.tgz https://www.tsdm39.com 17
+```
 
-Use Node.js 26 and Chrome's normal bookmark editor. No browser connection, extension, debugging port, or security-setting change is needed. The bookmark exports a small public projection containing the board heading and one linked row with its original href, or the heading inside the identified thread and one visible post excerpt. It includes no scripts, form input, cookies, headers or clearance. The workflow currently supports the native desktop board and thread layout. If the bookmark cannot establish the URL, public response or visible guest evidence, it leaves the check open.
+If direct reads succeed, the receipt records the linked thread and a readable post. Only the installed SDK's qualified `site-challenge` result offers a browser handoff. A permission or login refusal ends the check with exit 1. A challenge at the board lets the installed SDK select a thread from the shared board. A challenge at the thread pins its ID and exact requested URL. Reopen the board in your chosen tab for continuity. The checker requires the original row even when its position in the listing changes. An unavailable row or changed URL ends the check before a thread share.
+
+## Check an expected signed-out restriction
+
+Use this explicit mode when the maintainer expects the deployment to refuse signed-out access. The December 9 observation used board `17` on `https://www.tsdm39.com`. SDK 0.2.1 qualification now uses the installed loopback replay.
+
+```sh
+node scripts/check-live-guest-browser.mjs --expect-signed-out-restriction \
+  /absolute/path/to/tsdm-sdk-0.2.1.tgz https://www.tsdm39.com 17
+```
+
+The checker makes one native board GET through the installed SDK, omitting credentials and using no browser session. It issues no redirect follow, retry, thread request or handoff. Exit `0` requires `login` or `permission` from a direct response at the exact requested URL with usable HTML or JSON and HTTP `200`, `401` or `403`. A readable board, challenge, redirect, malformed response or network failure exits `1`. A bare HTTP status with a missing or unusable body leaves the check inconclusive.
+
+Keep the final JSON receipt with the archive digest. Look for `check: "expected-signed-out-restriction"`, `outcome: "signed-out-restriction"`, `restriction: "login"` or `"permission"`, one `directRequests` entry, and an empty `requests` array. The receipt establishes the observed refusal for this mode. The public-content check above still requires the installed SDK to return a board, its linked thread and a readable post.
+
+## Prepare the existing signed-out Chrome tab
+
+Agree on a time and a tab with the operator. They choose the profile and tab and approve each share. Use Chrome's normal bookmark editor. The bookmark exports a small public projection containing the board heading and one linked row with its original href, or the heading inside the identified thread and one visible post excerpt. It supports the native desktop layout. Cookies and clearance stay browser-owned.
 
 1. Run `node scripts/make-guest-share-bookmarklet.mjs`. Copy its complete one-line output into the URL field of a bookmark named **Share public TSDM page**. Use the bookmark editor rather than the address bar.
-2. Start the checker below from the SDK checkout with the exact archive. It prints a JSON `request` for the board. Leave the checker running.
-3. In the chosen signed-out Chrome tab, make the exact requested public board visible. An open page at that exact URL can be shared as-is. Click **Share public TSDM page**, paste the current JSON request into its prompt, and confirm the share only if the expected public page and signed-out state are visible. Chrome downloads `tsdm-guest-board-….json` locally. Enter the absolute path to that file on its own line in the checker terminal, without shell quotes.
+2. Start the checker with `--direct-first`. If it offers the handoff, leave it running and copy the complete JSON `request` line for the board.
+3. Paste the exact `url` from the request into the address bar of the chosen signed-out Chrome tab and use normal navigation. Use the resulting visible public page for the fresh check. Click **Share public TSDM page**, paste the complete JSON request into its prompt, and confirm the share only if the expected public page and signed-out state are visible. Chrome downloads `tsdm-guest-board-….json` locally. Enter the absolute path to that file on its own line in the checker terminal, without shell quotes.
 4. Copy the new JSON request, open its exact thread URL in the **same tab**, and repeat the bookmark, confirmation, and file import for `tsdm-guest-thread-….json`. The thread must have an unrestricted visible post. The installed SDK must return the linked thread ID, guest identity, and the same readable excerpt on the identified post. The receipt retains IDs and the excerpt length.
+
+A verification prompt stays entirely in Chrome. If it persists, type `cancel` in the checker or close its input. If the bookmark recognizes the visible members-only wall at the requested URL, it offers to export a `tsdm-guest-refusal-….json` file. Confirm and import it to record `login-required` and end the check with exit 1. If the pinned row is no longer available on the visible board, the bookmark offers a `tsdm-guest-target-unavailable-….json` file. Confirm and import it to record `thread-target-missing` and exit 1. Neither file contains page content. Stop with `cancel` if the bookmark is blocked or cannot establish the observation. Delete the temporary download files when you no longer need them.
+
+The direct-first receipt's `directRequests` array contains HTTP outcomes from the installed SDK. Its `requests` array records operator-supplied browser observations. An empty `requests` array means no handoff request was issued. A browser success checks the installed SDK's interpretation of the supplied pages, including the returned link and visible post. The archive's standalone TypeScript HTTP example remains a separate check.
+
+## Browser-only check
+
+Use the same bookmark and share steps to start directly with browser documents. This mode issues no HTTP requests to the forum from the checker.
 
 ```sh
 node scripts/check-live-guest-browser.mjs --attended-files \
   /absolute/path/to/tsdm-sdk-0.2.1.tgz https://www.tsdm39.com 17
 ```
 
-A site verification prompt stays in your tab. You can type `cancel` in the checker or close its input to stop. If Chrome blocks the bookmark on the current page or required evidence is missing, leave the check open. Do not change browser security settings. Delete the two temporary public download files when you no longer need them.
-
 The bookmark reads the selected top-level page after a click. It keeps a one-run marker in that tab's session storage and removes it when the thread is shared. It only accesses the marker that it creates. Keep the same tab and do not duplicate or restore it during the journey. The operator confirms tab continuity. The runner verifies the request ID, exact URL, marker and timestamps. These are operator-attested captures. The protocol is not an independent browser audit and copied tab state cannot prove continuity.
 
-If both current-run captures report top-level network navigation starting at or after their respective SDK requests, the checker emits `operator-attested-fresh-navigation`. A pre-opened, cached, restored or otherwise unproven navigation yields `operator-attested-visible-documents`, even when the SDK decodes both pages successfully. To pursue the fresh live check, agree on the run first and navigate each exact URL after its request. Live qualification still needs the operator's observed real browser journey and its receipt.
+For a successful public share, the bookmark requires the exact URL, a reported HTTP 200 navigation with zero reported redirects, visible signed-out evidence and recognizable public content. If both captures report top-level network navigation starting at or after their respective SDK requests, the checker emits `operator-attested-fresh-navigation`. A pre-opened or cached document that meets the public share checks yields `operator-attested-visible-documents`. Live qualification needs the operator's real browser observation and its receipt.
 
 ## Optional read-only bridge
 

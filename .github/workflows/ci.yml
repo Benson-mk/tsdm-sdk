@@ -49,6 +49,7 @@ jobs:
           node scripts/check-installed-sdk.mjs > "$RUNNER_TEMP/sdk/install.json"
           archive="dist/tsdm-sdk-$(node -p 'require("./package.json").version').tgz"
           node scripts/check-installed-sign-in.mjs "$archive" > "$RUNNER_TEMP/sdk/sign-in.json"
+          node tests/install/browser-document-handoff.mjs "$archive" > "$RUNNER_TEMP/sdk/guest-replay.jsonl"
       - name: Prepare the SDK artifact
         id: prepare
         shell: bash

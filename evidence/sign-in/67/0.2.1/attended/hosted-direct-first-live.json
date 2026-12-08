@@ -1,0 +1,23 @@
+{
+  "type": "receipt",
+  "observedAt": "2026-12-08T15:35:26.938Z",
+  "origin": "https://www.tsdm39.com",
+  "board": "17",
+  "archive": "tsdm-sdk-0.2.1.tgz",
+  "sdkVersion": "0.2.1",
+  "archiveSha256": "f62f3ec29d915c87a52b8ccca85bdbc2010676648821b1162e6eee09e4e75e78",
+  "node": "v26.0.0",
+  "evidence": "direct-http",
+  "directRequests": [
+    {
+      "route": "forumdisplay",
+      "method": "GET",
+      "status": 403,
+      "redirect": "none",
+      "outcome": "permission"
+    }
+  ],
+  "requests": [],
+  "outcome": "permission",
+  "failurePhase": "board"
+}

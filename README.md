@@ -51,15 +51,22 @@ The SDK's first-party code is licensed under the [MIT License](./LICENSE). Bundl
 
 ## Read a public board and open a thread
 
-Use a signed-out session and a public board. This journey sends two GETs on the same HTTPS origin and records the IDs of the board and the thread it opened from that listing. The forum may count the thread view. The example omits credentials and stops at redirects, access refusals and verification challenges.
+Use a signed-out session and a public board. The guest check starts with ordinary SDK GETs on one HTTPS origin. It checks the board and opens a thread returned by that board. The forum may count the thread view.
 
-### Operator-attended browser documents
+### Run the guest check from the SDK checkout
 
-Use the public-document bookmark from the SDK checkout to explicitly share a visible page from your existing signed-out Chrome tab. The checker emits the exact board URL and then a thread URL decoded from the shared board. Use the same tab for both pages and click the bookmark yourself for each share. Browser verification stays in Chrome. The checker sends no network requests to the forum.
+Use Node.js 26 and pass the exact tarball you want to qualify. The checker installs it in a clean temporary npm project and imports `tsdm-sdk` from that installation.
 
-The repository guide `docs/guest-document-handoff.md` shows how to create the bookmark and pass the two local download files to the checker. A capture from a page that was already open is recorded as visible-document evidence. Fresh navigation and offline replay have distinct receipt labels.
+```sh
+node scripts/check-live-guest-browser.mjs --direct-first \
+  /absolute/path/to/tsdm-sdk-0.2.1.tgz https://www.tsdm39.com 17
+```
 
-### TypeScript with the installed SDK
+Only the SDK's `site-challenge` result offers an attended browser handoff in the same process. Permission and login refusals end the check. Follow `docs/guest-document-handoff.md` in the SDK checkout to set up the public-document bookmark, navigate the exact emitted URLs in your existing signed-out Chrome tab, and share each page yourself. The receipt records the direct requests and any browser observations.
+
+For a deployment and board where the maintainer expects signed-out access to be restricted, use the separate `--expect-signed-out-restriction` check in `docs/guest-document-handoff.md`. It verifies the refusal with one credential-free board GET. Its receipt records the restriction only.
+
+### Standalone TypeScript HTTP example with the installed SDK
 
 In the clean project where you installed the tarball, save the following as `check-live-guest.ts`. Run `node check-live-guest.ts https://www.tsdm39.com 17`. On a host configured to use an HTTP proxy through environment variables, run `node --use-env-proxy check-live-guest.ts https://www.tsdm39.com 17`.
 

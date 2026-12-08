@@ -1,4 +1,4 @@
-# SDK #67 local 0.2.1 attended candidate
+# SDK #67 0.2.1 guest-read evidence
 
 The archive `tsdm-sdk-0.2.1.tgz` has SHA-256 `00955bbb50352685f9b6dbcc4cab6c38635a0b166f118202a2e402d7f661d2b4`. The packaged README now specifies an existing-tab operator handoff using an explicit bookmark click and local file import. The earlier bridge-only controlled replay examined archive SHA-256 `4593636c765041600d9f4756555707ea15142fead6840504f878c68bd022305c`. The prior [compatibility and live cancellation receipts](../README.md) identify their earlier archive.
 
@@ -50,9 +50,26 @@ node scripts/check-installed-sign-in.mjs "$archive"
 
 The same installed regression procedures in the [earlier record](../README.md#reproduce) also apply to this archive. The [operator handoff guide](../../../../../docs/guest-document-handoff.md) describes the bookmark, local file import, and fresh-navigation requirements.
 
-## Hosted qualification still open
+## Hosted preview and direct-first checker
 
-1. Run the nonpublishing preview from a reviewed 0.2.1 source ref. There is no hosted artifact recorded for the current correction. Bind the preview archive to its source and compare its SHA-256 with the hosted manifest and receipts. The hosted build can produce different bytes from the local candidate.
-2. Qualify those exact hosted bytes in a fresh Node.js 26 consumer. Verify the public import and strict declarations, and rerun the installed compatibility, account and affected consumer regressions. Use the published 0.2.0 tarball for the exhaustive-caller baseline. Keep the local DOM receipt tied to its recorded digest. Repeat the browser-document observation on the hosted archive if its digest differs and that evidence is needed for hosted disposition.
-3. Run the signed-out HTTP example extracted from the hosted package README against board `17` and the thread it returns. A challenge or incomplete read leaves that gate open for explicit maintainer disposition under ADR 0007. The two local exact-archive HTTP checks stopped at the board with `site-challenge` and `permission`, respectively. The hosted HTTP gate and live bookmarklet qualification remain open.
-4. Record the hosted digest, exact results, carried-forward evidence and any disposition in `evidence/release/0.2.1/README.md` after preview. This local record stays outside that release evidence path.
+Nonpublishing preview `48082340208` from `a37d6e3fc96b0d7b49d799eda8f88cdc9649282d` prepared archive `tsdm-sdk-0.2.1.tgz` with SHA-256 `f62f3ec29d915c87a52b8ccca85bdbc2010676648821b1162e6eee09e4e75e78`. The publish job was skipped. The archive, manifest, and installed receipts matched. The hosted archive passed the public import, strict declarations, installed compatibility and affected consumer replays. The earlier local DOM result belongs to the local archive identified above.
+
+On December 8, 2026 at 22:33 Hong Kong time, the lead ran the TypeScript example extracted verbatim from the installed **hosted** README against `https://www.tsdm39.com`, board `17`. It returned `permission` and exited `1` before any thread read. The receipt gives the example SHA-256 `764999f1271369da7570614d6eaae06839749fbe5b19f3ecca9041782eb84184`. This terminal access refusal left the original ADR 0007 guest check open on December 8.
+
+The checkout's `--direct-first` checker and bookmark are host tools outside the hosted archive. The checkout README documents their entry point. The hosted package contents and its standalone HTTP example remain as built by the preview. The checker verifies the lockfile integrity and imports the hosted SDK from a clean installation.
+
+```sh
+node tests/install/browser-document-handoff.mjs /absolute/path/to/hosted/tsdm-sdk-0.2.1.tgz
+```
+
+In the controlled replay, a loopback HTTPS server supplied the direct responses and a simulated DOM ran the encoded bookmark. A qualified board `site-challenge` led to an attended board request and then the thread returned by the installed SDK, retaining the board row's link query. The fictional journey returned thread `42` and matched readable post `101`. Direct `permission`, `login`, and an unqualified challenge stopped without a handoff. The visible members-only board and thread refusals exited `1`. The board refusal issued no thread request. HTTP `200` and `403` for those simulated walls are controls. The suite also exercised ordinary HTTP success and the 18 existing document protocol controls.
+
+The direct thread-challenge regression first reproduced substitution of thread `84` when it moved ahead of thread `42` on the reopened board. The corrected checker retained the original thread `42` and `extra=page%3D1` request when the listing reordered. A missing original row and a changed URL for the original ID both exited `1` before emitting a browser thread request. The 11 direct-first and 18 existing document protocol controls all passed against the exact hosted archive.
+
+At 23:35 Hong Kong time on December 8, 2026, the direct-first checker installed the hosted archive and requested board `17`. The forum returned HTTP `403` and the SDK returned `permission`. The checker exited `1` at the board after one request. The browser handoff was never offered and no thread link was returned. The public-content criterion was still open at the time of this run. [Direct-first live receipt](hosted-direct-first-live.json) · [Checkout instructions](../../../../../docs/guest-document-handoff.md). Record the hosted results, carried-forward checks and any disposition in `evidence/release/0.2.1/README.md` before release.
+
+## Expected signed-out restriction
+
+The maintainer approved a separate expected-restriction check for `https://www.tsdm39.com`, board `17`. It verifies a direct signed-out refusal through the installed SDK using the same immutable hosted archive. The restriction check takes one native board GET and emits a distinct receipt. This evidence is scoped to the refusal check. ADR 0007 records the approved 0.2.1 disposition and the separate installed replay requirement. [Live command and expected receipt](../../../../../docs/guest-document-handoff.md#check-an-expected-signed-out-restriction)
+
+The installed replay uses HTTPS on loopback with synthetic status and body controls. All 14 restriction controls passed against the exact hosted archive. They verify the exact board URL, one GET, zero cookie or authorization headers, and no redirect follow, browser request or thread read. The valid permission and login controls pass. Readable content, challenge markers including repeated challenge headers, a redirect, malformed responses, and a network disconnect fail. The 29 existing content checks also passed. On December 9, the live expected-restriction check passed with HTTP 403, SDK `permission` and zero credential POSTs. The [hosted candidate qualification](../../../../release/0.2.1/README.md) retains the live and replay receipts.

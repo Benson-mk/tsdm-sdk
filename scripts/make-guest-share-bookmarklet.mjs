@@ -31,20 +31,105 @@ export function shareGuestDocument() {
       throw new Error("Share only the requested public board or thread.");
     const nav = performance.getEntriesByType("navigation")[0];
     if (
-      nav?.name !== url.href ||
-      nav.responseStatus !== 200 ||
-      nav.redirectCount !== 0 ||
       document.querySelector("#challenge-form, #cf-challenge-running") ||
-      /just a moment|checking your browser/i.test(document.title)
+      /just a moment|checking your browser|安全验证|驗證您的瀏覽器/i.test(document.title)
     )
       throw new Error(
-        "A public HTTP 200 navigation with no redirect must be visible. Leave any verification in the browser.",
+        "Leave any verification in the browser. Type cancel in the checker to stop.",
       );
 
     const visible = (element) =>
       Boolean(
         element?.getClientRects().length &&
         getComputedStyle(element).visibility === "visible",
+      );
+    function share(projection, promptText) {
+      const key = `tsdm-sdk:public-share:${request.journey}`;
+      const tab = isBoard ? crypto.randomUUID() : sessionStorage.getItem(key);
+      if (isBoard ? request.tab !== undefined : !tab || tab !== request.tab)
+        throw new Error(
+          "Use the same tab that shared the board. Do not duplicate or replace that tab.",
+        );
+      if (!confirm(promptText)) return;
+      if (isBoard && projection.type === "document")
+        sessionStorage.setItem(key, tab);
+      if (!isBoard) sessionStorage.removeItem(key);
+      const data = {
+        requestId: request.id,
+        journey: request.journey,
+        tab,
+        url: url.href,
+        visible: true,
+        navigatedAt: Math.floor(performance.timeOrigin + (nav?.startTime ?? 0)),
+        capturedAt: Date.now(),
+        ...projection,
+      };
+      const download = document.createElement("a");
+      const blob = URL.createObjectURL(
+        new Blob([JSON.stringify(data)], { type: "application/json" }),
+      );
+      download.href = blob;
+      const label = projection.type === "document"
+        ? isBoard ? "board" : "thread"
+        : projection.type;
+      download.download = `tsdm-guest-${label}-${request.id}.json`;
+      download.click();
+      setTimeout(() => URL.revokeObjectURL(blob), 1_000);
+    }
+
+    const wall = document.querySelector("main#loginwall.card");
+    const heading = wall?.querySelector("h1, h2, [role=heading]");
+    if (
+      visible(wall) &&
+      visible(heading) &&
+      heading.innerText.trim() === "欢迎回来" &&
+      wall.innerText.includes("MEMBERS ONLY") &&
+      wall.innerText.includes("这是属于会员的交流空间。登录后，继续探索论坛里的精彩内容。")
+    ) {
+      const links = [...wall.querySelectorAll("a[href]")]
+        .filter(visible)
+        .map((anchor) => new URL(anchor.href))
+        .filter(
+          (target) =>
+            target.origin === url.origin &&
+            target.pathname === "/member.php" &&
+            !target.username &&
+            !target.password,
+        );
+      if (
+        links.some(
+          (target) =>
+            target.searchParams.get("mod") === "logging" &&
+            target.searchParams.get("action") === "login",
+        ) &&
+        links.some((target) => target.searchParams.get("mod") === "register")
+      ) {
+        const sameNavigation = nav?.name === url.href;
+        share(
+          {
+            type: "refusal",
+            reason: "login-required",
+            status:
+              sameNavigation && nav.responseStatus >= 100
+                ? nav.responseStatus
+                : null,
+            redirected:
+              sameNavigation && Number.isInteger(nav.redirectCount)
+                ? nav.redirectCount > 0
+                : null,
+          },
+          "Report the visible members-only refusal for this exact tab and URL? The checker will stop. No page content will be shared.",
+        );
+        return;
+      }
+    }
+    if (
+      nav?.name !== url.href ||
+      nav.responseStatus !== 200 ||
+      nav.redirectCount !== 0
+    )
+      throw new Error(
+        "A public HTTP 200 navigation with no redirect must be visible. Type cancel in the checker to stop.",
       );
     const guest = [
       ...document.querySelectorAll('form#lsform, form[id^="loginform"]'),
@@ -95,6 +180,23 @@ export function shareGuestDocument() {
           : /^\/forum-([1-9]\d*)-\d+\.html$/;
       return rewritten.exec(target.pathname)?.[1] === value;
     };
+    const target = request.threadTarget;
+    if (
+      target !== undefined &&
+      (!isBoard ||
+        !linkMatches({ href: target?.url }, "viewthread", "tid", target?.id))
+    )
+      throw new Error("The requested thread target is invalid for this board share.");
+    const publicResponse = {
+      status: nav.responseStatus,
+      redirected: false,
+      guest: true,
+      networkNavigation:
+        (nav.type === "navigate" || nav.type === "reload") &&
+        nav.transferSize > 0 &&
+        !nav.workerStart &&
+        !nav.activationStart,
+    };
     let html = `<form id="${escape(guest.id)}"></form>`;
     let post;
     if (isBoard) {
@@ -115,6 +217,7 @@ export function shareGuestDocument() {
           const id = /^(?:normal|stick)thread_([1-9]\d*)$/.exec(row.id)?.[1];
           return (
             id &&
+            (!target || id === target.id) &&
             visible(anchor) &&
             anchor.innerText.trim() &&
             href &&
@@ -124,6 +227,18 @@ export function shareGuestDocument() {
             !/(?:移动|移動)\s*[:：]/.test(row.innerText)
           );
         });
+      if (
+        target &&
+        !topic &&
+        heading?.innerText.trim() &&
+        visible(document.querySelector("#threadlisttableid"))
+      ) {
+        share(
+          { type: "target-unavailable", ...publicResponse },
+          `Report that thread ${target.id} is unavailable in this visible board listing? The checker will stop and no page content will be shared.`,
+        );
+        return;
+      }
       if (!heading?.innerText.trim() || !topic)
         throw new Error(
           "No visible native board heading and linked thread could be shared.",
@@ -175,48 +290,15 @@ export function shareGuestDocument() {
         `<div id="post_${id}"><div id="postmessage_${id}">${escape(excerpt)}</div></div></div>`;
     }
 
-    const key = `tsdm-sdk:public-share:${request.journey}`;
-    const tab = isBoard ? crypto.randomUUID() : sessionStorage.getItem(key);
-    if (isBoard ? request.tab !== undefined : !tab || tab !== request.tab)
-      throw new Error(
-        "Use the same tab that shared the board. Do not duplicate or replace that tab.",
-      );
-    if (
-      !confirm(
-        `Share the visible public ${isBoard ? "board and one linked thread" : "thread and one post excerpt"} as a signed-out guest? Confirm this is the same chosen tab for this run.`,
-      )
-    )
-      return;
-    if (isBoard) sessionStorage.setItem(key, tab);
-    else sessionStorage.removeItem(key);
-    const data = {
-      type: "document",
-      requestId: request.id,
-      journey: request.journey,
-      tab,
-      url: url.href,
-      status: nav.responseStatus,
-      redirected: false,
-      guest: true,
-      visible: true,
-      navigatedAt: Math.floor(performance.timeOrigin + nav.startTime),
-      capturedAt: Date.now(),
-      networkNavigation:
-        (nav.type === "navigate" || nav.type === "reload") &&
-        nav.transferSize > 0 &&
-        !nav.workerStart &&
-        !nav.activationStart,
-      html,
-      ...(post && { post }),
-    };
-    const download = document.createElement("a");
-    const blob = URL.createObjectURL(
-      new Blob([JSON.stringify(data)], { type: "application/json" }),
+    share(
+      {
+        type: "document",
+        ...publicResponse,
+        html,
+        ...(post && { post }),
+      },
+      `Share the visible public ${target ? `board and thread ${target.id}` : isBoard ? "board and one linked thread" : "thread and one post excerpt"} as a signed-out guest? Confirm this is the same chosen tab for this run.`,
     );
-    download.href = blob;
-    download.download = `tsdm-guest-${isBoard ? "board" : "thread"}-${request.id}.json`;
-    download.click();
-    setTimeout(() => URL.revokeObjectURL(blob), 1_000);
   } catch (error) {
     alert(error.message);
   }

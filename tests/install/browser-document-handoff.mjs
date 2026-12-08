@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { execFileSync, spawn } from "node:child_process";
 import { createHash } from "node:crypto";
 import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { createServer } from "node:https";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { createInterface } from "node:readline";
@@ -18,6 +19,7 @@ const checker = fileURLToPath(
 const origin = "https://forum.invalid";
 const board = `${origin}/forum.php?mod=forumdisplay&fid=17`;
 const returnedHref = "forum.php?mod=viewthread&tid=42&extra=page%3D1";
+const alternateHref = "forum.php?mod=viewthread&tid=84";
 const thread = `${origin}/${returnedHref}`;
 const tab = "chosen-tab";
 const text =
@@ -51,27 +53,61 @@ const bookmark = execFileSync(
   { encoding: "utf8" },
 ).trim();
 const bookmarkCode = decodeURIComponent(bookmark.slice("javascript:".length));
-function publicCapture(event, storage, approve = true) {
-  const isBoard = event.url === board;
+function publicCapture(
+  event,
+  storage,
+  approve = true,
+  { wallStatus, boardHrefs = [returnedHref] } = {},
+) {
+  const { origin: captureOrigin, searchParams } = new URL(event.url);
+  const isBoard = searchParams.get("mod") === "forumdisplay";
   const element = (props) => ({ getClientRects: () => [1], ...props });
-  const boardHeading = element({ href: board, innerText: "Example board" });
+  const boardHeading = element({
+    href: board.replace(origin, captureOrigin),
+    innerText: "Example board",
+  });
   const threadHeading = element({
-    href: thread,
+    href: thread.replace(origin, captureOrigin),
     getAttribute: (name) => (name === "href" ? returnedHref : null),
     innerText: "Example thread",
   });
-  const row = element({
-    id: "normalthread_42",
-    innerText: "Example thread",
-    querySelector: (selector) => (selector === "a.xst" ? threadHeading : null),
+  const rows = boardHrefs.map((href) => {
+    const url = new URL(href, captureOrigin);
+    const rowAnchor = element({
+      href: url.href,
+      getAttribute: (name) => (name === "href" ? href : null),
+      innerText: "Example thread",
+    });
+    return element({
+      id: `normalthread_${url.searchParams.get("tid")}`,
+      innerText: "Example thread",
+      querySelector: (selector) => (selector === "a.xst" ? rowAnchor : null),
+    });
   });
   const message = element({
     id: "postmessage_101",
     innerText: text,
     closest: () => ({ querySelector: () => null }),
   });
+  const wall = element({
+    innerText: "MEMBERS ONLY\n欢迎回来\n这是属于会员的交流空间。登录后，继续探索论坛里的精彩内容。",
+    querySelector: (selector) =>
+      selector === "h1, h2, [role=heading]"
+        ? element({ innerText: "欢迎回来" })
+        : null,
+    querySelectorAll: (selector) =>
+      selector === "a[href]"
+        ? [
+            element({
+              href: `${captureOrigin}/member.php?mod=logging&action=login&referer=%2Fforum.php`,
+            }),
+            element({ href: `${captureOrigin}/member.php?mod=register` }),
+          ]
+        : [],
+  });
   let captured;
   let downloaded = false;
+  const isWall = wallStatus !== undefined;
   class BrowserURL extends URL {
     static createObjectURL(blob) {
       captured = blob;
@@ -93,7 +129,7 @@ function publicCapture(event, storage, approve = true) {
       getEntriesByType: () => [
         {
           name: event.url,
-          responseStatus: 200,
+          responseStatus: wallStatus ?? 200,
           redirectCount: 0,
           type: "navigate",
           transferSize: 200,
@@ -109,17 +145,21 @@ function publicCapture(event, storage, approve = true) {
           downloaded = true;
         },
       }),
-      querySelector: (selector) =>
-        selector === "#postlist #thread_subject" && !isBoard
-          ? threadHeading
-          : selector === "#thread_subject"
-            ? element({ innerText: "Unrelated footer" })
-            : null,
+      querySelector: (selector) => {
+        if (selector === "main#loginwall.card" && isWall) return wall;
+        if (selector === "#threadlisttableid" && isBoard && !isWall)
+          return element({});
+        if (selector === "#postlist #thread_subject" && !isBoard && !isWall)
+          return threadHeading;
+        if (selector === "#thread_subject")
+          return element({ innerText: "Unrelated footer" });
+        return null;
+      },
       querySelectorAll: (selector) => {
         if (selector.startsWith("form#lsform"))
           return [element({ id: "lsform" })];
         if (selector.startsWith("#ct h1")) return [boardHeading];
-        if (selector.startsWith("#threadlisttableid")) return [row];
+        if (selector.startsWith("#threadlisttableid")) return rows;
         if (selector.startsWith("#postlist")) return [message];
         return [];
       },
@@ -141,7 +181,315 @@ function publicCapture(event, storage, approve = true) {
 const offlineDir = await mkdtemp(join(tmpdir(), "tsdm-attended-test-"));
 const offline = join(offlineDir, "offline.json");
 await writeFile(offline, JSON.stringify([attached(board), attached(thread)]));
+
+async function directFirstCases() {
+  // The CLI uses ordinary fetch against a disposable, loopback-only forum.
+  execFileSync(
+    "openssl",
+    [
+      "req", "-x509", "-newkey", "rsa:2048", "-nodes", "-days", "1",
+      "-subj", "/CN=127.0.0.1", "-addext", "subjectAltName=IP:127.0.0.1",
+      "-keyout", "key.pem", "-out", "cert.pem",
+    ],
+    { cwd: offlineDir, stdio: "pipe" },
+  );
+  const direct = [];
+  let replies;
+  const bodies = {
+    board: boardHTML,
+    thread: threadHTML,
+    challenge: "<title>Just a moment</title>",
+    "restricted-login": "<main><h1>Sign in</h1></main>",
+    "restricted-permission": "<main><h1>Access denied</h1></main>",
+    "native-login": '<div id="messagetext"><p>登录后，继续探索论坛里的精彩内容。</p></div>',
+    "structured-permission": '{"ok":0,"message":"权限不足"}',
+    "duplicate-challenge-header": "<main>Access denied</main>",
+    "invalid-json": '{"login":',
+    "invalid-html": "<main",
+  };
+  const server = createServer(
+    {
+      key: await readFile(join(offlineDir, "key.pem")),
+      cert: await readFile(join(offlineDir, "cert.pem")),
+    },
+    (incoming, outgoing) => {
+      const { method, url, headers } = incoming;
+      const index = direct.length;
+      direct.push({
+        method,
+        url,
+        credentialed: Boolean(headers.cookie || headers.authorization),
+      });
+      const [status, kind] = replies[index] ?? [500, "unexpected"];
+      if (kind === "network") {
+        incoming.socket.destroy();
+        return;
+      }
+      outgoing.writeHead(status, {
+        "content-type": ["invalid-json", "structured-permission"].includes(kind)
+          ? "application/json"
+          : "text/html",
+        ...(kind === "site-challenge" && { "cf-mitigated": "challenge" }),
+        ...(kind === "duplicate-challenge-header" && { "cf-mitigated": ["challenge", "challenge"] }),
+        ...(kind === "redirect" && { location: "/member.php?mod=logging" }),
+        ...(kind === "restricted-permission" && { "set-cookie": "forum_session=fixture" }),
+      });
+      outgoing.end((bodies[kind] ?? "").replaceAll(origin, local));
+    },
+  );
+  await new Promise((listening, failed) => {
+    server.once("error", failed);
+    server.listen(0, "127.0.0.1", listening);
+  });
+  const local = `https://127.0.0.1:${server.address().port}`;
+  const restrictionCases = [
+    ["accepts permission from the exact signed-out board request", 403, "restricted-permission", "permission", "signed-out-restriction"],
+    ["accepts login from an HTTP 401 response", 401, "restricted-login", "login", "signed-out-restriction"],
+    ["accepts a native login refusal with HTTP 200", 200, "native-login", "login", "signed-out-restriction"],
+    ["accepts a structured permission refusal with HTTP 200", 200, "structured-permission", "permission", "signed-out-restriction"],
+    ["fails when the board is readable", 200, "board", "board", "restriction-not-observed"],
+    ["fails at a qualified challenge without a handoff", 403, "site-challenge", "site-challenge", "site-challenge"],
+    ["fails at a challenge body labeled HTTP 403", 403, "challenge", "challenge", "challenge"],
+    ["fails at a challenge body labeled HTTP 401", 401, "challenge", "login", "challenge"],
+    ["fails at a challenge header labeled HTTP 401", 401, "site-challenge", "login", "challenge"],
+    ["fails at repeated challenge headers labeled HTTP 403", 403, "duplicate-challenge-header", "permission", "challenge"],
+    ["fails on an HTTP redirect without following it", 302, "redirect", "document-navigation", "document-navigation"],
+    ["fails on an HTTP denial with malformed JSON", 403, "invalid-json", "permission", "invalid-restriction-response"],
+    ["fails on an HTTP denial with malformed HTML", 401, "invalid-html", "login", "invalid-restriction-response"],
+    ["fails on a network disconnect", null, "network", "network", "network"],
+  ].map(([name, status, response, sdkOutcome, outcome]) => ({
+    name: `expected restriction ${name}`,
+    http: [[status, response]],
+    expectedRestriction: true,
+    sdkOutcome,
+    outcome,
+  }));
+  try {
+    for (const {
+      name, http, browser = [], boardHrefs, outcome, expectedRestriction, sdkOutcome,
+    } of [
+      ...restrictionCases,
+      {
+        name: "qualified board challenge continues through the same chosen tab",
+        http: [[403, "site-challenge"]],
+        browser: [200, 200],
+        outcome: "board-and-thread",
+      },
+      {
+        name: "initial permission is terminal",
+        http: [[403, "permission"]],
+        outcome: "permission",
+      },
+      {
+        name: "initial login is terminal",
+        http: [[401, "login"]],
+        outcome: "login",
+      },
+      {
+        name: "unqualified verification page is terminal",
+        http: [[200, "challenge"]],
+        outcome: "challenge",
+      },
+      {
+        name: "members-only browser board is terminal even with HTTP 200",
+        http: [[403, "site-challenge"]],
+        browser: ["wall-200"],
+        outcome: "login-required",
+      },
+      {
+        name: "members-only browser thread is terminal",
+        http: [[503, "site-challenge"]],
+        browser: [200, "wall-403"],
+        outcome: "login-required",
+      },
+      {
+        name: "members-only browser observation retains unknown status",
+        http: [[403, "site-challenge"]],
+        browser: ["wall-0"],
+        outcome: "login-required",
+      },
+      {
+        name: "ordinary successful HTTP needs no browser",
+        http: [[200, "board"], [200, "thread"]],
+        outcome: "board-and-thread",
+      },
+      {
+        name: "thread challenge keeps the requested row after reordering",
+        http: [[200, "board"], [403, "site-challenge"]],
+        browser: [200, 200],
+        boardHrefs: [alternateHref, returnedHref],
+        outcome: "board-and-thread",
+      },
+      {
+        name: "thread challenge stops when the originally requested row disappears",
+        http: [[200, "board"], [403, "site-challenge"]],
+        browser: [200],
+        boardHrefs: [alternateHref],
+        outcome: "thread-target-missing",
+      },
+      {
+        name: "thread challenge stops when the original ID has a changed URL",
+        http: [[200, "board"], [403, "site-challenge"]],
+        browser: [200],
+        boardHrefs: [returnedHref.replace("page%3D1", "page%3D2")],
+        outcome: "thread-target-url-changed",
+      },
+    ]) {
+      replies = http;
+      direct.length = 0;
+      const child = spawn(
+        process.execPath,
+        [
+          checker,
+          expectedRestriction ? "--expect-signed-out-restriction" : "--direct-first",
+          archive, local, "17",
+        ],
+        {
+          stdio: ["pipe", "pipe", "pipe"],
+          env: {
+            ...process.env,
+            NODE_EXTRA_CA_CERTS: join(offlineDir, "cert.pem"),
+            NODE_USE_ENV_PROXY: "0",
+            NO_PROXY: "127.0.0.1",
+          },
+        },
+      );
+      const closed = new Promise((done) =>
+        child.once("close", (...args) => done(args)),
+      );
+      const timeout = setTimeout(() => child.kill(), 15_000);
+      let errors = "";
+      child.stderr.setEncoding("utf8").on("data", (chunk) => {
+        errors += chunk;
+      });
+      const stdout = createInterface({ input: child.stdout });
+      const storage = new Map();
+      const observed = [];
+      let receipt;
+      try {
+        for await (const line of stdout) {
+          const event = JSON.parse(line);
+          if (event.type === "receipt") {
+            receipt = event;
+            continue;
+          }
+          const stage = observed.length;
+          assert.equal(event.type, "request");
+          assert.equal(
+            direct.length,
+            http.length,
+            "HTTP must finish before the browser handoff",
+          );
+          assert.equal(event.url, [board, thread][stage]?.replace(origin, local));
+          assert.equal(event.tab, stage ? tab : undefined);
+          assert.deepEqual(
+            event.threadTarget,
+            stage === 0 && http[1]?.[1] === "site-challenge"
+              ? { id: "42", url: thread.replace(origin, local) }
+              : undefined,
+          );
+          const control = browser[stage];
+          assert.ok(control, "unexpected browser request");
+          const wallStatus = control === 200 ? undefined : Number(control.slice(5));
+          const capture = { wallStatus, boardHrefs };
+          if (wallStatus !== undefined) {
+            const declined = publicCapture(event, storage, false, capture);
+            assert.equal(declined.downloaded, false);
+          }
+          const shared = publicCapture(event, storage, true, capture);
+          assert.deepEqual(shared.alerts, []);
+          assert.equal(shared.downloaded, true);
+          const payload = JSON.parse(await shared.captured.text());
+          if (wallStatus !== undefined) {
+            assert.equal(payload.type, "refusal");
+            assert.equal(payload.html, undefined);
+          }
+          if (outcome === "thread-target-missing") {
+            assert.equal(payload.type, "target-unavailable");
+            assert.equal(payload.html, undefined);
+          }
+          observed.push(event);
+          const file = join(offlineDir, `direct-first-${stage}.json`);
+          await writeFile(file, JSON.stringify(payload));
+          child.stdin.write(`${file}\n`);
+        }
+        const exit = await closed;
+        assert.deepEqual(
+          exit,
+          [["board-and-thread", "signed-out-restriction"].includes(outcome) ? 0 : 1, null],
+          errors,
+        );
+        assert.equal(receipt?.outcome, outcome, JSON.stringify(receipt) ?? errors);
+        assert.equal(receipt.archiveSha256, sha256);
+        assert.deepEqual(
+          direct,
+          [board, thread].slice(0, http.length).map((url) => ({
+            method: "GET",
+            url: url.slice(origin.length),
+            credentialed: false,
+          })),
+        );
+        assert.deepEqual(
+          receipt.directRequests.map(({ route, status, outcome }) => [
+            route, status, outcome,
+          ]),
+          http.map(([status, kind], i) => [
+            ["forumdisplay", "viewthread"][i], status, sdkOutcome ?? kind,
+          ]),
+        );
+        assert.equal(observed.length, browser.length);
+        assert.equal(receipt.requests.length, browser.length);
+        assert.equal(
+          receipt.interruptedThreadId,
+          http[1]?.[1] === "site-challenge" ? "42" : undefined,
+        );
+        if (outcome === "board-and-thread") {
+          assert.equal(receipt.thread, "42");
+          assert.equal(receipt.readablePost, "101");
+        }
+        if (expectedRestriction) {
+          assert.equal(receipt.check, "expected-signed-out-restriction");
+          assert.equal(receipt.evidence, "direct-http");
+          assert.equal(receipt.thread, undefined);
+          assert.equal(receipt.verdict, exit[0] === 0 ? "passed" : "failed");
+          assert.equal(
+            receipt.credentialPostCount,
+            direct.filter(({ method }) => method === "POST").length,
+          );
+          assert.equal(receipt.credentialPostCount, 0);
+          assert.equal(
+            receipt.restriction,
+            outcome === "signed-out-restriction" ? sdkOutcome : undefined,
+          );
+        } else {
+          assert.equal(receipt.verdict, undefined);
+          assert.equal(receipt.credentialPostCount, undefined);
+        }
+        if (outcome === "login-required") {
+          assert.equal(receipt.requests.at(-1).outcome, "login-required");
+          assert.equal(
+            receipt.requests.at(-1).status,
+            Number(browser.at(-1).slice(5)) || null,
+          );
+        }
+        assert.ok(!JSON.stringify(receipt).includes(text));
+        assert.ok(!JSON.stringify(receipt).includes(tab));
+        console.log(
+          JSON.stringify({ name, execution: "controlled-replay", ...receipt }),
+        );
+      } finally {
+        clearTimeout(timeout);
+        stdout.close();
+        if (child.exitCode === null && child.signalCode === null) child.kill();
+      }
+    }
+  } finally {
+    await new Promise((done) => server.close(done));
+  }
+}
+
 try {
+  await directFirstCases();
   for (const [name, rejectAt, alter, expected] of [
     ["attended navigation protocol", null, null, "board-and-thread"],
     ["saved documents", null, null, "board-and-thread"],
@@ -316,6 +664,7 @@ try {
       console.log(
         JSON.stringify({
           name,
+          execution: "controlled-replay",
           outcome: receipt.outcome,
           evidence: receipt.evidence,
           archiveSha256: sha256,
