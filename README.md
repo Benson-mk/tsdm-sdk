@@ -45,6 +45,13 @@ The tarball includes TypeScript declarations usable without DOM types, this READ
 
 The immutable release includes `release.json`, which records the release tag, source commit and archive SHA-256. Compare it with `shasum -a 256 tsdm-sdk-0.2.1.tgz` before installing an archived download. Commit the consumer's `package.json` and `package-lock.json` to pin a published release. [Installation and distribution decision](https://github.com/Benson-mk/tsdm-sdk/issues/6#issuecomment-6977558151)
 
+## Acknowledgments
+
+- The [TSDM forum (天使动漫论坛)](https://www.tsdm39.com/) team and community for keeping the forum running.
+- The contributors to [Carinoasd/tsdm_client](https://github.com/Carinoasd/tsdm_client) for their work on the cross-platform TSDM forum client.
+- The authors and contributors of [parse5](https://github.com/inikulin/parse5), which the SDK bundles to parse HTML.
+- The authors and contributors of [entities](https://github.com/fb55/entities), which the SDK bundles to decode character references.
+
 ## License
 
 The SDK's first-party code is licensed under the [MIT License](./LICENSE). Bundled `parse5` and `entities` retain their own licenses and copyright notices in the package's `notices/` directory.
