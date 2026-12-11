@@ -51,6 +51,9 @@ try {
   const nativeExample = /## Native ACP sessions[\s\S]*?^```ts\n([\s\S]+?)^```$/m.exec(guide.toString());
   assert.ok(nativeExample);
   writeFileSync(join(cwd, "native-session-example.mts"), nativeExample[1]);
+  const cleanupExample = /### Combine a restriction with Miscellaneous cleanup[\s\S]*?^```ts\n([\s\S]+?)^```$/m.exec(guide.toString());
+  assert.ok(cleanupExample);
+  writeFileSync(join(cwd, "native-cleanup-example.mts"), cleanupExample[1]);
   writeFileSync(join(cwd, "empty-types.d.ts"), "");
   run(process.execPath, [
     resolve("node_modules/typescript/bin/tsc"),
@@ -65,6 +68,7 @@ try {
     join(cwd, "empty-types.d.ts"),
     "example.mts",
     "native-session-example.mts",
+    "native-cleanup-example.mts",
   ]);
   writeFileSync(join(cwd, "admin.mjs"), consumer);
   const results = JSON.parse(run(process.execPath, ["admin.mjs"]));

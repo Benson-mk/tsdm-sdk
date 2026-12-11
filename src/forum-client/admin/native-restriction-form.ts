@@ -101,7 +101,12 @@ function choices(form: Element, text: (typeof captions)[number], known: Set<Elem
 }
 
 function offeredDate(label: string) {
-  const matched = /\((\d{4})-(\d{1,2})-(\d{1,2})(?:\s+\d{1,2}:\d{2}(?::\d{2})?)?\)$/.exec(label);
+  const matched = /\((\d{4}-\d{1,2}-\d{1,2})(?:\s+\d{1,2}:\d{2}(?::\d{2})?)?\)$/.exec(label);
+  return matched ? restrictionCalendarDate(matched[1]!) : null;
+}
+
+export function restrictionCalendarDate(value: string) {
+  const matched = /^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(value);
   if (!matched) return null;
   const date = `${matched[1]}-${matched[2]!.padStart(2, "0")}-${matched[3]!.padStart(2, "0")}`;
   const timestamp = Date.parse(date + "T00:00:00Z");

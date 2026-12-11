@@ -362,8 +362,33 @@ export interface NativeAdminOthersCleanup {
   readonly recordsNormalStatus: true;
 }
 
+export type NativeAdminOthersRestrictionIntent = { readonly reason: string } & (
+  | { readonly ban: "post" | "visit"; readonly days: number; readonly acknowledgeReplyCommentDeletion: true;
+      readonly acknowledgeRestrictionNoticeRemoval: true; readonly acknowledgeRetainedExpiryTerms?: true }
+  | { readonly ban: "status"; readonly acknowledgeRestrictionNoticeRemoval: true; readonly acknowledgeGroupReassignment?: true }
+  | { readonly ban: ""; readonly acknowledgeGroupReassignment?: true }
+);
+
+export interface NativeAdminOthersRestrictionCleanup extends Omit<NativeAdminOthersCleanup, "recordsNormalStatus"> {
+  readonly recordsNormalStatus: boolean;
+  readonly restriction: {
+    readonly current: AdminBan;
+    readonly requested: AdminBan;
+    readonly days: number;
+    readonly label: string;
+    readonly mainExpiresOn: string | null;
+    readonly creditGroupId?: string;
+    readonly retainsExpiryTerms: boolean;
+    readonly removesReplyComments: boolean;
+    readonly reassignsGroup: boolean;
+    readonly discardsRestrictionNotice: boolean;
+  };
+}
+
 export type NativeAdminOthersCleanupResult = AdminFailure | { readonly kind: "stale" } | {
   readonly kind: "native-admin-others-submitted";
   readonly memberId: string;
   readonly historyEntry: NativeAdminMemberRestriction["history"][number];
+  /** Restriction and main calendar-day expiry observed for an explicit intent. */
+  readonly restriction?: { readonly ban: AdminBan; readonly mainExpiresOn: string | null };
 };

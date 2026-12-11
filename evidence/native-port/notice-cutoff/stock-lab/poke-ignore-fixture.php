@@ -53,6 +53,58 @@ if ($arguments[1] === 'enable-pm') {
     table_common_setting::t()->update_setting('avatarmethod', 2);
     updatecache('setting');
     echo '{}';
+} elseif (in_array($arguments[1], ['set-native-combined-expiry', 'clear-native-combined-expiry'], true)) {
+    $expiry = $arguments[1] === 'set-native-combined-expiry' ? TIMESTAMP + 86400 : 0;
+    $terms = $expiry ? ['main' => ['time' => $expiry, 'adminid' => 0, 'groupid' => 10]] : [];
+    DB::update('common_member', ['groupexpiry' => $expiry], ['uid' => 2]);
+    DB::update('common_member_field_forum', ['groupterms' => $expiry ? serialize($terms) : ''], ['uid' => 2]);
+    table_common_member::t()->clear_cache(2);
+    echo '{}';
+} elseif ($arguments[1] === 'seed-native-combined') {
+    if (in_array($arguments[2], ['lift', 'lift-zero', 'lift-unknown', 'switch'], true)) {
+        $expiry = TIMESTAMP + 86400;
+        $main = match ($arguments[2]) {
+            'lift' => ['time' => $expiry, 'adminid' => 2, 'groupid' => 2],
+            'lift-zero' => ['time' => $expiry, 'adminid' => 0, 'groupid' => 0],
+            'lift-unknown' => ['time' => $expiry],
+            default => ['time' => $expiry, 'adminid' => 0, 'groupid' => 10],
+        };
+        DB::update('common_member', ['adminid' => -1, 'groupid' => 4, 'groupexpiry' => $expiry], ['uid' => 2]);
+        DB::update('common_member_field_forum', ['groupterms' => serialize([
+            'main' => $main, 'ext' => [4 => $expiry],
+        ])], ['uid' => 2]);
+        table_common_member::t()->clear_cache(2);
+    }
+    if ($arguments[2] === 'extended') {
+        $expiry = TIMESTAMP + 86400;
+        DB::update('common_member', ['extgroupids' => '3', 'groupexpiry' => $expiry], ['uid' => 2]);
+        DB::update('common_member_field_forum', ['groupterms' => serialize(['ext' => [3 => $expiry]])], ['uid' => 2]);
+        table_common_member::t()->clear_cache(2);
+    }
+    foreach ([[2, 0], [2, 83], [3, 83]] as [$uid, $rpid]) {
+        DB::insert('forum_postcomment', ['tid' => 80, 'pid' => 82, 'authorid' => $uid, 'rpid' => $rpid]);
+    }
+    $audit = DB::table('fixture_combined_ban_notice');
+    $notice = DB::table('home_notification');
+    DB::query("CREATE TABLE `$audit` (seq INT NOT NULL AUTO_INCREMENT PRIMARY KEY, step VARCHAR(7), noticeid BIGINT, origin VARCHAR(12)) ENGINE=InnoDB");
+    DB::query("CREATE TRIGGER fixture_combined_ban_insert AFTER INSERT ON `$notice` FOR EACH ROW
+        INSERT INTO `$audit` (step, noticeid, origin) SELECT 'insert', NEW.id, NEW.from_idtype
+        WHERE NEW.uid = 2 AND NEW.from_idtype IN ('banspeak', 'banvisit', 'banstatus')");
+    DB::query("CREATE TRIGGER fixture_combined_ban_delete AFTER DELETE ON `$notice` FOR EACH ROW
+        INSERT INTO `$audit` (step, noticeid, origin) SELECT 'delete', OLD.id, OLD.from_idtype
+        WHERE OLD.uid = 2 AND OLD.from_idtype IN ('banspeak', 'banvisit', 'banstatus')");
+    echo '{}';
+} elseif ($arguments[1] === 'observe-native-combined') {
+    $member = rows('SELECT uid, status, adminid, groupid, groupexpiry FROM %t WHERE uid = 2',
+        'common_member', ['uid', 'status', 'adminid', 'groupid', 'groupexpiry'])[0];
+    $terms = dunserialize(DB::result_first('SELECT groupterms FROM %t WHERE uid = 2', ['common_member_field_forum']));
+    $history = rows('SELECT operatorid, action, reason FROM %t WHERE uid = 2 ORDER BY cid', 'common_member_crime', ['operatorid', 'action']);
+    $comments = rows('SELECT authorid, rpid FROM %t WHERE tid = 80 ORDER BY id', 'forum_postcomment', ['authorid', 'rpid']);
+    $historyTime = (int)DB::result_first('SELECT dateline FROM %t WHERE uid = 2 ORDER BY cid DESC LIMIT 1', ['common_member_crime']);
+    $noticeEvents = rows('SELECT step, noticeid, origin FROM %t ORDER BY seq', 'fixture_combined_ban_notice', ['noticeid']);
+    echo json_encode(['member' => $member, 'termExpiry' => $terms['main']['time'] ?? null, 'restoreGroup' => $terms['main']['groupid'] ?? null,
+        'extExpiry' => $terms['ext'] ?? [],
+        'history' => $history, 'historyTime' => $historyTime, 'comments' => $comments, 'noticeEvents' => $noticeEvents], JSON_THROW_ON_ERROR);
 } elseif (in_array($arguments[1], ['downgrade-ban-others-operator', 'restore-ban-others-operator'], true)) {
     $downgrade = $arguments[1] === 'downgrade-ban-others-operator';
     if ($downgrade) {

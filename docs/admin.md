@@ -125,6 +125,31 @@ Approve with `applyNativeAdminOthersCleanup(preview, true)`. The SDK refreshes t
 
 `native-admin-others-submitted` confirms the native receipt and a new matching history entry under the same operator. Use an authorized forum-side observation for confirmation of the private-record deletions. The disposable stock replay verifies these deletions and unrelated survivors independently. When a result is `uncertain`, reconcile the current native state before deciding whether to submit again.
 
+### Combine a restriction with Miscellaneous cleanup
+
+Pass an explicit `NativeAdminOthersRestrictionIntent` in place of the reason string. Review the current and requested restriction, the submitted duration, and the main expiry shown in the preview. The normal-status and lock choices omit `days`. Posting and access restrictions require an offered `days` value, including `0` for indefinite duration, and `acknowledgeReplyCommentDeletion: true`. Lock, posting, and access require `acknowledgeRestrictionNoticeRemoval: true`. In one stock submission the forum can create the restriction notice, delete it during cleanup, and retain its stored prompt count.
+
+Timed restrictions over visible existing expiry terms require `acknowledgeRetainedExpiryTerms: true`. Existing terms can trigger earlier changes than the new main term shown in ACP. The indefinite choice requires clear visible expiry terms. Moving from a posting or access restriction to Normal Status or Lock User requires `acknowledgeGroupReassignment: true`. The forum chooses a member group by current credits. The preview includes that group when the stock form offers one eligible member-group candidate. The SDK declines the change when a populated main term has an unqualified restoration group.
+
+```ts
+import type { createNativeAdminClient, NativeAdminAccess } from "tsdm-sdk";
+
+export function prepareTimedCleanup(
+  admin: ReturnType<typeof createNativeAdminClient>,
+  access: NativeAdminAccess,
+  memberId: string,
+  reason: string,
+) {
+  return admin.prepareNativeAdminOthersCleanup(access, memberId, {
+    ban: "post", days: 1, reason,
+    acknowledgeReplyCommentDeletion: true,
+    acknowledgeRestrictionNoticeRemoval: true,
+  });
+}
+```
+
+Approve the original preview through the same SDK client. The submission checks the stock receipt, the exact member’s restriction and history, and the displayed group and main expiry date. `result.restriction.mainExpiresOn` is the observed calendar-day main term. Server-side effective expiry, the private cleanup records, and notice delivery need separate evidence.
+
 ## Direct Python requests
 
 Use an authenticated `requests.Session` with retries disabled and a fixed canonical origin. Review the status, capability, target and limits before sending an effect. Keep passwords, the returned token and form hashes private. The helper keeps them in memory and returns the private HTTP response only to the caller responsible for decoding it. The caller must reauthenticate deliberately after loss of authorization and drop the token before changing the member session.

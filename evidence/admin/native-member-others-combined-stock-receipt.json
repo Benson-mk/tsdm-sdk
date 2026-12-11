@@ -1,0 +1,5221 @@
+{
+  "discuzCommit": "e5ccfa4cb134981ed7de1f7c0cd8f455224e213c",
+  "node": "v26.0.0",
+  "package": "tsdm-sdk@0.2.1",
+  "archiveSHA256": "53f619d9951b3257e7c08c1d555975c8116a7c7cc74d42b4aa56d31dbc358b4e",
+  "installedChecks": {
+    "nativeSession": 59,
+    "legacyAdmin": 40,
+    "sdkInstallSmoke": "passed",
+    "cleanupTypeScriptExample": "passed"
+  },
+  "filesSHA256": {
+    "src/forum-client/admin/native-member-others.ts": "de26db3d534d65f8634739d0f0f224e3d5e68b7bd27ab85d8a9669db95abf93e",
+    "src/forum-client/admin/native-restriction-form.ts": "6538c13d5c68cb6db0e93be44f8ddf1a9932048603ed8ee4e0ca1d3e47d74d5b",
+    "src/forum-client/admin/native-client.ts": "622b025724a6cfe504d7ca513b6e6e58e7148b11cd8b11aa786a406191389fee",
+    "src/forum-client/admin/types.ts": "90304f7e13b2a4fc37f71844f214e084d214a167d9b2bfa50078954cb1ef84d5",
+    "src/index.ts": "6b5ae4a8aa6177a98c5d884dca53ccc1a2a0c6f4257981867a7a84c317d0ab43",
+    "docs/admin.md": "2a84da99b6b20d8cb16a68bb560a3cbc8e1f18113fd060f0e1da90f76f38771b",
+    "scripts/check-installed-admin.mjs": "d5da5af7498b8cae222aeb5c1bdfbac04df927009653d737d5125af22176538a",
+    "evidence/native-port/notice-cutoff/stock-lab/account-cleanup-stock.mjs": "ac216747a6a795145590d626b9d24778ae6d55ccc8e8505cc519f49f8dbaadd8",
+    "evidence/native-port/notice-cutoff/stock-lab/member-others-combined-cases.mjs": "954a44900ea5ebb371726c575b33983195b2dbdedcb4e38aa336e169e29146d4",
+    "evidence/native-port/notice-cutoff/stock-lab/member-others-combined.stock.sha256": "d2dd700a4f416c5a54ebdc53ce0a791b9def18f524907b316c27a9c75b708afa",
+    "evidence/native-port/notice-cutoff/stock-lab/poke-ignore-fixture.php": "3abe3fc17123253dd439c661087c4ccc58db8edca4504b4820abe68675da08b5",
+    "evidence/native-port/notice-cutoff/stock-lab/replay.sh": "74a49bca830fd2b493a05ec0a2e5f38aacbaa0d24e1178454904f8af8e6c0979"
+  },
+  "cases": {
+    "post-sql": {
+      "cache": "sql-only",
+      "appAttempts": 0,
+      "sdkRequests": 63,
+      "nativeTrace": [
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["POST", "/admin.php", null, 302],
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["GET", "/admin.php", "group", 200],
+        ["GET", "/admin.php", "ban", 200],
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["GET", "/admin.php", "group", 200],
+        ["GET", "/admin.php", "ban", 200],
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["GET", "/admin.php", "group", 200],
+        ["GET", "/admin.php", "ban", 200],
+        ["GET", "/admin.php", "group", 200],
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["GET", "/admin.php", "ban", 200],
+        ["GET", "/admin.php", "group", 200],
+        ["GET", "/admin.php", "group", 200],
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["GET", "/admin.php", "group", 200],
+        ["GET", "/admin.php", "ban", 200],
+        ["GET", "/admin.php", "group", 200],
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["GET", "/admin.php", "ban", 200],
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["GET", "/admin.php", "group", 200],
+        ["GET", "/admin.php", "ban", 200],
+        ["GET", "/admin.php", "group", 200],
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["GET", "/admin.php", "ban", 200],
+        ["GET", "/admin.php", "group", 200],
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["GET", "/admin.php", "group", 200],
+        ["GET", "/admin.php", "ban", 200],
+        ["GET", "/admin.php", "group", 200],
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["GET", "/admin.php", "ban", 200],
+        ["GET", "/admin.php", "group", 200],
+        ["GET", "/admin.php", "group", 200],
+        ["POST", "/admin.php", "ban", 200],
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["GET", "/admin.php", "ban", 200],
+        ["GET", "/admin.php", "group", 200],
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["GET", "/admin.php", "logout", 302],
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["GET", "/admin.php", null, 200]
+      ],
+      "finalPost": {
+        "uid": "2",
+        "username": "labmember",
+        "ban": "post",
+        "clear": [
+          ["clear[others]", "others"]
+        ],
+        "days": "1"
+      },
+      "result": {
+        "kind": "native-admin-others-submitted",
+        "memberId": "2",
+        "historyEntry": {
+          "action": "Mute User",
+          "displayedAt": "2026-12-12 05:36:12",
+          "reason": "Disposable combined form post",
+          "operatorId": "1",
+          "operator": "labfounder"
+        },
+        "restriction": {
+          "ban": "post",
+          "mainExpiresOn": "2026-12-13"
+        }
+      },
+      "preview": {
+        "kind": "native-admin-others-cleanup",
+        "memberId": "2",
+        "username": "labmember",
+        "reason": "Disposable combined form post",
+        "cleanupLabel": "Miscellaneous",
+        "recordsNormalStatus": false,
+        "restriction": {
+          "current": "",
+          "requested": "post",
+          "days": 1,
+          "label": "Mute User",
+          "mainExpiresOn": "2026-12-13",
+          "removesReplyComments": true,
+          "reassignsGroup": false,
+          "discardsRestrictionNotice": true,
+          "retainsExpiryTerms": false
+        }
+      },
+      "before": {
+        "restriction": {
+          "member": {
+            "uid": 2,
+            "status": 0,
+            "adminid": 0,
+            "groupid": 10,
+            "groupexpiry": 0
+          },
+          "termExpiry": null,
+          "restoreGroup": null,
+          "extExpiry": [],
+          "history": [],
+          "historyTime": 0,
+          "comments": [
+            {
+              "authorid": 2,
+              "rpid": 0
+            },
+            {
+              "authorid": 2,
+              "rpid": 83
+            },
+            {
+              "authorid": 3,
+              "rpid": 83
+            }
+          ],
+          "noticeEvents": []
+        },
+        "others": {
+          "clicks": [
+            {
+              "uid": 1,
+              "id": "81"
+            },
+            {
+              "uid": 2,
+              "id": "82"
+            },
+            {
+              "uid": 3,
+              "id": "83"
+            }
+          ],
+          "promotions": [
+            {
+              "uid": 1
+            },
+            {
+              "uid": 2
+            },
+            {
+              "uid": 3
+            }
+          ],
+          "visitors": [
+            {
+              "uid": 1,
+              "vuid": 2
+            },
+            {
+              "uid": 2,
+              "vuid": 3
+            },
+            {
+              "uid": 3,
+              "vuid": 1
+            }
+          ],
+          "follows": [
+            {
+              "uid": 1,
+              "followuid": 2
+            },
+            {
+              "uid": 2,
+              "followuid": 3
+            },
+            {
+              "uid": 3,
+              "followuid": 1
+            }
+          ],
+          "friends": [
+            {
+              "uid": 1,
+              "fuid": 2
+            },
+            {
+              "uid": 2,
+              "fuid": 3
+            },
+            {
+              "uid": 3,
+              "fuid": 1
+            }
+          ],
+          "requests": [
+            {
+              "uid": 1,
+              "fuid": 2
+            },
+            {
+              "uid": 2,
+              "fuid": 3
+            },
+            {
+              "uid": 3,
+              "fuid": 1
+            }
+          ],
+          "feeds": [
+            {
+              "uid": 1,
+              "sourceid": 2,
+              "idtype": "uid"
+            },
+            {
+              "uid": 2,
+              "sourceid": 1,
+              "idtype": "blog"
+            },
+            {
+              "uid": 3,
+              "sourceid": 2,
+              "idtype": "blog"
+            },
+            {
+              "uid": 3,
+              "sourceid": 1,
+              "idtype": "uid"
+            }
+          ],
+          "status": [
+            {
+              "uid": 2,
+              "status": 0,
+              "adminid": 0,
+              "groupid": 10
+            }
+          ],
+          "history": []
+        },
+        "inbox": {
+          "notices": [
+            ["1", 1, 2, 1],
+            ["2", 1, 3, 1],
+            ["3", 1, 2, 1],
+            ["4", 2, 1, 1],
+            ["5", 2, 3, 1],
+            ["6", 3, 0, 1]
+          ],
+          "pending": [
+            [1, 2],
+            [1, 3],
+            [2, 1],
+            [2, 3]
+          ],
+          "archive": [
+            [1, 1, 2],
+            [2, 1, 3],
+            [3, 2, 1],
+            [4, 2, 3]
+          ],
+          "prompts": [
+            {
+              "uid": 1,
+              "newprompt": 3,
+              "newpm": 7
+            },
+            {
+              "uid": 2,
+              "newprompt": 2,
+              "newpm": 3
+            },
+            {
+              "uid": 3,
+              "newprompt": 1,
+              "newpm": 5
+            }
+          ],
+          "maps": [
+            {
+              "uid": 1,
+              "data": "a:2:{s:4:\"poke\";i:2;s:7:\"comment\";i:1;}"
+            },
+            {
+              "uid": 2,
+              "data": "a:1:{s:4:\"poke\";i:2;}"
+            },
+            {
+              "uid": 3,
+              "data": "a:1:{s:6:\"system\";i:1;}"
+            }
+          ]
+        }
+      },
+      "after": {
+        "restriction": {
+          "member": {
+            "uid": 2,
+            "status": 0,
+            "adminid": -1,
+            "groupid": 4,
+            "groupexpiry": 1797111372
+          },
+          "termExpiry": 1797111372,
+          "restoreGroup": "10",
+          "extExpiry": {
+            "4": 1797111372
+          },
+          "history": [
+            {
+              "operatorid": 1,
+              "action": 4,
+              "reason": "Disposable combined form post"
+            }
+          ],
+          "historyTime": 1797024972,
+          "comments": [
+            {
+              "authorid": 2,
+              "rpid": 0
+            },
+            {
+              "authorid": 3,
+              "rpid": 83
+            }
+          ],
+          "noticeEvents": [
+            {
+              "step": "insert",
+              "noticeid": 7,
+              "origin": "banspeak"
+            },
+            {
+              "step": "delete",
+              "noticeid": 7,
+              "origin": "banspeak"
+            }
+          ]
+        },
+        "others": {
+          "clicks": [
+            {
+              "uid": 1,
+              "id": "81"
+            },
+            {
+              "uid": 3,
+              "id": "83"
+            }
+          ],
+          "promotions": [
+            {
+              "uid": 1
+            },
+            {
+              "uid": 3
+            }
+          ],
+          "visitors": [
+            {
+              "uid": 3,
+              "vuid": 1
+            }
+          ],
+          "follows": [
+            {
+              "uid": 3,
+              "followuid": 1
+            }
+          ],
+          "friends": [
+            {
+              "uid": 3,
+              "fuid": 1
+            }
+          ],
+          "requests": [
+            {
+              "uid": 3,
+              "fuid": 1
+            }
+          ],
+          "feeds": [
+            {
+              "uid": 3,
+              "sourceid": 2,
+              "idtype": "blog"
+            },
+            {
+              "uid": 3,
+              "sourceid": 1,
+              "idtype": "uid"
+            }
+          ],
+          "status": [
+            {
+              "uid": 2,
+              "status": 0,
+              "adminid": -1,
+              "groupid": 4
+            }
+          ],
+          "history": [
+            {
+              "uid": 2,
+              "operatorid": 1,
+              "action": 4
+            }
+          ]
+        },
+        "inbox": {
+          "notices": [
+            ["2", 1, 3, 1],
+            ["6", 3, 0, 1]
+          ],
+          "pending": [
+            [1, 3]
+          ],
+          "archive": [
+            [2, 1, 3]
+          ],
+          "prompts": [
+            {
+              "uid": 1,
+              "newprompt": 3,
+              "newpm": 7
+            },
+            {
+              "uid": 2,
+              "newprompt": 3,
+              "newpm": 3
+            },
+            {
+              "uid": 3,
+              "newprompt": 1,
+              "newpm": 5
+            }
+          ],
+          "maps": [
+            {
+              "uid": 1,
+              "data": "a:2:{s:4:\"poke\";i:2;s:7:\"comment\";i:1;}"
+            },
+            {
+              "uid": 2,
+              "data": "a:2:{s:4:\"poke\";i:2;s:6:\"system\";i:1;}"
+            },
+            {
+              "uid": 3,
+              "data": "a:1:{s:6:\"system\";i:1;}"
+            }
+          ]
+        }
+      },
+      "inboxReadback": [
+        {
+          "uid": 1,
+          "sdkUnread": 1,
+          "aggregate": 3
+        },
+        {
+          "uid": 3,
+          "sdkUnread": 1,
+          "aggregate": 1
+        }
+      ]
+    },
+    "visit-redis": {
+      "cache": "redis",
+      "appAttempts": 0,
+      "sdkRequests": 63,
+      "nativeTrace": [
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["POST", "/admin.php", null, 302],
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["GET", "/admin.php", "group", 200],
+        ["GET", "/admin.php", "ban", 200],
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["GET", "/admin.php", "group", 200],
+        ["GET", "/admin.php", "ban", 200],
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["GET", "/admin.php", "group", 200],
+        ["GET", "/admin.php", "ban", 200],
+        ["GET", "/admin.php", "group", 200],
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["GET", "/admin.php", "ban", 200],
+        ["GET", "/admin.php", "group", 200],
+        ["GET", "/admin.php", "group", 200],
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["GET", "/admin.php", "group", 200],
+        ["GET", "/admin.php", "ban", 200],
+        ["GET", "/admin.php", "group", 200],
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["GET", "/admin.php", "ban", 200],
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["GET", "/admin.php", "group", 200],
+        ["GET", "/admin.php", "ban", 200],
+        ["GET", "/admin.php", "group", 200],
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["GET", "/admin.php", "ban", 200],
+        ["GET", "/admin.php", "group", 200],
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["GET", "/admin.php", "group", 200],
+        ["GET", "/admin.php", "ban", 200],
+        ["GET", "/admin.php", "group", 200],
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["GET", "/admin.php", "ban", 200],
+        ["GET", "/admin.php", "group", 200],
+        ["GET", "/admin.php", "group", 200],
+        ["POST", "/admin.php", "ban", 200],
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["GET", "/admin.php", "ban", 200],
+        ["GET", "/admin.php", "group", 200],
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["GET", "/admin.php", "logout", 302],
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["GET", "/admin.php", null, 200]
+      ],
+      "finalPost": {
+        "uid": "2",
+        "username": "labmember",
+        "ban": "visit",
+        "clear": [
+          ["clear[others]", "others"]
+        ],
+        "days": "1"
+      },
+      "result": {
+        "kind": "native-admin-others-submitted",
+        "memberId": "2",
+        "historyEntry": {
+          "action": "Ban Access",
+          "displayedAt": "2026-12-12 05:36:12",
+          "reason": "Disposable combined form visit",
+          "operatorId": "1",
+          "operator": "labfounder"
+        },
+        "restriction": {
+          "ban": "visit",
+          "mainExpiresOn": "2026-12-13"
+        }
+      },
+      "preview": {
+        "kind": "native-admin-others-cleanup",
+        "memberId": "2",
+        "username": "labmember",
+        "reason": "Disposable combined form visit",
+        "cleanupLabel": "Miscellaneous",
+        "recordsNormalStatus": false,
+        "restriction": {
+          "current": "",
+          "requested": "visit",
+          "days": 1,
+          "label": "Ban Access",
+          "mainExpiresOn": "2026-12-13",
+          "removesReplyComments": true,
+          "reassignsGroup": false,
+          "discardsRestrictionNotice": true,
+          "retainsExpiryTerms": false
+        }
+      },
+      "before": {
+        "restriction": {
+          "member": {
+            "uid": 2,
+            "status": 0,
+            "adminid": 0,
+            "groupid": 10,
+            "groupexpiry": 0
+          },
+          "termExpiry": null,
+          "restoreGroup": null,
+          "extExpiry": [],
+          "history": [],
+          "historyTime": 0,
+          "comments": [
+            {
+              "authorid": 2,
+              "rpid": 0
+            },
+            {
+              "authorid": 2,
+              "rpid": 83
+            },
+            {
+              "authorid": 3,
+              "rpid": 83
+            }
+          ],
+          "noticeEvents": []
+        },
+        "others": {
+          "clicks": [
+            {
+              "uid": 1,
+              "id": "81"
+            },
+            {
+              "uid": 2,
+              "id": "82"
+            },
+            {
+              "uid": 3,
+              "id": "83"
+            }
+          ],
+          "promotions": [
+            {
+              "uid": 1
+            },
+            {
+              "uid": 2
+            },
+            {
+              "uid": 3
+            }
+          ],
+          "visitors": [
+            {
+              "uid": 1,
+              "vuid": 2
+            },
+            {
+              "uid": 2,
+              "vuid": 3
+            },
+            {
+              "uid": 3,
+              "vuid": 1
+            }
+          ],
+          "follows": [
+            {
+              "uid": 1,
+              "followuid": 2
+            },
+            {
+              "uid": 2,
+              "followuid": 3
+            },
+            {
+              "uid": 3,
+              "followuid": 1
+            }
+          ],
+          "friends": [
+            {
+              "uid": 1,
+              "fuid": 2
+            },
+            {
+              "uid": 2,
+              "fuid": 3
+            },
+            {
+              "uid": 3,
+              "fuid": 1
+            }
+          ],
+          "requests": [
+            {
+              "uid": 1,
+              "fuid": 2
+            },
+            {
+              "uid": 2,
+              "fuid": 3
+            },
+            {
+              "uid": 3,
+              "fuid": 1
+            }
+          ],
+          "feeds": [
+            {
+              "uid": 1,
+              "sourceid": 2,
+              "idtype": "uid"
+            },
+            {
+              "uid": 2,
+              "sourceid": 1,
+              "idtype": "blog"
+            },
+            {
+              "uid": 3,
+              "sourceid": 2,
+              "idtype": "blog"
+            },
+            {
+              "uid": 3,
+              "sourceid": 1,
+              "idtype": "uid"
+            }
+          ],
+          "status": [
+            {
+              "uid": 2,
+              "status": 0,
+              "adminid": 0,
+              "groupid": 10
+            }
+          ],
+          "history": []
+        },
+        "inbox": {
+          "notices": [
+            ["1", 1, 2, 1],
+            ["2", 1, 3, 1],
+            ["3", 1, 2, 1],
+            ["4", 2, 1, 1],
+            ["5", 2, 3, 1],
+            ["6", 3, 0, 1]
+          ],
+          "pending": [
+            [1, 2],
+            [1, 3],
+            [2, 1],
+            [2, 3]
+          ],
+          "archive": [
+            [1, 1, 2],
+            [2, 1, 3],
+            [3, 2, 1],
+            [4, 2, 3]
+          ],
+          "prompts": [
+            {
+              "uid": 1,
+              "newprompt": 3,
+              "newpm": 7
+            },
+            {
+              "uid": 2,
+              "newprompt": 2,
+              "newpm": 3
+            },
+            {
+              "uid": 3,
+              "newprompt": 1,
+              "newpm": 5
+            }
+          ],
+          "maps": [
+            {
+              "uid": 1,
+              "data": "a:2:{s:4:\"poke\";i:2;s:7:\"comment\";i:1;}"
+            },
+            {
+              "uid": 2,
+              "data": "a:1:{s:4:\"poke\";i:2;}"
+            },
+            {
+              "uid": 3,
+              "data": "a:1:{s:6:\"system\";i:1;}"
+            }
+          ]
+        }
+      },
+      "after": {
+        "restriction": {
+          "member": {
+            "uid": 2,
+            "status": 0,
+            "adminid": -1,
+            "groupid": 5,
+            "groupexpiry": 1797111372
+          },
+          "termExpiry": 1797111372,
+          "restoreGroup": "10",
+          "extExpiry": {
+            "5": 1797111372
+          },
+          "history": [
+            {
+              "operatorid": 1,
+              "action": 5,
+              "reason": "Disposable combined form visit"
+            }
+          ],
+          "historyTime": 1797024972,
+          "comments": [
+            {
+              "authorid": 2,
+              "rpid": 0
+            },
+            {
+              "authorid": 3,
+              "rpid": 83
+            }
+          ],
+          "noticeEvents": [
+            {
+              "step": "insert",
+              "noticeid": 7,
+              "origin": "banvisit"
+            },
+            {
+              "step": "delete",
+              "noticeid": 7,
+              "origin": "banvisit"
+            }
+          ]
+        },
+        "others": {
+          "clicks": [
+            {
+              "uid": 1,
+              "id": "81"
+            },
+            {
+              "uid": 3,
+              "id": "83"
+            }
+          ],
+          "promotions": [
+            {
+              "uid": 1
+            },
+            {
+              "uid": 3
+            }
+          ],
+          "visitors": [
+            {
+              "uid": 3,
+              "vuid": 1
+            }
+          ],
+          "follows": [
+            {
+              "uid": 3,
+              "followuid": 1
+            }
+          ],
+          "friends": [
+            {
+              "uid": 3,
+              "fuid": 1
+            }
+          ],
+          "requests": [
+            {
+              "uid": 3,
+              "fuid": 1
+            }
+          ],
+          "feeds": [
+            {
+              "uid": 3,
+              "sourceid": 2,
+              "idtype": "blog"
+            },
+            {
+              "uid": 3,
+              "sourceid": 1,
+              "idtype": "uid"
+            }
+          ],
+          "status": [
+            {
+              "uid": 2,
+              "status": 0,
+              "adminid": -1,
+              "groupid": 5
+            }
+          ],
+          "history": [
+            {
+              "uid": 2,
+              "operatorid": 1,
+              "action": 5
+            }
+          ]
+        },
+        "inbox": {
+          "notices": [
+            ["2", 1, 3, 1],
+            ["6", 3, 0, 1]
+          ],
+          "pending": [
+            [1, 3]
+          ],
+          "archive": [
+            [2, 1, 3]
+          ],
+          "prompts": [
+            {
+              "uid": 1,
+              "newprompt": 3,
+              "newpm": 7
+            },
+            {
+              "uid": 2,
+              "newprompt": 3,
+              "newpm": 3
+            },
+            {
+              "uid": 3,
+              "newprompt": 1,
+              "newpm": 5
+            }
+          ],
+          "maps": [
+            {
+              "uid": 1,
+              "data": "a:2:{s:4:\"poke\";i:2;s:7:\"comment\";i:1;}"
+            },
+            {
+              "uid": 2,
+              "data": "a:2:{s:4:\"poke\";i:2;s:6:\"system\";i:1;}"
+            },
+            {
+              "uid": 3,
+              "data": "a:1:{s:6:\"system\";i:1;}"
+            }
+          ]
+        }
+      },
+      "inboxReadback": [
+        {
+          "uid": 1,
+          "sdkUnread": 1,
+          "aggregate": 3
+        },
+        {
+          "uid": 3,
+          "sdkUnread": 1,
+          "aggregate": 1
+        }
+      ]
+    },
+    "status-sql": {
+      "cache": "sql-only",
+      "appAttempts": 0,
+      "sdkRequests": 59,
+      "nativeTrace": [
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["POST", "/admin.php", null, 302],
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["GET", "/admin.php", "group", 200],
+        ["GET", "/admin.php", "ban", 200],
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["GET", "/admin.php", "group", 200],
+        ["GET", "/admin.php", "ban", 200],
+        ["GET", "/admin.php", "group", 200],
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["GET", "/admin.php", "ban", 200],
+        ["GET", "/admin.php", "group", 200],
+        ["GET", "/admin.php", "group", 200],
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["GET", "/admin.php", "group", 200],
+        ["GET", "/admin.php", "ban", 200],
+        ["GET", "/admin.php", "group", 200],
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["GET", "/admin.php", "ban", 200],
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["GET", "/admin.php", "group", 200],
+        ["GET", "/admin.php", "ban", 200],
+        ["GET", "/admin.php", "group", 200],
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["GET", "/admin.php", "ban", 200],
+        ["GET", "/admin.php", "group", 200],
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["GET", "/admin.php", "group", 200],
+        ["GET", "/admin.php", "ban", 200],
+        ["GET", "/admin.php", "group", 200],
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["GET", "/admin.php", "ban", 200],
+        ["GET", "/admin.php", "group", 200],
+        ["GET", "/admin.php", "group", 200],
+        ["POST", "/admin.php", "ban", 200],
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["GET", "/admin.php", "ban", 200],
+        ["GET", "/admin.php", "group", 200],
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["GET", "/admin.php", "logout", 302],
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["GET", "/admin.php", null, 200]
+      ],
+      "finalPost": {
+        "uid": "2",
+        "username": "labmember",
+        "ban": "status",
+        "clear": [
+          ["clear[others]", "others"]
+        ],
+        "days": "0"
+      },
+      "result": {
+        "kind": "native-admin-others-submitted",
+        "memberId": "2",
+        "historyEntry": {
+          "action": "Lock User",
+          "displayedAt": "2026-12-12 05:36:12",
+          "reason": "Disposable combined form status",
+          "operatorId": "1",
+          "operator": "labfounder"
+        },
+        "restriction": {
+          "ban": "status",
+          "mainExpiresOn": null
+        }
+      },
+      "preview": {
+        "kind": "native-admin-others-cleanup",
+        "memberId": "2",
+        "username": "labmember",
+        "reason": "Disposable combined form status",
+        "cleanupLabel": "Miscellaneous",
+        "recordsNormalStatus": false,
+        "restriction": {
+          "current": "",
+          "requested": "status",
+          "days": 0,
+          "label": "Lock User",
+          "mainExpiresOn": null,
+          "removesReplyComments": false,
+          "reassignsGroup": false,
+          "discardsRestrictionNotice": true,
+          "retainsExpiryTerms": false
+        }
+      },
+      "before": {
+        "restriction": {
+          "member": {
+            "uid": 2,
+            "status": 0,
+            "adminid": 0,
+            "groupid": 10,
+            "groupexpiry": 0
+          },
+          "termExpiry": null,
+          "restoreGroup": null,
+          "extExpiry": [],
+          "history": [],
+          "historyTime": 0,
+          "comments": [
+            {
+              "authorid": 2,
+              "rpid": 0
+            },
+            {
+              "authorid": 2,
+              "rpid": 83
+            },
+            {
+              "authorid": 3,
+              "rpid": 83
+            }
+          ],
+          "noticeEvents": []
+        },
+        "others": {
+          "clicks": [
+            {
+              "uid": 1,
+              "id": "81"
+            },
+            {
+              "uid": 2,
+              "id": "82"
+            },
+            {
+              "uid": 3,
+              "id": "83"
+            }
+          ],
+          "promotions": [
+            {
+              "uid": 1
+            },
+            {
+              "uid": 2
+            },
+            {
+              "uid": 3
+            }
+          ],
+          "visitors": [
+            {
+              "uid": 1,
+              "vuid": 2
+            },
+            {
+              "uid": 2,
+              "vuid": 3
+            },
+            {
+              "uid": 3,
+              "vuid": 1
+            }
+          ],
+          "follows": [
+            {
+              "uid": 1,
+              "followuid": 2
+            },
+            {
+              "uid": 2,
+              "followuid": 3
+            },
+            {
+              "uid": 3,
+              "followuid": 1
+            }
+          ],
+          "friends": [
+            {
+              "uid": 1,
+              "fuid": 2
+            },
+            {
+              "uid": 2,
+              "fuid": 3
+            },
+            {
+              "uid": 3,
+              "fuid": 1
+            }
+          ],
+          "requests": [
+            {
+              "uid": 1,
+              "fuid": 2
+            },
+            {
+              "uid": 2,
+              "fuid": 3
+            },
+            {
+              "uid": 3,
+              "fuid": 1
+            }
+          ],
+          "feeds": [
+            {
+              "uid": 1,
+              "sourceid": 2,
+              "idtype": "uid"
+            },
+            {
+              "uid": 2,
+              "sourceid": 1,
+              "idtype": "blog"
+            },
+            {
+              "uid": 3,
+              "sourceid": 2,
+              "idtype": "blog"
+            },
+            {
+              "uid": 3,
+              "sourceid": 1,
+              "idtype": "uid"
+            }
+          ],
+          "status": [
+            {
+              "uid": 2,
+              "status": 0,
+              "adminid": 0,
+              "groupid": 10
+            }
+          ],
+          "history": []
+        },
+        "inbox": {
+          "notices": [
+            ["1", 1, 2, 1],
+            ["2", 1, 3, 1],
+            ["3", 1, 2, 1],
+            ["4", 2, 1, 1],
+            ["5", 2, 3, 1],
+            ["6", 3, 0, 1]
+          ],
+          "pending": [
+            [1, 2],
+            [1, 3],
+            [2, 1],
+            [2, 3]
+          ],
+          "archive": [
+            [1, 1, 2],
+            [2, 1, 3],
+            [3, 2, 1],
+            [4, 2, 3]
+          ],
+          "prompts": [
+            {
+              "uid": 1,
+              "newprompt": 3,
+              "newpm": 7
+            },
+            {
+              "uid": 2,
+              "newprompt": 2,
+              "newpm": 3
+            },
+            {
+              "uid": 3,
+              "newprompt": 1,
+              "newpm": 5
+            }
+          ],
+          "maps": [
+            {
+              "uid": 1,
+              "data": "a:2:{s:4:\"poke\";i:2;s:7:\"comment\";i:1;}"
+            },
+            {
+              "uid": 2,
+              "data": "a:1:{s:4:\"poke\";i:2;}"
+            },
+            {
+              "uid": 3,
+              "data": "a:1:{s:6:\"system\";i:1;}"
+            }
+          ]
+        }
+      },
+      "after": {
+        "restriction": {
+          "member": {
+            "uid": 2,
+            "status": -1,
+            "adminid": 0,
+            "groupid": 10,
+            "groupexpiry": 0
+          },
+          "termExpiry": null,
+          "restoreGroup": null,
+          "extExpiry": [],
+          "history": [
+            {
+              "operatorid": 1,
+              "action": 6,
+              "reason": "Disposable combined form status"
+            }
+          ],
+          "historyTime": 1797024972,
+          "comments": [
+            {
+              "authorid": 2,
+              "rpid": 0
+            },
+            {
+              "authorid": 2,
+              "rpid": 83
+            },
+            {
+              "authorid": 3,
+              "rpid": 83
+            }
+          ],
+          "noticeEvents": [
+            {
+              "step": "insert",
+              "noticeid": 7,
+              "origin": "banstatus"
+            },
+            {
+              "step": "delete",
+              "noticeid": 7,
+              "origin": "banstatus"
+            }
+          ]
+        },
+        "others": {
+          "clicks": [
+            {
+              "uid": 1,
+              "id": "81"
+            },
+            {
+              "uid": 3,
+              "id": "83"
+            }
+          ],
+          "promotions": [
+            {
+              "uid": 1
+            },
+            {
+              "uid": 3
+            }
+          ],
+          "visitors": [
+            {
+              "uid": 3,
+              "vuid": 1
+            }
+          ],
+          "follows": [
+            {
+              "uid": 3,
+              "followuid": 1
+            }
+          ],
+          "friends": [
+            {
+              "uid": 3,
+              "fuid": 1
+            }
+          ],
+          "requests": [
+            {
+              "uid": 3,
+              "fuid": 1
+            }
+          ],
+          "feeds": [
+            {
+              "uid": 3,
+              "sourceid": 2,
+              "idtype": "blog"
+            },
+            {
+              "uid": 3,
+              "sourceid": 1,
+              "idtype": "uid"
+            }
+          ],
+          "status": [
+            {
+              "uid": 2,
+              "status": -1,
+              "adminid": 0,
+              "groupid": 10
+            }
+          ],
+          "history": [
+            {
+              "uid": 2,
+              "operatorid": 1,
+              "action": 6
+            }
+          ]
+        },
+        "inbox": {
+          "notices": [
+            ["2", 1, 3, 1],
+            ["6", 3, 0, 1]
+          ],
+          "pending": [
+            [1, 3]
+          ],
+          "archive": [
+            [2, 1, 3]
+          ],
+          "prompts": [
+            {
+              "uid": 1,
+              "newprompt": 3,
+              "newpm": 7
+            },
+            {
+              "uid": 2,
+              "newprompt": 3,
+              "newpm": 3
+            },
+            {
+              "uid": 3,
+              "newprompt": 1,
+              "newpm": 5
+            }
+          ],
+          "maps": [
+            {
+              "uid": 1,
+              "data": "a:2:{s:4:\"poke\";i:2;s:7:\"comment\";i:1;}"
+            },
+            {
+              "uid": 2,
+              "data": "a:2:{s:4:\"poke\";i:2;s:6:\"system\";i:1;}"
+            },
+            {
+              "uid": 3,
+              "data": "a:1:{s:6:\"system\";i:1;}"
+            }
+          ]
+        }
+      },
+      "inboxReadback": [
+        {
+          "uid": 1,
+          "sdkUnread": 1,
+          "aggregate": 3
+        },
+        {
+          "uid": 3,
+          "sdkUnread": 1,
+          "aggregate": 1
+        }
+      ]
+    },
+    "indefinite-sql": {
+      "cache": "sql-only",
+      "appAttempts": 0,
+      "sdkRequests": 68,
+      "nativeTrace": [
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["POST", "/admin.php", null, 302],
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["GET", "/admin.php", "group", 200],
+        ["GET", "/admin.php", "ban", 200],
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["GET", "/admin.php", "group", 200],
+        ["GET", "/admin.php", "ban", 200],
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["GET", "/admin.php", "group", 200],
+        ["GET", "/admin.php", "ban", 200],
+        ["GET", "/admin.php", "group", 200],
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["GET", "/admin.php", "group", 200],
+        ["GET", "/admin.php", "ban", 200],
+        ["GET", "/admin.php", "group", 200],
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["GET", "/admin.php", "ban", 200],
+        ["GET", "/admin.php", "group", 200],
+        ["GET", "/admin.php", "group", 200],
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["GET", "/admin.php", "group", 200],
+        ["GET", "/admin.php", "ban", 200],
+        ["GET", "/admin.php", "group", 200],
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["GET", "/admin.php", "ban", 200],
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["GET", "/admin.php", "group", 200],
+        ["GET", "/admin.php", "ban", 200],
+        ["GET", "/admin.php", "group", 200],
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["GET", "/admin.php", "ban", 200],
+        ["GET", "/admin.php", "group", 200],
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["GET", "/admin.php", "group", 200],
+        ["GET", "/admin.php", "ban", 200],
+        ["GET", "/admin.php", "group", 200],
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["GET", "/admin.php", "ban", 200],
+        ["GET", "/admin.php", "group", 200],
+        ["GET", "/admin.php", "group", 200],
+        ["POST", "/admin.php", "ban", 200],
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["GET", "/admin.php", "ban", 200],
+        ["GET", "/admin.php", "group", 200],
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["GET", "/admin.php", "logout", 302],
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["GET", "/admin.php", null, 200]
+      ],
+      "finalPost": {
+        "uid": "2",
+        "username": "labmember",
+        "ban": "post",
+        "clear": [
+          ["clear[others]", "others"]
+        ],
+        "days": "0"
+      },
+      "result": {
+        "kind": "native-admin-others-submitted",
+        "memberId": "2",
+        "historyEntry": {
+          "action": "Mute User",
+          "displayedAt": "2026-12-12 05:36:13",
+          "reason": "Disposable combined form indefinite",
+          "operatorId": "1",
+          "operator": "labfounder"
+        },
+        "restriction": {
+          "ban": "post",
+          "mainExpiresOn": null
+        }
+      },
+      "preview": {
+        "kind": "native-admin-others-cleanup",
+        "memberId": "2",
+        "username": "labmember",
+        "reason": "Disposable combined form indefinite",
+        "cleanupLabel": "Miscellaneous",
+        "recordsNormalStatus": false,
+        "restriction": {
+          "current": "",
+          "requested": "post",
+          "days": 0,
+          "label": "Mute User",
+          "mainExpiresOn": null,
+          "removesReplyComments": true,
+          "reassignsGroup": false,
+          "discardsRestrictionNotice": true,
+          "retainsExpiryTerms": false
+        }
+      },
+      "before": {
+        "restriction": {
+          "member": {
+            "uid": 2,
+            "status": 0,
+            "adminid": 0,
+            "groupid": 10,
+            "groupexpiry": 0
+          },
+          "termExpiry": null,
+          "restoreGroup": null,
+          "extExpiry": [],
+          "history": [],
+          "historyTime": 0,
+          "comments": [
+            {
+              "authorid": 2,
+              "rpid": 0
+            },
+            {
+              "authorid": 2,
+              "rpid": 83
+            },
+            {
+              "authorid": 3,
+              "rpid": 83
+            }
+          ],
+          "noticeEvents": []
+        },
+        "others": {
+          "clicks": [
+            {
+              "uid": 1,
+              "id": "81"
+            },
+            {
+              "uid": 2,
+              "id": "82"
+            },
+            {
+              "uid": 3,
+              "id": "83"
+            }
+          ],
+          "promotions": [
+            {
+              "uid": 1
+            },
+            {
+              "uid": 2
+            },
+            {
+              "uid": 3
+            }
+          ],
+          "visitors": [
+            {
+              "uid": 1,
+              "vuid": 2
+            },
+            {
+              "uid": 2,
+              "vuid": 3
+            },
+            {
+              "uid": 3,
+              "vuid": 1
+            }
+          ],
+          "follows": [
+            {
+              "uid": 1,
+              "followuid": 2
+            },
+            {
+              "uid": 2,
+              "followuid": 3
+            },
+            {
+              "uid": 3,
+              "followuid": 1
+            }
+          ],
+          "friends": [
+            {
+              "uid": 1,
+              "fuid": 2
+            },
+            {
+              "uid": 2,
+              "fuid": 3
+            },
+            {
+              "uid": 3,
+              "fuid": 1
+            }
+          ],
+          "requests": [
+            {
+              "uid": 1,
+              "fuid": 2
+            },
+            {
+              "uid": 2,
+              "fuid": 3
+            },
+            {
+              "uid": 3,
+              "fuid": 1
+            }
+          ],
+          "feeds": [
+            {
+              "uid": 1,
+              "sourceid": 2,
+              "idtype": "uid"
+            },
+            {
+              "uid": 2,
+              "sourceid": 1,
+              "idtype": "blog"
+            },
+            {
+              "uid": 3,
+              "sourceid": 2,
+              "idtype": "blog"
+            },
+            {
+              "uid": 3,
+              "sourceid": 1,
+              "idtype": "uid"
+            }
+          ],
+          "status": [
+            {
+              "uid": 2,
+              "status": 0,
+              "adminid": 0,
+              "groupid": 10
+            }
+          ],
+          "history": []
+        },
+        "inbox": {
+          "notices": [
+            ["1", 1, 2, 1],
+            ["2", 1, 3, 1],
+            ["3", 1, 2, 1],
+            ["4", 2, 1, 1],
+            ["5", 2, 3, 1],
+            ["6", 3, 0, 1]
+          ],
+          "pending": [
+            [1, 2],
+            [1, 3],
+            [2, 1],
+            [2, 3]
+          ],
+          "archive": [
+            [1, 1, 2],
+            [2, 1, 3],
+            [3, 2, 1],
+            [4, 2, 3]
+          ],
+          "prompts": [
+            {
+              "uid": 1,
+              "newprompt": 3,
+              "newpm": 7
+            },
+            {
+              "uid": 2,
+              "newprompt": 2,
+              "newpm": 3
+            },
+            {
+              "uid": 3,
+              "newprompt": 1,
+              "newpm": 5
+            }
+          ],
+          "maps": [
+            {
+              "uid": 1,
+              "data": "a:2:{s:4:\"poke\";i:2;s:7:\"comment\";i:1;}"
+            },
+            {
+              "uid": 2,
+              "data": "a:1:{s:4:\"poke\";i:2;}"
+            },
+            {
+              "uid": 3,
+              "data": "a:1:{s:6:\"system\";i:1;}"
+            }
+          ]
+        }
+      },
+      "after": {
+        "restriction": {
+          "member": {
+            "uid": 2,
+            "status": 0,
+            "adminid": -1,
+            "groupid": 4,
+            "groupexpiry": 0
+          },
+          "termExpiry": null,
+          "restoreGroup": null,
+          "extExpiry": [],
+          "history": [
+            {
+              "operatorid": 1,
+              "action": 4,
+              "reason": "Disposable combined form indefinite"
+            }
+          ],
+          "historyTime": 1797024973,
+          "comments": [
+            {
+              "authorid": 2,
+              "rpid": 0
+            },
+            {
+              "authorid": 3,
+              "rpid": 83
+            }
+          ],
+          "noticeEvents": [
+            {
+              "step": "insert",
+              "noticeid": 7,
+              "origin": "banspeak"
+            },
+            {
+              "step": "delete",
+              "noticeid": 7,
+              "origin": "banspeak"
+            }
+          ]
+        },
+        "others": {
+          "clicks": [
+            {
+              "uid": 1,
+              "id": "81"
+            },
+            {
+              "uid": 3,
+              "id": "83"
+            }
+          ],
+          "promotions": [
+            {
+              "uid": 1
+            },
+            {
+              "uid": 3
+            }
+          ],
+          "visitors": [
+            {
+              "uid": 3,
+              "vuid": 1
+            }
+          ],
+          "follows": [
+            {
+              "uid": 3,
+              "followuid": 1
+            }
+          ],
+          "friends": [
+            {
+              "uid": 3,
+              "fuid": 1
+            }
+          ],
+          "requests": [
+            {
+              "uid": 3,
+              "fuid": 1
+            }
+          ],
+          "feeds": [
+            {
+              "uid": 3,
+              "sourceid": 2,
+              "idtype": "blog"
+            },
+            {
+              "uid": 3,
+              "sourceid": 1,
+              "idtype": "uid"
+            }
+          ],
+          "status": [
+            {
+              "uid": 2,
+              "status": 0,
+              "adminid": -1,
+              "groupid": 4
+            }
+          ],
+          "history": [
+            {
+              "uid": 2,
+              "operatorid": 1,
+              "action": 4
+            }
+          ]
+        },
+        "inbox": {
+          "notices": [
+            ["2", 1, 3, 1],
+            ["6", 3, 0, 1]
+          ],
+          "pending": [
+            [1, 3]
+          ],
+          "archive": [
+            [2, 1, 3]
+          ],
+          "prompts": [
+            {
+              "uid": 1,
+              "newprompt": 3,
+              "newpm": 7
+            },
+            {
+              "uid": 2,
+              "newprompt": 3,
+              "newpm": 3
+            },
+            {
+              "uid": 3,
+              "newprompt": 1,
+              "newpm": 5
+            }
+          ],
+          "maps": [
+            {
+              "uid": 1,
+              "data": "a:2:{s:4:\"poke\";i:2;s:7:\"comment\";i:1;}"
+            },
+            {
+              "uid": 2,
+              "data": "a:2:{s:4:\"poke\";i:2;s:6:\"system\";i:1;}"
+            },
+            {
+              "uid": 3,
+              "data": "a:1:{s:6:\"system\";i:1;}"
+            }
+          ]
+        }
+      },
+      "inboxReadback": [
+        {
+          "uid": 1,
+          "sdkUnread": 1,
+          "aggregate": 3
+        },
+        {
+          "uid": 3,
+          "sdkUnread": 1,
+          "aggregate": 1
+        }
+      ]
+    },
+    "switch-sql": {
+      "cache": "sql-only",
+      "appAttempts": 0,
+      "sdkRequests": 68,
+      "nativeTrace": [
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["POST", "/admin.php", null, 302],
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["GET", "/admin.php", "group", 200],
+        ["GET", "/admin.php", "ban", 200],
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["GET", "/admin.php", "group", 200],
+        ["GET", "/admin.php", "ban", 200],
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["GET", "/admin.php", "group", 200],
+        ["GET", "/admin.php", "ban", 200],
+        ["GET", "/admin.php", "group", 200],
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["GET", "/admin.php", "group", 200],
+        ["GET", "/admin.php", "ban", 200],
+        ["GET", "/admin.php", "group", 200],
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["GET", "/admin.php", "ban", 200],
+        ["GET", "/admin.php", "group", 200],
+        ["GET", "/admin.php", "group", 200],
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["GET", "/admin.php", "group", 200],
+        ["GET", "/admin.php", "ban", 200],
+        ["GET", "/admin.php", "group", 200],
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["GET", "/admin.php", "ban", 200],
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["GET", "/admin.php", "group", 200],
+        ["GET", "/admin.php", "ban", 200],
+        ["GET", "/admin.php", "group", 200],
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["GET", "/admin.php", "ban", 200],
+        ["GET", "/admin.php", "group", 200],
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["GET", "/admin.php", "group", 200],
+        ["GET", "/admin.php", "ban", 200],
+        ["GET", "/admin.php", "group", 200],
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["GET", "/admin.php", "ban", 200],
+        ["GET", "/admin.php", "group", 200],
+        ["GET", "/admin.php", "group", 200],
+        ["POST", "/admin.php", "ban", 200],
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["GET", "/admin.php", "ban", 200],
+        ["GET", "/admin.php", "group", 200],
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["GET", "/admin.php", "logout", 302],
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["GET", "/admin.php", null, 200]
+      ],
+      "finalPost": {
+        "uid": "2",
+        "username": "labmember",
+        "ban": "visit",
+        "clear": [
+          ["clear[others]", "others"]
+        ],
+        "days": "7"
+      },
+      "result": {
+        "kind": "native-admin-others-submitted",
+        "memberId": "2",
+        "historyEntry": {
+          "action": "Ban Access",
+          "displayedAt": "2026-12-12 05:36:42",
+          "reason": "Disposable combined form switch",
+          "operatorId": "1",
+          "operator": "labfounder"
+        },
+        "restriction": {
+          "ban": "visit",
+          "mainExpiresOn": "2026-12-19"
+        }
+      },
+      "preview": {
+        "kind": "native-admin-others-cleanup",
+        "memberId": "2",
+        "username": "labmember",
+        "reason": "Disposable combined form switch",
+        "cleanupLabel": "Miscellaneous",
+        "recordsNormalStatus": false,
+        "restriction": {
+          "current": "post",
+          "requested": "visit",
+          "days": 7,
+          "label": "Ban Access",
+          "mainExpiresOn": "2026-12-19",
+          "removesReplyComments": true,
+          "reassignsGroup": false,
+          "discardsRestrictionNotice": true,
+          "retainsExpiryTerms": true
+        }
+      },
+      "before": {
+        "restriction": {
+          "member": {
+            "uid": 2,
+            "status": 0,
+            "adminid": -1,
+            "groupid": 4,
+            "groupexpiry": 1797111399
+          },
+          "termExpiry": 1797111399,
+          "restoreGroup": 10,
+          "extExpiry": {
+            "4": 1797111399
+          },
+          "history": [],
+          "historyTime": 0,
+          "comments": [
+            {
+              "authorid": 2,
+              "rpid": 0
+            },
+            {
+              "authorid": 2,
+              "rpid": 83
+            },
+            {
+              "authorid": 3,
+              "rpid": 83
+            }
+          ],
+          "noticeEvents": []
+        },
+        "others": {
+          "clicks": [
+            {
+              "uid": 1,
+              "id": "81"
+            },
+            {
+              "uid": 2,
+              "id": "82"
+            },
+            {
+              "uid": 3,
+              "id": "83"
+            }
+          ],
+          "promotions": [
+            {
+              "uid": 1
+            },
+            {
+              "uid": 2
+            },
+            {
+              "uid": 3
+            }
+          ],
+          "visitors": [
+            {
+              "uid": 1,
+              "vuid": 2
+            },
+            {
+              "uid": 2,
+              "vuid": 3
+            },
+            {
+              "uid": 3,
+              "vuid": 1
+            }
+          ],
+          "follows": [
+            {
+              "uid": 1,
+              "followuid": 2
+            },
+            {
+              "uid": 2,
+              "followuid": 3
+            },
+            {
+              "uid": 3,
+              "followuid": 1
+            }
+          ],
+          "friends": [
+            {
+              "uid": 1,
+              "fuid": 2
+            },
+            {
+              "uid": 2,
+              "fuid": 3
+            },
+            {
+              "uid": 3,
+              "fuid": 1
+            }
+          ],
+          "requests": [
+            {
+              "uid": 1,
+              "fuid": 2
+            },
+            {
+              "uid": 2,
+              "fuid": 3
+            },
+            {
+              "uid": 3,
+              "fuid": 1
+            }
+          ],
+          "feeds": [
+            {
+              "uid": 1,
+              "sourceid": 2,
+              "idtype": "uid"
+            },
+            {
+              "uid": 2,
+              "sourceid": 1,
+              "idtype": "blog"
+            },
+            {
+              "uid": 3,
+              "sourceid": 2,
+              "idtype": "blog"
+            },
+            {
+              "uid": 3,
+              "sourceid": 1,
+              "idtype": "uid"
+            }
+          ],
+          "status": [
+            {
+              "uid": 2,
+              "status": 0,
+              "adminid": -1,
+              "groupid": 4
+            }
+          ],
+          "history": []
+        },
+        "inbox": {
+          "notices": [
+            ["1", 1, 2, 1],
+            ["2", 1, 3, 1],
+            ["3", 1, 2, 1],
+            ["4", 2, 1, 1],
+            ["5", 2, 3, 1],
+            ["6", 3, 0, 1]
+          ],
+          "pending": [
+            [1, 2],
+            [1, 3],
+            [2, 1],
+            [2, 3]
+          ],
+          "archive": [
+            [1, 1, 2],
+            [2, 1, 3],
+            [3, 2, 1],
+            [4, 2, 3]
+          ],
+          "prompts": [
+            {
+              "uid": 1,
+              "newprompt": 3,
+              "newpm": 7
+            },
+            {
+              "uid": 2,
+              "newprompt": 2,
+              "newpm": 3
+            },
+            {
+              "uid": 3,
+              "newprompt": 1,
+              "newpm": 5
+            }
+          ],
+          "maps": [
+            {
+              "uid": 1,
+              "data": "a:2:{s:4:\"poke\";i:2;s:7:\"comment\";i:1;}"
+            },
+            {
+              "uid": 2,
+              "data": "a:1:{s:4:\"poke\";i:2;}"
+            },
+            {
+              "uid": 3,
+              "data": "a:1:{s:6:\"system\";i:1;}"
+            }
+          ]
+        }
+      },
+      "after": {
+        "restriction": {
+          "member": {
+            "uid": 2,
+            "status": 0,
+            "adminid": -1,
+            "groupid": 5,
+            "groupexpiry": 1797111399
+          },
+          "termExpiry": 1797629802,
+          "restoreGroup": 10,
+          "extExpiry": {
+            "4": 1797111399,
+            "5": 1797629802
+          },
+          "history": [
+            {
+              "operatorid": 1,
+              "action": 5,
+              "reason": "Disposable combined form switch"
+            }
+          ],
+          "historyTime": 1797025002,
+          "comments": [
+            {
+              "authorid": 2,
+              "rpid": 0
+            },
+            {
+              "authorid": 3,
+              "rpid": 83
+            }
+          ],
+          "noticeEvents": [
+            {
+              "step": "insert",
+              "noticeid": 7,
+              "origin": "banvisit"
+            },
+            {
+              "step": "delete",
+              "noticeid": 7,
+              "origin": "banvisit"
+            }
+          ]
+        },
+        "others": {
+          "clicks": [
+            {
+              "uid": 1,
+              "id": "81"
+            },
+            {
+              "uid": 3,
+              "id": "83"
+            }
+          ],
+          "promotions": [
+            {
+              "uid": 1
+            },
+            {
+              "uid": 3
+            }
+          ],
+          "visitors": [
+            {
+              "uid": 3,
+              "vuid": 1
+            }
+          ],
+          "follows": [
+            {
+              "uid": 3,
+              "followuid": 1
+            }
+          ],
+          "friends": [
+            {
+              "uid": 3,
+              "fuid": 1
+            }
+          ],
+          "requests": [
+            {
+              "uid": 3,
+              "fuid": 1
+            }
+          ],
+          "feeds": [
+            {
+              "uid": 3,
+              "sourceid": 2,
+              "idtype": "blog"
+            },
+            {
+              "uid": 3,
+              "sourceid": 1,
+              "idtype": "uid"
+            }
+          ],
+          "status": [
+            {
+              "uid": 2,
+              "status": 0,
+              "adminid": -1,
+              "groupid": 5
+            }
+          ],
+          "history": [
+            {
+              "uid": 2,
+              "operatorid": 1,
+              "action": 5
+            }
+          ]
+        },
+        "inbox": {
+          "notices": [
+            ["2", 1, 3, 1],
+            ["6", 3, 0, 1]
+          ],
+          "pending": [
+            [1, 3]
+          ],
+          "archive": [
+            [2, 1, 3]
+          ],
+          "prompts": [
+            {
+              "uid": 1,
+              "newprompt": 3,
+              "newpm": 7
+            },
+            {
+              "uid": 2,
+              "newprompt": 3,
+              "newpm": 3
+            },
+            {
+              "uid": 3,
+              "newprompt": 1,
+              "newpm": 5
+            }
+          ],
+          "maps": [
+            {
+              "uid": 1,
+              "data": "a:2:{s:4:\"poke\";i:2;s:7:\"comment\";i:1;}"
+            },
+            {
+              "uid": 2,
+              "data": "a:2:{s:4:\"poke\";i:2;s:6:\"system\";i:1;}"
+            },
+            {
+              "uid": 3,
+              "data": "a:1:{s:6:\"system\";i:1;}"
+            }
+          ]
+        }
+      },
+      "inboxReadback": [
+        {
+          "uid": 1,
+          "sdkUnread": 1,
+          "aggregate": 3
+        },
+        {
+          "uid": 3,
+          "sdkUnread": 1,
+          "aggregate": 1
+        }
+      ]
+    },
+    "extended-redis": {
+      "cache": "redis",
+      "appAttempts": 0,
+      "sdkRequests": 68,
+      "nativeTrace": [
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["POST", "/admin.php", null, 302],
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["GET", "/admin.php", "group", 200],
+        ["GET", "/admin.php", "ban", 200],
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["GET", "/admin.php", "group", 200],
+        ["GET", "/admin.php", "ban", 200],
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["GET", "/admin.php", "group", 200],
+        ["GET", "/admin.php", "ban", 200],
+        ["GET", "/admin.php", "group", 200],
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["GET", "/admin.php", "group", 200],
+        ["GET", "/admin.php", "ban", 200],
+        ["GET", "/admin.php", "group", 200],
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["GET", "/admin.php", "ban", 200],
+        ["GET", "/admin.php", "group", 200],
+        ["GET", "/admin.php", "group", 200],
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["GET", "/admin.php", "group", 200],
+        ["GET", "/admin.php", "ban", 200],
+        ["GET", "/admin.php", "group", 200],
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["GET", "/admin.php", "ban", 200],
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["GET", "/admin.php", "group", 200],
+        ["GET", "/admin.php", "ban", 200],
+        ["GET", "/admin.php", "group", 200],
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["GET", "/admin.php", "ban", 200],
+        ["GET", "/admin.php", "group", 200],
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["GET", "/admin.php", "group", 200],
+        ["GET", "/admin.php", "ban", 200],
+        ["GET", "/admin.php", "group", 200],
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["GET", "/admin.php", "ban", 200],
+        ["GET", "/admin.php", "group", 200],
+        ["GET", "/admin.php", "group", 200],
+        ["POST", "/admin.php", "ban", 200],
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["GET", "/admin.php", "ban", 200],
+        ["GET", "/admin.php", "group", 200],
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["GET", "/admin.php", "logout", 302],
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["GET", "/admin.php", null, 200]
+      ],
+      "finalPost": {
+        "uid": "2",
+        "username": "labmember",
+        "ban": "post",
+        "clear": [
+          ["clear[others]", "others"]
+        ],
+        "days": "7"
+      },
+      "result": {
+        "kind": "native-admin-others-submitted",
+        "memberId": "2",
+        "historyEntry": {
+          "action": "Mute User",
+          "displayedAt": "2026-12-12 05:36:42",
+          "reason": "Disposable combined form extended",
+          "operatorId": "1",
+          "operator": "labfounder"
+        },
+        "restriction": {
+          "ban": "post",
+          "mainExpiresOn": "2026-12-19"
+        }
+      },
+      "preview": {
+        "kind": "native-admin-others-cleanup",
+        "memberId": "2",
+        "username": "labmember",
+        "reason": "Disposable combined form extended",
+        "cleanupLabel": "Miscellaneous",
+        "recordsNormalStatus": false,
+        "restriction": {
+          "current": "",
+          "requested": "post",
+          "days": 7,
+          "label": "Mute User",
+          "mainExpiresOn": "2026-12-19",
+          "removesReplyComments": true,
+          "reassignsGroup": false,
+          "discardsRestrictionNotice": true,
+          "retainsExpiryTerms": true
+        }
+      },
+      "before": {
+        "restriction": {
+          "member": {
+            "uid": 2,
+            "status": 0,
+            "adminid": 0,
+            "groupid": 10,
+            "groupexpiry": 1797111400
+          },
+          "termExpiry": null,
+          "restoreGroup": null,
+          "extExpiry": {
+            "3": 1797111400
+          },
+          "history": [],
+          "historyTime": 0,
+          "comments": [
+            {
+              "authorid": 2,
+              "rpid": 0
+            },
+            {
+              "authorid": 2,
+              "rpid": 83
+            },
+            {
+              "authorid": 3,
+              "rpid": 83
+            }
+          ],
+          "noticeEvents": []
+        },
+        "others": {
+          "clicks": [
+            {
+              "uid": 1,
+              "id": "81"
+            },
+            {
+              "uid": 2,
+              "id": "82"
+            },
+            {
+              "uid": 3,
+              "id": "83"
+            }
+          ],
+          "promotions": [
+            {
+              "uid": 1
+            },
+            {
+              "uid": 2
+            },
+            {
+              "uid": 3
+            }
+          ],
+          "visitors": [
+            {
+              "uid": 1,
+              "vuid": 2
+            },
+            {
+              "uid": 2,
+              "vuid": 3
+            },
+            {
+              "uid": 3,
+              "vuid": 1
+            }
+          ],
+          "follows": [
+            {
+              "uid": 1,
+              "followuid": 2
+            },
+            {
+              "uid": 2,
+              "followuid": 3
+            },
+            {
+              "uid": 3,
+              "followuid": 1
+            }
+          ],
+          "friends": [
+            {
+              "uid": 1,
+              "fuid": 2
+            },
+            {
+              "uid": 2,
+              "fuid": 3
+            },
+            {
+              "uid": 3,
+              "fuid": 1
+            }
+          ],
+          "requests": [
+            {
+              "uid": 1,
+              "fuid": 2
+            },
+            {
+              "uid": 2,
+              "fuid": 3
+            },
+            {
+              "uid": 3,
+              "fuid": 1
+            }
+          ],
+          "feeds": [
+            {
+              "uid": 1,
+              "sourceid": 2,
+              "idtype": "uid"
+            },
+            {
+              "uid": 2,
+              "sourceid": 1,
+              "idtype": "blog"
+            },
+            {
+              "uid": 3,
+              "sourceid": 2,
+              "idtype": "blog"
+            },
+            {
+              "uid": 3,
+              "sourceid": 1,
+              "idtype": "uid"
+            }
+          ],
+          "status": [
+            {
+              "uid": 2,
+              "status": 0,
+              "adminid": 0,
+              "groupid": 10
+            }
+          ],
+          "history": []
+        },
+        "inbox": {
+          "notices": [
+            ["1", 1, 2, 1],
+            ["2", 1, 3, 1],
+            ["3", 1, 2, 1],
+            ["4", 2, 1, 1],
+            ["5", 2, 3, 1],
+            ["6", 3, 0, 1]
+          ],
+          "pending": [
+            [1, 2],
+            [1, 3],
+            [2, 1],
+            [2, 3]
+          ],
+          "archive": [
+            [1, 1, 2],
+            [2, 1, 3],
+            [3, 2, 1],
+            [4, 2, 3]
+          ],
+          "prompts": [
+            {
+              "uid": 1,
+              "newprompt": 3,
+              "newpm": 7
+            },
+            {
+              "uid": 2,
+              "newprompt": 2,
+              "newpm": 3
+            },
+            {
+              "uid": 3,
+              "newprompt": 1,
+              "newpm": 5
+            }
+          ],
+          "maps": [
+            {
+              "uid": 1,
+              "data": "a:2:{s:4:\"poke\";i:2;s:7:\"comment\";i:1;}"
+            },
+            {
+              "uid": 2,
+              "data": "a:1:{s:4:\"poke\";i:2;}"
+            },
+            {
+              "uid": 3,
+              "data": "a:1:{s:6:\"system\";i:1;}"
+            }
+          ]
+        }
+      },
+      "after": {
+        "restriction": {
+          "member": {
+            "uid": 2,
+            "status": 0,
+            "adminid": -1,
+            "groupid": 4,
+            "groupexpiry": 1797111400
+          },
+          "termExpiry": 1797629802,
+          "restoreGroup": "10",
+          "extExpiry": {
+            "3": 1797111400,
+            "4": 1797629802
+          },
+          "history": [
+            {
+              "operatorid": 1,
+              "action": 4,
+              "reason": "Disposable combined form extended"
+            }
+          ],
+          "historyTime": 1797025002,
+          "comments": [
+            {
+              "authorid": 2,
+              "rpid": 0
+            },
+            {
+              "authorid": 3,
+              "rpid": 83
+            }
+          ],
+          "noticeEvents": [
+            {
+              "step": "insert",
+              "noticeid": 7,
+              "origin": "banspeak"
+            },
+            {
+              "step": "delete",
+              "noticeid": 7,
+              "origin": "banspeak"
+            }
+          ]
+        },
+        "others": {
+          "clicks": [
+            {
+              "uid": 1,
+              "id": "81"
+            },
+            {
+              "uid": 3,
+              "id": "83"
+            }
+          ],
+          "promotions": [
+            {
+              "uid": 1
+            },
+            {
+              "uid": 3
+            }
+          ],
+          "visitors": [
+            {
+              "uid": 3,
+              "vuid": 1
+            }
+          ],
+          "follows": [
+            {
+              "uid": 3,
+              "followuid": 1
+            }
+          ],
+          "friends": [
+            {
+              "uid": 3,
+              "fuid": 1
+            }
+          ],
+          "requests": [
+            {
+              "uid": 3,
+              "fuid": 1
+            }
+          ],
+          "feeds": [
+            {
+              "uid": 3,
+              "sourceid": 2,
+              "idtype": "blog"
+            },
+            {
+              "uid": 3,
+              "sourceid": 1,
+              "idtype": "uid"
+            }
+          ],
+          "status": [
+            {
+              "uid": 2,
+              "status": 0,
+              "adminid": -1,
+              "groupid": 4
+            }
+          ],
+          "history": [
+            {
+              "uid": 2,
+              "operatorid": 1,
+              "action": 4
+            }
+          ]
+        },
+        "inbox": {
+          "notices": [
+            ["2", 1, 3, 1],
+            ["6", 3, 0, 1]
+          ],
+          "pending": [
+            [1, 3]
+          ],
+          "archive": [
+            [2, 1, 3]
+          ],
+          "prompts": [
+            {
+              "uid": 1,
+              "newprompt": 3,
+              "newpm": 7
+            },
+            {
+              "uid": 2,
+              "newprompt": 3,
+              "newpm": 3
+            },
+            {
+              "uid": 3,
+              "newprompt": 1,
+              "newpm": 5
+            }
+          ],
+          "maps": [
+            {
+              "uid": 1,
+              "data": "a:2:{s:4:\"poke\";i:2;s:7:\"comment\";i:1;}"
+            },
+            {
+              "uid": 2,
+              "data": "a:2:{s:4:\"poke\";i:2;s:6:\"system\";i:1;}"
+            },
+            {
+              "uid": 3,
+              "data": "a:1:{s:6:\"system\";i:1;}"
+            }
+          ]
+        }
+      },
+      "inboxReadback": [
+        {
+          "uid": 1,
+          "sdkUnread": 1,
+          "aggregate": 3
+        },
+        {
+          "uid": 3,
+          "sdkUnread": 1,
+          "aggregate": 1
+        }
+      ]
+    },
+    "lift-sql": {
+      "cache": "sql-only",
+      "appAttempts": 0,
+      "sdkRequests": 59,
+      "nativeTrace": [
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["POST", "/admin.php", null, 302],
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["GET", "/admin.php", "group", 200],
+        ["GET", "/admin.php", "ban", 200],
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["GET", "/admin.php", "group", 200],
+        ["GET", "/admin.php", "ban", 200],
+        ["GET", "/admin.php", "group", 200],
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["GET", "/admin.php", "ban", 200],
+        ["GET", "/admin.php", "group", 200],
+        ["GET", "/admin.php", "group", 200],
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["GET", "/admin.php", "group", 200],
+        ["GET", "/admin.php", "ban", 200],
+        ["GET", "/admin.php", "group", 200],
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["GET", "/admin.php", "ban", 200],
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["GET", "/admin.php", "group", 200],
+        ["GET", "/admin.php", "ban", 200],
+        ["GET", "/admin.php", "group", 200],
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["GET", "/admin.php", "ban", 200],
+        ["GET", "/admin.php", "group", 200],
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["GET", "/admin.php", "group", 200],
+        ["GET", "/admin.php", "ban", 200],
+        ["GET", "/admin.php", "group", 200],
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["GET", "/admin.php", "ban", 200],
+        ["GET", "/admin.php", "group", 200],
+        ["GET", "/admin.php", "group", 200],
+        ["POST", "/admin.php", "ban", 200],
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["GET", "/admin.php", "ban", 200],
+        ["GET", "/admin.php", "group", 200],
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["GET", "/admin.php", "logout", 302],
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["GET", "/admin.php", null, 200]
+      ],
+      "finalPost": {
+        "uid": "2",
+        "username": "labmember",
+        "ban": "",
+        "clear": [
+          ["clear[others]", "others"]
+        ],
+        "days": "0"
+      },
+      "result": {
+        "kind": "native-admin-others-submitted",
+        "memberId": "2",
+        "historyEntry": {
+          "action": "Normal Status",
+          "displayedAt": "2026-12-12 05:36:41",
+          "reason": "Disposable combined form lift",
+          "operatorId": "1",
+          "operator": "labfounder"
+        },
+        "restriction": {
+          "ban": "",
+          "mainExpiresOn": null
+        }
+      },
+      "preview": {
+        "kind": "native-admin-others-cleanup",
+        "memberId": "2",
+        "username": "labmember",
+        "reason": "Disposable combined form lift",
+        "cleanupLabel": "Miscellaneous",
+        "recordsNormalStatus": true,
+        "restriction": {
+          "current": "post",
+          "requested": "",
+          "days": 0,
+          "label": "Normal Status",
+          "mainExpiresOn": null,
+          "removesReplyComments": false,
+          "reassignsGroup": true,
+          "discardsRestrictionNotice": false,
+          "retainsExpiryTerms": false,
+          "creditGroupId": "10"
+        }
+      },
+      "before": {
+        "restriction": {
+          "member": {
+            "uid": 2,
+            "status": 0,
+            "adminid": -1,
+            "groupid": 4,
+            "groupexpiry": 1797111399
+          },
+          "termExpiry": 1797111399,
+          "restoreGroup": 2,
+          "extExpiry": {
+            "4": 1797111399
+          },
+          "history": [],
+          "historyTime": 0,
+          "comments": [
+            {
+              "authorid": 2,
+              "rpid": 0
+            },
+            {
+              "authorid": 2,
+              "rpid": 83
+            },
+            {
+              "authorid": 3,
+              "rpid": 83
+            }
+          ],
+          "noticeEvents": []
+        },
+        "others": {
+          "clicks": [
+            {
+              "uid": 1,
+              "id": "81"
+            },
+            {
+              "uid": 2,
+              "id": "82"
+            },
+            {
+              "uid": 3,
+              "id": "83"
+            }
+          ],
+          "promotions": [
+            {
+              "uid": 1
+            },
+            {
+              "uid": 2
+            },
+            {
+              "uid": 3
+            }
+          ],
+          "visitors": [
+            {
+              "uid": 1,
+              "vuid": 2
+            },
+            {
+              "uid": 2,
+              "vuid": 3
+            },
+            {
+              "uid": 3,
+              "vuid": 1
+            }
+          ],
+          "follows": [
+            {
+              "uid": 1,
+              "followuid": 2
+            },
+            {
+              "uid": 2,
+              "followuid": 3
+            },
+            {
+              "uid": 3,
+              "followuid": 1
+            }
+          ],
+          "friends": [
+            {
+              "uid": 1,
+              "fuid": 2
+            },
+            {
+              "uid": 2,
+              "fuid": 3
+            },
+            {
+              "uid": 3,
+              "fuid": 1
+            }
+          ],
+          "requests": [
+            {
+              "uid": 1,
+              "fuid": 2
+            },
+            {
+              "uid": 2,
+              "fuid": 3
+            },
+            {
+              "uid": 3,
+              "fuid": 1
+            }
+          ],
+          "feeds": [
+            {
+              "uid": 1,
+              "sourceid": 2,
+              "idtype": "uid"
+            },
+            {
+              "uid": 2,
+              "sourceid": 1,
+              "idtype": "blog"
+            },
+            {
+              "uid": 3,
+              "sourceid": 2,
+              "idtype": "blog"
+            },
+            {
+              "uid": 3,
+              "sourceid": 1,
+              "idtype": "uid"
+            }
+          ],
+          "status": [
+            {
+              "uid": 2,
+              "status": 0,
+              "adminid": -1,
+              "groupid": 4
+            }
+          ],
+          "history": []
+        },
+        "inbox": {
+          "notices": [
+            ["1", 1, 2, 1],
+            ["2", 1, 3, 1],
+            ["3", 1, 2, 1],
+            ["4", 2, 1, 1],
+            ["5", 2, 3, 1],
+            ["6", 3, 0, 1]
+          ],
+          "pending": [
+            [1, 2],
+            [1, 3],
+            [2, 1],
+            [2, 3]
+          ],
+          "archive": [
+            [1, 1, 2],
+            [2, 1, 3],
+            [3, 2, 1],
+            [4, 2, 3]
+          ],
+          "prompts": [
+            {
+              "uid": 1,
+              "newprompt": 3,
+              "newpm": 7
+            },
+            {
+              "uid": 2,
+              "newprompt": 2,
+              "newpm": 3
+            },
+            {
+              "uid": 3,
+              "newprompt": 1,
+              "newpm": 5
+            }
+          ],
+          "maps": [
+            {
+              "uid": 1,
+              "data": "a:2:{s:4:\"poke\";i:2;s:7:\"comment\";i:1;}"
+            },
+            {
+              "uid": 2,
+              "data": "a:1:{s:4:\"poke\";i:2;}"
+            },
+            {
+              "uid": 3,
+              "data": "a:1:{s:6:\"system\";i:1;}"
+            }
+          ]
+        }
+      },
+      "after": {
+        "restriction": {
+          "member": {
+            "uid": 2,
+            "status": 0,
+            "adminid": 0,
+            "groupid": 10,
+            "groupexpiry": 0
+          },
+          "termExpiry": null,
+          "restoreGroup": null,
+          "extExpiry": [],
+          "history": [
+            {
+              "operatorid": 1,
+              "action": 10,
+              "reason": "Disposable combined form lift"
+            }
+          ],
+          "historyTime": 1797025001,
+          "comments": [
+            {
+              "authorid": 2,
+              "rpid": 0
+            },
+            {
+              "authorid": 2,
+              "rpid": 83
+            },
+            {
+              "authorid": 3,
+              "rpid": 83
+            }
+          ],
+          "noticeEvents": []
+        },
+        "others": {
+          "clicks": [
+            {
+              "uid": 1,
+              "id": "81"
+            },
+            {
+              "uid": 3,
+              "id": "83"
+            }
+          ],
+          "promotions": [
+            {
+              "uid": 1
+            },
+            {
+              "uid": 3
+            }
+          ],
+          "visitors": [
+            {
+              "uid": 3,
+              "vuid": 1
+            }
+          ],
+          "follows": [
+            {
+              "uid": 3,
+              "followuid": 1
+            }
+          ],
+          "friends": [
+            {
+              "uid": 3,
+              "fuid": 1
+            }
+          ],
+          "requests": [
+            {
+              "uid": 3,
+              "fuid": 1
+            }
+          ],
+          "feeds": [
+            {
+              "uid": 3,
+              "sourceid": 2,
+              "idtype": "blog"
+            },
+            {
+              "uid": 3,
+              "sourceid": 1,
+              "idtype": "uid"
+            }
+          ],
+          "status": [
+            {
+              "uid": 2,
+              "status": 0,
+              "adminid": 0,
+              "groupid": 10
+            }
+          ],
+          "history": [
+            {
+              "uid": 2,
+              "operatorid": 1,
+              "action": 10
+            }
+          ]
+        },
+        "inbox": {
+          "notices": [
+            ["2", 1, 3, 1],
+            ["6", 3, 0, 1]
+          ],
+          "pending": [
+            [1, 3]
+          ],
+          "archive": [
+            [2, 1, 3]
+          ],
+          "prompts": [
+            {
+              "uid": 1,
+              "newprompt": 3,
+              "newpm": 7
+            },
+            {
+              "uid": 2,
+              "newprompt": 2,
+              "newpm": 3
+            },
+            {
+              "uid": 3,
+              "newprompt": 1,
+              "newpm": 5
+            }
+          ],
+          "maps": [
+            {
+              "uid": 1,
+              "data": "a:2:{s:4:\"poke\";i:2;s:7:\"comment\";i:1;}"
+            },
+            {
+              "uid": 2,
+              "data": "a:1:{s:4:\"poke\";i:2;}"
+            },
+            {
+              "uid": 3,
+              "data": "a:1:{s:6:\"system\";i:1;}"
+            }
+          ]
+        }
+      },
+      "inboxReadback": [
+        {
+          "uid": 1,
+          "sdkUnread": 1,
+          "aggregate": 3
+        },
+        {
+          "uid": 3,
+          "sdkUnread": 1,
+          "aggregate": 1
+        }
+      ]
+    },
+    "lift-zero-sql": {
+      "cache": "sql-only",
+      "appAttempts": 0,
+      "sdkRequests": 59,
+      "nativeTrace": [
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["POST", "/admin.php", null, 302],
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["GET", "/admin.php", "group", 200],
+        ["GET", "/admin.php", "ban", 200],
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["GET", "/admin.php", "group", 200],
+        ["GET", "/admin.php", "ban", 200],
+        ["GET", "/admin.php", "group", 200],
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["GET", "/admin.php", "ban", 200],
+        ["GET", "/admin.php", "group", 200],
+        ["GET", "/admin.php", "group", 200],
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["GET", "/admin.php", "group", 200],
+        ["GET", "/admin.php", "ban", 200],
+        ["GET", "/admin.php", "group", 200],
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["GET", "/admin.php", "ban", 200],
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["GET", "/admin.php", "group", 200],
+        ["GET", "/admin.php", "ban", 200],
+        ["GET", "/admin.php", "group", 200],
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["GET", "/admin.php", "ban", 200],
+        ["GET", "/admin.php", "group", 200],
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["GET", "/admin.php", "group", 200],
+        ["GET", "/admin.php", "ban", 200],
+        ["GET", "/admin.php", "group", 200],
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["GET", "/admin.php", "ban", 200],
+        ["GET", "/admin.php", "group", 200],
+        ["GET", "/admin.php", "group", 200],
+        ["POST", "/admin.php", "ban", 200],
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["GET", "/admin.php", "ban", 200],
+        ["GET", "/admin.php", "group", 200],
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["GET", "/admin.php", "logout", 302],
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["GET", "/admin.php", null, 200]
+      ],
+      "finalPost": {
+        "uid": "2",
+        "username": "labmember",
+        "ban": "",
+        "clear": [
+          ["clear[others]", "others"]
+        ],
+        "days": "0"
+      },
+      "result": {
+        "kind": "native-admin-others-submitted",
+        "memberId": "2",
+        "historyEntry": {
+          "action": "Normal Status",
+          "displayedAt": "2026-12-12 05:36:41",
+          "reason": "Disposable combined form lift-zero",
+          "operatorId": "1",
+          "operator": "labfounder"
+        },
+        "restriction": {
+          "ban": "",
+          "mainExpiresOn": "2026-12-13"
+        }
+      },
+      "preview": {
+        "kind": "native-admin-others-cleanup",
+        "memberId": "2",
+        "username": "labmember",
+        "reason": "Disposable combined form lift-zero",
+        "cleanupLabel": "Miscellaneous",
+        "recordsNormalStatus": true,
+        "restriction": {
+          "current": "post",
+          "requested": "",
+          "days": 0,
+          "label": "Normal Status",
+          "mainExpiresOn": "2026-12-13",
+          "removesReplyComments": false,
+          "reassignsGroup": true,
+          "discardsRestrictionNotice": false,
+          "retainsExpiryTerms": true,
+          "creditGroupId": "10"
+        }
+      },
+      "before": {
+        "restriction": {
+          "member": {
+            "uid": 2,
+            "status": 0,
+            "adminid": -1,
+            "groupid": 4,
+            "groupexpiry": 1797111399
+          },
+          "termExpiry": 1797111399,
+          "restoreGroup": 0,
+          "extExpiry": {
+            "4": 1797111399
+          },
+          "history": [],
+          "historyTime": 0,
+          "comments": [
+            {
+              "authorid": 2,
+              "rpid": 0
+            },
+            {
+              "authorid": 2,
+              "rpid": 83
+            },
+            {
+              "authorid": 3,
+              "rpid": 83
+            }
+          ],
+          "noticeEvents": []
+        },
+        "others": {
+          "clicks": [
+            {
+              "uid": 1,
+              "id": "81"
+            },
+            {
+              "uid": 2,
+              "id": "82"
+            },
+            {
+              "uid": 3,
+              "id": "83"
+            }
+          ],
+          "promotions": [
+            {
+              "uid": 1
+            },
+            {
+              "uid": 2
+            },
+            {
+              "uid": 3
+            }
+          ],
+          "visitors": [
+            {
+              "uid": 1,
+              "vuid": 2
+            },
+            {
+              "uid": 2,
+              "vuid": 3
+            },
+            {
+              "uid": 3,
+              "vuid": 1
+            }
+          ],
+          "follows": [
+            {
+              "uid": 1,
+              "followuid": 2
+            },
+            {
+              "uid": 2,
+              "followuid": 3
+            },
+            {
+              "uid": 3,
+              "followuid": 1
+            }
+          ],
+          "friends": [
+            {
+              "uid": 1,
+              "fuid": 2
+            },
+            {
+              "uid": 2,
+              "fuid": 3
+            },
+            {
+              "uid": 3,
+              "fuid": 1
+            }
+          ],
+          "requests": [
+            {
+              "uid": 1,
+              "fuid": 2
+            },
+            {
+              "uid": 2,
+              "fuid": 3
+            },
+            {
+              "uid": 3,
+              "fuid": 1
+            }
+          ],
+          "feeds": [
+            {
+              "uid": 1,
+              "sourceid": 2,
+              "idtype": "uid"
+            },
+            {
+              "uid": 2,
+              "sourceid": 1,
+              "idtype": "blog"
+            },
+            {
+              "uid": 3,
+              "sourceid": 2,
+              "idtype": "blog"
+            },
+            {
+              "uid": 3,
+              "sourceid": 1,
+              "idtype": "uid"
+            }
+          ],
+          "status": [
+            {
+              "uid": 2,
+              "status": 0,
+              "adminid": -1,
+              "groupid": 4
+            }
+          ],
+          "history": []
+        },
+        "inbox": {
+          "notices": [
+            ["1", 1, 2, 1],
+            ["2", 1, 3, 1],
+            ["3", 1, 2, 1],
+            ["4", 2, 1, 1],
+            ["5", 2, 3, 1],
+            ["6", 3, 0, 1]
+          ],
+          "pending": [
+            [1, 2],
+            [1, 3],
+            [2, 1],
+            [2, 3]
+          ],
+          "archive": [
+            [1, 1, 2],
+            [2, 1, 3],
+            [3, 2, 1],
+            [4, 2, 3]
+          ],
+          "prompts": [
+            {
+              "uid": 1,
+              "newprompt": 3,
+              "newpm": 7
+            },
+            {
+              "uid": 2,
+              "newprompt": 2,
+              "newpm": 3
+            },
+            {
+              "uid": 3,
+              "newprompt": 1,
+              "newpm": 5
+            }
+          ],
+          "maps": [
+            {
+              "uid": 1,
+              "data": "a:2:{s:4:\"poke\";i:2;s:7:\"comment\";i:1;}"
+            },
+            {
+              "uid": 2,
+              "data": "a:1:{s:4:\"poke\";i:2;}"
+            },
+            {
+              "uid": 3,
+              "data": "a:1:{s:6:\"system\";i:1;}"
+            }
+          ]
+        }
+      },
+      "after": {
+        "restriction": {
+          "member": {
+            "uid": 2,
+            "status": 0,
+            "adminid": 0,
+            "groupid": 10,
+            "groupexpiry": 1797111399
+          },
+          "termExpiry": 1797111399,
+          "restoreGroup": 0,
+          "extExpiry": {
+            "4": 1797111399
+          },
+          "history": [
+            {
+              "operatorid": 1,
+              "action": 10,
+              "reason": "Disposable combined form lift-zero"
+            }
+          ],
+          "historyTime": 1797025001,
+          "comments": [
+            {
+              "authorid": 2,
+              "rpid": 0
+            },
+            {
+              "authorid": 2,
+              "rpid": 83
+            },
+            {
+              "authorid": 3,
+              "rpid": 83
+            }
+          ],
+          "noticeEvents": []
+        },
+        "others": {
+          "clicks": [
+            {
+              "uid": 1,
+              "id": "81"
+            },
+            {
+              "uid": 3,
+              "id": "83"
+            }
+          ],
+          "promotions": [
+            {
+              "uid": 1
+            },
+            {
+              "uid": 3
+            }
+          ],
+          "visitors": [
+            {
+              "uid": 3,
+              "vuid": 1
+            }
+          ],
+          "follows": [
+            {
+              "uid": 3,
+              "followuid": 1
+            }
+          ],
+          "friends": [
+            {
+              "uid": 3,
+              "fuid": 1
+            }
+          ],
+          "requests": [
+            {
+              "uid": 3,
+              "fuid": 1
+            }
+          ],
+          "feeds": [
+            {
+              "uid": 3,
+              "sourceid": 2,
+              "idtype": "blog"
+            },
+            {
+              "uid": 3,
+              "sourceid": 1,
+              "idtype": "uid"
+            }
+          ],
+          "status": [
+            {
+              "uid": 2,
+              "status": 0,
+              "adminid": 0,
+              "groupid": 10
+            }
+          ],
+          "history": [
+            {
+              "uid": 2,
+              "operatorid": 1,
+              "action": 10
+            }
+          ]
+        },
+        "inbox": {
+          "notices": [
+            ["2", 1, 3, 1],
+            ["6", 3, 0, 1]
+          ],
+          "pending": [
+            [1, 3]
+          ],
+          "archive": [
+            [2, 1, 3]
+          ],
+          "prompts": [
+            {
+              "uid": 1,
+              "newprompt": 3,
+              "newpm": 7
+            },
+            {
+              "uid": 2,
+              "newprompt": 2,
+              "newpm": 3
+            },
+            {
+              "uid": 3,
+              "newprompt": 1,
+              "newpm": 5
+            }
+          ],
+          "maps": [
+            {
+              "uid": 1,
+              "data": "a:2:{s:4:\"poke\";i:2;s:7:\"comment\";i:1;}"
+            },
+            {
+              "uid": 2,
+              "data": "a:1:{s:4:\"poke\";i:2;}"
+            },
+            {
+              "uid": 3,
+              "data": "a:1:{s:6:\"system\";i:1;}"
+            }
+          ]
+        }
+      },
+      "inboxReadback": [
+        {
+          "uid": 1,
+          "sdkUnread": 1,
+          "aggregate": 3
+        },
+        {
+          "uid": 3,
+          "sdkUnread": 1,
+          "aggregate": 1
+        }
+      ]
+    },
+    "lift-unknown-redis": {
+      "cache": "redis",
+      "appAttempts": 0,
+      "sdkRequests": 22,
+      "nativeTrace": [
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["POST", "/admin.php", null, 302],
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["GET", "/admin.php", "group", 200],
+        ["GET", "/admin.php", "ban", 200],
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["GET", "/admin.php", "group", 200],
+        ["GET", "/admin.php", "ban", 200],
+        ["GET", "/admin.php", "group", 200],
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["GET", "/admin.php", "logout", 302],
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["GET", "/admin.php", null, 200]
+      ],
+      "finalPost": null,
+      "result": {
+        "kind": "refused",
+        "code": "unverified_restoration_group"
+      },
+      "before": {
+        "restriction": {
+          "member": {
+            "uid": 2,
+            "status": 0,
+            "adminid": -1,
+            "groupid": 4,
+            "groupexpiry": 1797111428
+          },
+          "termExpiry": 1797111428,
+          "restoreGroup": null,
+          "extExpiry": {
+            "4": 1797111428
+          },
+          "history": [],
+          "historyTime": 0,
+          "comments": [
+            {
+              "authorid": 2,
+              "rpid": 0
+            },
+            {
+              "authorid": 2,
+              "rpid": 83
+            },
+            {
+              "authorid": 3,
+              "rpid": 83
+            }
+          ],
+          "noticeEvents": []
+        },
+        "others": {
+          "clicks": [
+            {
+              "uid": 1,
+              "id": "81"
+            },
+            {
+              "uid": 2,
+              "id": "82"
+            },
+            {
+              "uid": 3,
+              "id": "83"
+            }
+          ],
+          "promotions": [
+            {
+              "uid": 1
+            },
+            {
+              "uid": 2
+            },
+            {
+              "uid": 3
+            }
+          ],
+          "visitors": [
+            {
+              "uid": 1,
+              "vuid": 2
+            },
+            {
+              "uid": 2,
+              "vuid": 3
+            },
+            {
+              "uid": 3,
+              "vuid": 1
+            }
+          ],
+          "follows": [
+            {
+              "uid": 1,
+              "followuid": 2
+            },
+            {
+              "uid": 2,
+              "followuid": 3
+            },
+            {
+              "uid": 3,
+              "followuid": 1
+            }
+          ],
+          "friends": [
+            {
+              "uid": 1,
+              "fuid": 2
+            },
+            {
+              "uid": 2,
+              "fuid": 3
+            },
+            {
+              "uid": 3,
+              "fuid": 1
+            }
+          ],
+          "requests": [
+            {
+              "uid": 1,
+              "fuid": 2
+            },
+            {
+              "uid": 2,
+              "fuid": 3
+            },
+            {
+              "uid": 3,
+              "fuid": 1
+            }
+          ],
+          "feeds": [
+            {
+              "uid": 1,
+              "sourceid": 2,
+              "idtype": "uid"
+            },
+            {
+              "uid": 2,
+              "sourceid": 1,
+              "idtype": "blog"
+            },
+            {
+              "uid": 3,
+              "sourceid": 2,
+              "idtype": "blog"
+            },
+            {
+              "uid": 3,
+              "sourceid": 1,
+              "idtype": "uid"
+            }
+          ],
+          "status": [
+            {
+              "uid": 2,
+              "status": 0,
+              "adminid": -1,
+              "groupid": 4
+            }
+          ],
+          "history": []
+        },
+        "inbox": {
+          "notices": [
+            ["1", 1, 2, 1],
+            ["2", 1, 3, 1],
+            ["3", 1, 2, 1],
+            ["4", 2, 1, 1],
+            ["5", 2, 3, 1],
+            ["6", 3, 0, 1]
+          ],
+          "pending": [
+            [1, 2],
+            [1, 3],
+            [2, 1],
+            [2, 3]
+          ],
+          "archive": [
+            [1, 1, 2],
+            [2, 1, 3],
+            [3, 2, 1],
+            [4, 2, 3]
+          ],
+          "prompts": [
+            {
+              "uid": 1,
+              "newprompt": 3,
+              "newpm": 7
+            },
+            {
+              "uid": 2,
+              "newprompt": 2,
+              "newpm": 3
+            },
+            {
+              "uid": 3,
+              "newprompt": 1,
+              "newpm": 5
+            }
+          ],
+          "maps": [
+            {
+              "uid": 1,
+              "data": "a:2:{s:4:\"poke\";i:2;s:7:\"comment\";i:1;}"
+            },
+            {
+              "uid": 2,
+              "data": "a:1:{s:4:\"poke\";i:2;}"
+            },
+            {
+              "uid": 3,
+              "data": "a:1:{s:6:\"system\";i:1;}"
+            }
+          ]
+        }
+      },
+      "after": {
+        "restriction": {
+          "member": {
+            "uid": 2,
+            "status": 0,
+            "adminid": -1,
+            "groupid": 4,
+            "groupexpiry": 1797111428
+          },
+          "termExpiry": 1797111428,
+          "restoreGroup": null,
+          "extExpiry": {
+            "4": 1797111428
+          },
+          "history": [],
+          "historyTime": 0,
+          "comments": [
+            {
+              "authorid": 2,
+              "rpid": 0
+            },
+            {
+              "authorid": 2,
+              "rpid": 83
+            },
+            {
+              "authorid": 3,
+              "rpid": 83
+            }
+          ],
+          "noticeEvents": []
+        },
+        "others": {
+          "clicks": [
+            {
+              "uid": 1,
+              "id": "81"
+            },
+            {
+              "uid": 2,
+              "id": "82"
+            },
+            {
+              "uid": 3,
+              "id": "83"
+            }
+          ],
+          "promotions": [
+            {
+              "uid": 1
+            },
+            {
+              "uid": 2
+            },
+            {
+              "uid": 3
+            }
+          ],
+          "visitors": [
+            {
+              "uid": 1,
+              "vuid": 2
+            },
+            {
+              "uid": 2,
+              "vuid": 3
+            },
+            {
+              "uid": 3,
+              "vuid": 1
+            }
+          ],
+          "follows": [
+            {
+              "uid": 1,
+              "followuid": 2
+            },
+            {
+              "uid": 2,
+              "followuid": 3
+            },
+            {
+              "uid": 3,
+              "followuid": 1
+            }
+          ],
+          "friends": [
+            {
+              "uid": 1,
+              "fuid": 2
+            },
+            {
+              "uid": 2,
+              "fuid": 3
+            },
+            {
+              "uid": 3,
+              "fuid": 1
+            }
+          ],
+          "requests": [
+            {
+              "uid": 1,
+              "fuid": 2
+            },
+            {
+              "uid": 2,
+              "fuid": 3
+            },
+            {
+              "uid": 3,
+              "fuid": 1
+            }
+          ],
+          "feeds": [
+            {
+              "uid": 1,
+              "sourceid": 2,
+              "idtype": "uid"
+            },
+            {
+              "uid": 2,
+              "sourceid": 1,
+              "idtype": "blog"
+            },
+            {
+              "uid": 3,
+              "sourceid": 2,
+              "idtype": "blog"
+            },
+            {
+              "uid": 3,
+              "sourceid": 1,
+              "idtype": "uid"
+            }
+          ],
+          "status": [
+            {
+              "uid": 2,
+              "status": 0,
+              "adminid": -1,
+              "groupid": 4
+            }
+          ],
+          "history": []
+        },
+        "inbox": {
+          "notices": [
+            ["1", 1, 2, 1],
+            ["2", 1, 3, 1],
+            ["3", 1, 2, 1],
+            ["4", 2, 1, 1],
+            ["5", 2, 3, 1],
+            ["6", 3, 0, 1]
+          ],
+          "pending": [
+            [1, 2],
+            [1, 3],
+            [2, 1],
+            [2, 3]
+          ],
+          "archive": [
+            [1, 1, 2],
+            [2, 1, 3],
+            [3, 2, 1],
+            [4, 2, 3]
+          ],
+          "prompts": [
+            {
+              "uid": 1,
+              "newprompt": 3,
+              "newpm": 7
+            },
+            {
+              "uid": 2,
+              "newprompt": 2,
+              "newpm": 3
+            },
+            {
+              "uid": 3,
+              "newprompt": 1,
+              "newpm": 5
+            }
+          ],
+          "maps": [
+            {
+              "uid": 1,
+              "data": "a:2:{s:4:\"poke\";i:2;s:7:\"comment\";i:1;}"
+            },
+            {
+              "uid": 2,
+              "data": "a:1:{s:4:\"poke\";i:2;}"
+            },
+            {
+              "uid": 3,
+              "data": "a:1:{s:6:\"system\";i:1;}"
+            }
+          ]
+        }
+      },
+      "inboxReadback": [
+        {
+          "uid": 1,
+          "sdkUnread": 3,
+          "aggregate": 3
+        },
+        {
+          "uid": 3,
+          "sdkUnread": 1,
+          "aggregate": 1
+        }
+      ]
+    },
+    "lost-redis": {
+      "cache": "redis",
+      "appAttempts": 0,
+      "sdkRequests": 59,
+      "nativeTrace": [
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["POST", "/admin.php", null, 302],
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["GET", "/admin.php", "group", 200],
+        ["GET", "/admin.php", "ban", 200],
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["GET", "/admin.php", "group", 200],
+        ["GET", "/admin.php", "ban", 200],
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["GET", "/admin.php", "group", 200],
+        ["GET", "/admin.php", "ban", 200],
+        ["GET", "/admin.php", "group", 200],
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["GET", "/admin.php", "ban", 200],
+        ["GET", "/admin.php", "group", 200],
+        ["GET", "/admin.php", "group", 200],
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["GET", "/admin.php", "group", 200],
+        ["GET", "/admin.php", "ban", 200],
+        ["GET", "/admin.php", "group", 200],
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["GET", "/admin.php", "ban", 200],
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["GET", "/admin.php", "group", 200],
+        ["GET", "/admin.php", "ban", 200],
+        ["GET", "/admin.php", "group", 200],
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["GET", "/admin.php", "ban", 200],
+        ["GET", "/admin.php", "group", 200],
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["GET", "/admin.php", "group", 200],
+        ["GET", "/admin.php", "ban", 200],
+        ["GET", "/admin.php", "group", 200],
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["GET", "/admin.php", "ban", 200],
+        ["GET", "/admin.php", "group", 200],
+        ["GET", "/admin.php", "group", 200],
+        ["POST", "/admin.php", "ban", 200],
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["GET", "/admin.php", "logout", 302],
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["GET", "/admin.php", null, 200]
+      ],
+      "finalPost": {
+        "uid": "2",
+        "username": "labmember",
+        "ban": "post",
+        "clear": [
+          ["clear[others]", "others"]
+        ],
+        "days": "1"
+      },
+      "result": {
+        "kind": "uncertain",
+        "operation": "native-member-others-cleanup"
+      },
+      "preview": {
+        "kind": "native-admin-others-cleanup",
+        "memberId": "2",
+        "username": "labmember",
+        "reason": "Disposable combined form post",
+        "cleanupLabel": "Miscellaneous",
+        "recordsNormalStatus": false,
+        "restriction": {
+          "current": "",
+          "requested": "post",
+          "days": 1,
+          "label": "Mute User",
+          "mainExpiresOn": "2026-12-13",
+          "removesReplyComments": true,
+          "reassignsGroup": false,
+          "discardsRestrictionNotice": true,
+          "retainsExpiryTerms": false
+        }
+      },
+      "before": {
+        "restriction": {
+          "member": {
+            "uid": 2,
+            "status": 0,
+            "adminid": 0,
+            "groupid": 10,
+            "groupexpiry": 0
+          },
+          "termExpiry": null,
+          "restoreGroup": null,
+          "extExpiry": [],
+          "history": [],
+          "historyTime": 0,
+          "comments": [
+            {
+              "authorid": 2,
+              "rpid": 0
+            },
+            {
+              "authorid": 2,
+              "rpid": 83
+            },
+            {
+              "authorid": 3,
+              "rpid": 83
+            }
+          ],
+          "noticeEvents": []
+        },
+        "others": {
+          "clicks": [
+            {
+              "uid": 1,
+              "id": "81"
+            },
+            {
+              "uid": 2,
+              "id": "82"
+            },
+            {
+              "uid": 3,
+              "id": "83"
+            }
+          ],
+          "promotions": [
+            {
+              "uid": 1
+            },
+            {
+              "uid": 2
+            },
+            {
+              "uid": 3
+            }
+          ],
+          "visitors": [
+            {
+              "uid": 1,
+              "vuid": 2
+            },
+            {
+              "uid": 2,
+              "vuid": 3
+            },
+            {
+              "uid": 3,
+              "vuid": 1
+            }
+          ],
+          "follows": [
+            {
+              "uid": 1,
+              "followuid": 2
+            },
+            {
+              "uid": 2,
+              "followuid": 3
+            },
+            {
+              "uid": 3,
+              "followuid": 1
+            }
+          ],
+          "friends": [
+            {
+              "uid": 1,
+              "fuid": 2
+            },
+            {
+              "uid": 2,
+              "fuid": 3
+            },
+            {
+              "uid": 3,
+              "fuid": 1
+            }
+          ],
+          "requests": [
+            {
+              "uid": 1,
+              "fuid": 2
+            },
+            {
+              "uid": 2,
+              "fuid": 3
+            },
+            {
+              "uid": 3,
+              "fuid": 1
+            }
+          ],
+          "feeds": [
+            {
+              "uid": 1,
+              "sourceid": 2,
+              "idtype": "uid"
+            },
+            {
+              "uid": 2,
+              "sourceid": 1,
+              "idtype": "blog"
+            },
+            {
+              "uid": 3,
+              "sourceid": 2,
+              "idtype": "blog"
+            },
+            {
+              "uid": 3,
+              "sourceid": 1,
+              "idtype": "uid"
+            }
+          ],
+          "status": [
+            {
+              "uid": 2,
+              "status": 0,
+              "adminid": 0,
+              "groupid": 10
+            }
+          ],
+          "history": []
+        },
+        "inbox": {
+          "notices": [
+            ["1", 1, 2, 1],
+            ["2", 1, 3, 1],
+            ["3", 1, 2, 1],
+            ["4", 2, 1, 1],
+            ["5", 2, 3, 1],
+            ["6", 3, 0, 1]
+          ],
+          "pending": [
+            [1, 2],
+            [1, 3],
+            [2, 1],
+            [2, 3]
+          ],
+          "archive": [
+            [1, 1, 2],
+            [2, 1, 3],
+            [3, 2, 1],
+            [4, 2, 3]
+          ],
+          "prompts": [
+            {
+              "uid": 1,
+              "newprompt": 3,
+              "newpm": 7
+            },
+            {
+              "uid": 2,
+              "newprompt": 2,
+              "newpm": 3
+            },
+            {
+              "uid": 3,
+              "newprompt": 1,
+              "newpm": 5
+            }
+          ],
+          "maps": [
+            {
+              "uid": 1,
+              "data": "a:2:{s:4:\"poke\";i:2;s:7:\"comment\";i:1;}"
+            },
+            {
+              "uid": 2,
+              "data": "a:1:{s:4:\"poke\";i:2;}"
+            },
+            {
+              "uid": 3,
+              "data": "a:1:{s:6:\"system\";i:1;}"
+            }
+          ]
+        }
+      },
+      "after": {
+        "restriction": {
+          "member": {
+            "uid": 2,
+            "status": 0,
+            "adminid": -1,
+            "groupid": 4,
+            "groupexpiry": 1797111430
+          },
+          "termExpiry": 1797111430,
+          "restoreGroup": "10",
+          "extExpiry": {
+            "4": 1797111430
+          },
+          "history": [
+            {
+              "operatorid": 1,
+              "action": 4,
+              "reason": "Disposable combined form post"
+            }
+          ],
+          "historyTime": 1797025030,
+          "comments": [
+            {
+              "authorid": 2,
+              "rpid": 0
+            },
+            {
+              "authorid": 3,
+              "rpid": 83
+            }
+          ],
+          "noticeEvents": [
+            {
+              "step": "insert",
+              "noticeid": 7,
+              "origin": "banspeak"
+            },
+            {
+              "step": "delete",
+              "noticeid": 7,
+              "origin": "banspeak"
+            }
+          ]
+        },
+        "others": {
+          "clicks": [
+            {
+              "uid": 1,
+              "id": "81"
+            },
+            {
+              "uid": 3,
+              "id": "83"
+            }
+          ],
+          "promotions": [
+            {
+              "uid": 1
+            },
+            {
+              "uid": 3
+            }
+          ],
+          "visitors": [
+            {
+              "uid": 3,
+              "vuid": 1
+            }
+          ],
+          "follows": [
+            {
+              "uid": 3,
+              "followuid": 1
+            }
+          ],
+          "friends": [
+            {
+              "uid": 3,
+              "fuid": 1
+            }
+          ],
+          "requests": [
+            {
+              "uid": 3,
+              "fuid": 1
+            }
+          ],
+          "feeds": [
+            {
+              "uid": 3,
+              "sourceid": 2,
+              "idtype": "blog"
+            },
+            {
+              "uid": 3,
+              "sourceid": 1,
+              "idtype": "uid"
+            }
+          ],
+          "status": [
+            {
+              "uid": 2,
+              "status": 0,
+              "adminid": -1,
+              "groupid": 4
+            }
+          ],
+          "history": [
+            {
+              "uid": 2,
+              "operatorid": 1,
+              "action": 4
+            }
+          ]
+        },
+        "inbox": {
+          "notices": [
+            ["2", 1, 3, 1],
+            ["6", 3, 0, 1]
+          ],
+          "pending": [
+            [1, 3]
+          ],
+          "archive": [
+            [2, 1, 3]
+          ],
+          "prompts": [
+            {
+              "uid": 1,
+              "newprompt": 3,
+              "newpm": 7
+            },
+            {
+              "uid": 2,
+              "newprompt": 3,
+              "newpm": 3
+            },
+            {
+              "uid": 3,
+              "newprompt": 1,
+              "newpm": 5
+            }
+          ],
+          "maps": [
+            {
+              "uid": 1,
+              "data": "a:2:{s:4:\"poke\";i:2;s:7:\"comment\";i:1;}"
+            },
+            {
+              "uid": 2,
+              "data": "a:2:{s:4:\"poke\";i:2;s:6:\"system\";i:1;}"
+            },
+            {
+              "uid": 3,
+              "data": "a:1:{s:6:\"system\";i:1;}"
+            }
+          ]
+        }
+      },
+      "inboxReadback": [
+        {
+          "uid": 1,
+          "sdkUnread": 1,
+          "aggregate": 3
+        },
+        {
+          "uid": 3,
+          "sdkUnread": 1,
+          "aggregate": 1
+        }
+      ]
+    },
+    "legacy-sql": {
+      "cache": "sql-only",
+      "appAttempts": 0,
+      "sdkRequests": 69,
+      "nativeTrace": [
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["POST", "/admin.php", null, 302],
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["GET", "/admin.php", "group", 200],
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["GET", "/admin.php", "group", 200],
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["GET", "/admin.php", "group", 200],
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["GET", "/admin.php", "group", 200],
+        ["GET", "/admin.php", "ban", 200],
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["GET", "/admin.php", "group", 200],
+        ["GET", "/admin.php", "ban", 200],
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["GET", "/admin.php", "group", 200],
+        ["GET", "/admin.php", "ban", 200],
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["GET", "/admin.php", "group", 200],
+        ["GET", "/admin.php", "ban", 200],
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["GET", "/admin.php", "group", 200],
+        ["GET", "/admin.php", "ban", 200],
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["GET", "/admin.php", "group", 200],
+        ["GET", "/admin.php", "ban", 200],
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["GET", "/admin.php", "ban", 200],
+        ["GET", "/admin.php", "group", 200],
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["GET", "/admin.php", "group", 200],
+        ["GET", "/admin.php", "ban", 200],
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["GET", "/admin.php", "ban", 200],
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["GET", "/admin.php", "group", 200],
+        ["GET", "/admin.php", "ban", 200],
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["GET", "/admin.php", "ban", 200],
+        ["GET", "/admin.php", "group", 200],
+        ["POST", "/admin.php", "ban", 200],
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["GET", "/admin.php", "ban", 200],
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["GET", "/admin.php", "logout", 302],
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["GET", "/admin.php", null, 200]
+      ],
+      "finalPost": {
+        "uid": "2",
+        "username": "labmember",
+        "ban": "",
+        "clear": [
+          ["clear[others]", "others"]
+        ]
+      },
+      "result": {
+        "kind": "native-admin-others-submitted",
+        "memberId": "2",
+        "historyEntry": {
+          "action": "Normal Status",
+          "displayedAt": "2026-12-12 05:37:11",
+          "reason": "Disposable SDK miscellaneous cleanup",
+          "operatorId": "1",
+          "operator": "labfounder"
+        }
+      },
+      "preview": {
+        "kind": "native-admin-others-cleanup",
+        "memberId": "2",
+        "username": "labmember",
+        "reason": "Disposable SDK miscellaneous cleanup",
+        "cleanupLabel": "Miscellaneous",
+        "recordsNormalStatus": true
+      },
+      "before": {
+        "records": {
+          "clicks": [
+            {
+              "uid": 1,
+              "id": "81"
+            },
+            {
+              "uid": 2,
+              "id": "82"
+            },
+            {
+              "uid": 3,
+              "id": "83"
+            }
+          ],
+          "promotions": [
+            {
+              "uid": 1
+            },
+            {
+              "uid": 2
+            },
+            {
+              "uid": 3
+            }
+          ],
+          "visitors": [
+            {
+              "uid": 1,
+              "vuid": 2
+            },
+            {
+              "uid": 2,
+              "vuid": 3
+            },
+            {
+              "uid": 3,
+              "vuid": 1
+            }
+          ],
+          "follows": [
+            {
+              "uid": 1,
+              "followuid": 2
+            },
+            {
+              "uid": 2,
+              "followuid": 3
+            },
+            {
+              "uid": 3,
+              "followuid": 1
+            }
+          ],
+          "friends": [
+            {
+              "uid": 1,
+              "fuid": 2
+            },
+            {
+              "uid": 2,
+              "fuid": 3
+            },
+            {
+              "uid": 3,
+              "fuid": 1
+            }
+          ],
+          "requests": [
+            {
+              "uid": 1,
+              "fuid": 2
+            },
+            {
+              "uid": 2,
+              "fuid": 3
+            },
+            {
+              "uid": 3,
+              "fuid": 1
+            }
+          ],
+          "feeds": [
+            {
+              "uid": 1,
+              "sourceid": 2,
+              "idtype": "uid"
+            },
+            {
+              "uid": 2,
+              "sourceid": 1,
+              "idtype": "blog"
+            },
+            {
+              "uid": 3,
+              "sourceid": 2,
+              "idtype": "blog"
+            },
+            {
+              "uid": 3,
+              "sourceid": 1,
+              "idtype": "uid"
+            }
+          ],
+          "status": [
+            {
+              "uid": 2,
+              "status": 0,
+              "adminid": 0,
+              "groupid": 10
+            }
+          ],
+          "history": [
+            {
+              "uid": 2,
+              "operatorid": 1,
+              "action": 10
+            }
+          ]
+        },
+        "notices": {
+          "notices": [
+            ["1", 1, 2, 1],
+            ["2", 1, 3, 1],
+            ["3", 1, 2, 1],
+            ["4", 2, 1, 1],
+            ["5", 2, 3, 1],
+            ["6", 3, 0, 1]
+          ],
+          "pending": [
+            [1, 2],
+            [1, 3],
+            [2, 1],
+            [2, 3]
+          ],
+          "archive": [
+            [1, 1, 2],
+            [2, 1, 3],
+            [3, 2, 1],
+            [4, 2, 3]
+          ],
+          "prompts": [
+            {
+              "uid": 1,
+              "newprompt": 3,
+              "newpm": 7
+            },
+            {
+              "uid": 2,
+              "newprompt": 2,
+              "newpm": 3
+            },
+            {
+              "uid": 3,
+              "newprompt": 1,
+              "newpm": 5
+            }
+          ],
+          "maps": [
+            {
+              "uid": 1,
+              "data": "a:2:{s:4:\"poke\";i:2;s:7:\"comment\";i:1;}"
+            },
+            {
+              "uid": 2,
+              "data": "a:1:{s:4:\"poke\";i:2;}"
+            },
+            {
+              "uid": 3,
+              "data": "a:1:{s:6:\"system\";i:1;}"
+            }
+          ]
+        }
+      },
+      "after": {
+        "records": {
+          "clicks": [
+            {
+              "uid": 1,
+              "id": "81"
+            },
+            {
+              "uid": 3,
+              "id": "83"
+            }
+          ],
+          "promotions": [
+            {
+              "uid": 1
+            },
+            {
+              "uid": 3
+            }
+          ],
+          "visitors": [
+            {
+              "uid": 3,
+              "vuid": 1
+            }
+          ],
+          "follows": [
+            {
+              "uid": 3,
+              "followuid": 1
+            }
+          ],
+          "friends": [
+            {
+              "uid": 3,
+              "fuid": 1
+            }
+          ],
+          "requests": [
+            {
+              "uid": 3,
+              "fuid": 1
+            }
+          ],
+          "feeds": [
+            {
+              "uid": 3,
+              "sourceid": 2,
+              "idtype": "blog"
+            },
+            {
+              "uid": 3,
+              "sourceid": 1,
+              "idtype": "uid"
+            }
+          ],
+          "status": [
+            {
+              "uid": 2,
+              "status": 0,
+              "adminid": 0,
+              "groupid": 10
+            }
+          ],
+          "history": [
+            {
+              "uid": 2,
+              "operatorid": 1,
+              "action": 10
+            },
+            {
+              "uid": 2,
+              "operatorid": 1,
+              "action": 10
+            }
+          ]
+        },
+        "notices": {
+          "notices": [
+            ["2", 1, 3, 1],
+            ["6", 3, 0, 1]
+          ],
+          "pending": [
+            [1, 3]
+          ],
+          "archive": [
+            [2, 1, 3]
+          ],
+          "prompts": [
+            {
+              "uid": 1,
+              "newprompt": 3,
+              "newpm": 7
+            },
+            {
+              "uid": 2,
+              "newprompt": 2,
+              "newpm": 3
+            },
+            {
+              "uid": 3,
+              "newprompt": 1,
+              "newpm": 5
+            }
+          ],
+          "maps": [
+            {
+              "uid": 1,
+              "data": "a:2:{s:4:\"poke\";i:2;s:7:\"comment\";i:1;}"
+            },
+            {
+              "uid": 2,
+              "data": "a:1:{s:4:\"poke\";i:2;}"
+            },
+            {
+              "uid": 3,
+              "data": "a:1:{s:6:\"system\";i:1;}"
+            }
+          ]
+        }
+      },
+      "inboxReadback": [
+        {
+          "uid": 1,
+          "sdkUnread": 1,
+          "aggregate": 3
+        },
+        {
+          "uid": 2,
+          "sdkUnread": 0,
+          "aggregate": 2
+        },
+        {
+          "uid": 3,
+          "sdkUnread": 1,
+          "aggregate": 1
+        }
+      ]
+    }
+  }
+}

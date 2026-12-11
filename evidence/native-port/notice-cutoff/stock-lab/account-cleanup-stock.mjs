@@ -3,6 +3,7 @@ import * as sdk from "tsdm-sdk";
 import { exerciseCleanupOverlap } from "./account-cleanup-races.mjs";
 import { exerciseNativeMemberDeletion } from "./member-clean-sdk-cases.mjs";
 import { exerciseNativeOthersCleanup } from "./member-others-sdk-cases.mjs";
+import { exerciseCombinedOthers } from "./member-others-combined-cases.mjs";
 
 const passwordField = "admin_" + "pass" + "word";
 const attribute = (fragment, name) => fragment.match(new RegExp(`(?:^|\\s)${name}="([^"]*)"`, "i"))?.[1];
@@ -57,9 +58,11 @@ export async function accountCleanupBaseline({ origin, founder, member, observer
     return { uid, sdkUnread: found.forumUnreadCount, aggregate: snapshot.prompts.find(row => row.uid === uid).newprompt };
   }
   const sdkTrace = [];
+  const combinedCase = process.env.TSDM_NATIVE_ACP_SDK_COMBINED;
   let finishAdminSession;
   let executeSdkDeletion;
   let executeSdkOthers;
+  let executeSdkCombined;
   const sdkSessionState = {};
   if (process.env.TSDM_NATIVE_ACP_SDK_SESSION === "1") {
     const sharedCookie = process.env.TSDM_NATIVE_ACP_SHARED_COOKIE === "1";
@@ -95,7 +98,11 @@ export async function accountCleanupBaseline({ origin, founder, member, observer
           const fields = new URLSearchParams(request.body);
           othersCleanup = { uid: fields.get("uid"), username: fields.get("username"), ban: fields.get("bannew"),
             clear: [...fields].filter(([key]) => key.startsWith("clear")) };
-          assert.deepEqual(othersCleanup, { uid: "2", username: "labmember", ban: "", clear: [["clear[others]", "others"]] });
+          assert.equal(othersCleanup.uid, "2");
+          assert.equal(othersCleanup.username, "labmember");
+          assert.deepEqual(othersCleanup.clear, [["clear[others]", "others"]]);
+          if (combinedCase) othersCleanup.days = fields.get("banexpirynew");
+          else assert.equal(othersCleanup.ban, "");
           assert.equal(sdkTrace.filter(row => row.othersCleanup).length, 0);
         }
         let result;
@@ -160,6 +167,11 @@ export async function accountCleanupBaseline({ origin, founder, member, observer
             substitute = body.replace(/(name="clear\[others\]")/, `$1 ${othersAlteration === "others-disabled" ? "disabled" : "checked"}`);
           } else if (operation === "ban" && ["others-duplicated", "others-unoffered"].includes(othersAlteration)) {
             substitute = body.replace(/<input\b[^>]*name="clear\[others\]"[^>]*>/, matched => othersAlteration === "others-duplicated" ? matched.repeat(2) : "");
+          } else if (operation === "ban" && othersAlteration === "combined-target-changed") {
+            substitute = body.replace(/(: )(?:Normal Status|Mute User)(?=<\/span>)/, "$1Lock User");
+          } else if (operation === "group" && address.searchParams.get("uid") === "2" && othersAlteration === "combined-expiry-changed") {
+            substitute = body.replace(/<input\b[^>]*name="expirydatenew"[^>]*>/, control =>
+              control.replace(/\bvalue="[^"]*"/, 'value="2099-1-2"'));
           } else if (operation === "ban" && othersAlteration === "target-locked") {
             substitute = body.replace(/(: )Normal Status(?=<\/span>)/, "$1Lock User");
           }
@@ -202,6 +214,10 @@ export async function accountCleanupBaseline({ origin, founder, member, observer
     if (process.env.TSDM_NATIVE_ACP_SDK_OTHERS === "1") {
       executeSdkOthers = () => exerciseNativeOthersCleanup({ panel, access: grant, state, requests: () => sdkTrace,
         alter: shape => { othersAlteration = shape; } });
+    }
+    if (combinedCase) {
+      executeSdkCombined = () => exerciseCombinedOthers({ panel, access: grant, state, requests: () => sdkTrace,
+        alter: shape => { othersAlteration = shape; }, scenario: combinedCase });
     }
     if (process.env.TSDM_NATIVE_ACP_SDK_DELETE === "1") {
       executeSdkDeletion = subjects => exerciseNativeMemberDeletion({ client: panel, access: grant, subjects, state, requests: () => sdkTrace,
@@ -298,6 +314,14 @@ export async function accountCleanupBaseline({ origin, founder, member, observer
     return { trace, ...result };
   }
   state("seed-reply", "unread");
+  if (executeSdkCombined) {
+    state("seed-ban-others");
+    const combined = await executeSdkCombined();
+    const snapshot = combined.after.inbox;
+    const inboxReadback = [await verifyUnread(founder, 1, snapshot), await verifyUnread(observer, 3, snapshot)];
+    await finishAdminSession();
+    return { trace, sdkTrace, sdkSessionState, combined, inboxReadback };
+  }
   let others;
   async function actorRole() {
     const actorGroup = await admin("/admin.php?action=members&operation=group&uid=1");
