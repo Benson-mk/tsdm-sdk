@@ -337,6 +337,11 @@ export type {
   RegistrationContinuationResult,
   RegistrationCredentials,
   RegistrationSubmitResult,
+  MailboxActivationOffer,
+  MailboxActivationResult,
+  MailboxVerificationOffer,
+  MailboxVerificationResult,
+  MailboxVerificationState,
 } from "./forum-client/account-client.js";
 
 export { createProfileClient } from "./forum-client/profile-client.js";

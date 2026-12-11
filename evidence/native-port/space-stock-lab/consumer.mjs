@@ -13,6 +13,7 @@ import { exerciseSpaceBlog } from "./space-blog-cases.mjs";
 import { exerciseNativeCredential } from "./space-credential-cases.mjs";
 import { exerciseNativeIdentity } from "./space-identity-cases.mjs";
 import { exerciseNativeRegistration } from "./space-registration-cases.mjs";
+import { exerciseNativeMailbox } from "./space-mailbox-cases.mjs";
 import { exerciseSpaceAlbums } from "./space-album-cases.mjs";
 
 const [archive, backend, compose, project, scenario] = process.argv.slice(2);
@@ -100,6 +101,12 @@ try {
       break;
     case "registration":
       result = await exerciseNativeRegistration({ guest: forum.session(), fixture: scenarioFixture });
+      break;
+    case "mailbox":
+      result = await exerciseNativeMailbox({
+        owner: sessions[2], newJar: () => forum.session(), independentLogin: () => login(member), member,
+        fixture: scenarioFixture, credential: command => fixture("/fixture/space-credential-fixture.php", command),
+      });
       break;
     case "follow":
       result = await exerciseSpaceFollow({

@@ -148,6 +148,14 @@ After review, call `submitNativeRegistration(form, credentials, true)` with the 
 
 `browser` offers the validated link for layouts with extra controls or a different verification method. Open that destination privately because it includes the email address and registration hash.
 
+### Verify a changed email address
+
+After a native email change, call `openNativeMailboxVerification(memberId)` in the signed-in member's jar. Review the current mailbox using the displayed mask. For a `mailbox-verification` offer, call `requestNativeMailboxVerification(offer, true)` after the member approves sending. The SDK rereads that member's settings and dispatches the offered signed GET once. `mailbox-verification-acknowledged` describes the forum's response. Confirm delivery in the recipient's inbox.
+
+Pass the absolute link from the recipient's inbox to `prepareNativeMailboxActivation(link)` in an isolated jar. Keep the link private. Preparation validates its origin and native action locally. After separate approval, call `activateNativeMailbox(offer, true)` and dispatch the effectful GET once. The server obtains the account from the link. Treat `mailbox-activation-acknowledged` as the forum's response and reread the expected member's settings in the signed-in jar. `mailbox-verified` confirms that the native account center displays the verified marker for the masked mailbox.
+
+The transport should honor `effect: true` for both GETs and disable retries and redirect following. Approved attempts consume their offers. After an uncertain attempt, check the inbox and reread settings before preparing a replacement. The typed results recognize the stock English account center and receipts.
+
 ## Direct HTTP with Python requests or curl
 
 Use one isolated cookie jar per attempt. Disable automatic retries and redirect following on effects. Resolve and validate each supplied URL against the configured HTTPS origin and expected operation before using it. Keep credentials in URL-encoded POST bodies. Parse XML CDATA as HTML and inspect forum messages and AJAX callbacks as data. Leave script execution and browser verification to the user in the browser.

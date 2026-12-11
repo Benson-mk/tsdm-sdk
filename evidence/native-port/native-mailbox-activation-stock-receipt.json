@@ -1,0 +1,452 @@
+{
+  "base": "4646d10c84813dccf110adffc467413418bc9f8a",
+  "discuzCommit": "e5ccfa4cb134981ed7de1f7c0cd8f455224e213c",
+  "node": "v26.0.0",
+  "archiveSHA256": "f061327731ed01e238e3ea64ce03521f3d1e5077b28845ebebcb6e456f1666e5",
+  "filesSHA256": {
+    "docs/account.md": "cb1b05a0ba1be64fff3de7c06d4e167b10d3deb4f043ddc50e72cbdaaaa4da68",
+    "evidence/native-port/native-mailbox-activation-stock.md": "b9a325583716b12a3fd0fc8aa471193b34e0bacaeb1c5437bef348ba19275f87",
+    "evidence/native-port/space-stock-lab/consumer.mjs": "445b55ebc90337840afbdc5016d372367a81630b6763a5c665252c19ac2d3cf2",
+    "evidence/native-port/space-stock-lab/mailbox.stock.sha256": "39c5da8a5985c2190edff5c0801a3585770f1674db10922e73e570420ca21b13",
+    "evidence/native-port/space-stock-lab/replay.sh": "b709f2ab0f1ee4f5fdc66892a04cb73bb936a6e2942c77adf7380c65ae8278d8",
+    "evidence/native-port/space-stock-lab/space-mailbox-cases.mjs": "3312bcf2cb5cbb32b20426b9ff0d3380674e2212cbbde7000f7cbee042f0be8e",
+    "evidence/native-port/space-stock-lab/space-mailbox-fixture.php": "ecdc8a1c095e3d0d0dd579ba0de56f3e8afb51dbc9d90046a88a7b868d44a541",
+    "src/forum-client/account-client.ts": "8087b24c4fd3d9388e94538c03f29bf4bc1ab751694cca5b253d6e2eda00defb",
+    "src/forum-client/account-mailbox.ts": "2031992d25a92a1cb939c6ddf316cb4e8735181d51b5c5feac18dedf7e7a11d3",
+    "src/index.ts": "d6bda8b4f6c7c1a15923ccec8be6ea9141a359b6512e3428a08995df5f3de3bc"
+  },
+  "installed": {
+    "sdkSmoke": "passed",
+    "packagedGuide": "passed",
+    "observations": 157
+  },
+  "regressions": {
+    "credential": {
+      "requests": 16,
+      "appRequests": 0
+    },
+    "question": {
+      "requests": 26,
+      "appRequests": 0
+    }
+  },
+  "stock": {
+    "verified": {
+      "discuzCommit": "e5ccfa4cb134981ed7de1f7c0cd8f455224e213c",
+      "archiveSHA256": "f061327731ed01e238e3ea64ce03521f3d1e5077b28845ebebcb6e456f1666e5",
+      "appRequests": 0,
+      "failures": [],
+      "responseLoss": false,
+      "changeTrace": [
+        {
+          "name": "reviewed-owner",
+          "path": "/home.php",
+          "method": "GET",
+          "effect": false,
+          "status": 200,
+          "stage": "settings"
+        },
+        {
+          "name": "reviewed-owner",
+          "path": "/home.php",
+          "method": "GET",
+          "effect": false,
+          "status": 200,
+          "stage": "settings"
+        },
+        {
+          "name": "reviewed-owner",
+          "path": "/home.php",
+          "method": "GET",
+          "effect": false,
+          "status": 200,
+          "stage": "settings"
+        },
+        {
+          "name": "reviewed-owner",
+          "path": "/home.php",
+          "method": "GET",
+          "effect": false,
+          "status": 200,
+          "stage": "prepare"
+        },
+        {
+          "name": "reviewed-owner",
+          "path": "/home.php",
+          "method": "GET",
+          "effect": false,
+          "status": 200,
+          "stage": "prepare"
+        },
+        {
+          "name": "reviewed-owner",
+          "path": "/home.php",
+          "method": "POST",
+          "effect": true,
+          "status": 200,
+          "stage": "verification"
+        },
+        {
+          "name": "reviewed-owner",
+          "path": "/home.php",
+          "method": "GET",
+          "effect": true,
+          "status": 200,
+          "stage": "signed-form"
+        },
+        {
+          "name": "reviewed-owner",
+          "path": "/home.php",
+          "method": "POST",
+          "effect": true,
+          "status": 200,
+          "stage": "change"
+        },
+        {
+          "name": "reviewed-owner",
+          "path": "/home.php",
+          "method": "GET",
+          "effect": false,
+          "status": 200,
+          "stage": "settings"
+        }
+      ],
+      "trace": [
+        {
+          "name": "mailbox-owner",
+          "stage": "settings",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        },
+        {
+          "name": "mailbox-owner",
+          "stage": "settings",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        },
+        {
+          "name": "mailbox-owner",
+          "stage": "settings",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        },
+        {
+          "name": "mailbox-owner",
+          "stage": "settings",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        },
+        {
+          "name": "mailbox-owner",
+          "stage": "settings",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        },
+        {
+          "name": "mailbox-owner",
+          "stage": "settings",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        },
+        {
+          "name": "mailbox-owner",
+          "stage": "send",
+          "method": "GET",
+          "effect": true,
+          "status": 200
+        },
+        {
+          "name": "mailbox-link",
+          "stage": "activate",
+          "method": "GET",
+          "effect": true,
+          "status": 200
+        },
+        {
+          "name": "mailbox-readback",
+          "stage": "settings",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        },
+        {
+          "name": "mailbox-link",
+          "stage": "activate",
+          "method": "GET",
+          "effect": true,
+          "status": 200
+        }
+      ],
+      "before": {
+        "member": {
+          "uid": 2,
+          "email": "updated+native@example.test",
+          "verified": false
+        },
+        "ucenter": {
+          "uid": 2,
+          "email": "updated+native@example.test"
+        },
+        "other": {
+          "uid": "1",
+          "email": "founder@example.invalid",
+          "emailstatus": "0"
+        },
+        "operation": null,
+        "messages": 0
+      },
+      "pending": {
+        "member": {
+          "uid": 2,
+          "email": "updated+native@example.test",
+          "verified": false
+        },
+        "ucenter": {
+          "uid": 2,
+          "email": "updated+native@example.test"
+        },
+        "other": {
+          "uid": "1",
+          "email": "founder@example.invalid",
+          "emailstatus": "0"
+        },
+        "operation": 3,
+        "messages": 1
+      },
+      "after": {
+        "member": {
+          "uid": 2,
+          "email": "updated+native@example.test",
+          "verified": true
+        },
+        "ucenter": {
+          "uid": 2,
+          "email": "updated+native@example.test"
+        },
+        "other": {
+          "uid": "1",
+          "email": "founder@example.invalid",
+          "emailstatus": "0"
+        },
+        "operation": null,
+        "messages": 2
+      },
+      "activation": "mailbox-activation-acknowledged"
+    },
+    "lost": {
+      "discuzCommit": "e5ccfa4cb134981ed7de1f7c0cd8f455224e213c",
+      "archiveSHA256": "f061327731ed01e238e3ea64ce03521f3d1e5077b28845ebebcb6e456f1666e5",
+      "appRequests": 0,
+      "failures": [],
+      "responseLoss": true,
+      "changeTrace": [
+        {
+          "name": "reviewed-owner",
+          "path": "/home.php",
+          "method": "GET",
+          "effect": false,
+          "status": 200,
+          "stage": "settings"
+        },
+        {
+          "name": "reviewed-owner",
+          "path": "/home.php",
+          "method": "GET",
+          "effect": false,
+          "status": 200,
+          "stage": "settings"
+        },
+        {
+          "name": "reviewed-owner",
+          "path": "/home.php",
+          "method": "GET",
+          "effect": false,
+          "status": 200,
+          "stage": "settings"
+        },
+        {
+          "name": "reviewed-owner",
+          "path": "/home.php",
+          "method": "GET",
+          "effect": false,
+          "status": 200,
+          "stage": "prepare"
+        },
+        {
+          "name": "reviewed-owner",
+          "path": "/home.php",
+          "method": "GET",
+          "effect": false,
+          "status": 200,
+          "stage": "prepare"
+        },
+        {
+          "name": "reviewed-owner",
+          "path": "/home.php",
+          "method": "POST",
+          "effect": true,
+          "status": 200,
+          "stage": "verification"
+        },
+        {
+          "name": "reviewed-owner",
+          "path": "/home.php",
+          "method": "GET",
+          "effect": true,
+          "status": 200,
+          "stage": "signed-form"
+        },
+        {
+          "name": "reviewed-owner",
+          "path": "/home.php",
+          "method": "POST",
+          "effect": true,
+          "status": 200,
+          "stage": "change"
+        },
+        {
+          "name": "reviewed-owner",
+          "path": "/home.php",
+          "method": "GET",
+          "effect": false,
+          "status": 200,
+          "stage": "settings"
+        }
+      ],
+      "trace": [
+        {
+          "name": "mailbox-owner",
+          "stage": "settings",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        },
+        {
+          "name": "mailbox-owner",
+          "stage": "settings",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        },
+        {
+          "name": "mailbox-owner",
+          "stage": "settings",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        },
+        {
+          "name": "mailbox-owner",
+          "stage": "settings",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        },
+        {
+          "name": "mailbox-owner",
+          "stage": "settings",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        },
+        {
+          "name": "mailbox-owner",
+          "stage": "settings",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        },
+        {
+          "name": "mailbox-owner",
+          "stage": "send",
+          "method": "GET",
+          "effect": true,
+          "status": 200
+        },
+        {
+          "name": "mailbox-link",
+          "stage": "activate",
+          "method": "GET",
+          "effect": true,
+          "status": 200,
+          "responseLost": true
+        },
+        {
+          "name": "mailbox-readback",
+          "stage": "settings",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        },
+        {
+          "name": "mailbox-link",
+          "stage": "activate",
+          "method": "GET",
+          "effect": true,
+          "status": 200
+        }
+      ],
+      "before": {
+        "member": {
+          "uid": 2,
+          "email": "updated+native@example.test",
+          "verified": false
+        },
+        "ucenter": {
+          "uid": 2,
+          "email": "updated+native@example.test"
+        },
+        "other": {
+          "uid": "1",
+          "email": "founder@example.invalid",
+          "emailstatus": "0"
+        },
+        "operation": null,
+        "messages": 0
+      },
+      "pending": {
+        "member": {
+          "uid": 2,
+          "email": "updated+native@example.test",
+          "verified": false
+        },
+        "ucenter": {
+          "uid": 2,
+          "email": "updated+native@example.test"
+        },
+        "other": {
+          "uid": "1",
+          "email": "founder@example.invalid",
+          "emailstatus": "0"
+        },
+        "operation": 3,
+        "messages": 1
+      },
+      "after": {
+        "member": {
+          "uid": 2,
+          "email": "updated+native@example.test",
+          "verified": true
+        },
+        "ucenter": {
+          "uid": 2,
+          "email": "updated+native@example.test"
+        },
+        "other": {
+          "uid": "1",
+          "email": "founder@example.invalid",
+          "emailstatus": "0"
+        },
+        "operation": null,
+        "messages": 2
+      },
+      "activation": "uncertain"
+    }
+  }
+}

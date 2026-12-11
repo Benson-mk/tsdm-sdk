@@ -12,6 +12,7 @@ import {
 } from "./account-forms.js";
 import { attr, byId, descendants, documentFrom, fragmentFrom } from "./html.js";
 import { nativeRegistration } from "./account-registration.js";
+import { nativeMailbox } from "./account-mailbox.js";
 import { classifyReadFailure } from "./read-failure.js";
 import { deviceGeneration, forumDeviceProbe, nativeDevicePayload } from "./forum-device.js";
 import type { HostResponse, NativeReadOptions, ReadFailureDiagnostics } from "./types.js";
@@ -161,6 +162,22 @@ export type AccountChangeOpenResult =
 export type AccountChangeResult =
   AccountFailure | AccountEffectFailure | { kind: "changed" | "unverified" };
 export type AccountEffectFailure = { kind: "uncertain" } | { kind: "refused" };
+export interface MailboxVerificationOffer {
+  readonly kind: "mailbox-verification";
+  readonly memberId: string;
+  readonly maskedEmail: string;
+}
+export type MailboxVerificationState = MailboxVerificationOffer | {
+  readonly kind: "mailbox-verified";
+  readonly memberId: string;
+  readonly maskedEmail: string;
+};
+export interface MailboxActivationOffer {
+  readonly kind: "mailbox-activation";
+}
+type MailboxEffectFailure = AccountFailure | AccountEffectFailure | { kind: "not-confirmed" };
+export type MailboxVerificationResult = MailboxEffectFailure | { kind: "mailbox-verification-acknowledged" };
+export type MailboxActivationResult = MailboxEffectFailure | { kind: "mailbox-activation-acknowledged" };
 export type LoginResult = SignInChallengeEvidence & (
   | AccountFailure
   | AccountEffectFailure
@@ -544,6 +561,7 @@ export function createAccountClient({
   return {
     ...nativeRegistration(base, session, (url, expected, body, referer) =>
       request(url, expected, body !== undefined, body, undefined, referer)),
+    ...nativeMailbox(base, session, request),
     async openAccountChange(
       memberId: string,
       change: AccountChange,
