@@ -1,5 +1,5 @@
 import { nativeIdentity } from "../account-forms.js";
-import { documentFrom, attr, children, descendants, element, hasClass, hiddenInMarkup, text, visibleLabel, type Element, type Node } from "../html.js";
+import { documentFrom, attr, children, controlDisabled, descendants, element, hasClass, hiddenInMarkup, text, visibleLabel, type Element, type Node } from "../html.js";
 import { safeURL } from "../routes.js";
 import type { NoticeSession } from "../notice-transport.js";
 import type { AdminFailure, NativeAdminAccess, NativeAdminClientOptions, NativeAdminRequest } from "./types.js";
@@ -100,6 +100,37 @@ function panelRefusal(doc: Node, allowLogin: boolean): AdminFailure | null {
   const title = box && one(direct(box).filter((node) => node.tagName === "h4" && hasClass(node, "infotitle3")));
   const code = refusals.get(visibleLabel(title));
   return code ? { kind: "refused", code } : null;
+}
+
+export function samePanelAction(raw: string, scope: Scope) {
+  const route = panelRoute(raw, scope.dispatch.url);
+  return route?.style === scope.dispatch.style && route.url.pathname === scope.dispatch.url.pathname ? route : null;
+}
+
+export function exactAction(raw: string, scope: Scope, query: Record<string, string>) {
+  const route = samePanelAction(raw, scope);
+  return route && route.params.size === Object.keys(query).length &&
+    Object.entries(query).every(([key, value]) => route.params.get(key) === value) ? route.url : null;
+}
+
+export function panelActionRoute(dispatch: Scope["dispatch"], params: Record<string, string>) {
+  const url = new URL(dispatch.url.href);
+  const query = new URLSearchParams(params).toString();
+  url.search = dispatch.style === "x5" ? `?app=admin&platform=system?${query}` : `?${query}`;
+  return url;
+}
+
+export function hiddenPanelFields(form: Element): { fields: Record<string, string>; known: Set<Element> } | null {
+  const known = new Set<Element>();
+  const fields: Record<string, string> = {};
+  for (const name of ["formhash", "scrolltop", "anchor"]) {
+    const field = named(form, name);
+    if (!field || field.tagName !== "input" || attr(field, "type") !== "hidden" || controlDisabled(field)) return null;
+    known.add(field);
+    fields[name] = attr(field, "value");
+  }
+  if (!/^\w{1,128}$/.test(fields.formhash!) || fields.anchor || fields.scrolltop) return null;
+  return { fields, known };
 }
 
 export function onlyKnownControls(form: Element, known: Set<Element>) {

@@ -37,6 +37,17 @@ if ($arguments[1] === 'enable-pm') {
     $rows = DB::fetch_all('SELECT uid, errorcount FROM %t WHERE uid = 1 AND panel = 1', ['common_admincp_session']);
     echo json_encode(['requiresForumAuth' => (bool)getglobal('config/admincp/mustlogin'),
         'errorCounts' => array_map('intval', array_column($rows, 'errorcount'))], JSON_THROW_ON_ERROR);
+} elseif ($arguments[1] === 'observe-cleanup-members') {
+    loaducenter();
+    $memberIds = static fn(string $table): array => array_map('intval', array_column(
+        DB::fetch_all('SELECT uid FROM %t WHERE uid IN (1, 2, 3) ORDER BY uid', [$table]), 'uid'));
+    $ucenter = array_values(array_filter([1, 2, 3], static fn(int $id): bool => (bool)uc_get_user($id, 1)));
+    $archive = null;
+    if (getglobal('setting/membersplit')) {
+        $archive = $memberIds('common_member_archive');
+    }
+    echo json_encode(['main' => $memberIds('common_member'), 'archive' => $archive,
+        'ucenter' => $ucenter], JSON_THROW_ON_ERROR);
 } elseif ($arguments[1] === 'enable-identified-avatar') {
     require_once libfile('function/cache');
     table_common_setting::t()->update_setting('avatarmethod', 2);

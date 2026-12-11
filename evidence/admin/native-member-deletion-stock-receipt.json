@@ -1,0 +1,1432 @@
+{
+  "discuzCommit": "e5ccfa4cb134981ed7de1f7c0cd8f455224e213c",
+  "node": "v26.0.0",
+  "package": "tsdm-sdk@0.2.1",
+  "archiveSHA256": "3f19f973b63b1a496f2cea167b4dff92477c739c9171bcf02ac7e6e09a428285",
+  "installedChecks": {
+    "nativeSession": 59,
+    "legacyAdmin": 40,
+    "sdkInstallSmoke": "passed"
+  },
+  "filesSHA256": {
+    "src/forum-client/admin/native-member-deletion.ts": "09a59e97caa14d4c6ffc4bb1f9c3bba77952d147a40c7a2f2cb3a4b0ba192c22",
+    "src/forum-client/admin/native-client.ts": "62cbcd123d6986f2329708ecb9af3516078f63ad2dafbf6c84165d12c19775d6",
+    "src/forum-client/admin/native-panel.ts": "2712f406f3aa5c2feff4354d3149196479a0b22756e48e73445c0f6a3f2f9cc4",
+    "src/forum-client/admin/types.ts": "f5dff331457f840a490f228743694ababea464f6d13d01de7dfb79e5638a9260",
+    "src/index.ts": "c58c92ad36f2114e4c464e7e61f62dcdc7194d90c4971638e1f25f3acfedad5a",
+    "docs/admin.md": "7a9486c64e71e50ac19aaea52210e22de3dbca31cd363ace09830fd778721516",
+    "evidence/native-port/notice-cutoff/stock-lab/account-cleanup-stock.mjs": "dbf982f462fafb78b7e124fd6569b4787d1ae1d1af27ed0c9dfc7b6718c8bb01",
+    "evidence/native-port/notice-cutoff/stock-lab/member-clean-sdk-cases.mjs": "5d4cc4e0d412bd7171a80f1a50941bc02917d05f26f4e7c4655774e56b83bb34",
+    "evidence/native-port/notice-cutoff/stock-lab/member-clean-sdk.stock.sha256": "b6e421145e598b93170a14de01bc3f0efea20d05eb56df0b9535b3b8ddc0f320",
+    "evidence/native-port/notice-cutoff/stock-lab/poke-ignore-fixture.php": "cb27ebb0862247aa9be04afd38ab49656f151f3937d6ceb5f3a83f4cf8db887f",
+    "evidence/native-port/notice-cutoff/stock-lab/replay.sh": "debbce3671917527f0de832acdd60ffa641d9e4ebbab852830a696d9537bcb87"
+  },
+  "cases": {
+    "single-sql": {
+      "cache": "sql-only",
+      "appAttempts": 0,
+      "sdkRequests": 46,
+      "trace": [
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": null,
+          "operation": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": false,
+          "path": "/home.php",
+          "action": null,
+          "operation": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": null,
+          "operation": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": false,
+          "path": "/home.php",
+          "action": null,
+          "operation": null,
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "effect": true,
+          "path": "/admin.php",
+          "action": null,
+          "operation": null,
+          "status": 302
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": null,
+          "operation": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": false,
+          "path": "/home.php",
+          "action": null,
+          "operation": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": null,
+          "operation": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": false,
+          "path": "/home.php",
+          "action": null,
+          "operation": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": "members",
+          "operation": "search",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": null,
+          "operation": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": false,
+          "path": "/home.php",
+          "action": null,
+          "operation": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": "members",
+          "operation": "search",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": null,
+          "operation": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": false,
+          "path": "/home.php",
+          "action": null,
+          "operation": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": "members",
+          "operation": "search",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": null,
+          "operation": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": false,
+          "path": "/home.php",
+          "action": null,
+          "operation": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": "members",
+          "operation": "search",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "effect": true,
+          "path": "/admin.php",
+          "action": "members",
+          "operation": "clean",
+          "status": 200,
+          "memberCleanup": {
+            "selected": [
+              "2"
+            ],
+            "confirm": false,
+            "includeUCenter": false,
+            "includePosts": false
+          }
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": null,
+          "operation": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": false,
+          "path": "/home.php",
+          "action": null,
+          "operation": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": "members",
+          "operation": "search",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "effect": true,
+          "path": "/admin.php",
+          "action": "members",
+          "operation": "clean",
+          "status": 200,
+          "memberCleanup": {
+            "selected": [
+              "2"
+            ],
+            "confirm": false,
+            "includeUCenter": false,
+            "includePosts": false
+          }
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": null,
+          "operation": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": false,
+          "path": "/home.php",
+          "action": null,
+          "operation": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": "members",
+          "operation": "search",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "effect": true,
+          "path": "/admin.php",
+          "action": "members",
+          "operation": "clean",
+          "status": 200,
+          "memberCleanup": {
+            "selected": [
+              "2"
+            ],
+            "confirm": false,
+            "includeUCenter": false,
+            "includePosts": false
+          }
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": null,
+          "operation": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": false,
+          "path": "/home.php",
+          "action": null,
+          "operation": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": "members",
+          "operation": "search",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "effect": true,
+          "path": "/admin.php",
+          "action": "members",
+          "operation": "clean",
+          "status": 200,
+          "memberCleanup": {
+            "selected": [
+              "2"
+            ],
+            "confirm": false,
+            "includeUCenter": false,
+            "includePosts": false
+          }
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": null,
+          "operation": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": false,
+          "path": "/home.php",
+          "action": null,
+          "operation": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": "members",
+          "operation": "search",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "effect": true,
+          "path": "/admin.php",
+          "action": "members",
+          "operation": "clean",
+          "status": 200,
+          "memberCleanup": {
+            "selected": [
+              "2"
+            ],
+            "confirm": false,
+            "includeUCenter": false,
+            "includePosts": false
+          }
+        },
+        {
+          "method": "POST",
+          "effect": true,
+          "path": "/admin.php",
+          "action": "members",
+          "operation": "clean",
+          "status": 200,
+          "memberCleanup": {
+            "selected": [
+              "2"
+            ],
+            "confirm": true,
+            "includeUCenter": true,
+            "includePosts": false
+          }
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": null,
+          "operation": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": false,
+          "path": "/home.php",
+          "action": null,
+          "operation": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": "members",
+          "operation": "ban",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": null,
+          "operation": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": false,
+          "path": "/home.php",
+          "action": null,
+          "operation": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": "logout",
+          "operation": null,
+          "status": 302
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": null,
+          "operation": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": false,
+          "path": "/home.php",
+          "action": null,
+          "operation": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": null,
+          "operation": null,
+          "status": 200
+        }
+      ],
+      "deletion": {
+        "kind": "native-admin-members-deleted",
+        "memberIds": [
+          "2"
+        ],
+        "ucenter": "requested"
+      },
+      "before": {
+        "main": [
+          1,
+          2,
+          3
+        ],
+        "archive": null,
+        "ucenter": [
+          1,
+          2,
+          3
+        ]
+      },
+      "after": {
+        "main": [
+          1,
+          3
+        ],
+        "archive": null,
+        "ucenter": [
+          1,
+          3
+        ]
+      },
+      "deletionReads": [
+        {
+          "uid": 1,
+          "sdkUnread": 1,
+          "aggregate": 3
+        },
+        {
+          "uid": 3,
+          "sdkUnread": 1,
+          "aggregate": 1
+        }
+      ]
+    },
+    "multi-sql": {
+      "cache": "sql-only",
+      "appAttempts": 0,
+      "sdkRequests": 47,
+      "trace": [
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": null,
+          "operation": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": false,
+          "path": "/home.php",
+          "action": null,
+          "operation": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": null,
+          "operation": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": false,
+          "path": "/home.php",
+          "action": null,
+          "operation": null,
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "effect": true,
+          "path": "/admin.php",
+          "action": null,
+          "operation": null,
+          "status": 302
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": null,
+          "operation": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": false,
+          "path": "/home.php",
+          "action": null,
+          "operation": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": null,
+          "operation": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": false,
+          "path": "/home.php",
+          "action": null,
+          "operation": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": "members",
+          "operation": "search",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": null,
+          "operation": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": false,
+          "path": "/home.php",
+          "action": null,
+          "operation": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": "members",
+          "operation": "search",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": null,
+          "operation": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": false,
+          "path": "/home.php",
+          "action": null,
+          "operation": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": "members",
+          "operation": "search",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": null,
+          "operation": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": false,
+          "path": "/home.php",
+          "action": null,
+          "operation": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": "members",
+          "operation": "search",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "effect": true,
+          "path": "/admin.php",
+          "action": "members",
+          "operation": "clean",
+          "status": 200,
+          "memberCleanup": {
+            "selected": [
+              "2",
+              "3"
+            ],
+            "confirm": false,
+            "includeUCenter": false,
+            "includePosts": false
+          }
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": null,
+          "operation": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": false,
+          "path": "/home.php",
+          "action": null,
+          "operation": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": "members",
+          "operation": "search",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "effect": true,
+          "path": "/admin.php",
+          "action": "members",
+          "operation": "clean",
+          "status": 200,
+          "memberCleanup": {
+            "selected": [
+              "2",
+              "3"
+            ],
+            "confirm": false,
+            "includeUCenter": false,
+            "includePosts": false
+          }
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": null,
+          "operation": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": false,
+          "path": "/home.php",
+          "action": null,
+          "operation": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": "members",
+          "operation": "search",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "effect": true,
+          "path": "/admin.php",
+          "action": "members",
+          "operation": "clean",
+          "status": 200,
+          "memberCleanup": {
+            "selected": [
+              "2",
+              "3"
+            ],
+            "confirm": false,
+            "includeUCenter": false,
+            "includePosts": false
+          }
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": null,
+          "operation": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": false,
+          "path": "/home.php",
+          "action": null,
+          "operation": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": "members",
+          "operation": "search",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "effect": true,
+          "path": "/admin.php",
+          "action": "members",
+          "operation": "clean",
+          "status": 200,
+          "memberCleanup": {
+            "selected": [
+              "2",
+              "3"
+            ],
+            "confirm": false,
+            "includeUCenter": false,
+            "includePosts": false
+          }
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": null,
+          "operation": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": false,
+          "path": "/home.php",
+          "action": null,
+          "operation": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": "members",
+          "operation": "search",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "effect": true,
+          "path": "/admin.php",
+          "action": "members",
+          "operation": "clean",
+          "status": 200,
+          "memberCleanup": {
+            "selected": [
+              "2",
+              "3"
+            ],
+            "confirm": false,
+            "includeUCenter": false,
+            "includePosts": false
+          }
+        },
+        {
+          "method": "POST",
+          "effect": true,
+          "path": "/admin.php",
+          "action": "members",
+          "operation": "clean",
+          "status": 200,
+          "memberCleanup": {
+            "selected": [
+              "2",
+              "3"
+            ],
+            "confirm": true,
+            "includeUCenter": true,
+            "includePosts": false
+          }
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": null,
+          "operation": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": false,
+          "path": "/home.php",
+          "action": null,
+          "operation": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": "members",
+          "operation": "ban",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": "members",
+          "operation": "ban",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": null,
+          "operation": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": false,
+          "path": "/home.php",
+          "action": null,
+          "operation": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": "logout",
+          "operation": null,
+          "status": 302
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": null,
+          "operation": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": false,
+          "path": "/home.php",
+          "action": null,
+          "operation": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": null,
+          "operation": null,
+          "status": 200
+        }
+      ],
+      "deletion": {
+        "kind": "native-admin-members-deleted",
+        "memberIds": [
+          "2",
+          "3"
+        ],
+        "ucenter": "requested"
+      },
+      "before": {
+        "main": [
+          1,
+          2,
+          3
+        ],
+        "archive": null,
+        "ucenter": [
+          1,
+          2,
+          3
+        ]
+      },
+      "after": {
+        "main": [
+          1
+        ],
+        "archive": null,
+        "ucenter": [
+          1
+        ]
+      },
+      "deletionReads": [
+        {
+          "uid": 1,
+          "sdkUnread": 0,
+          "aggregate": 3
+        }
+      ]
+    },
+    "single-redis": {
+      "cache": "redis",
+      "appAttempts": 0,
+      "sdkRequests": 46,
+      "trace": [
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": null,
+          "operation": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": false,
+          "path": "/home.php",
+          "action": null,
+          "operation": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": null,
+          "operation": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": false,
+          "path": "/home.php",
+          "action": null,
+          "operation": null,
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "effect": true,
+          "path": "/admin.php",
+          "action": null,
+          "operation": null,
+          "status": 302
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": null,
+          "operation": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": false,
+          "path": "/home.php",
+          "action": null,
+          "operation": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": null,
+          "operation": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": false,
+          "path": "/home.php",
+          "action": null,
+          "operation": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": "members",
+          "operation": "search",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": null,
+          "operation": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": false,
+          "path": "/home.php",
+          "action": null,
+          "operation": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": "members",
+          "operation": "search",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": null,
+          "operation": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": false,
+          "path": "/home.php",
+          "action": null,
+          "operation": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": "members",
+          "operation": "search",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": null,
+          "operation": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": false,
+          "path": "/home.php",
+          "action": null,
+          "operation": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": "members",
+          "operation": "search",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "effect": true,
+          "path": "/admin.php",
+          "action": "members",
+          "operation": "clean",
+          "status": 200,
+          "memberCleanup": {
+            "selected": [
+              "2"
+            ],
+            "confirm": false,
+            "includeUCenter": false,
+            "includePosts": false
+          }
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": null,
+          "operation": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": false,
+          "path": "/home.php",
+          "action": null,
+          "operation": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": "members",
+          "operation": "search",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "effect": true,
+          "path": "/admin.php",
+          "action": "members",
+          "operation": "clean",
+          "status": 200,
+          "memberCleanup": {
+            "selected": [
+              "2"
+            ],
+            "confirm": false,
+            "includeUCenter": false,
+            "includePosts": false
+          }
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": null,
+          "operation": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": false,
+          "path": "/home.php",
+          "action": null,
+          "operation": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": "members",
+          "operation": "search",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "effect": true,
+          "path": "/admin.php",
+          "action": "members",
+          "operation": "clean",
+          "status": 200,
+          "memberCleanup": {
+            "selected": [
+              "2"
+            ],
+            "confirm": false,
+            "includeUCenter": false,
+            "includePosts": false
+          }
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": null,
+          "operation": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": false,
+          "path": "/home.php",
+          "action": null,
+          "operation": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": "members",
+          "operation": "search",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "effect": true,
+          "path": "/admin.php",
+          "action": "members",
+          "operation": "clean",
+          "status": 200,
+          "memberCleanup": {
+            "selected": [
+              "2"
+            ],
+            "confirm": false,
+            "includeUCenter": false,
+            "includePosts": false
+          }
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": null,
+          "operation": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": false,
+          "path": "/home.php",
+          "action": null,
+          "operation": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": "members",
+          "operation": "search",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "effect": true,
+          "path": "/admin.php",
+          "action": "members",
+          "operation": "clean",
+          "status": 200,
+          "memberCleanup": {
+            "selected": [
+              "2"
+            ],
+            "confirm": false,
+            "includeUCenter": false,
+            "includePosts": false
+          }
+        },
+        {
+          "method": "POST",
+          "effect": true,
+          "path": "/admin.php",
+          "action": "members",
+          "operation": "clean",
+          "status": 200,
+          "memberCleanup": {
+            "selected": [
+              "2"
+            ],
+            "confirm": true,
+            "includeUCenter": true,
+            "includePosts": false
+          }
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": null,
+          "operation": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": false,
+          "path": "/home.php",
+          "action": null,
+          "operation": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": "members",
+          "operation": "ban",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": null,
+          "operation": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": false,
+          "path": "/home.php",
+          "action": null,
+          "operation": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": "logout",
+          "operation": null,
+          "status": 302
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": null,
+          "operation": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": false,
+          "path": "/home.php",
+          "action": null,
+          "operation": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": null,
+          "operation": null,
+          "status": 200
+        }
+      ],
+      "deletion": {
+        "kind": "native-admin-members-deleted",
+        "memberIds": [
+          "2"
+        ],
+        "ucenter": "requested"
+      },
+      "before": {
+        "main": [
+          1,
+          2,
+          3
+        ],
+        "archive": null,
+        "ucenter": [
+          1,
+          2,
+          3
+        ]
+      },
+      "after": {
+        "main": [
+          1,
+          3
+        ],
+        "archive": null,
+        "ucenter": [
+          1,
+          3
+        ]
+      },
+      "deletionReads": [
+        {
+          "uid": 1,
+          "sdkUnread": 1,
+          "aggregate": 3
+        },
+        {
+          "uid": 3,
+          "sdkUnread": 1,
+          "aggregate": 1
+        }
+      ]
+    }
+  }
+}

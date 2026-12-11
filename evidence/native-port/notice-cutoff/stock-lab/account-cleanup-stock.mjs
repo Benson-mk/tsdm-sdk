@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import * as sdk from "tsdm-sdk";
 import { exerciseCleanupOverlap } from "./account-cleanup-races.mjs";
+import { exerciseNativeMemberDeletion } from "./member-clean-sdk-cases.mjs";
 
 const passwordField = "admin_" + "pass" + "word";
 const attribute = (fragment, name) => fragment.match(new RegExp(`(?:^|\\s)${name}="([^"]*)"`, "i"))?.[1];
@@ -56,6 +57,7 @@ export async function accountCleanupBaseline({ origin, founder, member, observer
   }
   const sdkTrace = [];
   let finishAdminSession;
+  let executeSdkDeletion;
   const sdkSessionState = {};
   if (process.env.TSDM_NATIVE_ACP_SDK_SESSION === "1") {
     const sharedCookie = process.env.TSDM_NATIVE_ACP_SHARED_COOKIE === "1";
@@ -64,6 +66,7 @@ export async function accountCleanupBaseline({ origin, founder, member, observer
     const memberId = "1";
     const panelOrigin = "https://forum.test";
     let issuedForFounder;
+    let deleteAlteration;
     const panel = sdk.createNativeAdminClient({ origin: panelOrigin, session: () => ({ memberId, continuity: "disposable-acp" }),
       separateAdminCookieBound(session) {
         const cookie = founder.cookieWithSuffix("_adminauth");
@@ -72,6 +75,7 @@ export async function accountCleanupBaseline({ origin, founder, member, observer
       async request(destination, request) {
         const address = new URL(destination);
         const action = actionName(address);
+        const operation = address.searchParams.get("operation");
         assert.equal(request.effect, address.pathname !== "/home.php");
         assert.equal(address.origin, panelOrigin);
         assert.ok(["/admin.php", "/home.php", "/index.php"].includes(address.pathname));
@@ -114,9 +118,30 @@ export async function accountCleanupBaseline({ origin, founder, member, observer
             srcSameOrigin: src?.origin === panelOrigin, srcPath: src?.pathname, srcUid: src?.searchParams.get("uid"),
             menu: /id="frameuinfo_menu"/.test(result.body), logout: /class="dzlogout y"/.test(result.body), navigation: /id="leftmenu"/.test(result.body), iframe: /id="main"/.test(result.body) };
         }
-        sdkTrace.push({ method: request.method, effect: request.effect, path: address.pathname, action, status: result.status, frame });
+        let memberCleanup;
+        if (request.method === "POST" && action === "members" && operation === "clean") {
+          const fields = new URLSearchParams(request.body);
+          memberCleanup = { selected: fields.getAll("uidarray[]"), confirm: fields.has("confirmed"),
+            includeUCenter: fields.has("includeuc"), includePosts: fields.has("includepost") };
+          assert.ok(!fields.has("deleteall"));
+        }
+        let body = result.body;
+        if (deleteAlteration && action === "members") {
+          if (operation === "search") {
+            if (deleteAlteration === "different-action") {
+              body = body.replace(/(<form\b[^>]*action="[^"]*?operation=)clean/, "$1search");
+            } else if (deleteAlteration === "disabled-uid") {
+              body = body.replace(/(<input\b[^>]*name="uidarray\[\]"[^>]*value="2")/, "$1 disabled");
+            } else if (deleteAlteration === "wrong-profile") {
+              body = body.replace(/(<a href="home\.php\?mod=space&uid=)2(" target="_blank">2<\/a>)/, (_, start, end) => `${start}99${end}`);
+            }
+          } else if (memberCleanup && !memberCleanup.confirm && deleteAlteration === "wrong-confirmation-uid") {
+            body = body.replace(/(<input\b[^>]*name="uidarray\[\]"[^>]*value=")2"/, (_, start) => `${start}99"`);
+          }
+        }
+        sdkTrace.push({ method: request.method, effect: request.effect, path: address.pathname, action, operation, status: result.status, frame, memberCleanup });
         const headers = Object.fromEntries(Object.entries(result.headers).filter(([, value]) => typeof value === "string"));
-        return { status: result.status, url: address.href, body: result.body, headers,
+        return { status: result.status, url: address.href, body, headers,
           contentType: headers["content-type"] ?? "", redirect: headers.location ? "opaque" : "none" };
       },
     } });
@@ -142,6 +167,10 @@ export async function accountCleanupBaseline({ origin, founder, member, observer
     assert.deepEqual(sdkSessionState.afterLogin.errorCounts, [-1]);
     assert.equal(Boolean(founder.cookieWithSuffix("_adminauth")), !sharedCookie);
     assert.equal(sdkTrace.filter(row => row.method === "POST").length, 1);
+    if (process.env.TSDM_NATIVE_ACP_SDK_DELETE === "1") {
+      executeSdkDeletion = subjects => exerciseNativeMemberDeletion({ client: panel, access: grant, subjects, state, requests: () => sdkTrace,
+        alter: shape => { deleteAlteration = shape; } });
+    }
     finishAdminSession = async () => {
       const before = sdkTrace.length;
       assert.equal((await panel.closeNativeAdminSession(grant, false)).kind, "not-confirmed");
@@ -171,8 +200,9 @@ export async function accountCleanupBaseline({ origin, founder, member, observer
   }
 
   const banPath = "/admin.php?action=members&operation=ban&uid=2";
-  const subjects = scenario === "deletion-two-subjects" ? [2, 3] : [2];
-  const expected = before => before.notices.filter(row => !subjects.includes(row.uid) && !subjects.includes(row.authorid));
+  const multiple = executeSdkDeletion && process.env.TSDM_NATIVE_ACP_SDK_DELETE_MULTIPLE === "1";
+  const subjects = scenario === "deletion-two-subjects" || multiple ? [2, 3] : [2];
+  const expected = (before, selected = subjects) => before.notices.filter(row => !selected.includes(row.uid) && !selected.includes(row.authorid));
   function requireSuccess(response, path) {
     assert.equal(response.status, 200);
     assert.match(response.body, path === "ban" ? /User profile updated successfully/ : new RegExp(`${subjects.length} eligible users were successfully deleted`));
@@ -235,7 +265,7 @@ export async function accountCleanupBaseline({ origin, founder, member, observer
   snapshots.beforeBan = state("observe");
   requireSuccess(await (await prepareBan())(), "ban");
   snapshots.afterBan = state("observe");
-  assert.deepEqual(snapshots.afterBan.notices, expected(snapshots.beforeBan));
+  assert.deepEqual(snapshots.afterBan.notices, expected(snapshots.beforeBan, [2]));
   assert.deepEqual(snapshots.afterBan.prompts, snapshots.beforeBan.prompts);
   assert.deepEqual(snapshots.afterBan.maps, snapshots.beforeBan.maps);
   const keepsPoke = row => row.uid !== 2 && row.fromuid !== 2;
@@ -245,15 +275,18 @@ export async function accountCleanupBaseline({ origin, founder, member, observer
 
   state("seed-reply", "unread");
   snapshots.beforeDeletion = state("observe");
-  requireSuccess(await (await prepareDeletion())(), "deletion");
-  await confirmMemberAbsent();
+  const sdkDeletion = executeSdkDeletion ? await executeSdkDeletion(subjects) : undefined;
+  if (!sdkDeletion) {
+    requireSuccess(await (await prepareDeletion())(), "deletion");
+    await confirmMemberAbsent();
+  }
   snapshots.afterDeletion = state("observe");
   assert.deepEqual(snapshots.afterDeletion.notices, expected(snapshots.beforeDeletion));
-  assert.deepEqual(snapshots.afterDeletion.prompts, snapshots.beforeDeletion.prompts.filter(row => row.uid !== 2));
+  assert.deepEqual(snapshots.afterDeletion.prompts, snapshots.beforeDeletion.prompts.filter(row => !subjects.includes(row.uid)));
   assert.deepEqual(snapshots.afterDeletion.maps, snapshots.beforeDeletion.maps);
   assert.deepEqual(snapshots.afterDeletion.pending, snapshots.beforeDeletion.pending);
   assert.deepEqual(snapshots.afterDeletion.archive, snapshots.beforeDeletion.archive);
   const deletionReads = await readAll(snapshots.afterDeletion);
   if (finishAdminSession) await finishAdminSession();
-  return { trace, sdkTrace, sdkSessionState, snapshots, banReads, deletionReads };
+  return { trace, sdkTrace, sdkSessionState, snapshots, banReads, deletionReads, sdkDeletion };
 }

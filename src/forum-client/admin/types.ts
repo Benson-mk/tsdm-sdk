@@ -324,3 +324,14 @@ export type AdminCleanupEffect = {
       readonly next: AdminCleanupCheckpoint;
     }
 );
+export interface NativeAdminMemberDeletion {
+  readonly kind: "native-admin-member-deletion";
+  readonly members: readonly { readonly memberId: string; readonly username: string }[];
+  readonly ucenter: "required" | "optional" | "unavailable";
+}
+
+export type NativeAdminMemberDeletionResult = AdminFailure | { readonly kind: "stale" } | {
+  readonly kind: "native-admin-members-deleted";
+  readonly memberIds: readonly string[];
+  readonly ucenter: "requested" | "omitted";
+};

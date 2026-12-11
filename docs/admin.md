@@ -109,6 +109,14 @@ Show the offer’s member and question choices before approving login. A require
 
 Approve `closeNativeAdminSession(access, true)` against the current ACP grant. It refreshes the frame, opens the exact logout link, and checks for a native login prompt at the ACP entry and the same ordinary forum member. The readback can initialize a fresh pending ACP session. An attempted login or logout consumes prior local ACP grants and prepared effects. If the result is `uncertain`, inspect the current native ACP session before choosing another effect.
 
+## Native ACP member deletion
+
+Use the native ACP session to prepare deletion for one to 50 distinct members by exact UID. `prepareNativeAdminMemberDeletion(access, memberIds)` requires an eligible operator with access to Members Search and Clean. The preview lists the matching UIDs and usernames and indicates whether the confirmation requires, offers, or omits UCenter deletion. Review those details with the operator before approving the irreversible action.
+
+Call `deleteNativeAdminMembers(preview, { includeUCenter }, true)` with that original preview and an explicit UCenter choice. The SDK refreshes the same members and confirmation before its final submission. Stock Clean can delete from active and archive storage and cascades through associated records such as relationships, notices, profile data, blogs, albums and pictures. The SDK omits the optional additional forum-post deletion field. The initial implementation recognizes the observed English stock confirmation and selected-result form.
+
+The result `native-admin-members-deleted` means the stock handler reported the exact count and the SDK independently observed forum-member absence by each UID. `ucenter: "requested"` records the selected control. Confirm actual UCenter deletion separately. Refresh the native state after an `uncertain` result before deciding whether to submit any further request.
+
 ## Direct Python requests
 
 Use an authenticated `requests.Session` with retries disabled and a fixed canonical origin. Review the status, capability, target and limits before sending an effect. Keep passwords, the returned token and form hashes private. The helper keeps them in memory and returns the private HTTP response only to the caller responsible for decoding it. The caller must reauthenticate deliberately after loss of authorization and drop the token before changing the member session.
