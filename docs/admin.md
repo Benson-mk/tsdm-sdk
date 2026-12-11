@@ -117,6 +117,14 @@ Call `deleteNativeAdminMembers(preview, { includeUCenter }, true)` with that ori
 
 The result `native-admin-members-deleted` means the stock handler reported the exact count and the SDK independently observed forum-member absence by each UID. `ucenter: "requested"` records the selected control. Confirm actual UCenter deletion separately. Refresh the native state after an `uncertain` result before deciding whether to submit any further request.
 
+## Native ACP Miscellaneous cleanup
+
+`prepareNativeAdminOthersCleanup(access, memberId, reason)` reads the stock Ban editor for an exact member UID and verifies administrator level `1` in the operator’s own group editor. It prepares the served **Miscellaneous** (`clear[others]`) action for a member whose current restriction is Normal Status. The preview names the member and reason and identifies that the submit will write a Normal Status history entry.
+
+Approve with `applyNativeAdminOthersCleanup(preview, true)`. The SDK refreshes the same target and operator before it submits the exact form once. The stock action removes matching reactions, visitors, follows, friendships and friend requests, feed entries, notices, Poke state, and promotions. It also writes Normal Status and records the reviewed reason. A separate change to the target’s restriction during dispatch can race with the stock form.
+
+`native-admin-others-submitted` confirms the native receipt and a new matching history entry under the same operator. Use an authorized forum-side observation for confirmation of the private-record deletions. The disposable stock replay verifies these deletions and unrelated survivors independently. When a result is `uncertain`, reconcile the current native state before deciding whether to submit again.
+
 ## Direct Python requests
 
 Use an authenticated `requests.Session` with retries disabled and a fixed canonical origin. Review the status, capability, target and limits before sending an effect. Keep passwords, the returned token and form hashes private. The helper keeps them in memory and returns the private HTTP response only to the caller responsible for decoding it. The caller must reauthenticate deliberately after loss of authorization and drop the token before changing the member session.

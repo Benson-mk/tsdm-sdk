@@ -120,6 +120,44 @@ export function panelActionRoute(dispatch: Scope["dispatch"], params: Record<str
   return url;
 }
 
+export function memberEditorRoute(dispatch: Scope["dispatch"], operation: "credit" | "group" | "ban", memberId: string) {
+  return panelActionRoute(dispatch, { action: "members", operation, uid: memberId });
+}
+
+export function memberEditorIdentity(doc: Node, scope: Scope) {
+  const root = byId(doc, "cpcontainer");
+  if (!root || hiddenInMarkup(root)) return null;
+  const headings = descendants(root, (node) => node.tagName === "h3" && !hiddenInMarkup(node));
+  const identities = headings.flatMap((heading) => direct(heading).flatMap((node) => {
+    if (node.tagName !== "a" || !hasClass(node, "parent") || hiddenInMarkup(node)) return [];
+    const route = samePanelAction(attr(node, "href"), scope);
+    if (route?.params.get("action") !== "members" || route.params.get("operation") !== "edit") return [];
+    const memberId = route.params.get("uid");
+    const username = visibleLabel(node);
+    return [route.params.size === 3 && memberId && memberIdPattern.test(memberId) && username
+      ? { memberId, username } : null];
+  }));
+  return identities.length === 1 ? identities[0] ?? null : null;
+}
+
+function memberEditorForm(doc: Node, scope: Scope, query: Record<string, string>) {
+  const form = byId(doc, "cpform");
+  const formParent = form?.parentNode;
+  if (!form || !formParent || !hasClass(formParent, "cpcontainer") ||
+    form.tagName !== "form" || attr(form, "method").toLowerCase() !== "post" || hiddenInMarkup(form) ||
+    attr(form, "onsubmit") || attr(form, "target") || attr(form, "enctype") || descendants(doc, (node) => attr(node, "form") === "cpform").length) return null;
+  const action = exactAction(attr(form, "action"), scope, query);
+  return action ? { form, action } : null;
+}
+
+export function editorTarget(doc: Node, scope: Scope, memberId: string, operation: "credit" | "group" | "ban"):
+  { username: string; form: Element; action: URL } | null {
+  const identity = memberEditorIdentity(doc, scope);
+  if (identity?.memberId !== memberId) return null;
+  const target = memberEditorForm(doc, scope, { action: "members", operation, ...(operation !== "ban" && { uid: memberId }) });
+  return target ? { username: identity.username, ...target } : null;
+}
+
 export function hiddenPanelFields(form: Element): { fields: Record<string, string>; known: Set<Element> } | null {
   const known = new Set<Element>();
   const fields: Record<string, string> = {};
@@ -136,6 +174,16 @@ export function hiddenPanelFields(form: Element): { fields: Record<string, strin
 export function onlyKnownControls(form: Element, known: Set<Element>) {
   return descendants(form, (node) => controls.includes(node.tagName)).every((node) =>
     known.has(node) && node.attrs.every(({ name }) => !name.startsWith("form")));
+}
+
+export function panelSuccessReceipt(doc: Node, scope: Scope, query: Record<string, string>, receipts: readonly string[]) {
+  const root = byId(doc, "cpcontainer");
+  const box = root && one(descendants(root, (node) => hasClass(node, "infobox") && !hiddenInMarkup(node)));
+  if (!box || byId(doc, "cpform")) return false;
+  const title = one(direct(box).filter((node) => node.tagName === "h4" && hasClass(node, "infotitle2")));
+  const link = one(descendants(box, (node) => node.tagName === "a" && hasClass(node, "lightlink") && !!visibleLabel(node)));
+  return receipts.includes(visibleLabel(title)) && !!link &&
+    !!exactAction(attr(link, "href"), scope, query);
 }
 
 export function createNativeAdminPanel(options: NativeAdminClientOptions) {

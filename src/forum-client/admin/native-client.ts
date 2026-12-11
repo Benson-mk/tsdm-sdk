@@ -1,8 +1,9 @@
 import { createNativeAdminMemberDeletion } from "./native-member-deletion.js";
+import { createNativeAdminOthers } from "./native-member-others.js";
 import { createNativeAdminPanel } from "./native-panel.js";
 import { createNativeAdminSessions } from "./native-session.js";
 import type { AdminCredentials, AdminFailure, NativeAdminAccess, NativeAdminClientOptions, NativeAdminClosed, NativeAdminLogin,
-  NativeAdminMemberDeletion, NativeAdminMemberDeletionResult } from "./types.js";
+  NativeAdminMemberDeletion, NativeAdminMemberDeletionResult, NativeAdminOthersCleanup, NativeAdminOthersCleanupResult } from "./types.js";
 
 export function createNativeAdminClient(options: NativeAdminClientOptions): {
   readNativeAdminAccess(url: string): Promise<NativeAdminAccess | AdminFailure>;
@@ -12,7 +13,11 @@ export function createNativeAdminClient(options: NativeAdminClientOptions): {
   prepareNativeAdminMemberDeletion(access: NativeAdminAccess, memberIds: readonly string[]): Promise<NativeAdminMemberDeletion | AdminFailure | { readonly kind: "stale" }>;
   deleteNativeAdminMembers(preview: NativeAdminMemberDeletion, intent: { readonly includeUCenter: boolean },
     approved: boolean): Promise<NativeAdminMemberDeletionResult>;
+  prepareNativeAdminOthersCleanup(access: NativeAdminAccess, memberId: string, reason: string):
+    Promise<NativeAdminOthersCleanup | AdminFailure | { readonly kind: "stale" }>;
+  applyNativeAdminOthersCleanup(preview: NativeAdminOthersCleanup, approved: boolean): Promise<NativeAdminOthersCleanupResult>;
 } {
   const panel = createNativeAdminPanel(options);
-  return { readNativeAdminAccess: panel.readNativeAdminAccess, ...createNativeAdminSessions(panel), ...createNativeAdminMemberDeletion(panel) };
+  return { readNativeAdminAccess: panel.readNativeAdminAccess, ...createNativeAdminSessions(panel),
+    ...createNativeAdminMemberDeletion(panel), ...createNativeAdminOthers(panel) };
 }

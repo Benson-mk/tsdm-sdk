@@ -335,3 +335,35 @@ export type NativeAdminMemberDeletionResult = AdminFailure | { readonly kind: "s
   readonly memberIds: readonly string[];
   readonly ucenter: "requested" | "omitted";
 };
+
+export interface NativeAdminMemberRestriction {
+  readonly kind: "native-admin-member-restriction";
+  readonly memberId: string;
+  readonly username: string;
+  readonly ban: AdminBan;
+  readonly choices: readonly { readonly ban: AdminBan; readonly label: string }[];
+  readonly durations: readonly { readonly days: number; readonly label: string; readonly expectedDate: string | null }[];
+  readonly cleanupOffers: readonly { readonly value: string; readonly label: string }[];
+  readonly history: readonly {
+    readonly action: string;
+    readonly displayedAt: string;
+    readonly reason: string;
+    readonly operatorId: string;
+    readonly operator: string;
+  }[];
+}
+
+export interface NativeAdminOthersCleanup {
+  readonly kind: "native-admin-others-cleanup";
+  readonly memberId: string;
+  readonly username: string;
+  readonly reason: string;
+  readonly cleanupLabel: string;
+  readonly recordsNormalStatus: true;
+}
+
+export type NativeAdminOthersCleanupResult = AdminFailure | { readonly kind: "stale" } | {
+  readonly kind: "native-admin-others-submitted";
+  readonly memberId: string;
+  readonly historyEntry: NativeAdminMemberRestriction["history"][number];
+};

@@ -53,6 +53,44 @@ if ($arguments[1] === 'enable-pm') {
     table_common_setting::t()->update_setting('avatarmethod', 2);
     updatecache('setting');
     echo '{}';
+} elseif (in_array($arguments[1], ['downgrade-ban-others-operator', 'restore-ban-others-operator'], true)) {
+    $downgrade = $arguments[1] === 'downgrade-ban-others-operator';
+    if ($downgrade) {
+        DB::insert('common_admincp_member', ['uid' => 1, 'cpgroupid' => 0, 'customperm' => '']);
+    } else {
+        DB::delete('common_admincp_member', ['uid' => 1]);
+    }
+    DB::update('common_member', ['adminid' => $downgrade ? 2 : 1], ['uid' => 1]);
+    table_common_member::t()->clear_cache(1);
+    echo '{}';
+} elseif ($arguments[1] === 'seed-ban-others') {
+    foreach ([1, 2, 3] as $uid) {
+        DB::insert('home_clickuser', ['uid' => $uid, 'id' => 80 + $uid]);
+        DB::insert('forum_promotion', ['uid' => $uid, 'ip' => '192.0.2.'.$uid]);
+    }
+    foreach ([[1, 2], [2, 3], [3, 1]] as [$uid, $peer]) {
+        foreach (['home_visitor' => 'vuid', 'home_follow' => 'followuid', 'home_friend' => 'fuid', 'home_friend_request' => 'fuid'] as $table => $column) {
+            DB::insert($table, ['uid' => $uid, $column => $peer, 'dateline' => TIMESTAMP]);
+        }
+    }
+    foreach ([[1, 2, 'uid'], [2, 1, 'blog'], [3, 2, 'blog'], [3, 1, 'uid']] as [$uid, $id, $type]) {
+        DB::insert('home_feed', ['uid' => $uid, 'id' => $id, 'idtype' => $type, 'title_template' => 'Fixture',
+            'title_data' => '', 'body_template' => '', 'body_data' => '', 'body_general' => '', 'target_ids' => '']);
+    }
+    echo '{}';
+} elseif ($arguments[1] === 'observe-ban-others') {
+    $results = [
+        'clicks' => rows('SELECT uid, id FROM %t WHERE id IN (81, 82, 83) ORDER BY uid', 'home_clickuser', ['uid', 'id']),
+        'promotions' => rows('SELECT uid FROM %t WHERE ip IN (\'192.0.2.1\', \'192.0.2.2\', \'192.0.2.3\') ORDER BY uid', 'forum_promotion', ['uid']),
+        'visitors' => rows('SELECT uid, vuid FROM %t ORDER BY uid, vuid', 'home_visitor', ['uid', 'vuid']),
+        'follows' => rows('SELECT uid, followuid FROM %t ORDER BY uid, followuid', 'home_follow', ['uid', 'followuid']),
+        'friends' => rows('SELECT uid, fuid FROM %t ORDER BY uid, fuid', 'home_friend', ['uid', 'fuid']),
+        'requests' => rows('SELECT uid, fuid FROM %t ORDER BY uid, fuid', 'home_friend_request', ['uid', 'fuid']),
+        'feeds' => rows('SELECT uid, id AS sourceid, idtype FROM %t WHERE title_template = \'Fixture\' ORDER BY feedid', 'home_feed', ['uid', 'sourceid']),
+        'status' => rows('SELECT uid, status, adminid, groupid FROM %t WHERE uid = 2', 'common_member', ['uid', 'status', 'adminid', 'groupid']),
+        'history' => rows('SELECT uid, operatorid, action FROM %t WHERE uid = 2 ORDER BY cid', 'common_member_crime', ['uid', 'operatorid', 'action']),
+    ];
+    echo json_encode($results, JSON_THROW_ON_ERROR);
 } elseif ($arguments[1] === 'seed-orphan-notices') {
     foreach ([0, 77] as $recipient) {
         foreach ([2, 3] as $author) {

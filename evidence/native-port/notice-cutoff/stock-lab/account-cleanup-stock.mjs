@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import * as sdk from "tsdm-sdk";
 import { exerciseCleanupOverlap } from "./account-cleanup-races.mjs";
 import { exerciseNativeMemberDeletion } from "./member-clean-sdk-cases.mjs";
+import { exerciseNativeOthersCleanup } from "./member-others-sdk-cases.mjs";
 
 const passwordField = "admin_" + "pass" + "word";
 const attribute = (fragment, name) => fragment.match(new RegExp(`(?:^|\\s)${name}="([^"]*)"`, "i"))?.[1];
@@ -58,6 +59,7 @@ export async function accountCleanupBaseline({ origin, founder, member, observer
   const sdkTrace = [];
   let finishAdminSession;
   let executeSdkDeletion;
+  let executeSdkOthers;
   const sdkSessionState = {};
   if (process.env.TSDM_NATIVE_ACP_SDK_SESSION === "1") {
     const sharedCookie = process.env.TSDM_NATIVE_ACP_SHARED_COOKIE === "1";
@@ -67,6 +69,7 @@ export async function accountCleanupBaseline({ origin, founder, member, observer
     const panelOrigin = "https://forum.test";
     let issuedForFounder;
     let deleteAlteration;
+    let othersAlteration;
     const panel = sdk.createNativeAdminClient({ origin: panelOrigin, session: () => ({ memberId, continuity: "disposable-acp" }),
       separateAdminCookieBound(session) {
         const cookie = founder.cookieWithSuffix("_adminauth");
@@ -87,6 +90,14 @@ export async function accountCleanupBaseline({ origin, founder, member, observer
         }
         assert.equal(request.fresh, true);
         assert.equal(request.session.memberId, memberId);
+        let othersCleanup;
+        if (request.method === "POST" && action === "members" && operation === "ban") {
+          const fields = new URLSearchParams(request.body);
+          othersCleanup = { uid: fields.get("uid"), username: fields.get("username"), ban: fields.get("bannew"),
+            clear: [...fields].filter(([key]) => key.startsWith("clear")) };
+          assert.deepEqual(othersCleanup, { uid: "2", username: "labmember", ban: "", clear: [["clear[others]", "others"]] });
+          assert.equal(sdkTrace.filter(row => row.othersCleanup).length, 0);
+        }
         let result;
         try {
           result = await founder.request(address.pathname + address.search, {
@@ -139,7 +150,28 @@ export async function accountCleanupBaseline({ origin, founder, member, observer
             body = body.replace(/(<input\b[^>]*name="uidarray\[\]"[^>]*value=")2"/, (_, start) => `${start}99"`);
           }
         }
-        sdkTrace.push({ method: request.method, effect: request.effect, path: address.pathname, action, operation, status: result.status, frame, memberCleanup });
+        if (othersAlteration && othersAlteration !== "lost-write-response" && request.method === "GET" && action === "members") {
+          let substitute;
+          if (operation === "group" && othersAlteration === "role-unselected") {
+            substitute = body.replace(/(<select\b[^>]*id="adminidnew"[^>]*>[\s\S]*?)<option value="1" selected/, '$1<option value="1"');
+          } else if (operation === "group" && othersAlteration === "role-wrong-identity") {
+            substitute = body.replace(/(operation=edit(?:&amp;|&)uid=)1(?=["&])/, (_, start) => `${start}3`);
+          } else if (operation === "ban" && ["others-disabled", "others-preselected"].includes(othersAlteration)) {
+            substitute = body.replace(/(name="clear\[others\]")/, `$1 ${othersAlteration === "others-disabled" ? "disabled" : "checked"}`);
+          } else if (operation === "ban" && ["others-duplicated", "others-unoffered"].includes(othersAlteration)) {
+            substitute = body.replace(/<input\b[^>]*name="clear\[others\]"[^>]*>/, matched => othersAlteration === "others-duplicated" ? matched.repeat(2) : "");
+          } else if (operation === "ban" && othersAlteration === "target-locked") {
+            substitute = body.replace(/(: )Normal Status(?=<\/span>)/, "$1Lock User");
+          }
+          if (substitute !== undefined) {
+            assert.notEqual(substitute, body, `The ${othersAlteration} fixture must change the served control`);
+            body = substitute;
+          }
+        }
+        const lostResponse = Boolean(othersCleanup && othersAlteration === "lost-write-response");
+        sdkTrace.push({ method: request.method, effect: request.effect, path: address.pathname, action, operation,
+          status: result.status, frame, memberCleanup, othersCleanup, ...(lostResponse ? { lostResponse } : {}) });
+        if (lostResponse) throw new Error("Discarded disposable forum response after submission");
         const headers = Object.fromEntries(Object.entries(result.headers).filter(([, value]) => typeof value === "string"));
         return { status: result.status, url: address.href, body, headers,
           contentType: headers["content-type"] ?? "", redirect: headers.location ? "opaque" : "none" };
@@ -167,6 +199,10 @@ export async function accountCleanupBaseline({ origin, founder, member, observer
     assert.deepEqual(sdkSessionState.afterLogin.errorCounts, [-1]);
     assert.equal(Boolean(founder.cookieWithSuffix("_adminauth")), !sharedCookie);
     assert.equal(sdkTrace.filter(row => row.method === "POST").length, 1);
+    if (process.env.TSDM_NATIVE_ACP_SDK_OTHERS === "1") {
+      executeSdkOthers = () => exerciseNativeOthersCleanup({ panel, access: grant, state, requests: () => sdkTrace,
+        alter: shape => { othersAlteration = shape; } });
+    }
     if (process.env.TSDM_NATIVE_ACP_SDK_DELETE === "1") {
       executeSdkDeletion = subjects => exerciseNativeMemberDeletion({ client: panel, access: grant, subjects, state, requests: () => sdkTrace,
         alter: shape => { deleteAlteration = shape; } });
@@ -262,8 +298,36 @@ export async function accountCleanupBaseline({ origin, founder, member, observer
     return { trace, ...result };
   }
   state("seed-reply", "unread");
+  let others;
+  async function actorRole() {
+    const actorGroup = await admin("/admin.php?action=members&operation=group&uid=1");
+    const numericRole = actorGroup.body.match(/<select\b[^>]*id="adminidnew"[^>]*>[\s\S]*?<\/select>/)?.[0];
+    assert.ok(numericRole, "Stock operator group editor must expose the numeric administrator role");
+    const chosen = tags(numericRole, "option").filter(option => /\bselected\b/.test(option));
+    assert.equal(chosen.length, 1);
+    return attribute(chosen[0], "value");
+  }
+  if (executeSdkOthers || process.env.TSDM_NATIVE_ACP_RESEARCH_OTHERS === "1") {
+    state("seed-ban-others");
+    const rawBefore = state("observe-ban-others");
+    const noticesBefore = state("observe");
+    state("downgrade-ban-others-operator");
+    try {
+      assert.equal(await actorRole(), "2");
+      requireSuccess(await (await prepareBan())(), "ban");
+      assert.deepEqual(state("observe"), noticesBefore);
+      assert.deepEqual(state("observe-ban-others"), {
+        ...rawBefore, history: [...rawBefore.history, { uid: 2, operatorid: 1, action: 10 }],
+      });
+    } finally {
+      state("restore-ban-others-operator");
+    }
+    assert.equal(await actorRole(), "1");
+    others = { roleWithoutCleanup: "2", roleValue: "1", before: state("observe-ban-others") };
+  }
   snapshots.beforeBan = state("observe");
-  requireSuccess(await (await prepareBan())(), "ban");
+  const sdkOthers = executeSdkOthers ? await executeSdkOthers() : undefined;
+  if (!sdkOthers) requireSuccess(await (await prepareBan())(), "ban");
   snapshots.afterBan = state("observe");
   assert.deepEqual(snapshots.afterBan.notices, expected(snapshots.beforeBan, [2]));
   assert.deepEqual(snapshots.afterBan.prompts, snapshots.beforeBan.prompts);
@@ -271,6 +335,21 @@ export async function accountCleanupBaseline({ origin, founder, member, observer
   const keepsPoke = row => row.uid !== 2 && row.fromuid !== 2;
   assert.deepEqual(snapshots.afterBan.pending, snapshots.beforeBan.pending.filter(keepsPoke));
   assert.deepEqual(snapshots.afterBan.archive, snapshots.beforeBan.archive.filter(keepsPoke));
+  if (others) {
+    others.after = state("observe-ban-others");
+    const survivors = {
+      clicks: [{ uid: 1, id: "81" }, { uid: 3, id: "83" }],
+      promotions: [{ uid: 1 }, { uid: 3 }],
+      visitors: [{ uid: 3, vuid: 1 }],
+      follows: [{ uid: 3, followuid: 1 }],
+      friends: [{ uid: 3, fuid: 1 }],
+      requests: [{ uid: 3, fuid: 1 }],
+      feeds: [{ uid: 3, sourceid: 2, idtype: "blog" }, { uid: 3, sourceid: 1, idtype: "uid" }],
+      status: others.before.status,
+      history: [...others.before.history, { uid: 2, operatorid: 1, action: 10 }],
+    };
+    assert.deepEqual(others.after, survivors);
+  }
   const banReads = await readAll(snapshots.afterBan);
 
   state("seed-reply", "unread");
@@ -288,5 +367,5 @@ export async function accountCleanupBaseline({ origin, founder, member, observer
   assert.deepEqual(snapshots.afterDeletion.archive, snapshots.beforeDeletion.archive);
   const deletionReads = await readAll(snapshots.afterDeletion);
   if (finishAdminSession) await finishAdminSession();
-  return { trace, sdkTrace, sdkSessionState, snapshots, banReads, deletionReads, sdkDeletion };
+  return { trace, sdkTrace, sdkSessionState, snapshots, banReads, deletionReads, sdkDeletion, others, sdkOthers };
 }

@@ -659,7 +659,7 @@ export type {
 export { createAdminClient } from "./forum-client/admin/client.js";
 export { createNativeAdminClient } from "./forum-client/admin/native-client.js";
 export type { NativeAdminAccess, NativeAdminClientOptions, NativeAdminClosed, NativeAdminLogin, NativeAdminRequest,
-  NativeAdminMemberDeletion, NativeAdminMemberDeletionResult } from "./forum-client/admin/types.js";
+  NativeAdminMemberDeletion, NativeAdminMemberDeletionResult, NativeAdminOthersCleanup, NativeAdminOthersCleanupResult } from "./forum-client/admin/types.js";
 export type {
   AdminAccess, AdminAction, AdminBan, AdminBanAcknowledged, AdminBanChange,
   AdminCleanup, AdminCleanupCheckpoint, AdminCleanupEffect, AdminClientOptions,
