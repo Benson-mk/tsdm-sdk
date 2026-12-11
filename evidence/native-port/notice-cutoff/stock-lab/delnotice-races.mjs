@@ -18,10 +18,11 @@ export function deleteRaceLab(base, compose, project) {
   const database = ["compose", "-f", base, "-f", compose, "-p", project, "exec", "-T", "database", "sh", "-eu", "-c",
     'export MYSQL_PWD="$MARIADB_ROOT_PASSWORD"; exec mariadb --protocol=SOCKET -u root --database="$MARIADB_DATABASE" --batch --skip-column-names --raw --unbuffered "$@"', 'delnotice-fixture'];
 
-  async function waitForEdge(select) {
+  async function waitForEdge(select, signal) {
     const deadline = Date.now() + 10000;
     do {
-      const { stdout } = await exec("docker", [...database, "-e", waitQuery], { timeout: 5000 });
+      signal?.throwIfAborted();
+      const { stdout } = await exec("docker", [...database, "-e", waitQuery], { timeout: 5000, signal });
       const edges = stdout.trim().split("\n").filter(Boolean).map(line => {
         const [requester, blocker, lockTable, index, record] = line.split("\t");
         const table = lockTable.match(/\.`([^`]+)`$/)?.[1];
@@ -29,7 +30,7 @@ export function deleteRaceLab(base, compose, project) {
       });
       const match = edges.find(select);
       if (match) return match;
-      await delay(120);
+      await delay(120, undefined, { signal });
     } while (Date.now() < deadline);
     throw Error("No matching InnoDB lock edge appeared");
   }

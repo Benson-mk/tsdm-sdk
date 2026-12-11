@@ -1,0 +1,18 @@
+--- a/source/app/home/child/spacecp/poke.php
++++ b/source/app/home/child/spacecp/poke.php
+@@ -75,2 +75,13 @@
+-			table_home_poke::t()->delete_by_uid_fromuid($_G['uid'], $uid);
+-			table_common_member::t()->increase($_G['uid'], ['newprompt' => -1]);
++			$key = getglobal('config/forum_notice/atomic_ack_key');
++			if(is_string($key) && preg_match('/\A[a-f0-9]{64}\z/', $key)
++				&& class_exists('helper_notification') && defined('helper_notification::FORUM_NOTICE_ATOMIC')) {
++				try {
++					require_once DISCUZ_PLUGIN('forum_notice').'/poke-pending.php';
++					\ForumNotice\consumeRepliedPoke((int)$_G['uid'], $uid);
++				} catch (\Throwable) {
++					system_error('error_unknow');
++				}
++			} else {
++				table_home_poke::t()->delete_by_uid_fromuid($_G['uid'], $uid);
++				table_common_member::t()->increase($_G['uid'], ['newprompt' => -1]);
++			}

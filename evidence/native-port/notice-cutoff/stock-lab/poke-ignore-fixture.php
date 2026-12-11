@@ -33,7 +33,10 @@ if ($arguments[1] === 'enable-pm') {
     table_common_setting::t()->update_setting('pmstatus', '1');
     updatecache('setting');
     echo '{}';
-} elseif ($arguments[1] === 'seed') {
+} elseif (in_array($arguments[1], ['seed', 'seed-reply'], true)) {
+    $reply = $arguments[1] === 'seed-reply';
+    $outbound = $reply ? ($arguments[2] ?? '') : 'unread';
+    if (!in_array($outbound, ['missing', 'read', 'unread'], true)) throw new RuntimeException('Invalid prior outbound state');
     foreach (['home_poke', 'home_pokearchive', 'home_notification', 'common_member_newprompt'] as $table) {
         DB::query('DELETE FROM %t WHERE uid IN (1, 2, 3)', [$table]);
     }
@@ -47,12 +50,25 @@ if ($arguments[1] === 'enable-pm') {
     $exact = null;
     foreach ([[1, 2, 'poke', 1], [1, 3, 'poke', 1], [1, 2, 'poke', 0], [1, 0, 'poke', 0],
         [1, 2, 'comment', 1], [2, 1, 'poke', 1], [2, 3, 'poke', 1], [3, 0, 'system', 1]] as [$uid, $author, $type, $unread]) {
-        $id = DB::insert('home_notification', ['uid' => $uid, 'authorid' => $author, 'type' => $type,
+        if ($reply && $type === 'poke' && !$unread) continue;
+        if ($uid === 2 && $author === 1 && $outbound === 'missing') continue;
+        if ($uid === 2 && $author === 1 && $outbound === 'read') $unread = 0;
+        $data = ['uid' => $uid, 'authorid' => $author, 'type' => $type,
             'new' => $unread, 'note' => "Seed notice $uid $author $type $unread", 'dateline' => $older,
-            'category' => $type === 'system' ? 3 : 2, 'from_num' => $unread ? 2 : 0], true);
+            'category' => $type === 'system' ? 3 : 2, 'from_num' => $unread ? 2 : 0];
+        if ($reply && $type === 'poke' && $author) {
+            $name = [1 => 'labfounder', 2 => 'labmember', 3 => 'labthird'][$author];
+            $data['author'] = $name;
+            $data['from_id'] = $author;
+            $data['from_idtype'] = 'pokequery';
+            $data['note'] = lang('notification', 'poke_request', ['fromurl' => "home.php?mod=space&uid=$author",
+                'fromusername' => $name, 'fromuid' => $author, 'pokemsg' => 'Seed greeting']);
+        }
+        $id = DB::insert('home_notification', $data, true);
         if ($exact === null) $exact = (string)$id;
     }
-    foreach ([1 => [3, 7, ['poke' => 2, 'comment' => 1]], 2 => [2, 3, ['poke' => 2]], 3 => [1, 5, ['system' => 1]]] as $uid => [$total, $pm, $map]) {
+    $otherTotal = $outbound === 'unread' ? 2 : 1;
+    foreach ([1 => [3, 7, ['poke' => 2, 'comment' => 1]], 2 => [$otherTotal, 3, ['poke' => $otherTotal]], 3 => [1, 5, ['system' => 1]]] as $uid => [$total, $pm, $map]) {
         DB::update('common_member', ['newprompt' => $total, 'newpm' => $pm], ['uid' => $uid]);
         DB::insert('common_member_newprompt', ['uid' => $uid, 'data' => serialize($map)]);
         table_common_member::t()->clear_cache($uid);
@@ -72,6 +88,15 @@ if ($arguments[1] === 'enable-pm') {
     echo '{}';
 } elseif ($arguments[1] === 'restore-notice-delete') {
     DB::query('DROP TRIGGER fixture_fail_poke_ignore');
+    echo '{}';
+} elseif ($arguments[1] === 'fail-reply-badge') {
+    $table = DB::table('common_member');
+    DB::query("CREATE TRIGGER fixture_fail_poke_reply BEFORE UPDATE ON `$table` FOR EACH ROW
+        BEGIN IF NEW.uid = 1 AND NEW.newprompt < OLD.newprompt THEN
+        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Fixture Poke Reply badge failure'; END IF; END");
+    echo '{}';
+} elseif ($arguments[1] === 'restore-reply-badge') {
+    DB::query('DROP TRIGGER fixture_fail_poke_reply');
     echo '{}';
 } elseif ($arguments[1] === 'observe') {
     $data = [

@@ -7,6 +7,7 @@ import { localHttps } from "./https.mjs";
 import { noticeRaces, refillPromptAfter } from "./races.mjs";
 import { exerciseNoticePages } from "./notice-page-cases.mjs";
 import { exerciseFollowCleanup } from "./follow-cleanup-cases.mjs";
+import { exercisePokeReply } from "./poke-reply-cases.mjs";
 import { exercisePokeIgnore } from "./poke-ignore-cases.mjs";
 import { exerciseVisitComment } from "./visit-comment-cases.mjs";
 import { exerciseCallNotice } from "./call-notice-cases.mjs";
@@ -482,20 +483,22 @@ async function exerciseQuietPolling() {
 
 try {
   await install();
-  if (process.env.TSDM_NATIVE_POKE_IGNORE === "1") {
+  const pokeReply = process.env.TSDM_NATIVE_POKE_REPLY === "1";
+  if (pokeReply || process.env.TSDM_NATIVE_POKE_IGNORE === "1") {
     const configuration = fixture("/notice-fixture/state.php", "verify-ack-config");
     assert.deepEqual(configuration, { keyConfigured: runAck, writerInstalled: true, driver: "db_driver_mysqli" });
     assert.deepEqual(fixture("/fixture/space-greeting-fixture.php", "setup"), { thirdMemberId: "3" });
     const sessions = new Map([["1", await login(founder)], ["2", await login(member)], ["3", await login({ name: "labthird", key: member.key })]]);
-    const result = await exercisePokeIgnore({ origin: forum.origin, sessions, checkHeader, lab: deleteRaceLab(base, compose, project),
+    const run = pokeReply ? exercisePokeReply : exercisePokeIgnore;
+    const result = await run({ origin: forum.origin, sessions, checkHeader, lab: deleteRaceLab(base, compose, project),
       noticeClient: uid => client(sessions.get(uid), uid), guardEnabled: runAck,
       state: (operation, ...args) => fixture("/notice-fixture/poke-ignore-fixture.php", operation, ...args) });
     assert.equal(appAttempts + result.appAttempts, 0);
     console.log(JSON.stringify({ discuzCommit: "e5ccfa4cb134981ed7de1f7c0cd8f455224e213c",
       archiveSHA256: createHash("sha256").update(readFileSync(archive)).digest("hex"),
-      node: process.version, configuration, candidateApplied: process.env.TSDM_NATIVE_POKE_IGNORE_PATCH === "1",
+      node: process.version, configuration, candidateApplied: (pokeReply ? process.env.TSDM_NATIVE_POKE_REPLY_PATCH : process.env.TSDM_NATIVE_POKE_IGNORE_PATCH) === "1",
       cache: useRedis ? "redis" : "sql-only", noticeRequests: trace, ...result }, null, 2));
-    assert.deepEqual(result.failures, [], "The native Poke Ignore writes must coordinate with cutoff acknowledgment");
+    assert.deepEqual(result.failures, [], `The native Poke ${pokeReply ? "Reply" : "Ignore"} writes must coordinate with cutoff acknowledgment`);
   } else if (process.env.TSDM_NATIVE_VISIT_COMMENT === "1") {
     const configuration = fixture("/notice-fixture/state.php", "verify-ack-config");
     assert.deepEqual(configuration, { keyConfigured: runAck, writerInstalled: true, driver: "db_driver_mysqli" });
