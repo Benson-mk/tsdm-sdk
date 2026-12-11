@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
 import { createSpaceClient } from "tsdm-sdk";
 
+import { exerciseNoticeOrigin } from "./poke-notice-sdk-cases.mjs";
+
 const inbox = "/home.php?mod=spacecp&ac=poke";
 const policy = "native-quiet-required";
 const pending = (snapshot, uid, sender) => snapshot.pending.find(row => row.uid === uid && row.fromuid === sender);
@@ -280,10 +282,14 @@ export async function exercisePokeReply({ origin, sessions, checkHeader, lab, no
     assert.equal(notice(afterReply, 1, 2).id, target);
     const pattern = page.match(/x\.get\('(home\.php\?mod=misc&ac=ajax&op=delnotice&inajax=1&id=)'\+id/);
     assert.ok(pattern);
-    assert.match(await browser(`/${pattern[1]}${target}`), /Operation successful/i);
+    const cleanupReceipt = await browser(`/${pattern[1]}${target}`);
+    assert.match(cleanupReceipt, /Operation successful/i);
     const afterCleanup = observe();
     assert.deepEqual(afterCleanup, { ...afterReply, notices: afterReply.notices.filter(entry => entry.id !== target) });
-    callback = { target, before, afterReply, afterCleanup };
+    callback = { target, before, afterReply, afterCleanup, cleanupReceipt };
   });
-  return { checks, failures, appAttempts, requests, browserReads, parity, races, rollback, callback };
+  const sdkNoticeOrigin = process.env.TSDM_NATIVE_POKE_NOTICE_ORIGIN === "1"
+    ? await exerciseNoticeOrigin({ origin, sessions, check, state, assertReply, readback,
+        unexpectedRoute() { appAttempts++; } }) : undefined;
+  return { checks, failures, appAttempts, requests, browserReads, parity, races, rollback, callback, sdkNoticeOrigin };
 }

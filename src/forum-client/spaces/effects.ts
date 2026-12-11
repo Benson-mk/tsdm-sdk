@@ -14,6 +14,7 @@ import {
   type Element,
   type Node,
 } from "../html.js";
+import { nativePokeReceipt } from "./native-poke-receipt.js";
 import { documentScripts } from "./native.js";
 import { readAccount } from "../structured-read.js";
 import type { HostResponse } from "../../index.js";
@@ -890,38 +891,6 @@ function blogPlan(
   };
 }
 
-function nativeGreetingReceipt(
-  response: HostResponse, doc: Node, url: URL, plan: Plan,
-): boolean {
-  if (
-    !/^(?:text|application)\/xml\b/i.test(response.contentType) ||
-    unwrap(response.body) === response.body
-  ) return false;
-  const [script, extra] = descendants(doc, (node) => node.tagName === "script");
-  if (
-    !script || extra || attr(script, "type") !== "text/javascript" ||
-    attr(script, "reload") !== "1" || attr(script, "src")
-  ) return false;
-  const uid = plan.target ?? "0";
-  const ignore = plan.fields.ignoresubmit === "true";
-  if (!/^\w+$/.test(plan.key) || !/^\d+$/.test(uid)) return false;
-
-  // Discuz chooses the callback from the forwarding URL. Ignore has no
-  // forward and reports success through errorhandle plus the right dialog.
-  const handler = `${ignore ? "error" : "succeed"}handle_${plan.key}`;
-  const literal = String.raw`(?:[^'\\\r\n]|\\['"\\])*`;
-  const forward = ignore ? "" : String.raw`'(?<forward>${literal})',\s*`;
-  const username = ignore ? "" : `'username':'${literal}',`;
-  const callback = new RegExp(
-    String.raw`^\s*if\(typeof ${handler}=='function'\)\s*\{${handler}\(${forward}'(?<message>${literal})',\s*\{${username}'uid':'${uid}','from':''\}\);\}\s*` +
-    String.raw`hideWindow\('${plan.key}'\);showDialog\('\k<message>',\s*'right', null, null, 0, null, null, null, null, (?:null|\d+), null\);\s*$`,
-  );
-  const result = callback.exec(script.childNodes.map(text).join(""));
-  const href = result?.groups?.forward;
-  return Boolean(result?.groups?.message &&
-    (ignore || (href && forumURL(href.replaceAll("&amp;", "&"), url.origin))));
-}
-
 function nativeWallReceipt(response: HostResponse, doc: Node, url: URL, plan: Plan): boolean {
   if (!/^(?:text|application)\/xml\b/i.test(response.contentType) || unwrap(response.body) === response.body)
     return false;
@@ -1055,7 +1024,9 @@ function writeResult(
   )
     return { kind: "uncertain" };
   if (handler === "succeed" ||
-    (nativeGreeting && !payload && nativeGreetingReceipt(response, native, url, plan)) ||
+    (nativeGreeting && !payload && nativePokeReceipt(response, native, url, {
+      key: plan.key, uid: plan.target ?? "0", from: "", ignore: plan.fields.ignoresubmit === "true",
+    })) ||
     (nativeWall && !payload && nativeWallReceipt(response, native, url, plan)))
     return {
       kind: "confirmed",

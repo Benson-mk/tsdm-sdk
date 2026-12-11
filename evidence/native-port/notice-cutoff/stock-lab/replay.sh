@@ -65,7 +65,7 @@ cleanup() {
 trap 'cleanup "$@"' EXIT
 cd "$consumer"
 printf '%s\n' '{"private":true,"type":"module"}' > package.json
-cp "$lab/consumer.mjs" "$lab/races.mjs" "$lab/notice-page-cases.mjs" "$lab/follow-cleanup-cases.mjs" "$lab/delnotice-cases.mjs" "$lab/delnotice-races.mjs" "$lab/call-notice-cases.mjs" "$lab/visit-comment-cases.mjs" "$lab/poke-ignore-cases.mjs" "$lab/poke-reply-cases.mjs" "$lab/expiry-cases.mjs" "$base/https.mjs" .
+cp "$lab/consumer.mjs" "$lab/races.mjs" "$lab/notice-page-cases.mjs" "$lab/follow-cleanup-cases.mjs" "$lab/delnotice-cases.mjs" "$lab/delnotice-races.mjs" "$lab/call-notice-cases.mjs" "$lab/visit-comment-cases.mjs" "$lab/poke-ignore-cases.mjs" "$lab/poke-reply-cases.mjs" "$lab/poke-notice-sdk-cases.mjs" "$lab/expiry-cases.mjs" "$base/https.mjs" .
 npm install --offline --ignore-scripts --engine-strict --no-audit --no-fund --cache "$consumer/npm-cache" "$archive" >&2
 docker compose "$@" -p "$project" up --build --wait -d >&2
 backend=$(docker compose "$@" -p "$project" port forum 8080)

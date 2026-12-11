@@ -9,6 +9,7 @@ export interface NoticeSession {
 export type NoticeRequest = {
   readonly fresh: true;
   readonly session: NoticeSession;
+  readonly headers?: Readonly<Record<string, string>>;
 } & (
   | {
       readonly method: "GET";
@@ -74,6 +75,7 @@ export function noticeHost(options: NoticeClientOptions) {
     expected: NoticeSession,
     body?: string,
     effect?: boolean,
+    headers?: Readonly<Record<string, string>>,
   ) {
     if (!current(expected)) return { kind: "session-changed", dispatched: false } as const;
     let response;
@@ -81,8 +83,8 @@ export function noticeHost(options: NoticeClientOptions) {
       response = await options.transport.request(
         url,
         body === undefined
-          ? { fresh: true, session: expected, method: "GET", ...(effect && { effect }) }
-          : { fresh: true, session: expected, method: "POST", body },
+          ? { fresh: true, session: expected, method: "GET", ...(effect && { effect }), ...(headers && { headers }) }
+          : { fresh: true, session: expected, method: "POST", body, ...(headers && { headers }) },
       );
     } catch {
       return { kind: current(expected) ? "network" : "session-changed" } as const;

@@ -1,3 +1,4 @@
+import { noticePokeReply } from "./notice-poke-reply.js";
 import { noticePostURL } from "./notice-links.js";
 import { decodeNativeNotices, type NativeNoticeEntry } from "./notices.js";
 import { routeFor } from "./routes.js";
@@ -12,7 +13,30 @@ export type NativeNoticeResult =
   | { kind: "unavailable"; reason: NoticeFailure; readEffect: "unknown" }
   | { kind: "not-dispatched" };
 
+export interface NativePokeReplyIntent {
+  readonly noticeId: string;
+  readonly iconId: string;
+  readonly note: string;
+}
+
+export interface PreparedNativePokeReply {
+  readonly kind: "prepared";
+  readonly noticeId: string;
+  readonly memberId: string;
+  readonly iconId: string;
+  readonly note: string;
+  readonly warning: string;
+}
+
+export type NativePokeReplyPreparation = PreparedNativePokeReply |
+  { kind: "not-dispatched"; reason?: NoticeFailure };
+export type NativePokeReplyResult =
+  | { kind: "confirmed"; cleanup: "acknowledged" | "uncertain" | "not-dispatched" }
+  | { kind: "uncertain" }
+  | { kind: "not-dispatched" };
+
 export function nativeNotices(host: NoticeHost, beginNoticeEffect: () => (() => void) | null) {
+  const { rememberPage, ...pokeReplies } = noticePokeReply(host, beginNoticeEffect);
   const handoffs = new WeakMap<NativeNoticeHandoff, { url: URL; session: NoticeSession }>();
 
   function prepareNativeNoticePage(destination = `${host.origin}/home.php?mod=space&do=notice`): NativeNoticeHandoff | { kind: "not-prepared" } {
@@ -44,7 +68,11 @@ export function nativeNotices(host: NoticeHost, beginNoticeEffect: () => (() => 
       if (decoded.account.kind === "member" && decoded.account.id !== prepared.session.memberId) {
         return { kind: "unavailable", reason: "session-changed", readEffect: "unknown" };
       }
-      if (decoded.kind === "notices") return { kind: "notices", ...decoded.notices, readEffect: "possible" };
+      if (decoded.kind === "notices") {
+        const page = { kind: "notices", ...decoded.notices, readEffect: "possible" } as const;
+        rememberPage(page, prepared.session);
+        return page;
+      }
       const reason = loaded.response.status === 429 || decoded.kind === "limited"
         ? "rate-limited" : ["login", "permission", "challenge"].includes(decoded.kind) ? "refused" : "invalid-response";
       return { kind: "unavailable", reason, readEffect: "unknown" };
@@ -57,5 +85,5 @@ export function nativeNotices(host: NoticeHost, beginNoticeEffect: () => (() => 
     const url = noticePostURL(destination, host.origin);
     return url && host.session() ? { kind: "handoff", destination: url } : { kind: "not-prepared" };
   }
-  return { prepareNativeNoticePage, openNativeNoticePage, noticePostDestination };
+  return { prepareNativeNoticePage, openNativeNoticePage, noticePostDestination, ...pokeReplies };
 }

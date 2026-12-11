@@ -83,6 +83,18 @@ if (process.argv.includes("--acknowledge") && poll.accountCoverage === "exhauste
 
 Call `prepareNativeNoticePage()` for the inbox or pass a returned `categories` or `pages.links` URL for the next category or page. Display the handoff's `warning` before calling `openNativeNoticePage(handoff)`. **The GET may mark notices read**, including entries outside the displayed page. The host receives `effect: true` and should dispatch once. A returned page reports `readEffect: "possible"`. When the forum chooses a My Posts or Interactive subtype, the SDK follows typed page links only when they agree with the single selected subtype tab. After a dispatch with unusable evidence, it reports `readEffect: "unknown"`. From a notice row, pass a `postDestinations` entry to `noticePostDestination` and give the resulting URL to the host to open deliberately. That handoff sends zero SDK requests.
 
+## Reply to a Poke from notices
+
+Open the native **Interactive → Poke** category with `prepareNativeNoticePage` and `openNativeNoticePage`. Show the handoff's read-effect warning before opening it. A row with `pokeReply` offers a reply to the displayed member. Keep the original result from this client and pass it to `prepareNativePokeReply(page, { noticeId, iconId, note })`. Pass the exact string from the row's `id` field. Preparation reads the addressed native dialog under the same signed-in session. An unsupported icon or unavailable dialog returns `not-dispatched`.
+
+Show the prepared member, icon, note and warning, then get approval to send the reply and remove the selected notice. Call `submitNativePokeReply(form, { deliberate: true })` once. The host forwards `X-Requested-With` from `NoticeRequest.headers` for the native dialog, POST and cleanup. The cleanup GET carries `effect: true`. The SDK confirms the addressed native reply before issuing that GET, and reports its outcome separately.
+
+- `confirmed` with `cleanup: "acknowledged"` means the forum confirmed the reply and acknowledged cleanup of the selected ID. Verify absence independently if it matters. The stock handler can acknowledge an already absent row and can remove a newer update stored under the same ID.
+- `confirmed` with `cleanup: "uncertain"` or `"not-dispatched"` preserves the known reply result when cleanup could not be confirmed or sent. Use fresh evidence to reconcile the row before choosing any further action.
+- `uncertain` means the reply could have been sent without a usable confirmation. Resolve the reply state before choosing whether to try again.
+
+Stock Discuz cleanup accepts IDs up to the signed 64-bit integer limit. Keep a notice ID as a string throughout. The SDK binds the form and cleanup to the original client and continuous session. Within that client, one observation can authorize one reply dispatch. The forum can truncate or censor the note and can filter the recipient’s outgoing notice while still acknowledging the reply.
+
 ## Manage notice-ignore rules
 
 Call `loadNoticeIgnoreRules()` to read current rules and `loadNoticeIgnoreForm(row.ignoreTarget)` for the scopes offered by the forum. After a deliberate choice, call `addNoticeIgnoreRule(target, "author")` or `addNoticeIgnoreRule(target, "everybody")`. Use `removeNoticeIgnoreRule(target)` to remove a listed rule. Removing a rule submits the privacy form with the other checked filters preserved. Keep privacy writes for the same account serialized across host clients. `applied` includes the rules returned by fresh readback. On an `unknown-effect`, read the rules again before making another choice.

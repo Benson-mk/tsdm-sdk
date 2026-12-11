@@ -42,10 +42,10 @@ export async function localHttps(backend) {
           if (name.endsWith(suffix)) cookies.delete(name);
         }
       },
-      async request(path, { method = "GET", body, referer = origin } = {}) {
+      async request(path, { method = "GET", body, headers: requestHeaders, referer = origin } = {}) {
         const url = new URL(path, origin);
         assert.equal(url.origin, origin);
-        const headers = { cookie: Array.from(cookies).map(([name, value]) => `${name}=${value}`).join("; "), referer };
+        const headers = { ...requestHeaders, cookie: Array.from(cookies).map(([name, value]) => `${name}=${value}`).join("; "), referer };
         if (body !== undefined) {
           headers["content-type"] = "application/x-www-form-urlencoded";
           headers["content-length"] = Buffer.byteLength(body);

@@ -1,0 +1,3410 @@
+{
+  "baseline": "30c0a712a023fc60838d51330b638df314a05b74",
+  "discuzCommit": "e5ccfa4cb134981ed7de1f7c0cd8f455224e213c",
+  "archiveSHA256": "bf2467fd7b3d6496588fb1dceace35d2c2ecddc65d51d5c22b2056b87f00bf3c",
+  "inputs": {
+    "docs/notices.md": "89d3a0a092ca105ca211b82d5a5293141e0967e2f6ce74af425dfbf32162d06d",
+    "evidence/native-port/notice-cutoff/forum_notice/delnotice.patch": "996bee6d1e0ba0b2c0b5d6e7239e1da92d56f4d0f006754214512d229f90fd0f",
+    "evidence/native-port/notice-cutoff/forum_notice/poke-reply.patch": "471810ec1d2ffbed0c6622455248222a3888a6938c8e7904743fdd80157ae2be",
+    "evidence/native-port/notice-cutoff/notice-origin-poke-reply.md": "97b43caf9af929862d4ebf20422411e8549c156d51b7522bf529cf49c8bf4b08",
+    "evidence/native-port/notice-cutoff/stock-lab/compose.yaml": "3bc2af9beccd0bb81f239397cd6dc091ffa23ef314ed4d416753c5f2bb5725e0",
+    "evidence/native-port/notice-cutoff/stock-lab/consumer.mjs": "a5a77ea2c48f24f68ce136a9b374a8d6d9e40b0452382be2dad0e4cddd4b5df3",
+    "evidence/native-port/notice-cutoff/stock-lab/poke-ignore-fixture.php": "8ed388a3220164b559cff92546031ebadec0b73a406fe7d71b3c9392f189e369",
+    "evidence/native-port/notice-cutoff/stock-lab/poke-notice-sdk-cases.mjs": "0651c7216da0118a30e6a11bbf340d0790ec4f6e08ebf8a55067723b504da40f",
+    "evidence/native-port/notice-cutoff/stock-lab/poke-reply-cases.mjs": "d3818096f917d869f1b43f052250fd122a6613fe30ec615cfa6b47922b24c884",
+    "evidence/native-port/notice-cutoff/stock-lab/poke.stock.sha256": "2f61a514a1fd062fe1691893db9f31346e498b55b81301648ea38d237297a333",
+    "evidence/native-port/notice-cutoff/stock-lab/redis-compose.yaml": "e16bf938a1b4773ab4331ad03c72b1c445a3005600374f2f65d79b898389c10b",
+    "evidence/native-port/notice-cutoff/stock-lab/replay.sh": "f5960749efdcd3467819d7ea0fd7733b1ef9d7aa5af12d64ad797901d4c46ff5",
+    "evidence/native-port/notice-cutoff/stock-lab/stock.sha256": "7d7b12b2dba66d04b209b147dba401ec1101ee45add6ad68253add84fdbff9cd",
+    "evidence/native-port/space-stock-lab/https.mjs": "5b4129579548d6ad0582b5ce10e806c7c624da475b5671a6c0d45d5f59c6f55c",
+    "evidence/native-port/space-stock-lab/space-greeting-fixture.php": "3bafb0d7e32a2acc53f58ec5d1d989a78fb9af89a3711eabae94bca86a682147",
+    "src/forum-client/native-notices.ts": "b98044fb5ac6c8c0e8a39422067992c28ee219f34cdbbfd8386fe9f8b88678ec",
+    "src/forum-client/notice-poke-reply.ts": "db18202b1e98c70c24c0ff312c6f20fa254bbd8abc77ae5ade3400b6930941aa",
+    "src/forum-client/notice-transport.ts": "cac5682a18cd69c3d289d7b54d8fb44fff45cae1bcce7477837b5c97127333fd",
+    "src/forum-client/notices.ts": "a0d93147a4d27577c0c44e9dcb40e04777509eabf7442c44943f3db250d016fb",
+    "src/forum-client/spaces/effects.ts": "c0e4e44a2773ea8adb0b6d8418bbbdfe0ea106a1c3ada33335d7aa4aef556254",
+    "src/forum-client/spaces/native-poke-receipt.ts": "2f8e3fd748437d06ab190bcbbe127981e9b8bdfc7f15f12eb219e50eaed3db59",
+    "src/index.ts": "8ffc369809f0d96faef8cf3f5cca90ca3f7d03e4addeb746567f99f3435b7a58"
+  },
+  "baselineControl": {
+    "archiveSHA256": "d6b2ff9b9d47d350b4052c9add043ccbe9ac7d61a39971f1fc49d65351b378a9",
+    "disposition": "Native category opens. Preparation entry point absent.",
+    "trace": [
+      {
+        "method": "GET",
+        "path": "/home.php?mod=space&do=notice&view=interactive&type=poke",
+        "status": 200
+      }
+    ]
+  },
+  "cleanConsumer": "Passed package install, runtime and TypeScript checks with Node 26",
+  "runs": {
+    "sql": {
+      "configuration": {
+        "keyConfigured": true,
+        "writerInstalled": true,
+        "driver": "db_driver_mysqli"
+      },
+      "candidateApplied": true,
+      "cache": "sql-only",
+      "nativeSDKRequests": 201,
+      "publicNoticeOriginRequests": 91,
+      "independentNativeReadsAndInboxRegression": 110,
+      "appAttempts": 0,
+      "oldChecks": [
+        "Reply preserves missing outbound notice behavior",
+        "Reply preserves unread outbound notice behavior",
+        "Reply preserves read outbound notice behavior",
+        "Badge failure rolls back the inbound pending removal",
+        "Reply first at cutoff",
+        "Acknowledgment first at cutoff",
+        "Acknowledgment clears older history before Reply",
+        "Notice-origin Reply keeps the exact callback a separate write"
+      ],
+      "noticeOriginChecks": [
+        "Public notice Reply sends one POST and cleans up the exact above-safe-integer ID",
+        "Notice Reply suppresses POST for foreign link",
+        "Notice Reply suppresses POST for ambiguous link",
+        "Notice Reply suppresses POST for duplicate route field",
+        "Notice Reply suppresses POST for oversized cleanup ID",
+        "Notice Reply suppresses POST for guest form",
+        "Notice Reply suppresses POST for wrong viewer form",
+        "Notice Reply suppresses POST for duplicate token",
+        "Notice Reply suppresses POST for wrong sender form",
+        "Notice Reply suppresses POST for redirected form",
+        "Notice Reply suppresses POST for unoffered icon",
+        "Stock forum stops the prepared notice reply for disabled greetings",
+        "Stock forum stops the prepared notice reply for permission",
+        "Stock forum stops the prepared notice reply for new user prerequisite",
+        "Stock forum stops the prepared notice reply for recipient blacklist",
+        "Stock forum stops the prepared notice reply for locked actor",
+        "Stock forum stops the prepared notice reply for missing recipient",
+        "Notice Reply accepts the offered zero icon and empty note on a historical row",
+        "Receipt keeps a filtered outbound notice and a truncated multibyte note distinct",
+        "Same-member relogin invalidates prepared notice Reply",
+        "Notice Reply suppresses cleanup for wrong receipt handle",
+        "Notice Reply suppresses cleanup for wrong receipt sender",
+        "Notice Reply suppresses cleanup for wrong receipt origin",
+        "Notice Reply suppresses cleanup for callback definition only",
+        "Notice Reply suppresses cleanup for reply response lost",
+        "Notice Reply suppresses cleanup for session changes after reply",
+        "Notice Reply holds its client effect gate through cleanup",
+        "Notice Reply leaves cleanup undispatched after a stock badge failure",
+        "Notice Reply uses the same grouped ID when it refreshes before submission",
+        "Lost cleanup receipt preserves the confirmed reply",
+        "Exact notice cleanup preserves stock behavior after prior deletion",
+        "Exact notice cleanup preserves stock behavior after same ID refreshed"
+      ],
+      "cases": [
+        {
+          "name": "exact and one-shot",
+          "target": "9007199254740993",
+          "trace": [
+            {
+              "boundary": "discovery",
+              "method": "GET",
+              "path": "/home.php?mod=space&do=notice&view=interactive&type=poke",
+              "status": 200
+            },
+            {
+              "boundary": "form",
+              "method": "GET",
+              "path": "/home.php?mod=spacecp&ac=poke&op=reply&uid=2&from=notice&inajax=1&infloat=yes&handlekey=a_p_r_2",
+              "status": 200
+            },
+            {
+              "boundary": "form",
+              "method": "GET",
+              "path": "/home.php?mod=spacecp&ac=poke&op=reply&uid=2&from=notice&inajax=1&infloat=yes&handlekey=a_p_r_2",
+              "status": 200
+            },
+            {
+              "boundary": "reply",
+              "method": "POST",
+              "path": "/home.php?mod=spacecp&ac=poke&op=reply&uid=2&inajax=1&infloat=yes",
+              "status": 200
+            },
+            {
+              "boundary": "cleanup",
+              "method": "GET",
+              "path": "/home.php?mod=misc&ac=ajax&op=delnotice&inajax=1&id=9007199254740993",
+              "status": 200
+            }
+          ],
+          "outcome": {
+            "kind": "confirmed",
+            "cleanup": "acknowledged"
+          }
+        },
+        {
+          "name": "foreign link",
+          "target": "9007199254740998",
+          "trace": [
+            {
+              "boundary": "discovery",
+              "method": "GET",
+              "path": "/home.php?mod=space&do=notice&view=interactive&type=poke",
+              "status": 200
+            }
+          ]
+        },
+        {
+          "name": "ambiguous link",
+          "target": "9007199254741004",
+          "trace": [
+            {
+              "boundary": "discovery",
+              "method": "GET",
+              "path": "/home.php?mod=space&do=notice&view=interactive&type=poke",
+              "status": 200
+            }
+          ]
+        },
+        {
+          "name": "duplicate route field",
+          "target": "9007199254741010",
+          "trace": [
+            {
+              "boundary": "discovery",
+              "method": "GET",
+              "path": "/home.php?mod=space&do=notice&view=interactive&type=poke",
+              "status": 200
+            }
+          ]
+        },
+        {
+          "name": "oversized cleanup ID",
+          "target": "9007199254741016",
+          "trace": [
+            {
+              "boundary": "discovery",
+              "method": "GET",
+              "path": "/home.php?mod=space&do=notice&view=interactive&type=poke",
+              "status": 200
+            }
+          ]
+        },
+        {
+          "name": "guest form",
+          "target": "9007199254741022",
+          "trace": [
+            {
+              "boundary": "discovery",
+              "method": "GET",
+              "path": "/home.php?mod=space&do=notice&view=interactive&type=poke",
+              "status": 200
+            },
+            {
+              "boundary": "form",
+              "method": "GET",
+              "path": "/home.php?mod=spacecp&ac=poke&op=reply&uid=2&from=notice&inajax=1&infloat=yes&handlekey=a_p_r_2",
+              "status": 200
+            }
+          ]
+        },
+        {
+          "name": "wrong viewer form",
+          "target": "9007199254741028",
+          "trace": [
+            {
+              "boundary": "discovery",
+              "method": "GET",
+              "path": "/home.php?mod=space&do=notice&view=interactive&type=poke",
+              "status": 200
+            },
+            {
+              "boundary": "form",
+              "method": "GET",
+              "path": "/home.php?mod=spacecp&ac=poke&op=reply&uid=2&from=notice&inajax=1&infloat=yes&handlekey=a_p_r_2",
+              "status": 200
+            }
+          ]
+        },
+        {
+          "name": "duplicate token",
+          "target": "9007199254741034",
+          "trace": [
+            {
+              "boundary": "discovery",
+              "method": "GET",
+              "path": "/home.php?mod=space&do=notice&view=interactive&type=poke",
+              "status": 200
+            },
+            {
+              "boundary": "form",
+              "method": "GET",
+              "path": "/home.php?mod=spacecp&ac=poke&op=reply&uid=2&from=notice&inajax=1&infloat=yes&handlekey=a_p_r_2",
+              "status": 200
+            }
+          ]
+        },
+        {
+          "name": "wrong sender form",
+          "target": "9007199254741040",
+          "trace": [
+            {
+              "boundary": "discovery",
+              "method": "GET",
+              "path": "/home.php?mod=space&do=notice&view=interactive&type=poke",
+              "status": 200
+            },
+            {
+              "boundary": "form",
+              "method": "GET",
+              "path": "/home.php?mod=spacecp&ac=poke&op=reply&uid=2&from=notice&inajax=1&infloat=yes&handlekey=a_p_r_2",
+              "status": 200
+            }
+          ]
+        },
+        {
+          "name": "redirected form",
+          "target": "9007199254741046",
+          "trace": [
+            {
+              "boundary": "discovery",
+              "method": "GET",
+              "path": "/home.php?mod=space&do=notice&view=interactive&type=poke",
+              "status": 200
+            },
+            {
+              "boundary": "form",
+              "method": "GET",
+              "path": "/home.php?mod=spacecp&ac=poke&op=reply&uid=2&from=notice&inajax=1&infloat=yes&handlekey=a_p_r_2",
+              "status": 200
+            }
+          ]
+        },
+        {
+          "name": "unoffered icon",
+          "target": "9007199254741052",
+          "trace": [
+            {
+              "boundary": "discovery",
+              "method": "GET",
+              "path": "/home.php?mod=space&do=notice&view=interactive&type=poke",
+              "status": 200
+            },
+            {
+              "boundary": "form",
+              "method": "GET",
+              "path": "/home.php?mod=spacecp&ac=poke&op=reply&uid=2&from=notice&inajax=1&infloat=yes&handlekey=a_p_r_2",
+              "status": 200
+            }
+          ]
+        },
+        {
+          "name": "disabled greetings",
+          "target": "9007199254741058",
+          "trace": [
+            {
+              "boundary": "discovery",
+              "method": "GET",
+              "path": "/home.php?mod=space&do=notice&view=interactive&type=poke",
+              "status": 200
+            },
+            {
+              "boundary": "form",
+              "method": "GET",
+              "path": "/home.php?mod=spacecp&ac=poke&op=reply&uid=2&from=notice&inajax=1&infloat=yes&handlekey=a_p_r_2",
+              "status": 200
+            },
+            {
+              "boundary": "reply",
+              "method": "POST",
+              "path": "/home.php?mod=spacecp&ac=poke&op=reply&uid=2&inajax=1&infloat=yes",
+              "status": 200
+            }
+          ],
+          "outcome": {
+            "kind": "uncertain"
+          }
+        },
+        {
+          "name": "permission",
+          "target": "9007199254741064",
+          "trace": [
+            {
+              "boundary": "discovery",
+              "method": "GET",
+              "path": "/home.php?mod=space&do=notice&view=interactive&type=poke",
+              "status": 200
+            },
+            {
+              "boundary": "form",
+              "method": "GET",
+              "path": "/home.php?mod=spacecp&ac=poke&op=reply&uid=2&from=notice&inajax=1&infloat=yes&handlekey=a_p_r_2",
+              "status": 200
+            },
+            {
+              "boundary": "reply",
+              "method": "POST",
+              "path": "/home.php?mod=spacecp&ac=poke&op=reply&uid=2&inajax=1&infloat=yes",
+              "status": 200
+            }
+          ],
+          "outcome": {
+            "kind": "uncertain"
+          }
+        },
+        {
+          "name": "new user prerequisite",
+          "target": "9007199254741070",
+          "trace": [
+            {
+              "boundary": "discovery",
+              "method": "GET",
+              "path": "/home.php?mod=space&do=notice&view=interactive&type=poke",
+              "status": 200
+            },
+            {
+              "boundary": "form",
+              "method": "GET",
+              "path": "/home.php?mod=spacecp&ac=poke&op=reply&uid=2&from=notice&inajax=1&infloat=yes&handlekey=a_p_r_2",
+              "status": 200
+            },
+            {
+              "boundary": "reply",
+              "method": "POST",
+              "path": "/home.php?mod=spacecp&ac=poke&op=reply&uid=2&inajax=1&infloat=yes",
+              "status": 200
+            }
+          ],
+          "outcome": {
+            "kind": "uncertain"
+          }
+        },
+        {
+          "name": "recipient blacklist",
+          "target": "9007199254741076",
+          "trace": [
+            {
+              "boundary": "discovery",
+              "method": "GET",
+              "path": "/home.php?mod=space&do=notice&view=interactive&type=poke",
+              "status": 200
+            },
+            {
+              "boundary": "form",
+              "method": "GET",
+              "path": "/home.php?mod=spacecp&ac=poke&op=reply&uid=2&from=notice&inajax=1&infloat=yes&handlekey=a_p_r_2",
+              "status": 200
+            },
+            {
+              "boundary": "reply",
+              "method": "POST",
+              "path": "/home.php?mod=spacecp&ac=poke&op=reply&uid=2&inajax=1&infloat=yes",
+              "status": 200
+            }
+          ],
+          "outcome": {
+            "kind": "uncertain"
+          }
+        },
+        {
+          "name": "locked actor",
+          "target": "9007199254741082",
+          "trace": [
+            {
+              "boundary": "discovery",
+              "method": "GET",
+              "path": "/home.php?mod=space&do=notice&view=interactive&type=poke",
+              "status": 200
+            },
+            {
+              "boundary": "form",
+              "method": "GET",
+              "path": "/home.php?mod=spacecp&ac=poke&op=reply&uid=2&from=notice&inajax=1&infloat=yes&handlekey=a_p_r_2",
+              "status": 200
+            },
+            {
+              "boundary": "reply",
+              "method": "POST",
+              "path": "/home.php?mod=spacecp&ac=poke&op=reply&uid=2&inajax=1&infloat=yes",
+              "status": 200
+            }
+          ],
+          "outcome": {
+            "kind": "uncertain"
+          }
+        },
+        {
+          "name": "missing recipient",
+          "target": "9007199254741088",
+          "trace": [
+            {
+              "boundary": "discovery",
+              "method": "GET",
+              "path": "/home.php?mod=space&do=notice&view=interactive&type=poke",
+              "status": 200
+            },
+            {
+              "boundary": "form",
+              "method": "GET",
+              "path": "/home.php?mod=spacecp&ac=poke&op=reply&uid=2&from=notice&inajax=1&infloat=yes&handlekey=a_p_r_2",
+              "status": 200
+            },
+            {
+              "boundary": "reply",
+              "method": "POST",
+              "path": "/home.php?mod=spacecp&ac=poke&op=reply&uid=2&inajax=1&infloat=yes",
+              "status": 200
+            }
+          ],
+          "outcome": {
+            "kind": "uncertain"
+          }
+        },
+        {
+          "name": "historical and empty",
+          "target": "9007199254741094",
+          "trace": [
+            {
+              "boundary": "discovery",
+              "method": "GET",
+              "path": "/home.php?mod=space&do=notice&view=interactive&type=poke",
+              "status": 200
+            },
+            {
+              "boundary": "form",
+              "method": "GET",
+              "path": "/home.php?mod=spacecp&ac=poke&op=reply&uid=2&from=notice&inajax=1&infloat=yes&handlekey=a_p_r_2",
+              "status": 200
+            },
+            {
+              "boundary": "reply",
+              "method": "POST",
+              "path": "/home.php?mod=spacecp&ac=poke&op=reply&uid=2&inajax=1&infloat=yes",
+              "status": 200
+            },
+            {
+              "boundary": "cleanup",
+              "method": "GET",
+              "path": "/home.php?mod=misc&ac=ajax&op=delnotice&inajax=1&id=9007199254741094",
+              "status": 200
+            }
+          ],
+          "outcome": {
+            "kind": "confirmed",
+            "cleanup": "acknowledged"
+          }
+        },
+        {
+          "name": "filter and note",
+          "target": "9007199254741100",
+          "trace": [
+            {
+              "boundary": "discovery",
+              "method": "GET",
+              "path": "/home.php?mod=space&do=notice&view=interactive&type=poke",
+              "status": 200
+            },
+            {
+              "boundary": "form",
+              "method": "GET",
+              "path": "/home.php?mod=spacecp&ac=poke&op=reply&uid=2&from=notice&inajax=1&infloat=yes&handlekey=a_p_r_2",
+              "status": 200
+            },
+            {
+              "boundary": "reply",
+              "method": "POST",
+              "path": "/home.php?mod=spacecp&ac=poke&op=reply&uid=2&inajax=1&infloat=yes",
+              "status": 200
+            },
+            {
+              "boundary": "cleanup",
+              "method": "GET",
+              "path": "/home.php?mod=misc&ac=ajax&op=delnotice&inajax=1&id=9007199254741100",
+              "status": 200
+            }
+          ],
+          "outcome": {
+            "kind": "confirmed",
+            "cleanup": "acknowledged"
+          }
+        },
+        {
+          "name": "same-member relogin",
+          "target": "9007199254741106",
+          "trace": [
+            {
+              "boundary": "discovery",
+              "method": "GET",
+              "path": "/home.php?mod=space&do=notice&view=interactive&type=poke",
+              "status": 200
+            },
+            {
+              "boundary": "form",
+              "method": "GET",
+              "path": "/home.php?mod=spacecp&ac=poke&op=reply&uid=2&from=notice&inajax=1&infloat=yes&handlekey=a_p_r_2",
+              "status": 200
+            }
+          ]
+        },
+        {
+          "name": "wrong receipt handle",
+          "target": "9007199254741112",
+          "trace": [
+            {
+              "boundary": "discovery",
+              "method": "GET",
+              "path": "/home.php?mod=space&do=notice&view=interactive&type=poke",
+              "status": 200
+            },
+            {
+              "boundary": "form",
+              "method": "GET",
+              "path": "/home.php?mod=spacecp&ac=poke&op=reply&uid=2&from=notice&inajax=1&infloat=yes&handlekey=a_p_r_2",
+              "status": 200
+            },
+            {
+              "boundary": "reply",
+              "method": "POST",
+              "path": "/home.php?mod=spacecp&ac=poke&op=reply&uid=2&inajax=1&infloat=yes",
+              "status": 200
+            }
+          ],
+          "outcome": {
+            "kind": "uncertain"
+          }
+        },
+        {
+          "name": "wrong receipt sender",
+          "target": "9007199254741118",
+          "trace": [
+            {
+              "boundary": "discovery",
+              "method": "GET",
+              "path": "/home.php?mod=space&do=notice&view=interactive&type=poke",
+              "status": 200
+            },
+            {
+              "boundary": "form",
+              "method": "GET",
+              "path": "/home.php?mod=spacecp&ac=poke&op=reply&uid=2&from=notice&inajax=1&infloat=yes&handlekey=a_p_r_2",
+              "status": 200
+            },
+            {
+              "boundary": "reply",
+              "method": "POST",
+              "path": "/home.php?mod=spacecp&ac=poke&op=reply&uid=2&inajax=1&infloat=yes",
+              "status": 200
+            }
+          ],
+          "outcome": {
+            "kind": "uncertain"
+          }
+        },
+        {
+          "name": "wrong receipt origin",
+          "target": "9007199254741124",
+          "trace": [
+            {
+              "boundary": "discovery",
+              "method": "GET",
+              "path": "/home.php?mod=space&do=notice&view=interactive&type=poke",
+              "status": 200
+            },
+            {
+              "boundary": "form",
+              "method": "GET",
+              "path": "/home.php?mod=spacecp&ac=poke&op=reply&uid=2&from=notice&inajax=1&infloat=yes&handlekey=a_p_r_2",
+              "status": 200
+            },
+            {
+              "boundary": "reply",
+              "method": "POST",
+              "path": "/home.php?mod=spacecp&ac=poke&op=reply&uid=2&inajax=1&infloat=yes",
+              "status": 200
+            }
+          ],
+          "outcome": {
+            "kind": "uncertain"
+          }
+        },
+        {
+          "name": "callback definition only",
+          "target": "9007199254741130",
+          "trace": [
+            {
+              "boundary": "discovery",
+              "method": "GET",
+              "path": "/home.php?mod=space&do=notice&view=interactive&type=poke",
+              "status": 200
+            },
+            {
+              "boundary": "form",
+              "method": "GET",
+              "path": "/home.php?mod=spacecp&ac=poke&op=reply&uid=2&from=notice&inajax=1&infloat=yes&handlekey=a_p_r_2",
+              "status": 200
+            },
+            {
+              "boundary": "reply",
+              "method": "POST",
+              "path": "/home.php?mod=spacecp&ac=poke&op=reply&uid=2&inajax=1&infloat=yes",
+              "status": 200
+            }
+          ],
+          "outcome": {
+            "kind": "uncertain"
+          }
+        },
+        {
+          "name": "reply response lost",
+          "target": "9007199254741136",
+          "trace": [
+            {
+              "boundary": "discovery",
+              "method": "GET",
+              "path": "/home.php?mod=space&do=notice&view=interactive&type=poke",
+              "status": 200
+            },
+            {
+              "boundary": "form",
+              "method": "GET",
+              "path": "/home.php?mod=spacecp&ac=poke&op=reply&uid=2&from=notice&inajax=1&infloat=yes&handlekey=a_p_r_2",
+              "status": 200
+            },
+            {
+              "boundary": "reply",
+              "method": "POST",
+              "path": "/home.php?mod=spacecp&ac=poke&op=reply&uid=2&inajax=1&infloat=yes",
+              "status": 200
+            }
+          ],
+          "outcome": {
+            "kind": "uncertain"
+          }
+        },
+        {
+          "name": "session changes after reply",
+          "target": "9007199254741142",
+          "trace": [
+            {
+              "boundary": "discovery",
+              "method": "GET",
+              "path": "/home.php?mod=space&do=notice&view=interactive&type=poke",
+              "status": 200
+            },
+            {
+              "boundary": "form",
+              "method": "GET",
+              "path": "/home.php?mod=spacecp&ac=poke&op=reply&uid=2&from=notice&inajax=1&infloat=yes&handlekey=a_p_r_2",
+              "status": 200
+            },
+            {
+              "boundary": "reply",
+              "method": "POST",
+              "path": "/home.php?mod=spacecp&ac=poke&op=reply&uid=2&inajax=1&infloat=yes",
+              "status": 200
+            }
+          ],
+          "outcome": {
+            "kind": "uncertain"
+          }
+        },
+        {
+          "name": "overlapping notice effects",
+          "target": "9007199254741148",
+          "trace": [
+            {
+              "boundary": "discovery",
+              "method": "GET",
+              "path": "/home.php?mod=space&do=notice&view=interactive&type=poke",
+              "status": 200
+            },
+            {
+              "boundary": "form",
+              "method": "GET",
+              "path": "/home.php?mod=spacecp&ac=poke&op=reply&uid=2&from=notice&inajax=1&infloat=yes&handlekey=a_p_r_2",
+              "status": 200
+            },
+            {
+              "boundary": "quiet",
+              "method": "GET",
+              "path": "/plugin.php?id=forum_notice%3Aunread&since=0&limit=200",
+              "status": 200
+            },
+            {
+              "boundary": "reply",
+              "method": "POST",
+              "path": "/home.php?mod=spacecp&ac=poke&op=reply&uid=2&inajax=1&infloat=yes",
+              "status": 200
+            },
+            {
+              "boundary": "cleanup",
+              "method": "GET",
+              "path": "/home.php?mod=misc&ac=ajax&op=delnotice&inajax=1&id=9007199254741148",
+              "status": 200
+            }
+          ],
+          "outcome": {
+            "kind": "confirmed",
+            "cleanup": "acknowledged"
+          }
+        },
+        {
+          "name": "badge failure after reply dispatch",
+          "target": "9007199254741154",
+          "trace": [
+            {
+              "boundary": "discovery",
+              "method": "GET",
+              "path": "/home.php?mod=space&do=notice&view=interactive&type=poke",
+              "status": 200
+            },
+            {
+              "boundary": "form",
+              "method": "GET",
+              "path": "/home.php?mod=spacecp&ac=poke&op=reply&uid=2&from=notice&inajax=1&infloat=yes&handlekey=a_p_r_2",
+              "status": 200
+            },
+            {
+              "boundary": "reply",
+              "method": "POST",
+              "path": "/home.php?mod=spacecp&ac=poke&op=reply&uid=2&inajax=1&infloat=yes",
+              "status": 503
+            }
+          ],
+          "outcome": {
+            "kind": "uncertain"
+          }
+        },
+        {
+          "name": "same ID refreshed before POST",
+          "target": "9007199254741160",
+          "trace": [
+            {
+              "boundary": "discovery",
+              "method": "GET",
+              "path": "/home.php?mod=space&do=notice&view=interactive&type=poke",
+              "status": 200
+            },
+            {
+              "boundary": "form",
+              "method": "GET",
+              "path": "/home.php?mod=spacecp&ac=poke&op=reply&uid=2&from=notice&inajax=1&infloat=yes&handlekey=a_p_r_2",
+              "status": 200
+            },
+            {
+              "boundary": "reply",
+              "method": "POST",
+              "path": "/home.php?mod=spacecp&ac=poke&op=reply&uid=2&inajax=1&infloat=yes",
+              "status": 200
+            },
+            {
+              "boundary": "cleanup",
+              "method": "GET",
+              "path": "/home.php?mod=misc&ac=ajax&op=delnotice&inajax=1&id=9007199254741160",
+              "status": 200
+            }
+          ],
+          "outcome": {
+            "kind": "confirmed",
+            "cleanup": "acknowledged"
+          }
+        },
+        {
+          "name": "cleanup response lost",
+          "target": "9007199254741166",
+          "trace": [
+            {
+              "boundary": "discovery",
+              "method": "GET",
+              "path": "/home.php?mod=space&do=notice&view=interactive&type=poke",
+              "status": 200
+            },
+            {
+              "boundary": "form",
+              "method": "GET",
+              "path": "/home.php?mod=spacecp&ac=poke&op=reply&uid=2&from=notice&inajax=1&infloat=yes&handlekey=a_p_r_2",
+              "status": 200
+            },
+            {
+              "boundary": "reply",
+              "method": "POST",
+              "path": "/home.php?mod=spacecp&ac=poke&op=reply&uid=2&inajax=1&infloat=yes",
+              "status": 200
+            },
+            {
+              "boundary": "cleanup",
+              "method": "GET",
+              "path": "/home.php?mod=misc&ac=ajax&op=delnotice&inajax=1&id=9007199254741166",
+              "status": 200
+            }
+          ],
+          "outcome": {
+            "kind": "confirmed",
+            "cleanup": "uncertain"
+          }
+        },
+        {
+          "name": "prior deletion",
+          "target": "9007199254741172",
+          "trace": [
+            {
+              "boundary": "discovery",
+              "method": "GET",
+              "path": "/home.php?mod=space&do=notice&view=interactive&type=poke",
+              "status": 200
+            },
+            {
+              "boundary": "form",
+              "method": "GET",
+              "path": "/home.php?mod=spacecp&ac=poke&op=reply&uid=2&from=notice&inajax=1&infloat=yes&handlekey=a_p_r_2",
+              "status": 200
+            },
+            {
+              "boundary": "reply",
+              "method": "POST",
+              "path": "/home.php?mod=spacecp&ac=poke&op=reply&uid=2&inajax=1&infloat=yes",
+              "status": 200
+            },
+            {
+              "boundary": "cleanup",
+              "method": "GET",
+              "path": "/home.php?mod=misc&ac=ajax&op=delnotice&inajax=1&id=9007199254741172",
+              "status": 200
+            }
+          ],
+          "outcome": {
+            "kind": "confirmed",
+            "cleanup": "acknowledged"
+          }
+        },
+        {
+          "name": "same ID refreshed",
+          "target": "9007199254741178",
+          "trace": [
+            {
+              "boundary": "discovery",
+              "method": "GET",
+              "path": "/home.php?mod=space&do=notice&view=interactive&type=poke",
+              "status": 200
+            },
+            {
+              "boundary": "form",
+              "method": "GET",
+              "path": "/home.php?mod=spacecp&ac=poke&op=reply&uid=2&from=notice&inajax=1&infloat=yes&handlekey=a_p_r_2",
+              "status": 200
+            },
+            {
+              "boundary": "reply",
+              "method": "POST",
+              "path": "/home.php?mod=spacecp&ac=poke&op=reply&uid=2&inajax=1&infloat=yes",
+              "status": 200
+            },
+            {
+              "boundary": "cleanup",
+              "method": "GET",
+              "path": "/home.php?mod=misc&ac=ajax&op=delnotice&inajax=1&id=9007199254741178",
+              "status": 200
+            }
+          ],
+          "outcome": {
+            "kind": "confirmed",
+            "cleanup": "acknowledged"
+          }
+        }
+      ],
+      "exactIdReadback": {
+        "discovery": {
+          "notices": [
+            {
+              "id": "9007199254740992",
+              "uid": 1,
+              "unread": 0
+            },
+            {
+              "id": "9007199254740993",
+              "uid": 1,
+              "unread": 0
+            },
+            {
+              "id": "9007199254740994",
+              "uid": 1,
+              "unread": 1
+            },
+            {
+              "id": "9007199254740995",
+              "uid": 2,
+              "unread": 1
+            },
+            {
+              "id": "9007199254740996",
+              "uid": 2,
+              "unread": 1
+            },
+            {
+              "id": "9007199254740997",
+              "uid": 3,
+              "unread": 1
+            }
+          ],
+          "pending": [
+            {
+              "uid": 1,
+              "fromuid": 2,
+              "note": "Greeting from labmember"
+            },
+            {
+              "uid": 1,
+              "fromuid": 3,
+              "note": "Greeting from labthird"
+            },
+            {
+              "uid": 2,
+              "fromuid": 1,
+              "note": "Greeting from labfounder"
+            },
+            {
+              "uid": 2,
+              "fromuid": 3,
+              "note": "Greeting from labthird"
+            }
+          ],
+          "archiveRows": 4,
+          "prompts": [
+            {
+              "uid": 1,
+              "newprompt": 1,
+              "newpm": 7
+            },
+            {
+              "uid": 2,
+              "newprompt": 2,
+              "newpm": 3
+            },
+            {
+              "uid": 3,
+              "newprompt": 1,
+              "newpm": 5
+            }
+          ],
+          "maps": [
+            {
+              "uid": 1,
+              "data": "a:1:{s:7:\"comment\";i:1;}"
+            },
+            {
+              "uid": 2,
+              "data": "a:1:{s:4:\"poke\";i:2;}"
+            },
+            {
+              "uid": 3,
+              "data": "a:1:{s:6:\"system\";i:1;}"
+            }
+          ]
+        },
+        "reply": {
+          "notices": [
+            {
+              "id": "9007199254740992",
+              "uid": 1,
+              "unread": 0
+            },
+            {
+              "id": "9007199254740993",
+              "uid": 1,
+              "unread": 0
+            },
+            {
+              "id": "9007199254740994",
+              "uid": 1,
+              "unread": 1
+            },
+            {
+              "id": "9007199254740995",
+              "uid": 2,
+              "unread": 1
+            },
+            {
+              "id": "9007199254740996",
+              "uid": 2,
+              "unread": 1
+            },
+            {
+              "id": "9007199254740997",
+              "uid": 3,
+              "unread": 1
+            }
+          ],
+          "pending": [
+            {
+              "uid": 1,
+              "fromuid": 3,
+              "note": "Greeting from labthird"
+            },
+            {
+              "uid": 2,
+              "fromuid": 1,
+              "note": "Native SDK reply from notice"
+            },
+            {
+              "uid": 2,
+              "fromuid": 3,
+              "note": "Greeting from labthird"
+            }
+          ],
+          "archiveRows": 5,
+          "prompts": [
+            {
+              "uid": 1,
+              "newprompt": 0,
+              "newpm": 7
+            },
+            {
+              "uid": 2,
+              "newprompt": 2,
+              "newpm": 3
+            },
+            {
+              "uid": 3,
+              "newprompt": 1,
+              "newpm": 5
+            }
+          ],
+          "maps": [
+            {
+              "uid": 1,
+              "data": "a:1:{s:7:\"comment\";i:1;}"
+            },
+            {
+              "uid": 2,
+              "data": "a:1:{s:4:\"poke\";i:2;}"
+            },
+            {
+              "uid": 3,
+              "data": "a:1:{s:6:\"system\";i:1;}"
+            }
+          ]
+        },
+        "cleanup": {
+          "notices": [
+            {
+              "id": "9007199254740992",
+              "uid": 1,
+              "unread": 0
+            },
+            {
+              "id": "9007199254740994",
+              "uid": 1,
+              "unread": 1
+            },
+            {
+              "id": "9007199254740995",
+              "uid": 2,
+              "unread": 1
+            },
+            {
+              "id": "9007199254740996",
+              "uid": 2,
+              "unread": 1
+            },
+            {
+              "id": "9007199254740997",
+              "uid": 3,
+              "unread": 1
+            }
+          ],
+          "pending": [
+            {
+              "uid": 1,
+              "fromuid": 3,
+              "note": "Greeting from labthird"
+            },
+            {
+              "uid": 2,
+              "fromuid": 1,
+              "note": "Native SDK reply from notice"
+            },
+            {
+              "uid": 2,
+              "fromuid": 3,
+              "note": "Greeting from labthird"
+            }
+          ],
+          "archiveRows": 5,
+          "prompts": [
+            {
+              "uid": 1,
+              "newprompt": 0,
+              "newpm": 7
+            },
+            {
+              "uid": 2,
+              "newprompt": 2,
+              "newpm": 3
+            },
+            {
+              "uid": 3,
+              "newprompt": 1,
+              "newpm": 5
+            }
+          ],
+          "maps": [
+            {
+              "uid": 1,
+              "data": "a:1:{s:7:\"comment\";i:1;}"
+            },
+            {
+              "uid": 2,
+              "data": "a:1:{s:4:\"poke\";i:2;}"
+            },
+            {
+              "uid": 3,
+              "data": "a:1:{s:6:\"system\";i:1;}"
+            }
+          ]
+        }
+      }
+    },
+    "redis": {
+      "configuration": {
+        "keyConfigured": true,
+        "writerInstalled": true,
+        "driver": "db_driver_mysqli"
+      },
+      "candidateApplied": true,
+      "cache": "redis",
+      "nativeSDKRequests": 201,
+      "publicNoticeOriginRequests": 91,
+      "independentNativeReadsAndInboxRegression": 110,
+      "appAttempts": 0,
+      "oldChecks": [
+        "Reply preserves missing outbound notice behavior",
+        "Reply preserves unread outbound notice behavior",
+        "Reply preserves read outbound notice behavior",
+        "Badge failure rolls back the inbound pending removal",
+        "Reply first at cutoff",
+        "Acknowledgment first at cutoff",
+        "Acknowledgment clears older history before Reply",
+        "Notice-origin Reply keeps the exact callback a separate write"
+      ],
+      "noticeOriginChecks": [
+        "Public notice Reply sends one POST and cleans up the exact above-safe-integer ID",
+        "Notice Reply suppresses POST for foreign link",
+        "Notice Reply suppresses POST for ambiguous link",
+        "Notice Reply suppresses POST for duplicate route field",
+        "Notice Reply suppresses POST for oversized cleanup ID",
+        "Notice Reply suppresses POST for guest form",
+        "Notice Reply suppresses POST for wrong viewer form",
+        "Notice Reply suppresses POST for duplicate token",
+        "Notice Reply suppresses POST for wrong sender form",
+        "Notice Reply suppresses POST for redirected form",
+        "Notice Reply suppresses POST for unoffered icon",
+        "Stock forum stops the prepared notice reply for disabled greetings",
+        "Stock forum stops the prepared notice reply for permission",
+        "Stock forum stops the prepared notice reply for new user prerequisite",
+        "Stock forum stops the prepared notice reply for recipient blacklist",
+        "Stock forum stops the prepared notice reply for locked actor",
+        "Stock forum stops the prepared notice reply for missing recipient",
+        "Notice Reply accepts the offered zero icon and empty note on a historical row",
+        "Receipt keeps a filtered outbound notice and a truncated multibyte note distinct",
+        "Same-member relogin invalidates prepared notice Reply",
+        "Notice Reply suppresses cleanup for wrong receipt handle",
+        "Notice Reply suppresses cleanup for wrong receipt sender",
+        "Notice Reply suppresses cleanup for wrong receipt origin",
+        "Notice Reply suppresses cleanup for callback definition only",
+        "Notice Reply suppresses cleanup for reply response lost",
+        "Notice Reply suppresses cleanup for session changes after reply",
+        "Notice Reply holds its client effect gate through cleanup",
+        "Notice Reply leaves cleanup undispatched after a stock badge failure",
+        "Notice Reply uses the same grouped ID when it refreshes before submission",
+        "Lost cleanup receipt preserves the confirmed reply",
+        "Exact notice cleanup preserves stock behavior after prior deletion",
+        "Exact notice cleanup preserves stock behavior after same ID refreshed"
+      ],
+      "cases": [
+        {
+          "name": "exact and one-shot",
+          "target": "9007199254740993",
+          "trace": [
+            {
+              "boundary": "discovery",
+              "method": "GET",
+              "path": "/home.php?mod=space&do=notice&view=interactive&type=poke",
+              "status": 200
+            },
+            {
+              "boundary": "form",
+              "method": "GET",
+              "path": "/home.php?mod=spacecp&ac=poke&op=reply&uid=2&from=notice&inajax=1&infloat=yes&handlekey=a_p_r_2",
+              "status": 200
+            },
+            {
+              "boundary": "form",
+              "method": "GET",
+              "path": "/home.php?mod=spacecp&ac=poke&op=reply&uid=2&from=notice&inajax=1&infloat=yes&handlekey=a_p_r_2",
+              "status": 200
+            },
+            {
+              "boundary": "reply",
+              "method": "POST",
+              "path": "/home.php?mod=spacecp&ac=poke&op=reply&uid=2&inajax=1&infloat=yes",
+              "status": 200
+            },
+            {
+              "boundary": "cleanup",
+              "method": "GET",
+              "path": "/home.php?mod=misc&ac=ajax&op=delnotice&inajax=1&id=9007199254740993",
+              "status": 200
+            }
+          ],
+          "outcome": {
+            "kind": "confirmed",
+            "cleanup": "acknowledged"
+          }
+        },
+        {
+          "name": "foreign link",
+          "target": "9007199254740998",
+          "trace": [
+            {
+              "boundary": "discovery",
+              "method": "GET",
+              "path": "/home.php?mod=space&do=notice&view=interactive&type=poke",
+              "status": 200
+            }
+          ]
+        },
+        {
+          "name": "ambiguous link",
+          "target": "9007199254741004",
+          "trace": [
+            {
+              "boundary": "discovery",
+              "method": "GET",
+              "path": "/home.php?mod=space&do=notice&view=interactive&type=poke",
+              "status": 200
+            }
+          ]
+        },
+        {
+          "name": "duplicate route field",
+          "target": "9007199254741010",
+          "trace": [
+            {
+              "boundary": "discovery",
+              "method": "GET",
+              "path": "/home.php?mod=space&do=notice&view=interactive&type=poke",
+              "status": 200
+            }
+          ]
+        },
+        {
+          "name": "oversized cleanup ID",
+          "target": "9007199254741016",
+          "trace": [
+            {
+              "boundary": "discovery",
+              "method": "GET",
+              "path": "/home.php?mod=space&do=notice&view=interactive&type=poke",
+              "status": 200
+            }
+          ]
+        },
+        {
+          "name": "guest form",
+          "target": "9007199254741022",
+          "trace": [
+            {
+              "boundary": "discovery",
+              "method": "GET",
+              "path": "/home.php?mod=space&do=notice&view=interactive&type=poke",
+              "status": 200
+            },
+            {
+              "boundary": "form",
+              "method": "GET",
+              "path": "/home.php?mod=spacecp&ac=poke&op=reply&uid=2&from=notice&inajax=1&infloat=yes&handlekey=a_p_r_2",
+              "status": 200
+            }
+          ]
+        },
+        {
+          "name": "wrong viewer form",
+          "target": "9007199254741028",
+          "trace": [
+            {
+              "boundary": "discovery",
+              "method": "GET",
+              "path": "/home.php?mod=space&do=notice&view=interactive&type=poke",
+              "status": 200
+            },
+            {
+              "boundary": "form",
+              "method": "GET",
+              "path": "/home.php?mod=spacecp&ac=poke&op=reply&uid=2&from=notice&inajax=1&infloat=yes&handlekey=a_p_r_2",
+              "status": 200
+            }
+          ]
+        },
+        {
+          "name": "duplicate token",
+          "target": "9007199254741034",
+          "trace": [
+            {
+              "boundary": "discovery",
+              "method": "GET",
+              "path": "/home.php?mod=space&do=notice&view=interactive&type=poke",
+              "status": 200
+            },
+            {
+              "boundary": "form",
+              "method": "GET",
+              "path": "/home.php?mod=spacecp&ac=poke&op=reply&uid=2&from=notice&inajax=1&infloat=yes&handlekey=a_p_r_2",
+              "status": 200
+            }
+          ]
+        },
+        {
+          "name": "wrong sender form",
+          "target": "9007199254741040",
+          "trace": [
+            {
+              "boundary": "discovery",
+              "method": "GET",
+              "path": "/home.php?mod=space&do=notice&view=interactive&type=poke",
+              "status": 200
+            },
+            {
+              "boundary": "form",
+              "method": "GET",
+              "path": "/home.php?mod=spacecp&ac=poke&op=reply&uid=2&from=notice&inajax=1&infloat=yes&handlekey=a_p_r_2",
+              "status": 200
+            }
+          ]
+        },
+        {
+          "name": "redirected form",
+          "target": "9007199254741046",
+          "trace": [
+            {
+              "boundary": "discovery",
+              "method": "GET",
+              "path": "/home.php?mod=space&do=notice&view=interactive&type=poke",
+              "status": 200
+            },
+            {
+              "boundary": "form",
+              "method": "GET",
+              "path": "/home.php?mod=spacecp&ac=poke&op=reply&uid=2&from=notice&inajax=1&infloat=yes&handlekey=a_p_r_2",
+              "status": 200
+            }
+          ]
+        },
+        {
+          "name": "unoffered icon",
+          "target": "9007199254741052",
+          "trace": [
+            {
+              "boundary": "discovery",
+              "method": "GET",
+              "path": "/home.php?mod=space&do=notice&view=interactive&type=poke",
+              "status": 200
+            },
+            {
+              "boundary": "form",
+              "method": "GET",
+              "path": "/home.php?mod=spacecp&ac=poke&op=reply&uid=2&from=notice&inajax=1&infloat=yes&handlekey=a_p_r_2",
+              "status": 200
+            }
+          ]
+        },
+        {
+          "name": "disabled greetings",
+          "target": "9007199254741058",
+          "trace": [
+            {
+              "boundary": "discovery",
+              "method": "GET",
+              "path": "/home.php?mod=space&do=notice&view=interactive&type=poke",
+              "status": 200
+            },
+            {
+              "boundary": "form",
+              "method": "GET",
+              "path": "/home.php?mod=spacecp&ac=poke&op=reply&uid=2&from=notice&inajax=1&infloat=yes&handlekey=a_p_r_2",
+              "status": 200
+            },
+            {
+              "boundary": "reply",
+              "method": "POST",
+              "path": "/home.php?mod=spacecp&ac=poke&op=reply&uid=2&inajax=1&infloat=yes",
+              "status": 200
+            }
+          ],
+          "outcome": {
+            "kind": "uncertain"
+          }
+        },
+        {
+          "name": "permission",
+          "target": "9007199254741064",
+          "trace": [
+            {
+              "boundary": "discovery",
+              "method": "GET",
+              "path": "/home.php?mod=space&do=notice&view=interactive&type=poke",
+              "status": 200
+            },
+            {
+              "boundary": "form",
+              "method": "GET",
+              "path": "/home.php?mod=spacecp&ac=poke&op=reply&uid=2&from=notice&inajax=1&infloat=yes&handlekey=a_p_r_2",
+              "status": 200
+            },
+            {
+              "boundary": "reply",
+              "method": "POST",
+              "path": "/home.php?mod=spacecp&ac=poke&op=reply&uid=2&inajax=1&infloat=yes",
+              "status": 200
+            }
+          ],
+          "outcome": {
+            "kind": "uncertain"
+          }
+        },
+        {
+          "name": "new user prerequisite",
+          "target": "9007199254741070",
+          "trace": [
+            {
+              "boundary": "discovery",
+              "method": "GET",
+              "path": "/home.php?mod=space&do=notice&view=interactive&type=poke",
+              "status": 200
+            },
+            {
+              "boundary": "form",
+              "method": "GET",
+              "path": "/home.php?mod=spacecp&ac=poke&op=reply&uid=2&from=notice&inajax=1&infloat=yes&handlekey=a_p_r_2",
+              "status": 200
+            },
+            {
+              "boundary": "reply",
+              "method": "POST",
+              "path": "/home.php?mod=spacecp&ac=poke&op=reply&uid=2&inajax=1&infloat=yes",
+              "status": 200
+            }
+          ],
+          "outcome": {
+            "kind": "uncertain"
+          }
+        },
+        {
+          "name": "recipient blacklist",
+          "target": "9007199254741076",
+          "trace": [
+            {
+              "boundary": "discovery",
+              "method": "GET",
+              "path": "/home.php?mod=space&do=notice&view=interactive&type=poke",
+              "status": 200
+            },
+            {
+              "boundary": "form",
+              "method": "GET",
+              "path": "/home.php?mod=spacecp&ac=poke&op=reply&uid=2&from=notice&inajax=1&infloat=yes&handlekey=a_p_r_2",
+              "status": 200
+            },
+            {
+              "boundary": "reply",
+              "method": "POST",
+              "path": "/home.php?mod=spacecp&ac=poke&op=reply&uid=2&inajax=1&infloat=yes",
+              "status": 200
+            }
+          ],
+          "outcome": {
+            "kind": "uncertain"
+          }
+        },
+        {
+          "name": "locked actor",
+          "target": "9007199254741082",
+          "trace": [
+            {
+              "boundary": "discovery",
+              "method": "GET",
+              "path": "/home.php?mod=space&do=notice&view=interactive&type=poke",
+              "status": 200
+            },
+            {
+              "boundary": "form",
+              "method": "GET",
+              "path": "/home.php?mod=spacecp&ac=poke&op=reply&uid=2&from=notice&inajax=1&infloat=yes&handlekey=a_p_r_2",
+              "status": 200
+            },
+            {
+              "boundary": "reply",
+              "method": "POST",
+              "path": "/home.php?mod=spacecp&ac=poke&op=reply&uid=2&inajax=1&infloat=yes",
+              "status": 200
+            }
+          ],
+          "outcome": {
+            "kind": "uncertain"
+          }
+        },
+        {
+          "name": "missing recipient",
+          "target": "9007199254741088",
+          "trace": [
+            {
+              "boundary": "discovery",
+              "method": "GET",
+              "path": "/home.php?mod=space&do=notice&view=interactive&type=poke",
+              "status": 200
+            },
+            {
+              "boundary": "form",
+              "method": "GET",
+              "path": "/home.php?mod=spacecp&ac=poke&op=reply&uid=2&from=notice&inajax=1&infloat=yes&handlekey=a_p_r_2",
+              "status": 200
+            },
+            {
+              "boundary": "reply",
+              "method": "POST",
+              "path": "/home.php?mod=spacecp&ac=poke&op=reply&uid=2&inajax=1&infloat=yes",
+              "status": 200
+            }
+          ],
+          "outcome": {
+            "kind": "uncertain"
+          }
+        },
+        {
+          "name": "historical and empty",
+          "target": "9007199254741094",
+          "trace": [
+            {
+              "boundary": "discovery",
+              "method": "GET",
+              "path": "/home.php?mod=space&do=notice&view=interactive&type=poke",
+              "status": 200
+            },
+            {
+              "boundary": "form",
+              "method": "GET",
+              "path": "/home.php?mod=spacecp&ac=poke&op=reply&uid=2&from=notice&inajax=1&infloat=yes&handlekey=a_p_r_2",
+              "status": 200
+            },
+            {
+              "boundary": "reply",
+              "method": "POST",
+              "path": "/home.php?mod=spacecp&ac=poke&op=reply&uid=2&inajax=1&infloat=yes",
+              "status": 200
+            },
+            {
+              "boundary": "cleanup",
+              "method": "GET",
+              "path": "/home.php?mod=misc&ac=ajax&op=delnotice&inajax=1&id=9007199254741094",
+              "status": 200
+            }
+          ],
+          "outcome": {
+            "kind": "confirmed",
+            "cleanup": "acknowledged"
+          }
+        },
+        {
+          "name": "filter and note",
+          "target": "9007199254741100",
+          "trace": [
+            {
+              "boundary": "discovery",
+              "method": "GET",
+              "path": "/home.php?mod=space&do=notice&view=interactive&type=poke",
+              "status": 200
+            },
+            {
+              "boundary": "form",
+              "method": "GET",
+              "path": "/home.php?mod=spacecp&ac=poke&op=reply&uid=2&from=notice&inajax=1&infloat=yes&handlekey=a_p_r_2",
+              "status": 200
+            },
+            {
+              "boundary": "reply",
+              "method": "POST",
+              "path": "/home.php?mod=spacecp&ac=poke&op=reply&uid=2&inajax=1&infloat=yes",
+              "status": 200
+            },
+            {
+              "boundary": "cleanup",
+              "method": "GET",
+              "path": "/home.php?mod=misc&ac=ajax&op=delnotice&inajax=1&id=9007199254741100",
+              "status": 200
+            }
+          ],
+          "outcome": {
+            "kind": "confirmed",
+            "cleanup": "acknowledged"
+          }
+        },
+        {
+          "name": "same-member relogin",
+          "target": "9007199254741106",
+          "trace": [
+            {
+              "boundary": "discovery",
+              "method": "GET",
+              "path": "/home.php?mod=space&do=notice&view=interactive&type=poke",
+              "status": 200
+            },
+            {
+              "boundary": "form",
+              "method": "GET",
+              "path": "/home.php?mod=spacecp&ac=poke&op=reply&uid=2&from=notice&inajax=1&infloat=yes&handlekey=a_p_r_2",
+              "status": 200
+            }
+          ]
+        },
+        {
+          "name": "wrong receipt handle",
+          "target": "9007199254741112",
+          "trace": [
+            {
+              "boundary": "discovery",
+              "method": "GET",
+              "path": "/home.php?mod=space&do=notice&view=interactive&type=poke",
+              "status": 200
+            },
+            {
+              "boundary": "form",
+              "method": "GET",
+              "path": "/home.php?mod=spacecp&ac=poke&op=reply&uid=2&from=notice&inajax=1&infloat=yes&handlekey=a_p_r_2",
+              "status": 200
+            },
+            {
+              "boundary": "reply",
+              "method": "POST",
+              "path": "/home.php?mod=spacecp&ac=poke&op=reply&uid=2&inajax=1&infloat=yes",
+              "status": 200
+            }
+          ],
+          "outcome": {
+            "kind": "uncertain"
+          }
+        },
+        {
+          "name": "wrong receipt sender",
+          "target": "9007199254741118",
+          "trace": [
+            {
+              "boundary": "discovery",
+              "method": "GET",
+              "path": "/home.php?mod=space&do=notice&view=interactive&type=poke",
+              "status": 200
+            },
+            {
+              "boundary": "form",
+              "method": "GET",
+              "path": "/home.php?mod=spacecp&ac=poke&op=reply&uid=2&from=notice&inajax=1&infloat=yes&handlekey=a_p_r_2",
+              "status": 200
+            },
+            {
+              "boundary": "reply",
+              "method": "POST",
+              "path": "/home.php?mod=spacecp&ac=poke&op=reply&uid=2&inajax=1&infloat=yes",
+              "status": 200
+            }
+          ],
+          "outcome": {
+            "kind": "uncertain"
+          }
+        },
+        {
+          "name": "wrong receipt origin",
+          "target": "9007199254741124",
+          "trace": [
+            {
+              "boundary": "discovery",
+              "method": "GET",
+              "path": "/home.php?mod=space&do=notice&view=interactive&type=poke",
+              "status": 200
+            },
+            {
+              "boundary": "form",
+              "method": "GET",
+              "path": "/home.php?mod=spacecp&ac=poke&op=reply&uid=2&from=notice&inajax=1&infloat=yes&handlekey=a_p_r_2",
+              "status": 200
+            },
+            {
+              "boundary": "reply",
+              "method": "POST",
+              "path": "/home.php?mod=spacecp&ac=poke&op=reply&uid=2&inajax=1&infloat=yes",
+              "status": 200
+            }
+          ],
+          "outcome": {
+            "kind": "uncertain"
+          }
+        },
+        {
+          "name": "callback definition only",
+          "target": "9007199254741130",
+          "trace": [
+            {
+              "boundary": "discovery",
+              "method": "GET",
+              "path": "/home.php?mod=space&do=notice&view=interactive&type=poke",
+              "status": 200
+            },
+            {
+              "boundary": "form",
+              "method": "GET",
+              "path": "/home.php?mod=spacecp&ac=poke&op=reply&uid=2&from=notice&inajax=1&infloat=yes&handlekey=a_p_r_2",
+              "status": 200
+            },
+            {
+              "boundary": "reply",
+              "method": "POST",
+              "path": "/home.php?mod=spacecp&ac=poke&op=reply&uid=2&inajax=1&infloat=yes",
+              "status": 200
+            }
+          ],
+          "outcome": {
+            "kind": "uncertain"
+          }
+        },
+        {
+          "name": "reply response lost",
+          "target": "9007199254741136",
+          "trace": [
+            {
+              "boundary": "discovery",
+              "method": "GET",
+              "path": "/home.php?mod=space&do=notice&view=interactive&type=poke",
+              "status": 200
+            },
+            {
+              "boundary": "form",
+              "method": "GET",
+              "path": "/home.php?mod=spacecp&ac=poke&op=reply&uid=2&from=notice&inajax=1&infloat=yes&handlekey=a_p_r_2",
+              "status": 200
+            },
+            {
+              "boundary": "reply",
+              "method": "POST",
+              "path": "/home.php?mod=spacecp&ac=poke&op=reply&uid=2&inajax=1&infloat=yes",
+              "status": 200
+            }
+          ],
+          "outcome": {
+            "kind": "uncertain"
+          }
+        },
+        {
+          "name": "session changes after reply",
+          "target": "9007199254741142",
+          "trace": [
+            {
+              "boundary": "discovery",
+              "method": "GET",
+              "path": "/home.php?mod=space&do=notice&view=interactive&type=poke",
+              "status": 200
+            },
+            {
+              "boundary": "form",
+              "method": "GET",
+              "path": "/home.php?mod=spacecp&ac=poke&op=reply&uid=2&from=notice&inajax=1&infloat=yes&handlekey=a_p_r_2",
+              "status": 200
+            },
+            {
+              "boundary": "reply",
+              "method": "POST",
+              "path": "/home.php?mod=spacecp&ac=poke&op=reply&uid=2&inajax=1&infloat=yes",
+              "status": 200
+            }
+          ],
+          "outcome": {
+            "kind": "uncertain"
+          }
+        },
+        {
+          "name": "overlapping notice effects",
+          "target": "9007199254741148",
+          "trace": [
+            {
+              "boundary": "discovery",
+              "method": "GET",
+              "path": "/home.php?mod=space&do=notice&view=interactive&type=poke",
+              "status": 200
+            },
+            {
+              "boundary": "form",
+              "method": "GET",
+              "path": "/home.php?mod=spacecp&ac=poke&op=reply&uid=2&from=notice&inajax=1&infloat=yes&handlekey=a_p_r_2",
+              "status": 200
+            },
+            {
+              "boundary": "quiet",
+              "method": "GET",
+              "path": "/plugin.php?id=forum_notice%3Aunread&since=0&limit=200",
+              "status": 200
+            },
+            {
+              "boundary": "reply",
+              "method": "POST",
+              "path": "/home.php?mod=spacecp&ac=poke&op=reply&uid=2&inajax=1&infloat=yes",
+              "status": 200
+            },
+            {
+              "boundary": "cleanup",
+              "method": "GET",
+              "path": "/home.php?mod=misc&ac=ajax&op=delnotice&inajax=1&id=9007199254741148",
+              "status": 200
+            }
+          ],
+          "outcome": {
+            "kind": "confirmed",
+            "cleanup": "acknowledged"
+          }
+        },
+        {
+          "name": "badge failure after reply dispatch",
+          "target": "9007199254741154",
+          "trace": [
+            {
+              "boundary": "discovery",
+              "method": "GET",
+              "path": "/home.php?mod=space&do=notice&view=interactive&type=poke",
+              "status": 200
+            },
+            {
+              "boundary": "form",
+              "method": "GET",
+              "path": "/home.php?mod=spacecp&ac=poke&op=reply&uid=2&from=notice&inajax=1&infloat=yes&handlekey=a_p_r_2",
+              "status": 200
+            },
+            {
+              "boundary": "reply",
+              "method": "POST",
+              "path": "/home.php?mod=spacecp&ac=poke&op=reply&uid=2&inajax=1&infloat=yes",
+              "status": 503
+            }
+          ],
+          "outcome": {
+            "kind": "uncertain"
+          }
+        },
+        {
+          "name": "same ID refreshed before POST",
+          "target": "9007199254741160",
+          "trace": [
+            {
+              "boundary": "discovery",
+              "method": "GET",
+              "path": "/home.php?mod=space&do=notice&view=interactive&type=poke",
+              "status": 200
+            },
+            {
+              "boundary": "form",
+              "method": "GET",
+              "path": "/home.php?mod=spacecp&ac=poke&op=reply&uid=2&from=notice&inajax=1&infloat=yes&handlekey=a_p_r_2",
+              "status": 200
+            },
+            {
+              "boundary": "reply",
+              "method": "POST",
+              "path": "/home.php?mod=spacecp&ac=poke&op=reply&uid=2&inajax=1&infloat=yes",
+              "status": 200
+            },
+            {
+              "boundary": "cleanup",
+              "method": "GET",
+              "path": "/home.php?mod=misc&ac=ajax&op=delnotice&inajax=1&id=9007199254741160",
+              "status": 200
+            }
+          ],
+          "outcome": {
+            "kind": "confirmed",
+            "cleanup": "acknowledged"
+          }
+        },
+        {
+          "name": "cleanup response lost",
+          "target": "9007199254741166",
+          "trace": [
+            {
+              "boundary": "discovery",
+              "method": "GET",
+              "path": "/home.php?mod=space&do=notice&view=interactive&type=poke",
+              "status": 200
+            },
+            {
+              "boundary": "form",
+              "method": "GET",
+              "path": "/home.php?mod=spacecp&ac=poke&op=reply&uid=2&from=notice&inajax=1&infloat=yes&handlekey=a_p_r_2",
+              "status": 200
+            },
+            {
+              "boundary": "reply",
+              "method": "POST",
+              "path": "/home.php?mod=spacecp&ac=poke&op=reply&uid=2&inajax=1&infloat=yes",
+              "status": 200
+            },
+            {
+              "boundary": "cleanup",
+              "method": "GET",
+              "path": "/home.php?mod=misc&ac=ajax&op=delnotice&inajax=1&id=9007199254741166",
+              "status": 200
+            }
+          ],
+          "outcome": {
+            "kind": "confirmed",
+            "cleanup": "uncertain"
+          }
+        },
+        {
+          "name": "prior deletion",
+          "target": "9007199254741172",
+          "trace": [
+            {
+              "boundary": "discovery",
+              "method": "GET",
+              "path": "/home.php?mod=space&do=notice&view=interactive&type=poke",
+              "status": 200
+            },
+            {
+              "boundary": "form",
+              "method": "GET",
+              "path": "/home.php?mod=spacecp&ac=poke&op=reply&uid=2&from=notice&inajax=1&infloat=yes&handlekey=a_p_r_2",
+              "status": 200
+            },
+            {
+              "boundary": "reply",
+              "method": "POST",
+              "path": "/home.php?mod=spacecp&ac=poke&op=reply&uid=2&inajax=1&infloat=yes",
+              "status": 200
+            },
+            {
+              "boundary": "cleanup",
+              "method": "GET",
+              "path": "/home.php?mod=misc&ac=ajax&op=delnotice&inajax=1&id=9007199254741172",
+              "status": 200
+            }
+          ],
+          "outcome": {
+            "kind": "confirmed",
+            "cleanup": "acknowledged"
+          }
+        },
+        {
+          "name": "same ID refreshed",
+          "target": "9007199254741178",
+          "trace": [
+            {
+              "boundary": "discovery",
+              "method": "GET",
+              "path": "/home.php?mod=space&do=notice&view=interactive&type=poke",
+              "status": 200
+            },
+            {
+              "boundary": "form",
+              "method": "GET",
+              "path": "/home.php?mod=spacecp&ac=poke&op=reply&uid=2&from=notice&inajax=1&infloat=yes&handlekey=a_p_r_2",
+              "status": 200
+            },
+            {
+              "boundary": "reply",
+              "method": "POST",
+              "path": "/home.php?mod=spacecp&ac=poke&op=reply&uid=2&inajax=1&infloat=yes",
+              "status": 200
+            },
+            {
+              "boundary": "cleanup",
+              "method": "GET",
+              "path": "/home.php?mod=misc&ac=ajax&op=delnotice&inajax=1&id=9007199254741178",
+              "status": 200
+            }
+          ],
+          "outcome": {
+            "kind": "confirmed",
+            "cleanup": "acknowledged"
+          }
+        }
+      ],
+      "exactIdReadback": {
+        "discovery": {
+          "notices": [
+            {
+              "id": "9007199254740992",
+              "uid": 1,
+              "unread": 0
+            },
+            {
+              "id": "9007199254740993",
+              "uid": 1,
+              "unread": 0
+            },
+            {
+              "id": "9007199254740994",
+              "uid": 1,
+              "unread": 1
+            },
+            {
+              "id": "9007199254740995",
+              "uid": 2,
+              "unread": 1
+            },
+            {
+              "id": "9007199254740996",
+              "uid": 2,
+              "unread": 1
+            },
+            {
+              "id": "9007199254740997",
+              "uid": 3,
+              "unread": 1
+            }
+          ],
+          "pending": [
+            {
+              "uid": 1,
+              "fromuid": 2,
+              "note": "Greeting from labmember"
+            },
+            {
+              "uid": 1,
+              "fromuid": 3,
+              "note": "Greeting from labthird"
+            },
+            {
+              "uid": 2,
+              "fromuid": 1,
+              "note": "Greeting from labfounder"
+            },
+            {
+              "uid": 2,
+              "fromuid": 3,
+              "note": "Greeting from labthird"
+            }
+          ],
+          "archiveRows": 4,
+          "prompts": [
+            {
+              "uid": 1,
+              "newprompt": 1,
+              "newpm": 7
+            },
+            {
+              "uid": 2,
+              "newprompt": 2,
+              "newpm": 3
+            },
+            {
+              "uid": 3,
+              "newprompt": 1,
+              "newpm": 5
+            }
+          ],
+          "maps": [
+            {
+              "uid": 1,
+              "data": "a:1:{s:7:\"comment\";i:1;}"
+            },
+            {
+              "uid": 2,
+              "data": "a:1:{s:4:\"poke\";i:2;}"
+            },
+            {
+              "uid": 3,
+              "data": "a:1:{s:6:\"system\";i:1;}"
+            }
+          ]
+        },
+        "reply": {
+          "notices": [
+            {
+              "id": "9007199254740992",
+              "uid": 1,
+              "unread": 0
+            },
+            {
+              "id": "9007199254740993",
+              "uid": 1,
+              "unread": 0
+            },
+            {
+              "id": "9007199254740994",
+              "uid": 1,
+              "unread": 1
+            },
+            {
+              "id": "9007199254740995",
+              "uid": 2,
+              "unread": 1
+            },
+            {
+              "id": "9007199254740996",
+              "uid": 2,
+              "unread": 1
+            },
+            {
+              "id": "9007199254740997",
+              "uid": 3,
+              "unread": 1
+            }
+          ],
+          "pending": [
+            {
+              "uid": 1,
+              "fromuid": 3,
+              "note": "Greeting from labthird"
+            },
+            {
+              "uid": 2,
+              "fromuid": 1,
+              "note": "Native SDK reply from notice"
+            },
+            {
+              "uid": 2,
+              "fromuid": 3,
+              "note": "Greeting from labthird"
+            }
+          ],
+          "archiveRows": 5,
+          "prompts": [
+            {
+              "uid": 1,
+              "newprompt": 0,
+              "newpm": 7
+            },
+            {
+              "uid": 2,
+              "newprompt": 2,
+              "newpm": 3
+            },
+            {
+              "uid": 3,
+              "newprompt": 1,
+              "newpm": 5
+            }
+          ],
+          "maps": [
+            {
+              "uid": 1,
+              "data": "a:1:{s:7:\"comment\";i:1;}"
+            },
+            {
+              "uid": 2,
+              "data": "a:1:{s:4:\"poke\";i:2;}"
+            },
+            {
+              "uid": 3,
+              "data": "a:1:{s:6:\"system\";i:1;}"
+            }
+          ]
+        },
+        "cleanup": {
+          "notices": [
+            {
+              "id": "9007199254740992",
+              "uid": 1,
+              "unread": 0
+            },
+            {
+              "id": "9007199254740994",
+              "uid": 1,
+              "unread": 1
+            },
+            {
+              "id": "9007199254740995",
+              "uid": 2,
+              "unread": 1
+            },
+            {
+              "id": "9007199254740996",
+              "uid": 2,
+              "unread": 1
+            },
+            {
+              "id": "9007199254740997",
+              "uid": 3,
+              "unread": 1
+            }
+          ],
+          "pending": [
+            {
+              "uid": 1,
+              "fromuid": 3,
+              "note": "Greeting from labthird"
+            },
+            {
+              "uid": 2,
+              "fromuid": 1,
+              "note": "Native SDK reply from notice"
+            },
+            {
+              "uid": 2,
+              "fromuid": 3,
+              "note": "Greeting from labthird"
+            }
+          ],
+          "archiveRows": 5,
+          "prompts": [
+            {
+              "uid": 1,
+              "newprompt": 0,
+              "newpm": 7
+            },
+            {
+              "uid": 2,
+              "newprompt": 2,
+              "newpm": 3
+            },
+            {
+              "uid": 3,
+              "newprompt": 1,
+              "newpm": 5
+            }
+          ],
+          "maps": [
+            {
+              "uid": 1,
+              "data": "a:1:{s:7:\"comment\";i:1;}"
+            },
+            {
+              "uid": 2,
+              "data": "a:1:{s:4:\"poke\";i:2;}"
+            },
+            {
+              "uid": 3,
+              "data": "a:1:{s:6:\"system\";i:1;}"
+            }
+          ]
+        }
+      }
+    },
+    "stockWrites": {
+      "configuration": {
+        "keyConfigured": false,
+        "writerInstalled": true,
+        "driver": "db_driver_mysqli"
+      },
+      "candidateApplied": false,
+      "cache": "sql-only",
+      "nativeSDKRequests": 172,
+      "publicNoticeOriginRequests": 91,
+      "independentNativeReadsAndInboxRegression": 81,
+      "appAttempts": 0,
+      "oldChecks": [
+        "Reply preserves missing outbound notice behavior",
+        "Reply preserves unread outbound notice behavior",
+        "Reply preserves read outbound notice behavior",
+        "Gate off commits the inbound pending removal before a badge failure",
+        "Gate off issues no signed authority",
+        "Notice-origin Reply keeps the exact callback a separate write"
+      ],
+      "noticeOriginChecks": [
+        "Public notice Reply sends one POST and cleans up the exact above-safe-integer ID",
+        "Notice Reply suppresses POST for foreign link",
+        "Notice Reply suppresses POST for ambiguous link",
+        "Notice Reply suppresses POST for duplicate route field",
+        "Notice Reply suppresses POST for oversized cleanup ID",
+        "Notice Reply suppresses POST for guest form",
+        "Notice Reply suppresses POST for wrong viewer form",
+        "Notice Reply suppresses POST for duplicate token",
+        "Notice Reply suppresses POST for wrong sender form",
+        "Notice Reply suppresses POST for redirected form",
+        "Notice Reply suppresses POST for unoffered icon",
+        "Stock forum stops the prepared notice reply for disabled greetings",
+        "Stock forum stops the prepared notice reply for permission",
+        "Stock forum stops the prepared notice reply for new user prerequisite",
+        "Stock forum stops the prepared notice reply for recipient blacklist",
+        "Stock forum stops the prepared notice reply for locked actor",
+        "Stock forum stops the prepared notice reply for missing recipient",
+        "Notice Reply accepts the offered zero icon and empty note on a historical row",
+        "Receipt keeps a filtered outbound notice and a truncated multibyte note distinct",
+        "Same-member relogin invalidates prepared notice Reply",
+        "Notice Reply suppresses cleanup for wrong receipt handle",
+        "Notice Reply suppresses cleanup for wrong receipt sender",
+        "Notice Reply suppresses cleanup for wrong receipt origin",
+        "Notice Reply suppresses cleanup for callback definition only",
+        "Notice Reply suppresses cleanup for reply response lost",
+        "Notice Reply suppresses cleanup for session changes after reply",
+        "Notice Reply holds its client effect gate through cleanup",
+        "Notice Reply leaves cleanup undispatched after a stock badge failure",
+        "Notice Reply uses the same grouped ID when it refreshes before submission",
+        "Lost cleanup receipt preserves the confirmed reply",
+        "Exact notice cleanup preserves stock behavior after prior deletion",
+        "Exact notice cleanup preserves stock behavior after same ID refreshed"
+      ],
+      "cases": [
+        {
+          "name": "exact and one-shot",
+          "target": "9007199254740993",
+          "trace": [
+            {
+              "boundary": "discovery",
+              "method": "GET",
+              "path": "/home.php?mod=space&do=notice&view=interactive&type=poke",
+              "status": 200
+            },
+            {
+              "boundary": "form",
+              "method": "GET",
+              "path": "/home.php?mod=spacecp&ac=poke&op=reply&uid=2&from=notice&inajax=1&infloat=yes&handlekey=a_p_r_2",
+              "status": 200
+            },
+            {
+              "boundary": "form",
+              "method": "GET",
+              "path": "/home.php?mod=spacecp&ac=poke&op=reply&uid=2&from=notice&inajax=1&infloat=yes&handlekey=a_p_r_2",
+              "status": 200
+            },
+            {
+              "boundary": "reply",
+              "method": "POST",
+              "path": "/home.php?mod=spacecp&ac=poke&op=reply&uid=2&inajax=1&infloat=yes",
+              "status": 200
+            },
+            {
+              "boundary": "cleanup",
+              "method": "GET",
+              "path": "/home.php?mod=misc&ac=ajax&op=delnotice&inajax=1&id=9007199254740993",
+              "status": 200
+            }
+          ],
+          "outcome": {
+            "kind": "confirmed",
+            "cleanup": "acknowledged"
+          }
+        },
+        {
+          "name": "foreign link",
+          "target": "9007199254740998",
+          "trace": [
+            {
+              "boundary": "discovery",
+              "method": "GET",
+              "path": "/home.php?mod=space&do=notice&view=interactive&type=poke",
+              "status": 200
+            }
+          ]
+        },
+        {
+          "name": "ambiguous link",
+          "target": "9007199254741004",
+          "trace": [
+            {
+              "boundary": "discovery",
+              "method": "GET",
+              "path": "/home.php?mod=space&do=notice&view=interactive&type=poke",
+              "status": 200
+            }
+          ]
+        },
+        {
+          "name": "duplicate route field",
+          "target": "9007199254741010",
+          "trace": [
+            {
+              "boundary": "discovery",
+              "method": "GET",
+              "path": "/home.php?mod=space&do=notice&view=interactive&type=poke",
+              "status": 200
+            }
+          ]
+        },
+        {
+          "name": "oversized cleanup ID",
+          "target": "9007199254741016",
+          "trace": [
+            {
+              "boundary": "discovery",
+              "method": "GET",
+              "path": "/home.php?mod=space&do=notice&view=interactive&type=poke",
+              "status": 200
+            }
+          ]
+        },
+        {
+          "name": "guest form",
+          "target": "9007199254741022",
+          "trace": [
+            {
+              "boundary": "discovery",
+              "method": "GET",
+              "path": "/home.php?mod=space&do=notice&view=interactive&type=poke",
+              "status": 200
+            },
+            {
+              "boundary": "form",
+              "method": "GET",
+              "path": "/home.php?mod=spacecp&ac=poke&op=reply&uid=2&from=notice&inajax=1&infloat=yes&handlekey=a_p_r_2",
+              "status": 200
+            }
+          ]
+        },
+        {
+          "name": "wrong viewer form",
+          "target": "9007199254741028",
+          "trace": [
+            {
+              "boundary": "discovery",
+              "method": "GET",
+              "path": "/home.php?mod=space&do=notice&view=interactive&type=poke",
+              "status": 200
+            },
+            {
+              "boundary": "form",
+              "method": "GET",
+              "path": "/home.php?mod=spacecp&ac=poke&op=reply&uid=2&from=notice&inajax=1&infloat=yes&handlekey=a_p_r_2",
+              "status": 200
+            }
+          ]
+        },
+        {
+          "name": "duplicate token",
+          "target": "9007199254741034",
+          "trace": [
+            {
+              "boundary": "discovery",
+              "method": "GET",
+              "path": "/home.php?mod=space&do=notice&view=interactive&type=poke",
+              "status": 200
+            },
+            {
+              "boundary": "form",
+              "method": "GET",
+              "path": "/home.php?mod=spacecp&ac=poke&op=reply&uid=2&from=notice&inajax=1&infloat=yes&handlekey=a_p_r_2",
+              "status": 200
+            }
+          ]
+        },
+        {
+          "name": "wrong sender form",
+          "target": "9007199254741040",
+          "trace": [
+            {
+              "boundary": "discovery",
+              "method": "GET",
+              "path": "/home.php?mod=space&do=notice&view=interactive&type=poke",
+              "status": 200
+            },
+            {
+              "boundary": "form",
+              "method": "GET",
+              "path": "/home.php?mod=spacecp&ac=poke&op=reply&uid=2&from=notice&inajax=1&infloat=yes&handlekey=a_p_r_2",
+              "status": 200
+            }
+          ]
+        },
+        {
+          "name": "redirected form",
+          "target": "9007199254741046",
+          "trace": [
+            {
+              "boundary": "discovery",
+              "method": "GET",
+              "path": "/home.php?mod=space&do=notice&view=interactive&type=poke",
+              "status": 200
+            },
+            {
+              "boundary": "form",
+              "method": "GET",
+              "path": "/home.php?mod=spacecp&ac=poke&op=reply&uid=2&from=notice&inajax=1&infloat=yes&handlekey=a_p_r_2",
+              "status": 200
+            }
+          ]
+        },
+        {
+          "name": "unoffered icon",
+          "target": "9007199254741052",
+          "trace": [
+            {
+              "boundary": "discovery",
+              "method": "GET",
+              "path": "/home.php?mod=space&do=notice&view=interactive&type=poke",
+              "status": 200
+            },
+            {
+              "boundary": "form",
+              "method": "GET",
+              "path": "/home.php?mod=spacecp&ac=poke&op=reply&uid=2&from=notice&inajax=1&infloat=yes&handlekey=a_p_r_2",
+              "status": 200
+            }
+          ]
+        },
+        {
+          "name": "disabled greetings",
+          "target": "9007199254741058",
+          "trace": [
+            {
+              "boundary": "discovery",
+              "method": "GET",
+              "path": "/home.php?mod=space&do=notice&view=interactive&type=poke",
+              "status": 200
+            },
+            {
+              "boundary": "form",
+              "method": "GET",
+              "path": "/home.php?mod=spacecp&ac=poke&op=reply&uid=2&from=notice&inajax=1&infloat=yes&handlekey=a_p_r_2",
+              "status": 200
+            },
+            {
+              "boundary": "reply",
+              "method": "POST",
+              "path": "/home.php?mod=spacecp&ac=poke&op=reply&uid=2&inajax=1&infloat=yes",
+              "status": 200
+            }
+          ],
+          "outcome": {
+            "kind": "uncertain"
+          }
+        },
+        {
+          "name": "permission",
+          "target": "9007199254741064",
+          "trace": [
+            {
+              "boundary": "discovery",
+              "method": "GET",
+              "path": "/home.php?mod=space&do=notice&view=interactive&type=poke",
+              "status": 200
+            },
+            {
+              "boundary": "form",
+              "method": "GET",
+              "path": "/home.php?mod=spacecp&ac=poke&op=reply&uid=2&from=notice&inajax=1&infloat=yes&handlekey=a_p_r_2",
+              "status": 200
+            },
+            {
+              "boundary": "reply",
+              "method": "POST",
+              "path": "/home.php?mod=spacecp&ac=poke&op=reply&uid=2&inajax=1&infloat=yes",
+              "status": 200
+            }
+          ],
+          "outcome": {
+            "kind": "uncertain"
+          }
+        },
+        {
+          "name": "new user prerequisite",
+          "target": "9007199254741070",
+          "trace": [
+            {
+              "boundary": "discovery",
+              "method": "GET",
+              "path": "/home.php?mod=space&do=notice&view=interactive&type=poke",
+              "status": 200
+            },
+            {
+              "boundary": "form",
+              "method": "GET",
+              "path": "/home.php?mod=spacecp&ac=poke&op=reply&uid=2&from=notice&inajax=1&infloat=yes&handlekey=a_p_r_2",
+              "status": 200
+            },
+            {
+              "boundary": "reply",
+              "method": "POST",
+              "path": "/home.php?mod=spacecp&ac=poke&op=reply&uid=2&inajax=1&infloat=yes",
+              "status": 200
+            }
+          ],
+          "outcome": {
+            "kind": "uncertain"
+          }
+        },
+        {
+          "name": "recipient blacklist",
+          "target": "9007199254741076",
+          "trace": [
+            {
+              "boundary": "discovery",
+              "method": "GET",
+              "path": "/home.php?mod=space&do=notice&view=interactive&type=poke",
+              "status": 200
+            },
+            {
+              "boundary": "form",
+              "method": "GET",
+              "path": "/home.php?mod=spacecp&ac=poke&op=reply&uid=2&from=notice&inajax=1&infloat=yes&handlekey=a_p_r_2",
+              "status": 200
+            },
+            {
+              "boundary": "reply",
+              "method": "POST",
+              "path": "/home.php?mod=spacecp&ac=poke&op=reply&uid=2&inajax=1&infloat=yes",
+              "status": 200
+            }
+          ],
+          "outcome": {
+            "kind": "uncertain"
+          }
+        },
+        {
+          "name": "locked actor",
+          "target": "9007199254741082",
+          "trace": [
+            {
+              "boundary": "discovery",
+              "method": "GET",
+              "path": "/home.php?mod=space&do=notice&view=interactive&type=poke",
+              "status": 200
+            },
+            {
+              "boundary": "form",
+              "method": "GET",
+              "path": "/home.php?mod=spacecp&ac=poke&op=reply&uid=2&from=notice&inajax=1&infloat=yes&handlekey=a_p_r_2",
+              "status": 200
+            },
+            {
+              "boundary": "reply",
+              "method": "POST",
+              "path": "/home.php?mod=spacecp&ac=poke&op=reply&uid=2&inajax=1&infloat=yes",
+              "status": 200
+            }
+          ],
+          "outcome": {
+            "kind": "uncertain"
+          }
+        },
+        {
+          "name": "missing recipient",
+          "target": "9007199254741088",
+          "trace": [
+            {
+              "boundary": "discovery",
+              "method": "GET",
+              "path": "/home.php?mod=space&do=notice&view=interactive&type=poke",
+              "status": 200
+            },
+            {
+              "boundary": "form",
+              "method": "GET",
+              "path": "/home.php?mod=spacecp&ac=poke&op=reply&uid=2&from=notice&inajax=1&infloat=yes&handlekey=a_p_r_2",
+              "status": 200
+            },
+            {
+              "boundary": "reply",
+              "method": "POST",
+              "path": "/home.php?mod=spacecp&ac=poke&op=reply&uid=2&inajax=1&infloat=yes",
+              "status": 200
+            }
+          ],
+          "outcome": {
+            "kind": "uncertain"
+          }
+        },
+        {
+          "name": "historical and empty",
+          "target": "9007199254741094",
+          "trace": [
+            {
+              "boundary": "discovery",
+              "method": "GET",
+              "path": "/home.php?mod=space&do=notice&view=interactive&type=poke",
+              "status": 200
+            },
+            {
+              "boundary": "form",
+              "method": "GET",
+              "path": "/home.php?mod=spacecp&ac=poke&op=reply&uid=2&from=notice&inajax=1&infloat=yes&handlekey=a_p_r_2",
+              "status": 200
+            },
+            {
+              "boundary": "reply",
+              "method": "POST",
+              "path": "/home.php?mod=spacecp&ac=poke&op=reply&uid=2&inajax=1&infloat=yes",
+              "status": 200
+            },
+            {
+              "boundary": "cleanup",
+              "method": "GET",
+              "path": "/home.php?mod=misc&ac=ajax&op=delnotice&inajax=1&id=9007199254741094",
+              "status": 200
+            }
+          ],
+          "outcome": {
+            "kind": "confirmed",
+            "cleanup": "acknowledged"
+          }
+        },
+        {
+          "name": "filter and note",
+          "target": "9007199254741100",
+          "trace": [
+            {
+              "boundary": "discovery",
+              "method": "GET",
+              "path": "/home.php?mod=space&do=notice&view=interactive&type=poke",
+              "status": 200
+            },
+            {
+              "boundary": "form",
+              "method": "GET",
+              "path": "/home.php?mod=spacecp&ac=poke&op=reply&uid=2&from=notice&inajax=1&infloat=yes&handlekey=a_p_r_2",
+              "status": 200
+            },
+            {
+              "boundary": "reply",
+              "method": "POST",
+              "path": "/home.php?mod=spacecp&ac=poke&op=reply&uid=2&inajax=1&infloat=yes",
+              "status": 200
+            },
+            {
+              "boundary": "cleanup",
+              "method": "GET",
+              "path": "/home.php?mod=misc&ac=ajax&op=delnotice&inajax=1&id=9007199254741100",
+              "status": 200
+            }
+          ],
+          "outcome": {
+            "kind": "confirmed",
+            "cleanup": "acknowledged"
+          }
+        },
+        {
+          "name": "same-member relogin",
+          "target": "9007199254741106",
+          "trace": [
+            {
+              "boundary": "discovery",
+              "method": "GET",
+              "path": "/home.php?mod=space&do=notice&view=interactive&type=poke",
+              "status": 200
+            },
+            {
+              "boundary": "form",
+              "method": "GET",
+              "path": "/home.php?mod=spacecp&ac=poke&op=reply&uid=2&from=notice&inajax=1&infloat=yes&handlekey=a_p_r_2",
+              "status": 200
+            }
+          ]
+        },
+        {
+          "name": "wrong receipt handle",
+          "target": "9007199254741112",
+          "trace": [
+            {
+              "boundary": "discovery",
+              "method": "GET",
+              "path": "/home.php?mod=space&do=notice&view=interactive&type=poke",
+              "status": 200
+            },
+            {
+              "boundary": "form",
+              "method": "GET",
+              "path": "/home.php?mod=spacecp&ac=poke&op=reply&uid=2&from=notice&inajax=1&infloat=yes&handlekey=a_p_r_2",
+              "status": 200
+            },
+            {
+              "boundary": "reply",
+              "method": "POST",
+              "path": "/home.php?mod=spacecp&ac=poke&op=reply&uid=2&inajax=1&infloat=yes",
+              "status": 200
+            }
+          ],
+          "outcome": {
+            "kind": "uncertain"
+          }
+        },
+        {
+          "name": "wrong receipt sender",
+          "target": "9007199254741118",
+          "trace": [
+            {
+              "boundary": "discovery",
+              "method": "GET",
+              "path": "/home.php?mod=space&do=notice&view=interactive&type=poke",
+              "status": 200
+            },
+            {
+              "boundary": "form",
+              "method": "GET",
+              "path": "/home.php?mod=spacecp&ac=poke&op=reply&uid=2&from=notice&inajax=1&infloat=yes&handlekey=a_p_r_2",
+              "status": 200
+            },
+            {
+              "boundary": "reply",
+              "method": "POST",
+              "path": "/home.php?mod=spacecp&ac=poke&op=reply&uid=2&inajax=1&infloat=yes",
+              "status": 200
+            }
+          ],
+          "outcome": {
+            "kind": "uncertain"
+          }
+        },
+        {
+          "name": "wrong receipt origin",
+          "target": "9007199254741124",
+          "trace": [
+            {
+              "boundary": "discovery",
+              "method": "GET",
+              "path": "/home.php?mod=space&do=notice&view=interactive&type=poke",
+              "status": 200
+            },
+            {
+              "boundary": "form",
+              "method": "GET",
+              "path": "/home.php?mod=spacecp&ac=poke&op=reply&uid=2&from=notice&inajax=1&infloat=yes&handlekey=a_p_r_2",
+              "status": 200
+            },
+            {
+              "boundary": "reply",
+              "method": "POST",
+              "path": "/home.php?mod=spacecp&ac=poke&op=reply&uid=2&inajax=1&infloat=yes",
+              "status": 200
+            }
+          ],
+          "outcome": {
+            "kind": "uncertain"
+          }
+        },
+        {
+          "name": "callback definition only",
+          "target": "9007199254741130",
+          "trace": [
+            {
+              "boundary": "discovery",
+              "method": "GET",
+              "path": "/home.php?mod=space&do=notice&view=interactive&type=poke",
+              "status": 200
+            },
+            {
+              "boundary": "form",
+              "method": "GET",
+              "path": "/home.php?mod=spacecp&ac=poke&op=reply&uid=2&from=notice&inajax=1&infloat=yes&handlekey=a_p_r_2",
+              "status": 200
+            },
+            {
+              "boundary": "reply",
+              "method": "POST",
+              "path": "/home.php?mod=spacecp&ac=poke&op=reply&uid=2&inajax=1&infloat=yes",
+              "status": 200
+            }
+          ],
+          "outcome": {
+            "kind": "uncertain"
+          }
+        },
+        {
+          "name": "reply response lost",
+          "target": "9007199254741136",
+          "trace": [
+            {
+              "boundary": "discovery",
+              "method": "GET",
+              "path": "/home.php?mod=space&do=notice&view=interactive&type=poke",
+              "status": 200
+            },
+            {
+              "boundary": "form",
+              "method": "GET",
+              "path": "/home.php?mod=spacecp&ac=poke&op=reply&uid=2&from=notice&inajax=1&infloat=yes&handlekey=a_p_r_2",
+              "status": 200
+            },
+            {
+              "boundary": "reply",
+              "method": "POST",
+              "path": "/home.php?mod=spacecp&ac=poke&op=reply&uid=2&inajax=1&infloat=yes",
+              "status": 200
+            }
+          ],
+          "outcome": {
+            "kind": "uncertain"
+          }
+        },
+        {
+          "name": "session changes after reply",
+          "target": "9007199254741142",
+          "trace": [
+            {
+              "boundary": "discovery",
+              "method": "GET",
+              "path": "/home.php?mod=space&do=notice&view=interactive&type=poke",
+              "status": 200
+            },
+            {
+              "boundary": "form",
+              "method": "GET",
+              "path": "/home.php?mod=spacecp&ac=poke&op=reply&uid=2&from=notice&inajax=1&infloat=yes&handlekey=a_p_r_2",
+              "status": 200
+            },
+            {
+              "boundary": "reply",
+              "method": "POST",
+              "path": "/home.php?mod=spacecp&ac=poke&op=reply&uid=2&inajax=1&infloat=yes",
+              "status": 200
+            }
+          ],
+          "outcome": {
+            "kind": "uncertain"
+          }
+        },
+        {
+          "name": "overlapping notice effects",
+          "target": "9007199254741148",
+          "trace": [
+            {
+              "boundary": "discovery",
+              "method": "GET",
+              "path": "/home.php?mod=space&do=notice&view=interactive&type=poke",
+              "status": 200
+            },
+            {
+              "boundary": "form",
+              "method": "GET",
+              "path": "/home.php?mod=spacecp&ac=poke&op=reply&uid=2&from=notice&inajax=1&infloat=yes&handlekey=a_p_r_2",
+              "status": 200
+            },
+            {
+              "boundary": "quiet",
+              "method": "GET",
+              "path": "/plugin.php?id=forum_notice%3Aunread&since=0&limit=200",
+              "status": 200
+            },
+            {
+              "boundary": "reply",
+              "method": "POST",
+              "path": "/home.php?mod=spacecp&ac=poke&op=reply&uid=2&inajax=1&infloat=yes",
+              "status": 200
+            },
+            {
+              "boundary": "cleanup",
+              "method": "GET",
+              "path": "/home.php?mod=misc&ac=ajax&op=delnotice&inajax=1&id=9007199254741148",
+              "status": 200
+            }
+          ],
+          "outcome": {
+            "kind": "confirmed",
+            "cleanup": "acknowledged"
+          }
+        },
+        {
+          "name": "badge failure after reply dispatch",
+          "target": "9007199254741154",
+          "trace": [
+            {
+              "boundary": "discovery",
+              "method": "GET",
+              "path": "/home.php?mod=space&do=notice&view=interactive&type=poke",
+              "status": 200
+            },
+            {
+              "boundary": "form",
+              "method": "GET",
+              "path": "/home.php?mod=spacecp&ac=poke&op=reply&uid=2&from=notice&inajax=1&infloat=yes&handlekey=a_p_r_2",
+              "status": 200
+            },
+            {
+              "boundary": "reply",
+              "method": "POST",
+              "path": "/home.php?mod=spacecp&ac=poke&op=reply&uid=2&inajax=1&infloat=yes",
+              "status": 503
+            }
+          ],
+          "outcome": {
+            "kind": "uncertain"
+          }
+        },
+        {
+          "name": "same ID refreshed before POST",
+          "target": "9007199254741160",
+          "trace": [
+            {
+              "boundary": "discovery",
+              "method": "GET",
+              "path": "/home.php?mod=space&do=notice&view=interactive&type=poke",
+              "status": 200
+            },
+            {
+              "boundary": "form",
+              "method": "GET",
+              "path": "/home.php?mod=spacecp&ac=poke&op=reply&uid=2&from=notice&inajax=1&infloat=yes&handlekey=a_p_r_2",
+              "status": 200
+            },
+            {
+              "boundary": "reply",
+              "method": "POST",
+              "path": "/home.php?mod=spacecp&ac=poke&op=reply&uid=2&inajax=1&infloat=yes",
+              "status": 200
+            },
+            {
+              "boundary": "cleanup",
+              "method": "GET",
+              "path": "/home.php?mod=misc&ac=ajax&op=delnotice&inajax=1&id=9007199254741160",
+              "status": 200
+            }
+          ],
+          "outcome": {
+            "kind": "confirmed",
+            "cleanup": "acknowledged"
+          }
+        },
+        {
+          "name": "cleanup response lost",
+          "target": "9007199254741166",
+          "trace": [
+            {
+              "boundary": "discovery",
+              "method": "GET",
+              "path": "/home.php?mod=space&do=notice&view=interactive&type=poke",
+              "status": 200
+            },
+            {
+              "boundary": "form",
+              "method": "GET",
+              "path": "/home.php?mod=spacecp&ac=poke&op=reply&uid=2&from=notice&inajax=1&infloat=yes&handlekey=a_p_r_2",
+              "status": 200
+            },
+            {
+              "boundary": "reply",
+              "method": "POST",
+              "path": "/home.php?mod=spacecp&ac=poke&op=reply&uid=2&inajax=1&infloat=yes",
+              "status": 200
+            },
+            {
+              "boundary": "cleanup",
+              "method": "GET",
+              "path": "/home.php?mod=misc&ac=ajax&op=delnotice&inajax=1&id=9007199254741166",
+              "status": 200
+            }
+          ],
+          "outcome": {
+            "kind": "confirmed",
+            "cleanup": "uncertain"
+          }
+        },
+        {
+          "name": "prior deletion",
+          "target": "9007199254741172",
+          "trace": [
+            {
+              "boundary": "discovery",
+              "method": "GET",
+              "path": "/home.php?mod=space&do=notice&view=interactive&type=poke",
+              "status": 200
+            },
+            {
+              "boundary": "form",
+              "method": "GET",
+              "path": "/home.php?mod=spacecp&ac=poke&op=reply&uid=2&from=notice&inajax=1&infloat=yes&handlekey=a_p_r_2",
+              "status": 200
+            },
+            {
+              "boundary": "reply",
+              "method": "POST",
+              "path": "/home.php?mod=spacecp&ac=poke&op=reply&uid=2&inajax=1&infloat=yes",
+              "status": 200
+            },
+            {
+              "boundary": "cleanup",
+              "method": "GET",
+              "path": "/home.php?mod=misc&ac=ajax&op=delnotice&inajax=1&id=9007199254741172",
+              "status": 200
+            }
+          ],
+          "outcome": {
+            "kind": "confirmed",
+            "cleanup": "acknowledged"
+          }
+        },
+        {
+          "name": "same ID refreshed",
+          "target": "9007199254741178",
+          "trace": [
+            {
+              "boundary": "discovery",
+              "method": "GET",
+              "path": "/home.php?mod=space&do=notice&view=interactive&type=poke",
+              "status": 200
+            },
+            {
+              "boundary": "form",
+              "method": "GET",
+              "path": "/home.php?mod=spacecp&ac=poke&op=reply&uid=2&from=notice&inajax=1&infloat=yes&handlekey=a_p_r_2",
+              "status": 200
+            },
+            {
+              "boundary": "reply",
+              "method": "POST",
+              "path": "/home.php?mod=spacecp&ac=poke&op=reply&uid=2&inajax=1&infloat=yes",
+              "status": 200
+            },
+            {
+              "boundary": "cleanup",
+              "method": "GET",
+              "path": "/home.php?mod=misc&ac=ajax&op=delnotice&inajax=1&id=9007199254741178",
+              "status": 200
+            }
+          ],
+          "outcome": {
+            "kind": "confirmed",
+            "cleanup": "acknowledged"
+          }
+        }
+      ],
+      "exactIdReadback": {
+        "discovery": {
+          "notices": [
+            {
+              "id": "9007199254740992",
+              "uid": 1,
+              "unread": 0
+            },
+            {
+              "id": "9007199254740993",
+              "uid": 1,
+              "unread": 0
+            },
+            {
+              "id": "9007199254740994",
+              "uid": 1,
+              "unread": 1
+            },
+            {
+              "id": "9007199254740995",
+              "uid": 2,
+              "unread": 1
+            },
+            {
+              "id": "9007199254740996",
+              "uid": 2,
+              "unread": 1
+            },
+            {
+              "id": "9007199254740997",
+              "uid": 3,
+              "unread": 1
+            }
+          ],
+          "pending": [
+            {
+              "uid": 1,
+              "fromuid": 2,
+              "note": "Greeting from labmember"
+            },
+            {
+              "uid": 1,
+              "fromuid": 3,
+              "note": "Greeting from labthird"
+            },
+            {
+              "uid": 2,
+              "fromuid": 1,
+              "note": "Greeting from labfounder"
+            },
+            {
+              "uid": 2,
+              "fromuid": 3,
+              "note": "Greeting from labthird"
+            }
+          ],
+          "archiveRows": 4,
+          "prompts": [
+            {
+              "uid": 1,
+              "newprompt": 1,
+              "newpm": 7
+            },
+            {
+              "uid": 2,
+              "newprompt": 2,
+              "newpm": 3
+            },
+            {
+              "uid": 3,
+              "newprompt": 1,
+              "newpm": 5
+            }
+          ],
+          "maps": [
+            {
+              "uid": 1,
+              "data": "a:1:{s:7:\"comment\";i:1;}"
+            },
+            {
+              "uid": 2,
+              "data": "a:1:{s:4:\"poke\";i:2;}"
+            },
+            {
+              "uid": 3,
+              "data": "a:1:{s:6:\"system\";i:1;}"
+            }
+          ]
+        },
+        "reply": {
+          "notices": [
+            {
+              "id": "9007199254740992",
+              "uid": 1,
+              "unread": 0
+            },
+            {
+              "id": "9007199254740993",
+              "uid": 1,
+              "unread": 0
+            },
+            {
+              "id": "9007199254740994",
+              "uid": 1,
+              "unread": 1
+            },
+            {
+              "id": "9007199254740995",
+              "uid": 2,
+              "unread": 1
+            },
+            {
+              "id": "9007199254740996",
+              "uid": 2,
+              "unread": 1
+            },
+            {
+              "id": "9007199254740997",
+              "uid": 3,
+              "unread": 1
+            }
+          ],
+          "pending": [
+            {
+              "uid": 1,
+              "fromuid": 3,
+              "note": "Greeting from labthird"
+            },
+            {
+              "uid": 2,
+              "fromuid": 1,
+              "note": "Native SDK reply from notice"
+            },
+            {
+              "uid": 2,
+              "fromuid": 3,
+              "note": "Greeting from labthird"
+            }
+          ],
+          "archiveRows": 5,
+          "prompts": [
+            {
+              "uid": 1,
+              "newprompt": 0,
+              "newpm": 7
+            },
+            {
+              "uid": 2,
+              "newprompt": 2,
+              "newpm": 3
+            },
+            {
+              "uid": 3,
+              "newprompt": 1,
+              "newpm": 5
+            }
+          ],
+          "maps": [
+            {
+              "uid": 1,
+              "data": "a:1:{s:7:\"comment\";i:1;}"
+            },
+            {
+              "uid": 2,
+              "data": "a:1:{s:4:\"poke\";i:2;}"
+            },
+            {
+              "uid": 3,
+              "data": "a:1:{s:6:\"system\";i:1;}"
+            }
+          ]
+        },
+        "cleanup": {
+          "notices": [
+            {
+              "id": "9007199254740992",
+              "uid": 1,
+              "unread": 0
+            },
+            {
+              "id": "9007199254740994",
+              "uid": 1,
+              "unread": 1
+            },
+            {
+              "id": "9007199254740995",
+              "uid": 2,
+              "unread": 1
+            },
+            {
+              "id": "9007199254740996",
+              "uid": 2,
+              "unread": 1
+            },
+            {
+              "id": "9007199254740997",
+              "uid": 3,
+              "unread": 1
+            }
+          ],
+          "pending": [
+            {
+              "uid": 1,
+              "fromuid": 3,
+              "note": "Greeting from labthird"
+            },
+            {
+              "uid": 2,
+              "fromuid": 1,
+              "note": "Native SDK reply from notice"
+            },
+            {
+              "uid": 2,
+              "fromuid": 3,
+              "note": "Greeting from labthird"
+            }
+          ],
+          "archiveRows": 5,
+          "prompts": [
+            {
+              "uid": 1,
+              "newprompt": 0,
+              "newpm": 7
+            },
+            {
+              "uid": 2,
+              "newprompt": 2,
+              "newpm": 3
+            },
+            {
+              "uid": 3,
+              "newprompt": 1,
+              "newpm": 5
+            }
+          ],
+          "maps": [
+            {
+              "uid": 1,
+              "data": "a:1:{s:7:\"comment\";i:1;}"
+            },
+            {
+              "uid": 2,
+              "data": "a:1:{s:4:\"poke\";i:2;}"
+            },
+            {
+              "uid": 3,
+              "data": "a:1:{s:6:\"system\";i:1;}"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "pokeIgnoreRegression": {
+    "checks": [
+      "Ignore one preserves scoped stock effects",
+      "Ignore All keeps named-author notices",
+      "Notice delete failure rolls back the native inbox change",
+      "Ignore first at cutoff",
+      "Acknowledgment first at cutoff",
+      "Acknowledgment first with older history"
+    ],
+    "nativeSDKRequests": 60,
+    "appAttempts": 0
+  }
+}

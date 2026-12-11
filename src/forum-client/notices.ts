@@ -12,6 +12,7 @@ import {
   type Element,
 } from "./html.js";
 import { ignoreTargetFromLink, noticeContent, postDestinations, type NoticeIgnoreTarget } from "./notice-links.js";
+import { isPokeNoticeCategory, pokeNoticeSender, pokeReplyOffer } from "./notice-poke-reply.js";
 import { accountFrom } from "./read-thread.js";
 import { cleanURL, routeFor } from "./routes.js";
 import type {
@@ -26,6 +27,7 @@ import type {
 export type NativeNoticeEntry = Notices["entries"][number] & {
   postDestinations: string[];
   ignoreTarget: NoticeIgnoreTarget | null;
+  pokeReply?: Readonly<{ memberId: string }>;
 };
 type Decoded =
   | Omit<Extract<ReadResult, { kind: "notices" }>, "generation" | "notices"> & {
@@ -182,6 +184,12 @@ export function decodeNativeNotices(
         (node): node is Element => "tagName" in node && node.tagName === "dl",
       )
     : [];
+  const pokeCategory = /^text\/html\b/i.test(response.contentType) && isPokeNoticeCategory(actual.url);
+  const senders = new Map<string, number>();
+  if (pokeCategory) for (const row of rows) {
+    const sender = pokeNoticeSender(row);
+    if (sender) senders.set(sender, (senders.get(sender) ?? 0) + 1);
+  }
   const entries = rows.map((row) => {
     const id =
       attr(row, "notice") ||
@@ -209,9 +217,13 @@ export function decodeNativeNotices(
       const target = ignoreTargetFromLink(attr(anchor, "href"), response.url);
       if (target) targets.set(`${target.type}|${target.authorId}`, target);
     }
+    const sender = pokeCategory ? pokeNoticeSender(row) : undefined;
+    const pokeReply = sender && sender !== account.id && senders.get(sender) === 1
+      ? pokeReplyOffer(row, actual.url, sender) : undefined;
     return /^[1-9]\d*$/.test(id) && time && readable(bodyContent)
       ? {
           id, time, body: bodyContent,
+          ...(pokeReply && { pokeReply }),
           postDestinations: postDestinations(bodyContent, request.url.origin),
           ignoreTarget: targets.size === 1 ? targets.values().next().value ?? null : null,
         }

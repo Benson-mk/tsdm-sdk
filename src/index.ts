@@ -401,7 +401,11 @@ export type {
   NativeNoticeHandoff,
   NativeNoticePage,
   NativeNoticeResult,
+  NativePokeReplyIntent,
+  NativePokeReplyPreparation,
+  NativePokeReplyResult,
   NoticeHandoff,
+  PreparedNativePokeReply,
 } from "./forum-client/native-notices.js";
 export type { NativeNoticeEntry } from "./forum-client/notices.js";
 export type {

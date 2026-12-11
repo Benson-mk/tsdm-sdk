@@ -33,8 +33,55 @@ if ($arguments[1] === 'enable-pm') {
     table_common_setting::t()->update_setting('pmstatus', '1');
     updatecache('setting');
     echo '{}';
-} elseif (in_array($arguments[1], ['seed', 'seed-reply'], true)) {
-    $reply = $arguments[1] === 'seed-reply';
+} elseif ($arguments[1] === 'toggle-poke-eligibility') {
+    $block = $arguments[3] === '1';
+    require_once libfile('function/cache');
+    switch ($arguments[2]) {
+        case 'disabled greetings':
+            table_common_setting::t()->update_setting('friendstatus', $block ? 0 : 1);
+            updatecache('setting');
+            break;
+        case 'permission':
+        case 'new user prerequisite':
+            $groupid = DB::result_first('SELECT groupid FROM %t WHERE uid = 1', ['common_member']);
+            $field = $arguments[2] === 'permission' ? 'allowpoke' : 'disablepostctrl';
+            DB::update('common_usergroup_field', [$field => $block ? 0 : 1], ['groupid' => $groupid]);
+            table_common_setting::t()->update_setting('newbiespan', $block && $field === 'disablepostctrl' ? 100000 : 0);
+            updatecache(['setting', 'usergroups']);
+            break;
+        case 'recipient blacklist':
+            if ($block) DB::insert('home_blacklist', ['uid' => 2, 'buid' => 1, 'dateline' => TIMESTAMP]);
+            else DB::delete('home_blacklist', ['uid' => 2, 'buid' => 1]);
+            break;
+        case 'locked actor':
+            DB::update('common_member', ['status' => $block ? -1 : 0], ['uid' => 1]);
+            table_common_member::t()->clear_cache(1);
+            break;
+        case 'missing recipient':
+            DB::update('common_member', ['uid' => $block ? 4 : 2], ['uid' => $block ? 2 : 4]);
+            table_common_member::t()->clear_cache([2, 4]);
+            break;
+        default:
+            throw new RuntimeException('Unknown Poke eligibility fixture');
+    }
+    echo '{}';
+} elseif ($arguments[1] === 'remove-pending-reply') {
+    DB::delete('home_poke', ['uid' => 1, 'fromuid' => 2]);
+    echo '{}';
+} elseif ($arguments[1] === 'filter-outbound-poke') {
+    $privacy = $arguments[2] === '1' ? serialize(['filter_note' => ['poke|1' => 1]]) : '';
+    table_common_member_field_home::t()->update(2, ['privacy' => $privacy]);
+    echo '{}';
+} elseif ($arguments[1] === 'enforce-ajax-validation') {
+    $path = '/forum/config/config_global.php';
+    $config = preg_replace('/\?>\s*\z/', '', file_get_contents($path));
+    if (file_put_contents($path, $config."\n\$_config['output']['ajaxvalidate'] = 1;\n") === false) {
+        throw new RuntimeException('Could not enable AJAX validation in the fixture');
+    }
+    echo '{}';
+} elseif (in_array($arguments[1], ['seed', 'seed-reply', 'seed-reply-large'], true)) {
+    $reply = $arguments[1] !== 'seed';
+    $large = $arguments[1] === 'seed-reply-large';
     $outbound = $reply ? ($arguments[2] ?? '') : 'unread';
     if (!in_array($outbound, ['missing', 'read', 'unread'], true)) throw new RuntimeException('Invalid prior outbound state');
     foreach (['home_poke', 'home_pokearchive', 'home_notification', 'common_member_newprompt'] as $table) {
@@ -64,6 +111,9 @@ if ($arguments[1] === 'enable-pm') {
             $data['note'] = lang('notification', 'poke_request', ['fromurl' => "home.php?mod=space&uid=$author",
                 'fromusername' => $name, 'fromuid' => $author, 'pokemsg' => 'Seed greeting']);
         }
+        if ($large && $uid === 1 && $type === 'poke') {
+            $data['id'] = $author === 2 ? '9007199254740993' : '9007199254740992';
+        }
         $id = DB::insert('home_notification', $data, true);
         if ($exact === null) $exact = (string)$id;
     }
@@ -75,6 +125,16 @@ if ($arguments[1] === 'enable-pm') {
         table_common_member_newprompt::t()->clear_cache($uid);
     }
     echo json_encode(['target' => $exact], JSON_THROW_ON_ERROR);
+} elseif (in_array($arguments[1], ['remove-selected-poke', 'refresh-selected-poke'], true)) {
+    $id = $arguments[2] ?? '';
+    if (!ctype_digit($id)) throw new RuntimeException('Invalid fixture notice ID');
+    $where = ['id' => $id, 'uid' => 1, 'type' => 'poke', 'authorid' => 2];
+    if ($arguments[1] === 'remove-selected-poke') {
+        DB::delete('home_notification', $where);
+    } else {
+        DB::update('home_notification', ['dateline' => TIMESTAMP, 'new' => 1, 'from_num' => 1], $where);
+    }
+    echo '{}';
 } elseif ($arguments[1] === 'at-cutoff') {
     [$id, $cutoff] = array_slice($arguments, 2);
     if (!ctype_digit($id) || !ctype_digit($cutoff) || (int)$cutoff > TIMESTAMP) throw new RuntimeException('Invalid fixture boundary');
