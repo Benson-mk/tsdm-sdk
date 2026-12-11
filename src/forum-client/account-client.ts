@@ -10,7 +10,7 @@ import {
   unwrap,
   type AccountStep,
 } from "./account-forms.js";
-import { attr, descendants, documentFrom, fragmentFrom } from "./html.js";
+import { attr, byId, descendants, documentFrom, fragmentFrom } from "./html.js";
 import { nativeRegistration } from "./account-registration.js";
 import { classifyReadFailure } from "./read-failure.js";
 import { deviceGeneration, forumDeviceProbe, nativeDevicePayload } from "./forum-device.js";
@@ -48,7 +48,7 @@ export type SignInChallenge = {
 );
 type SignInChallengeEvidence = { readonly challenge?: SignInChallenge };
 
-export interface ReadIdentityOptions {
+export interface ReadIdentityOptions extends NativeReadOptions {
   /** Use final-identity only to confirm a session after a possible credential POST. */
   stage?: "initial-identity" | "final-identity";
 }
@@ -236,7 +236,11 @@ function qualifiedChallenge(response: HostResponse) {
     : undefined;
 }
 
-type IdentityEvidence = { identity: SessionIdentity; formHash: string };
+type IdentityEvidence = {
+  identity: SessionIdentity;
+  formHash: string;
+  logoutAction?: URL;
+};
 
 export function createAccountClient({
   origin,
@@ -355,8 +359,11 @@ export function createAccountClient({
     expected: string | null,
     needsHash = false,
     observe?: (response: HostResponse) => void,
+    nativeOnly = false,
   ): Promise<AccountFailure | IdentityEvidence> {
-    const result = await request(statusURL, expected);
+    const result = nativeOnly
+      ? { kind: "unavailable" } as const
+      : await request(statusURL, expected);
     if (result.kind === "response") observe?.(result.response);
     const served = result.kind === "response" ? decodeStatus(result.response) : result;
     if (
@@ -372,7 +379,6 @@ export function createAccountClient({
     );
     if (page.kind === "response") observe?.(page.response);
     if (page.kind === "response" && page.response.status === 200) {
-      const doc = documentFrom(page.response.body);
       const id = nativeIdentity(page.response.body, base);
       if (id === "0" && !("public" in served))
         return { identity: { kind: "guest" }, formHash: "" };
@@ -383,6 +389,24 @@ export function createAccountClient({
           (served.public.identity.kind === "member" &&
             served.public.identity.id === id))
       ) {
+        const doc = documentFrom(page.response.body);
+        if (nativeOnly && needsHash) {
+          const header = byId(doc, "um");
+          const links = header ? descendants(header, (node) => node.tagName === "a") : [];
+          const actions = links.flatMap((link) => {
+            const url = operationURL(attr(link, "href"), base, "/member.php", {
+              mod: "logging",
+              action: "logout",
+            });
+            return url && [...url.searchParams.keys()].length === 3 &&
+              token(url.searchParams.get("formhash")) ? [url] : [];
+          });
+          return {
+            identity: { kind: "member", id },
+            formHash: "",
+            ...(actions.length === 1 ? { logoutAction: actions[0]! } : {}),
+          };
+        }
         const hashes = new Set(
           descendants(
             doc,
@@ -399,6 +423,10 @@ export function createAccountClient({
       }
     }
     if (page.kind === "session-changed") return page;
+    if (nativeOnly) {
+      if (page.kind !== "response") return page;
+      if (page.response.status === 429) return { kind: "rate-limited" };
+    }
     return "public" in served
       ? { identity: served.public.identity, formHash: "" }
       : served;
@@ -641,13 +669,13 @@ export function createAccountClient({
           : nativeChangeResult(body),
       };
     },
-    async readIdentity({ stage = "initial-identity" }: ReadIdentityOptions = {}): Promise<
+    async readIdentity({ stage = "initial-identity", representation }: ReadIdentityOptions = {}): Promise<
       (SessionIdentity | AccountFailure) & SignInChallengeEvidence
     > {
       let observed: ReturnType<typeof qualifiedChallenge>;
       const result = await identity(session(), false, (response) => {
         observed ??= qualifiedChallenge(response);
-      });
+      }, representation === "native");
       if ("kind" in result && result.kind === "session-changed") return result;
       const challenge: SignInChallenge | undefined = observed && (
         stage === "final-identity"
@@ -657,7 +685,10 @@ export function createAccountClient({
       const outcome = "identity" in result ? result.identity : result;
       return challenge ? { ...outcome, challenge } : outcome;
     },
-    async logout(expectedMemberId: string): Promise<LogoutResult> {
+    async logout(
+      expectedMemberId: string,
+      { representation }: NativeReadOptions = {},
+    ): Promise<LogoutResult> {
       const expected = session();
       if (
         !expected ||
@@ -668,18 +699,22 @@ export function createAccountClient({
         return { kind: "invalid" };
       logoutPending = true;
       try {
-        const before = await identity(expected, true);
+        const nativeOnly = representation === "native";
+        const before = await identity(expected, true, undefined, nativeOnly);
         if (!("identity" in before)) return before;
         if (before.identity.kind === "guest") return { kind: "already-guest" };
         if (before.identity.id !== expectedMemberId)
           return { kind: "session-changed" };
-        if (!before.formHash) return { kind: "invalid" };
-        const action = new URL("/member.php?mod=logging&action=logout", base);
-        action.searchParams.set("formhash", before.formHash);
+        let action = before.logoutAction;
+        if (!action) {
+          if (!before.formHash) return { kind: "invalid" };
+          action = new URL("/member.php?mod=logging&action=logout", base);
+          action.searchParams.set("formhash", before.formHash);
+        }
         const sent = await request(action, expected, true);
         if (sent.kind === "unavailable" || sent.kind === "session-changed")
           return { kind: "uncertain" };
-        const after = await identity(expected);
+        const after = await identity(expected, false, undefined, nativeOnly);
         if ("kind" in after && after.kind === "session-changed")
           return { kind: "uncertain" };
         return {

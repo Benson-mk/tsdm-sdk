@@ -1,0 +1,107 @@
+{
+  "discuzCommit": "e5ccfa4cb134981ed7de1f7c0cd8f455224e213c",
+  "base": "32ce880c34f4ce1819b3cf75f3a7b6b1bb2c4561",
+  "node": "v26.0.0",
+  "archiveSHA256": "3910f61c9d77cbe07ec32840d95d3ac4cae52018ece4886609dd712795f97e83",
+  "filesSHA256": {
+    "src/forum-client/account-client.ts": "cff67592e31c68a382e70faf68cbad96cb93acbc0ed45732fbe70686c626554d",
+    "docs/account.md": "f1057587716503783d69bfcf4e68ded5aed395fe9e8584ae62cc53ea6a235842",
+    "tests/install/account.mjs": "5b330a657d98e14f7da7e2403e46d8da7829c2e848b3b132c7d020ae4415b75a",
+    "evidence/native-port/native-identity-stock.md": "dd94b21f9e4671072013ef358941a191804ac92a7450ee579feaa878034916a3",
+    "evidence/native-port/space-stock-lab/replay.sh": "f3fdf37e7b92973b9157a71db351175f9c9d8e9112b4aa70dad9a616262a3811",
+    "evidence/native-port/space-stock-lab/consumer.mjs": "39ce7b748366857321df55e0fd9af3f4ed39052f9f3075f38cf4e92786c8339c",
+    "evidence/native-port/space-stock-lab/identity.stock.sha256": "927933ff58f9f482dff8661f9f45be9b5ee307e498a708f86eca95f2946701a6",
+    "evidence/native-port/space-stock-lab/space-identity-cases.mjs": "51aec8436e02d24d77eb6e7b1a06d8d69582e5b85ef54dc4ce03f4eea30f789e"
+  },
+  "installed": {
+    "observations": 152,
+    "packagedGuide": "passed",
+    "sdkSmoke": "passed"
+  },
+  "registrationRegressions": {
+    "stock": {
+      "requests": 4,
+      "appRequests": 0,
+      "result": "uncertain"
+    },
+    "default": {
+      "requests": 5,
+      "appRequests": 0,
+      "accountId": "3"
+    }
+  },
+  "stock": {
+    "discuzCommit": "e5ccfa4cb134981ed7de1f7c0cd8f455224e213c",
+    "archiveSHA256": "3910f61c9d77cbe07ec32840d95d3ac4cae52018ece4886609dd712795f97e83",
+    "appRequests": 0,
+    "failures": [],
+    "trace": [
+      {
+        "path": "/home.php",
+        "action": "settings",
+        "method": "GET",
+        "effect": false,
+        "status": 200
+      },
+      {
+        "path": "/member.php",
+        "action": "login",
+        "method": "GET",
+        "effect": false,
+        "status": 200
+      },
+      {
+        "path": "/member.php",
+        "action": "login",
+        "method": "POST",
+        "effect": true,
+        "status": 200
+      },
+      {
+        "path": "/home.php",
+        "action": "settings",
+        "method": "GET",
+        "effect": false,
+        "status": 200
+      },
+      {
+        "path": "/home.php",
+        "action": "settings",
+        "method": "GET",
+        "effect": false,
+        "status": 200
+      },
+      {
+        "path": "/home.php",
+        "action": "settings",
+        "method": "GET",
+        "effect": false,
+        "status": 200
+      },
+      {
+        "path": "/member.php",
+        "action": "logout",
+        "method": "GET",
+        "effect": true,
+        "status": 200
+      },
+      {
+        "path": "/home.php",
+        "action": "settings",
+        "method": "GET",
+        "effect": false,
+        "status": 200
+      },
+      {
+        "path": "/home.php",
+        "action": "settings",
+        "method": "GET",
+        "effect": false,
+        "status": 200
+      }
+    ],
+    "memberId": "2",
+    "guestReadback": true,
+    "separateSignedInJarPreserved": true
+  }
+}

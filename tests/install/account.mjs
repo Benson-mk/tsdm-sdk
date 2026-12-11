@@ -288,6 +288,22 @@ const guestStatus = '{"ok":1,"uid":"0","api":1,"version":"4.0.0"}';
 const sessionHash = JSON.parse(statusFixture).formhash;
 const logoutPath = `/member.php?mod=logging&action=logout&formhash=${sessionHash}`;
 {
+  const native = { representation: "native" };
+  const link = logoutPath.replaceAll("&", "&amp;");
+  const settings = (href) => `<head><script>var discuz_uid = '31';</script></head><body><div id="um"><strong><a href="/home.php?mod=space&amp;uid=31">Fixture viewer</a></strong><a href="${href}">Logout</a></div></body>`;
+  const { client, done } = scenario([
+    { path: settingsPath, body: settings(link) },
+    { path: logoutPath, effect: true, body: "<p>You have logged out</p>" },
+    { path: settingsPath, body: '<form id="lsform"></form>' },
+    { path: settingsPath, body: settings(`https://other.example${link}`) },
+    { path: settingsPath, body: settings(`${link}&amp;extra=1`) },
+  ]);
+  record("native logout uses the served action and confirms guest identity", "signed-out", (await client.logout("31", native)).kind);
+  record("native logout rejects an off-origin action", "invalid", (await client.logout("31", native)).kind);
+  record("native logout rejects an altered action", "invalid", (await client.logout("31", native)).kind);
+  done();
+}
+{
   const { client, done } = scenario([
     { path: statusPath, body: statusFixture },
     { path: statusPath, body: statusFixture },
@@ -774,6 +790,7 @@ for (const [change, method, values, refused, succeeded] of [
   done();
 }
 {
+  const settings = `<head><script>var discuz_uid = '31';</script></head><body><div id="um"><strong><a href="/home.php?mod=space&amp;uid=31">Fixture viewer</a></strong><a href="${logoutPath.replaceAll("&", "&amp;")}">Logout</a></div></body>`;
   const { client, done } = scenario([
     { path: statusPath, body: guestStatus },
     { path: loginPath, body: challenged },
@@ -786,16 +803,16 @@ for (const [change, method, values, refused, succeeded] of [
         "<script>succeedhandle_login('/', 'Welcome', {'username':'fictional-member','uid':'31'});</script>",
       ),
     },
-    { path: statusPath, body: statusFixture },
+    { path: settingsPath, body: settings },
     ...openChange("chgpassword"),
     verifyStep("chgpassword", { body: accountFixture("verify_ok_x5.xml") }),
     signedStep("chgpassword"),
     changeStep("chgpassword", passwordValues, {
       body: accountFixture("result_password_done_v13.json"),
     }),
-    { path: statusPath, body: statusFixture },
+    { path: settingsPath, body: settings },
     { path: logoutPath, effect: true, body: "<p>已退出</p>" },
-    { path: statusPath, body: guestStatus },
+    { path: settingsPath, body: '<form id="lsform"></form>' },
   ]);
   const status = await inspect(client);
   const login = await signIn(client, "31", async (image) => {
@@ -820,14 +837,22 @@ for (const [change, method, values, refused, succeeded] of [
   );
   done();
 }
-for (const { operation, loginId, nativeId, expected } of [
+for (const { operation, loginId, nativeId, challenge, expected } of [
   {
-    operation: "guide keeps challenge evidence on successful native confirmation",
+    operation: "guide confirms the member UID using the native settings page",
     loginId: "31",
     nativeId: "31",
     expected: {
       kind: "signed-in",
       identity: { kind: "member", id: "31", name: "fictional-member" },
+    },
+  },
+  {
+    operation: "guide preserves a challenge from native identity readback",
+    loginId: "31",
+    challenge: true,
+    expected: {
+      kind: "unavailable",
       challenge: {
         stage: "final-identity",
         loginDispatch: "possible",
@@ -861,9 +886,9 @@ for (const { operation, loginId, nativeId, expected } of [
         `<script>succeedhandle_login('/', 'Welcome', {'username':'fictional-member','uid':'${loginId}'});</script>`,
       ),
     },
-    ...(nativeId === undefined ? [] : [
+    ...(challenge ? [
       {
-        path: statusPath,
+        path: settingsPath,
         status: 403,
         responseHeaders: {
           "CF-Mitigated": "challenge",
@@ -872,11 +897,10 @@ for (const { operation, loginId, nativeId, expected } of [
         },
         body: "<title>Just a moment</title>",
       },
-      {
-        path: settingsPath,
-        body: `<head><script>var STYLEID = '2', discuz_uid = '${nativeId}';</script></head>`,
-      },
-    ]),
+    ] : (nativeId === undefined ? [] : [{
+      path: settingsPath,
+      body: `<head><script>var STYLEID = '2', discuz_uid = '${nativeId}';</script></head>`,
+    }])),
   ]);
   record(operation, expected, await signIn(client, "31", async () => credentials));
   done();

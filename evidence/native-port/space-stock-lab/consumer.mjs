@@ -10,6 +10,7 @@ import { exerciseSpaceStatuses } from "./space-status-cases.mjs";
 
 import { exerciseSpaceBlog } from "./space-blog-cases.mjs";
 
+import { exerciseNativeIdentity } from "./space-identity-cases.mjs";
 import { exerciseNativeRegistration } from "./space-registration-cases.mjs";
 import { exerciseSpaceAlbums } from "./space-album-cases.mjs";
 
@@ -90,6 +91,9 @@ try {
   const context = { origin: forum.origin, sessions, fixture: scenarioFixture };
   let result;
   switch (scenario) {
+    case "identity":
+      result = await exerciseNativeIdentity({ jar: forum.session(), sibling: sessions[2], member });
+      break;
     case "registration":
       result = await exerciseNativeRegistration({ guest: forum.session(), fixture: scenarioFixture });
       break;

@@ -48,7 +48,7 @@ export async function signIn(
   if (result.kind !== "signed-in") return result;
   if (result.identity.id !== intendedId)
     return { kind: "wrong-account" } as const;
-  const identity = await client.readIdentity({ stage: "final-identity" });
+  const identity = await client.readIdentity({ stage: "final-identity", representation: "native" });
   if (identity.kind !== "member" && identity.challenge) return identity;
   if (identity.kind !== "member" || identity.id !== intendedId)
     return { kind: "unverified" } as const;
@@ -89,11 +89,11 @@ export function inspectSavedDevice(
 }
 
 export function signOut(client: Client, memberId: string) {
-  return client.logout(memberId);
+  return client.logout(memberId, { representation: "native" });
 }
 ```
 
-- `readStatus()` reports the UID or guest, plugin API and version, and advertised switches, operation lists and check-in settings. Treat missing fields as unknown and check `switches.v4` before using a v4 capability. `readIdentity()` can use a native settings read when status is unavailable. A login submission returns the identity reported by the login response. A fresh identity read checks the jar that the host will adopt.
+- `readStatus()` reports the UID or guest, plugin API and version, and advertised switches, operation lists and check-in settings. Treat missing fields as unknown and check `switches.v4` before using a v4 capability. `readIdentity({ representation: "native" })` goes directly to settings. For native sign-in, `openLoginForm` and `submitLogin` use the ordinary forum login flow, and `readIdentity({ stage: "final-identity", representation: "native" })` verifies the adopted session. `logout(memberId, { representation: "native" })` follows the qualified action in the settings header and checks the guest state through the native settings route. A login submission returns the identity reported by the login response. A fresh identity read checks the jar that the host will adopt.
 - To probe a saved login, bind the account client to that login's isolated jar. Call `readStoredDeviceStatus({ memberId, deviceId })` with the saved member UID and lowercase device UUID. Forward the `X-Tsdmapp-Device` header from the SDK request only to the configured origin and keep the identifier private. `status` establishes the returned member. `device-revoked` requires an explicit forum response naming both that member and that device under the original continuity. The host decides whether to retire that saved login. A rate limit or unavailable response leaves revocation unresolved.
 - For a native managed login, pass its UID, lowercase installation UUID, and exact generation to `readStoredDeviceStatus({ memberId, deviceId, generation }, { representation: "native" })`. Use the original saved cookie jar and continuity. `device-active` or `device-revoked` requires a matching typed receipt. A generic login refusal leaves the cause unresolved.
 - Surface `loginForm.registration` and `loginForm.lostPassword` as browser links. For `verification-image`, fetch and render the image from `destination` in the indicated `session` and let the user supply the answer. A `browser` result gives the host a URL for the user to continue. Other account checks may require an email or phone code in the browser. Browser completion belongs to the user. Read identity again before using the resulting session.
