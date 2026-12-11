@@ -2,7 +2,8 @@ import { nativeIdentity } from "../account-forms.js";
 import { documentFrom, attr, children, controlDisabled, descendants, element, hasClass, hiddenInMarkup, text, visibleLabel, type Element, type Node } from "../html.js";
 import { safeURL } from "../routes.js";
 import type { NoticeSession } from "../notice-transport.js";
-import type { AdminFailure, NativeAdminAccess, NativeAdminClientOptions, NativeAdminRequest } from "./types.js";
+import { targetQuery } from "./groups.js";
+import type { AdminFailure, AdminMemberLookup, NativeAdminAccess, NativeAdminClientOptions, NativeAdminRequest } from "./types.js";
 
 export const invalid = { kind: "invalid-input" } as const;
 export const malformed = { kind: "invalid-response" } as const;
@@ -158,6 +159,25 @@ export function editorTarget(doc: Node, scope: Scope, memberId: string, operatio
   return target ? { username: identity.username, ...target } : null;
 }
 
+export async function resolveMemberEditor(panel: NativeAdminPanel, scope: Scope, operation: "credit" | "group",
+  target: string | AdminMemberLookup): Promise<{ memberId: string; username?: string } | AdminFailure> {
+  if (typeof target === "string")
+    return memberIdPattern.test(target) ? { memberId: target } : invalid;
+  const query = target && typeof target === "object" && !Array.isArray(target) ? targetQuery(target) : null;
+  if (!query) return invalid;
+  if (query.uid !== undefined)
+    return memberIdPattern.test(query.uid) ? { memberId: query.uid } : invalid;
+  const username = query.username;
+  if (username === undefined) return invalid;
+  const view = await panel.request(panelActionRoute(scope.dispatch, { action: "members", operation, username }), scope.session);
+  if ("kind" in view) return view;
+  const identity = memberEditorIdentity(view.doc, scope);
+  if (!identity || identity.username.toLowerCase() !== username.toLowerCase()) return malformed;
+  // The stock credit lookup renders the request's empty uid in its form.
+  const uid = operation === "credit" ? "" : identity.memberId;
+  return memberEditorForm(view.doc, scope, { action: "members", operation, uid }) ? identity : malformed;
+}
+
 export function hiddenPanelFields(form: Element): { fields: Record<string, string>; known: Set<Element> } | null {
   const known = new Set<Element>();
   const fields: Record<string, string> = {};
@@ -171,9 +191,28 @@ export function hiddenPanelFields(form: Element): { fields: Record<string, strin
   return { fields, known };
 }
 
+export function editorFields(form: Element, submitName: string): { fields: Record<string, string>; known: Set<Element> } | null {
+  const hidden = hiddenPanelFields(form);
+  if (!hidden) return null;
+  const { fields, known } = hidden;
+  const reason = named(form, "reason");
+  const submit = named(form, submitName);
+  const notify = descendants(form, (node) => node.tagName === "input" && attr(node, "type") === "radio" && attr(node, "name") === "reasonnotify");
+  if (!reason || reason.tagName !== "textarea" || !submit || submit.tagName !== "input" || attr(submit, "type") !== "submit" || !attr(submit, "value") ||
+    notify.length !== 2 || !notify.some((node) => attr(node, "value") === "0") || !notify.some((node) => attr(node, "value") === "1") ||
+    [reason, submit, ...notify].some((node) => controlDisabled(node) || hiddenInMarkup(node) || node.attrs.some(({ name }) => name === "readonly"))) return null;
+  [reason, submit, ...notify].forEach((node) => known.add(node));
+  fields[submitName] = attr(submit, "value");
+  return { fields, known };
+}
+
 export function onlyKnownControls(form: Element, known: Set<Element>) {
   return descendants(form, (node) => controls.includes(node.tagName)).every((node) =>
     known.has(node) && node.attrs.every(({ name }) => !name.startsWith("form")));
+}
+
+export function successReceipt(doc: Node, scope: Scope, memberId: string, operation: "credit" | "group", receipts: readonly string[]) {
+  return panelSuccessReceipt(doc, scope, { action: "members", operation, uid: memberId }, receipts);
 }
 
 export function panelSuccessReceipt(doc: Node, scope: Scope, query: Record<string, string>, receipts: readonly string[]) {

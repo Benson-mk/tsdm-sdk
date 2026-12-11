@@ -53,6 +53,36 @@ if ($arguments[1] === 'enable-pm') {
     table_common_setting::t()->update_setting('avatarmethod', 2);
     updatecache('setting');
     echo '{}';
+} elseif ($arguments[1] === 'seed-native-group-edit') {
+    foreach ([[71, 0, 'Fixture discretionary'], [72, 3, 'Fixture fixed moderation'], [73, 0, 'Fixture extended']] as [$id, $role, $title]) {
+        DB::insert('common_usergroup', ['groupid' => $id, 'radminid' => $role, 'type' => 'special', 'grouptitle' => $title, 'allowvisit' => 1]);
+        $fields = DB::fetch_first('SELECT * FROM %t WHERE groupid = 10', ['common_usergroup_field']);
+        $fields['groupid'] = $id;
+        DB::insert('common_usergroup_field', $fields);
+        if ($role) {
+            $permissions = DB::fetch_first('SELECT * FROM %t WHERE admingid = %d', ['common_admingroup', $role]);
+            $permissions['admingid'] = $id;
+            DB::insert('common_admingroup', $permissions);
+        }
+    }
+    require_once libfile('function/cache');
+    updatecache('usergroups');
+    $offset = DB::result_first('SELECT timeoffset FROM %t WHERE uid = 1', ['common_member']);
+    if ($offset === '' || (float)$offset === 9999.0) $offset = getglobal('setting/timeoffset');
+    $seconds = (int)((float)$offset * 3600);
+    $main = gmdate('Y-m-d', TIMESTAMP + $seconds + 5 * 86400);
+    $extension = gmdate('Y-m-d', TIMESTAMP + $seconds + 2 * 86400);
+    echo json_encode(['main' => $main, 'extension' => $extension, 'offsetHours' => (int)$offset,
+        'past' => gmdate('Y-m-d', TIMESTAMP + $seconds - 86400),
+        'mainTime' => strtotime($main.'T00:00:00Z') - $seconds,
+        'extensionTime' => strtotime($extension.'T00:00:00Z') - $seconds], JSON_THROW_ON_ERROR);
+} elseif ($arguments[1] === 'observe-native-group-edit') {
+    $members = rows('SELECT uid, groupid, adminid, groupexpiry, extgroupids FROM %t WHERE uid IN (1, 2, 3) ORDER BY uid',
+        'common_member', ['uid', 'groupid', 'adminid', 'groupexpiry']);
+    $terms = dunserialize(DB::result_first('SELECT groupterms FROM %t WHERE uid = 2', ['common_member_field_forum'])) ?: [];
+    $notices = rows("SELECT id, uid, from_idtype FROM %t WHERE uid = 2 AND from_idtype = 'changeusergroup' ORDER BY id",
+        'home_notification', ['uid']);
+    echo json_encode(['target' => $members[1], 'unrelated' => [$members[0], $members[2]], 'terms' => $terms, 'notices' => $notices], JSON_THROW_ON_ERROR);
 } elseif (in_array($arguments[1], ['set-native-combined-expiry', 'clear-native-combined-expiry'], true)) {
     $expiry = $arguments[1] === 'set-native-combined-expiry' ? TIMESTAMP + 86400 : 0;
     $terms = $expiry ? ['main' => ['time' => $expiry, 'adminid' => 0, 'groupid' => 10]] : [];

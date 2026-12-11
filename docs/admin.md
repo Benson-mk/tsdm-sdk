@@ -150,6 +150,14 @@ export function prepareTimedCleanup(
 
 Approve the original preview through the same SDK client. The submission checks the stock receipt, the exact member’s restriction and history, and the displayed group and main expiry date. `result.restriction.mainExpiresOn` is the observed calendar-day main term. Server-side effective expiry, the private cleanup records, and notice delivery need separate evidence.
 
+## Native ACP member groups
+
+Use the same `createNativeAdminClient` and authorized access object to call `readNativeAdminGroup(access, target)` with a UID string, `{ memberId }`, or `{ username }`. A name lookup resolves the member first and qualifies the current group terms from the UID-bound editor. Review the member’s current main group, displayed administrator role, primary expiry, and extended groups. The editor returns the group and expiry choices it serves for that member. An absent explicit administrator selection is returned as `null`.
+
+Call `changeNativeAdminGroup(page, intent, true)` after confirming the full requested state. Supply `groupId`, `expiry` and the complete replacement `extendedGroups` array. Use `expiry: null` to clear the main expiry. Use `extendedGroups: []` to clear all extended groups. Dates use `YYYY-MM-DD` in the forum’s calendar. For a special group with a selectable `relatedAdminId`, pass `0` to explicitly request no related role. Read with `{ includeFixedRoles: true }` to obtain and review the fixed roles served by the separate administrator-group catalogue. The SDK refreshes that catalogue before a fixed-role assignment or expiry when it qualified the original editor with that option.
+
+The SDK refreshes the ACP viewer and member editor, and checks the account’s forum clock for timed terms. One approved POST submits the replacement. `native-group-verified` returns the fresh editor once its stored main group, administrator role, expiry, and extended memberships match. `changed: false` reports an already matching editor without a POST. Preserve `uncertain` when an attempted effect lacks a matching receipt or readback. The server decides permissions and can refuse a protected target.
+
 ## Direct Python requests
 
 Use an authenticated `requests.Session` with retries disabled and a fixed canonical origin. Review the status, capability, target and limits before sending an effect. Keep passwords, the returned token and form hashes private. The helper keeps them in memory and returns the private HTTP response only to the caller responsible for decoding it. The caller must reauthenticate deliberately after loss of authorization and drop the token before changing the member session.

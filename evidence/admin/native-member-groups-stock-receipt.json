@@ -1,0 +1,624 @@
+{
+  "discuzCommit": "e5ccfa4cb134981ed7de1f7c0cd8f455224e213c",
+  "node": "v26.0.0",
+  "package": "tsdm-sdk@0.2.1",
+  "archiveSHA256": "031704a2fe002c18546324d0600bfeb32a0e6eeda09dd82c024739ef0ec88ba5",
+  "installedChecks": {
+    "nativeSession": 59,
+    "legacyAdmin": 40,
+    "sdkInstallSmoke": "passed"
+  },
+  "combinedRegression": {
+    "appAttempts": 0,
+    "sdkRequests": 63,
+    "result": "native-admin-others-submitted"
+  },
+  "filesSHA256": {
+    "src/forum-client/forum-clock.ts": "1e379d8cd2b1ede18d737911841c7308e0772fe18efef721f98bdec8d036cc41",
+    "src/forum-client/admin/native-groups.ts": "ba824e31c6e98116cba38d119a558eb93c7813869f0d23d6db222f85b1d9b663",
+    "src/forum-client/admin/native-panel.ts": "160af8ee7eed1d297665518fa5d778f65e1764b689890be13fa4a6b0fcd366b5",
+    "src/forum-client/admin/native-client.ts": "246d667847ccd32bde85142d4fe9d8c66c4a3efa9636319a1d11d47aef3443a9",
+    "src/forum-client/admin/types.ts": "40d5c0f51fbaec63c5c9d454ec1d55ec9782759098e9b94701c7a7ad36b5bc93",
+    "src/index.ts": "f5c48a8a860166f92152054b6c57ac17eec78c4dc08684c890952f3f81acc852",
+    "docs/admin.md": "ef71362a9daa7254c3c5337b97179017189ae0ca59d2b20c085123fb00c63519",
+    "evidence/native-port/notice-cutoff/stock-lab/account-cleanup-stock.mjs": "ef0d8c47d6e0380226031990ddc4158f334f593adc9f3a06b6e70e288d626982",
+    "evidence/native-port/notice-cutoff/stock-lab/member-groups-live-cases.mjs": "82a46076cec1db26aeee402a20de08d61d0bbeace9db706f52d63d762972f18a",
+    "evidence/native-port/notice-cutoff/stock-lab/member-groups.stock.sha256": "5da31d2020d955298a31cdd585669777d3d6faaa8f5ab282b8d909a12de36b29",
+    "evidence/native-port/notice-cutoff/stock-lab/poke-ignore-fixture.php": "6a148c01dd4b1fa782cb2603b5031b07bc026d8783329b915f170af6c5f908cb",
+    "evidence/native-port/notice-cutoff/stock-lab/replay.sh": "2d495dfad3f72235114358159367bce3785cda6177b60c7c19e4d8365f44c3c3"
+  },
+  "cases": {
+    "sql": {
+      "cache": "sql-only",
+      "appAttempts": 0,
+      "sdkRequests": 57,
+      "nativeTrace": [
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["POST", "/admin.php", null, 302],
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["GET", "/admin.php", "group", 200],
+        ["GET", "/admin.php", "group", 200],
+        ["GET", "/admin.php", "admingroup", 200],
+        ["GET", "/admin.php", "group", 200],
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["GET", "/admin.php", "group", 200],
+        ["GET", "/admin.php", "admingroup", 200],
+        ["GET", "/forum.php", null, 200],
+        ["GET", "/admin.php", "group", 200],
+        ["GET", "/admin.php", "group", 200],
+        ["GET", "/admin.php", "admingroup", 200],
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["GET", "/admin.php", "group", 200],
+        ["GET", "/admin.php", "admingroup", 200],
+        ["GET", "/forum.php", null, 200],
+        ["POST", "/admin.php", "group", 200],
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["GET", "/admin.php", "group", 200],
+        ["GET", "/admin.php", "admingroup", 200],
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["GET", "/admin.php", "group", 200],
+        ["GET", "/admin.php", "admingroup", 200],
+        ["POST", "/admin.php", "group", 200],
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["GET", "/admin.php", "group", 200],
+        ["GET", "/admin.php", "admingroup", 200],
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["GET", "/admin.php", "group", 200],
+        ["GET", "/admin.php", "admingroup", 200],
+        ["POST", "/admin.php", "group", 200],
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["GET", "/admin.php", "group", 200],
+        ["GET", "/admin.php", "admingroup", 200],
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["GET", "/admin.php", "group", 200],
+        ["GET", "/admin.php", "admingroup", 200],
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["GET", "/admin.php", "logout", 302],
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["GET", "/admin.php", null, 200]
+      ],
+      "posts": [
+        {
+          "uid": "2",
+          "group": "72",
+          "expiryDate": "2026-12-17",
+          "extendedSet": [
+            "73"
+          ]
+        },
+        {
+          "uid": "2",
+          "group": "71",
+          "expiryDate": "",
+          "extendedSet": [
+            "73"
+          ]
+        },
+        {
+          "uid": "2",
+          "group": "10",
+          "expiryDate": "",
+          "extendedSet": []
+        }
+      ],
+      "dates": {
+        "main": "2026-12-17",
+        "extension": "2026-12-14",
+        "offsetHours": 8,
+        "past": "2026-12-11",
+        "mainTime": 1797436800,
+        "extensionTime": 1797177600
+      },
+      "original": {
+        "target": {
+          "uid": 2,
+          "groupid": 10,
+          "adminid": 0,
+          "groupexpiry": 0,
+          "extgroupids": ""
+        },
+        "unrelated": [
+          {
+            "uid": 1,
+            "groupid": 1,
+            "adminid": 1,
+            "groupexpiry": 0,
+            "extgroupids": ""
+          },
+          {
+            "uid": 3,
+            "groupid": 10,
+            "adminid": 0,
+            "groupexpiry": 0,
+            "extgroupids": ""
+          }
+        ],
+        "terms": [],
+        "notices": []
+      },
+      "outcomes": [
+        {
+          "intent": {
+            "groupId": "72",
+            "expiry": {
+              "date": "2026-12-17",
+              "groupId": "10",
+              "adminId": 0
+            },
+            "extendedGroups": [
+              {
+                "groupId": "73",
+                "expiresOn": "2026-12-14"
+              }
+            ],
+            "reason": "Disposable native group reassignment",
+            "notify": true
+          },
+          "after": {
+            "target": {
+              "uid": 2,
+              "groupid": 72,
+              "adminid": 3,
+              "groupexpiry": 1797177600,
+              "extgroupids": "73"
+            },
+            "unrelated": [
+              {
+                "uid": 1,
+                "groupid": 1,
+                "adminid": 1,
+                "groupexpiry": 0,
+                "extgroupids": ""
+              },
+              {
+                "uid": 3,
+                "groupid": 10,
+                "adminid": 0,
+                "groupexpiry": 0,
+                "extgroupids": ""
+              }
+            ],
+            "terms": {
+              "main": {
+                "time": 1797436800,
+                "adminid": "0",
+                "groupid": "10"
+              },
+              "ext": {
+                "72": 1797436800,
+                "73": 1797177600
+              }
+            },
+            "notices": [
+              {
+                "id": "7",
+                "uid": 2,
+                "from_idtype": "changeusergroup"
+              }
+            ]
+          },
+          "result": {
+            "kind": "native-group-verified",
+            "current": "72",
+            "expiry": {
+              "date": "2026-12-17",
+              "groupId": "10",
+              "adminId": 0
+            }
+          }
+        },
+        {
+          "intent": {
+            "groupId": "71",
+            "relatedAdminId": 0,
+            "expiry": null,
+            "extendedGroups": [
+              {
+                "groupId": "73"
+              }
+            ],
+            "reason": "Disposable clear timed group"
+          },
+          "after": {
+            "target": {
+              "uid": 2,
+              "groupid": 71,
+              "adminid": -1,
+              "groupexpiry": 0,
+              "extgroupids": "73"
+            },
+            "unrelated": [
+              {
+                "uid": 1,
+                "groupid": 1,
+                "adminid": 1,
+                "groupexpiry": 0,
+                "extgroupids": ""
+              },
+              {
+                "uid": 3,
+                "groupid": 10,
+                "adminid": 0,
+                "groupexpiry": 0,
+                "extgroupids": ""
+              }
+            ],
+            "terms": [],
+            "notices": [
+              {
+                "id": "7",
+                "uid": 2,
+                "from_idtype": "changeusergroup"
+              }
+            ]
+          },
+          "result": {
+            "kind": "native-group-verified",
+            "current": "71",
+            "expiry": null
+          }
+        },
+        {
+          "intent": {
+            "groupId": "10",
+            "expiry": null,
+            "extendedGroups": []
+          },
+          "after": {
+            "target": {
+              "uid": 2,
+              "groupid": 10,
+              "adminid": 0,
+              "groupexpiry": 0,
+              "extgroupids": ""
+            },
+            "unrelated": [
+              {
+                "uid": 1,
+                "groupid": 1,
+                "adminid": 1,
+                "groupexpiry": 0,
+                "extgroupids": ""
+              },
+              {
+                "uid": 3,
+                "groupid": 10,
+                "adminid": 0,
+                "groupexpiry": 0,
+                "extgroupids": ""
+              }
+            ],
+            "terms": [],
+            "notices": [
+              {
+                "id": "7",
+                "uid": 2,
+                "from_idtype": "changeusergroup"
+              }
+            ]
+          },
+          "result": {
+            "kind": "native-group-verified",
+            "current": "10",
+            "expiry": null
+          }
+        }
+      ],
+      "inbox": {
+        "uid": 2,
+        "sdkUnread": 3,
+        "aggregate": 3
+      }
+    },
+    "redis": {
+      "cache": "redis",
+      "appAttempts": 0,
+      "sdkRequests": 57,
+      "nativeTrace": [
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["POST", "/admin.php", null, 302],
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["GET", "/admin.php", "group", 200],
+        ["GET", "/admin.php", "group", 200],
+        ["GET", "/admin.php", "admingroup", 200],
+        ["GET", "/admin.php", "group", 200],
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["GET", "/admin.php", "group", 200],
+        ["GET", "/admin.php", "admingroup", 200],
+        ["GET", "/forum.php", null, 200],
+        ["GET", "/admin.php", "group", 200],
+        ["GET", "/admin.php", "group", 200],
+        ["GET", "/admin.php", "admingroup", 200],
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["GET", "/admin.php", "group", 200],
+        ["GET", "/admin.php", "admingroup", 200],
+        ["GET", "/forum.php", null, 200],
+        ["POST", "/admin.php", "group", 200],
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["GET", "/admin.php", "group", 200],
+        ["GET", "/admin.php", "admingroup", 200],
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["GET", "/admin.php", "group", 200],
+        ["GET", "/admin.php", "admingroup", 200],
+        ["POST", "/admin.php", "group", 200],
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["GET", "/admin.php", "group", 200],
+        ["GET", "/admin.php", "admingroup", 200],
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["GET", "/admin.php", "group", 200],
+        ["GET", "/admin.php", "admingroup", 200],
+        ["POST", "/admin.php", "group", 200],
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["GET", "/admin.php", "group", 200],
+        ["GET", "/admin.php", "admingroup", 200],
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["GET", "/admin.php", "group", 200],
+        ["GET", "/admin.php", "admingroup", 200],
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["GET", "/admin.php", "logout", 302],
+        ["GET", "/admin.php", null, 200],
+        ["GET", "/home.php", null, 200],
+        ["GET", "/admin.php", null, 200]
+      ],
+      "posts": [
+        {
+          "uid": "2",
+          "group": "72",
+          "expiryDate": "2026-12-17",
+          "extendedSet": [
+            "73"
+          ]
+        },
+        {
+          "uid": "2",
+          "group": "71",
+          "expiryDate": "",
+          "extendedSet": [
+            "73"
+          ]
+        },
+        {
+          "uid": "2",
+          "group": "10",
+          "expiryDate": "",
+          "extendedSet": []
+        }
+      ],
+      "dates": {
+        "main": "2026-12-17",
+        "extension": "2026-12-14",
+        "offsetHours": 8,
+        "past": "2026-12-11",
+        "mainTime": 1797436800,
+        "extensionTime": 1797177600
+      },
+      "original": {
+        "target": {
+          "uid": 2,
+          "groupid": 10,
+          "adminid": 0,
+          "groupexpiry": 0,
+          "extgroupids": ""
+        },
+        "unrelated": [
+          {
+            "uid": 1,
+            "groupid": 1,
+            "adminid": 1,
+            "groupexpiry": 0,
+            "extgroupids": ""
+          },
+          {
+            "uid": 3,
+            "groupid": 10,
+            "adminid": 0,
+            "groupexpiry": 0,
+            "extgroupids": ""
+          }
+        ],
+        "terms": [],
+        "notices": []
+      },
+      "outcomes": [
+        {
+          "intent": {
+            "groupId": "72",
+            "expiry": {
+              "date": "2026-12-17",
+              "groupId": "10",
+              "adminId": 0
+            },
+            "extendedGroups": [
+              {
+                "groupId": "73",
+                "expiresOn": "2026-12-14"
+              }
+            ],
+            "reason": "Disposable native group reassignment",
+            "notify": true
+          },
+          "after": {
+            "target": {
+              "uid": 2,
+              "groupid": 72,
+              "adminid": 3,
+              "groupexpiry": 1797177600,
+              "extgroupids": "73"
+            },
+            "unrelated": [
+              {
+                "uid": 1,
+                "groupid": 1,
+                "adminid": 1,
+                "groupexpiry": 0,
+                "extgroupids": ""
+              },
+              {
+                "uid": 3,
+                "groupid": 10,
+                "adminid": 0,
+                "groupexpiry": 0,
+                "extgroupids": ""
+              }
+            ],
+            "terms": {
+              "main": {
+                "time": 1797436800,
+                "adminid": "0",
+                "groupid": "10"
+              },
+              "ext": {
+                "72": 1797436800,
+                "73": 1797177600
+              }
+            },
+            "notices": [
+              {
+                "id": "7",
+                "uid": 2,
+                "from_idtype": "changeusergroup"
+              }
+            ]
+          },
+          "result": {
+            "kind": "native-group-verified",
+            "current": "72",
+            "expiry": {
+              "date": "2026-12-17",
+              "groupId": "10",
+              "adminId": 0
+            }
+          }
+        },
+        {
+          "intent": {
+            "groupId": "71",
+            "relatedAdminId": 0,
+            "expiry": null,
+            "extendedGroups": [
+              {
+                "groupId": "73"
+              }
+            ],
+            "reason": "Disposable clear timed group"
+          },
+          "after": {
+            "target": {
+              "uid": 2,
+              "groupid": 71,
+              "adminid": -1,
+              "groupexpiry": 0,
+              "extgroupids": "73"
+            },
+            "unrelated": [
+              {
+                "uid": 1,
+                "groupid": 1,
+                "adminid": 1,
+                "groupexpiry": 0,
+                "extgroupids": ""
+              },
+              {
+                "uid": 3,
+                "groupid": 10,
+                "adminid": 0,
+                "groupexpiry": 0,
+                "extgroupids": ""
+              }
+            ],
+            "terms": [],
+            "notices": [
+              {
+                "id": "7",
+                "uid": 2,
+                "from_idtype": "changeusergroup"
+              }
+            ]
+          },
+          "result": {
+            "kind": "native-group-verified",
+            "current": "71",
+            "expiry": null
+          }
+        },
+        {
+          "intent": {
+            "groupId": "10",
+            "expiry": null,
+            "extendedGroups": []
+          },
+          "after": {
+            "target": {
+              "uid": 2,
+              "groupid": 10,
+              "adminid": 0,
+              "groupexpiry": 0,
+              "extgroupids": ""
+            },
+            "unrelated": [
+              {
+                "uid": 1,
+                "groupid": 1,
+                "adminid": 1,
+                "groupexpiry": 0,
+                "extgroupids": ""
+              },
+              {
+                "uid": 3,
+                "groupid": 10,
+                "adminid": 0,
+                "groupexpiry": 0,
+                "extgroupids": ""
+              }
+            ],
+            "terms": [],
+            "notices": [
+              {
+                "id": "7",
+                "uid": 2,
+                "from_idtype": "changeusergroup"
+              }
+            ]
+          },
+          "result": {
+            "kind": "native-group-verified",
+            "current": "10",
+            "expiry": null
+          }
+        }
+      ],
+      "inbox": {
+        "uid": 2,
+        "sdkUnread": 3,
+        "aggregate": 3
+      }
+    }
+  }
+}

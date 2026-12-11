@@ -392,3 +392,50 @@ export type NativeAdminOthersCleanupResult = AdminFailure | { readonly kind: "st
   /** Restriction and main calendar-day expiry observed for an explicit intent. */
   readonly restriction?: { readonly ban: AdminBan; readonly mainExpiresOn: string | null };
 };
+
+export interface NativeAdminGroupOption {
+  readonly id: string;
+  readonly title: string;
+}
+export interface NativeAdminGroupChoice extends NativeAdminGroupOption {
+  readonly type: "system" | "special" | "specialadmin" | "member";
+  /** The fixed administrator role observed in the separate ACP catalogue. */
+  readonly fixedAdminId?: number;
+}
+export interface NativeAdminGroupOptions {
+  readonly includeFixedRoles?: boolean;
+}
+export interface NativeAdminGroupExpiry {
+  readonly date: string;
+  readonly groupId: string;
+  readonly adminId: number | null;
+}
+export interface NativeAdminGroupState {
+  readonly groupId: string;
+  readonly adminId: number | null;
+  readonly expiry: NativeAdminGroupExpiry | null;
+  readonly extendedGroups: readonly AdminExtendedGroup[];
+}
+export interface NativeAdminGroup extends NativeAdminGroupState {
+  readonly kind: "native-admin-group";
+  readonly memberId: string;
+  readonly username: string;
+  readonly groupChoices: readonly NativeAdminGroupChoice[];
+  readonly expiryChoices: readonly NativeAdminGroupOption[];
+  readonly roleChoices: readonly { readonly id: number; readonly title: string }[];
+  readonly extendedChoices: readonly NativeAdminGroupOption[];
+}
+export interface NativeAdminGroupChange {
+  readonly groupId: string;
+  readonly relatedAdminId?: number;
+  readonly expiry: { readonly date: string; readonly groupId: string; readonly adminId?: number } | null;
+  /** Supply the full replacement for the member's extended group set. */
+  readonly extendedGroups: readonly AdminExtendedGroup[];
+  readonly reason?: string;
+  readonly notify?: boolean;
+}
+export type NativeAdminGroupChangeResult = AdminFailure | { readonly kind: "stale" } | {
+  readonly kind: "native-group-verified";
+  readonly changed: boolean;
+  readonly page: NativeAdminGroup;
+};

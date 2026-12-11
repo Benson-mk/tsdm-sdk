@@ -4,6 +4,7 @@ import { exerciseCleanupOverlap } from "./account-cleanup-races.mjs";
 import { exerciseNativeMemberDeletion } from "./member-clean-sdk-cases.mjs";
 import { exerciseNativeOthersCleanup } from "./member-others-sdk-cases.mjs";
 import { exerciseCombinedOthers } from "./member-others-combined-cases.mjs";
+import { exerciseStockMemberGroups } from "./member-groups-live-cases.mjs";
 
 const passwordField = "admin_" + "pass" + "word";
 const attribute = (fragment, name) => fragment.match(new RegExp(`(?:^|\\s)${name}="([^"]*)"`, "i"))?.[1];
@@ -59,10 +60,12 @@ export async function accountCleanupBaseline({ origin, founder, member, observer
   }
   const sdkTrace = [];
   const combinedCase = process.env.TSDM_NATIVE_ACP_SDK_COMBINED;
+  const groupsCase = process.env.TSDM_NATIVE_ACP_SDK_GROUPS === "1";
   let finishAdminSession;
   let executeSdkDeletion;
   let executeSdkOthers;
   let executeSdkCombined;
+  let executeSdkGroups;
   const sdkSessionState = {};
   if (process.env.TSDM_NATIVE_ACP_SDK_SESSION === "1") {
     const sharedCookie = process.env.TSDM_NATIVE_ACP_SHARED_COOKIE === "1";
@@ -82,18 +85,29 @@ export async function accountCleanupBaseline({ origin, founder, member, observer
         const address = new URL(destination);
         const action = actionName(address);
         const operation = address.searchParams.get("operation");
-        assert.equal(request.effect, address.pathname !== "/home.php");
+        assert.equal(request.effect, !["/home.php", "/forum.php"].includes(address.pathname));
         assert.equal(address.origin, panelOrigin);
-        assert.ok(["/admin.php", "/home.php", "/index.php"].includes(address.pathname));
+        assert.ok(address.pathname === "/forum.php" ? groupsCase : ["/admin.php", "/home.php", "/index.php"].includes(address.pathname));
         assert.ok([...address.searchParams.keys()].every(key => !/^(?:tsdmapp|tsdmv|tsdmform|nodoc)$/i.test(key)));
         assert.ok(!address.searchParams.has("app") || address.searchParams.get("app") === "admin");
         if (address.pathname === "/home.php") {
           assert.equal(address.searchParams.get("mod"), "spacecp");
           assert.equal(request.method, "GET");
         }
+        if (address.pathname === "/forum.php") {
+          assert.equal(address.search, "");
+          assert.equal(request.method, "GET");
+        }
         assert.equal(request.fresh, true);
         assert.equal(request.session.memberId, memberId);
         let othersCleanup;
+        let groupEdit;
+        if (request.method === "POST" && operation === "group") {
+          assert.ok(groupsCase);
+          const fields = new URLSearchParams(request.body);
+          groupEdit = { uid: address.searchParams.get("uid"), group: fields.get("groupidnew"),
+            expiryDate: fields.get("expirydatenew"), extendedSet: fields.getAll("extgroupidsnew[]") };
+        }
         if (request.method === "POST" && action === "members" && operation === "ban") {
           const fields = new URLSearchParams(request.body);
           othersCleanup = { uid: fields.get("uid"), username: fields.get("username"), ban: fields.get("bannew"),
@@ -182,7 +196,7 @@ export async function accountCleanupBaseline({ origin, founder, member, observer
         }
         const lostResponse = Boolean(othersCleanup && othersAlteration === "lost-write-response");
         sdkTrace.push({ method: request.method, effect: request.effect, path: address.pathname, action, operation,
-          status: result.status, frame, memberCleanup, othersCleanup, ...(lostResponse ? { lostResponse } : {}) });
+          status: result.status, frame, memberCleanup, othersCleanup, groupEdit, ...(lostResponse ? { lostResponse } : {}) });
         if (lostResponse) throw new Error("Discarded disposable forum response after submission");
         const headers = Object.fromEntries(Object.entries(result.headers).filter(([, value]) => typeof value === "string"));
         return { status: result.status, url: address.href, body, headers,
@@ -219,6 +233,7 @@ export async function accountCleanupBaseline({ origin, founder, member, observer
       executeSdkCombined = () => exerciseCombinedOthers({ panel, access: grant, state, requests: () => sdkTrace,
         alter: shape => { othersAlteration = shape; }, scenario: combinedCase });
     }
+    if (groupsCase) executeSdkGroups = () => exerciseStockMemberGroups({ panel, access: grant, state, requests: () => sdkTrace });
     if (process.env.TSDM_NATIVE_ACP_SDK_DELETE === "1") {
       executeSdkDeletion = subjects => exerciseNativeMemberDeletion({ client: panel, access: grant, subjects, state, requests: () => sdkTrace,
         alter: shape => { deleteAlteration = shape; } });
@@ -314,6 +329,12 @@ export async function accountCleanupBaseline({ origin, founder, member, observer
     return { trace, ...result };
   }
   state("seed-reply", "unread");
+  if (executeSdkGroups) {
+    const groups = await executeSdkGroups();
+    const inbox = await verifyUnread(member, 2, state("observe"));
+    await finishAdminSession();
+    return { trace, sdkTrace, sdkSessionState, groups, inbox };
+  }
   if (executeSdkCombined) {
     state("seed-ban-others");
     const combined = await executeSdkCombined();
