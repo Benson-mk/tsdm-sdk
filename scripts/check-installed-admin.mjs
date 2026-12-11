@@ -15,6 +15,7 @@ const consumer = readFileSync(
 );
 const sessionConsumer = readFileSync(new URL("../tests/install/native-admin-session.mjs", import.meta.url));
 const creditSetConsumer = readFileSync(new URL("../tests/install/native-admin-credit-set.mjs", import.meta.url));
+const reportsConsumer = readFileSync(new URL("../tests/install/native-admin-reports.mjs", import.meta.url));
 const cwd = mkdtempSync(join(tmpdir(), "tsdm-admin-consumer-"));
 const run = (command, args) =>
   execFileSync(command, args, { cwd, encoding: "utf8" });
@@ -67,6 +68,9 @@ try {
   const creditSetExample = /## Native ACP credit editor[\s\S]*?^```ts\n([\s\S]+?)^```$/m.exec(guide.toString());
   assert.ok(creditSetExample);
   writeFileSync(join(cwd, "native-credit-set-example.mts"), creditSetExample[1]);
+  const reportsExample = /## Native ACP reports[\s\S]*?^```ts\n([\s\S]+?)^```$/m.exec(guide.toString());
+  assert.ok(reportsExample);
+  writeFileSync(join(cwd, "native-reports-example.mts"), reportsExample[1]);
   writeFileSync(join(cwd, "empty-types.d.ts"), "");
   run(process.execPath, [
     resolve("node_modules/typescript/bin/tsc"),
@@ -86,6 +90,7 @@ try {
     "native-avatar-example.mts",
     "native-post-comment-example.mts",
     "native-credit-set-example.mts",
+    "native-reports-example.mts",
   ]);
   writeFileSync(join(cwd, "admin.mjs"), consumer);
   const results = JSON.parse(run(process.execPath, ["admin.mjs"]));
@@ -98,6 +103,15 @@ try {
   const appAttempts = creditRequests.filter(({ url }) => /tsdmapp/i.test(decodeURIComponent(url))).length;
   assert.equal(appAttempts, 0);
   for (const { requests } of nativeCreditSet.results) {
+    assert.ok(requests.filter(({ method }) => method === "POST").length <= 1);
+  }
+  writeFileSync(join(cwd, "native-admin-reports.mjs"), reportsConsumer);
+  const nativeReports = JSON.parse(run(process.execPath, ["native-admin-reports.mjs"]));
+  assert.equal(nativeReports.cases, nativeReports.results.length);
+  const reportRequests = nativeReports.results.flatMap(({ requests }) => requests);
+  const reportAppAttempts = reportRequests.filter(({ url }) => /tsdmapp/i.test(decodeURIComponent(url))).length;
+  assert.equal(reportAppAttempts, 0);
+  for (const { requests } of nativeReports.results) {
     assert.ok(requests.filter(({ method }) => method === "POST").length <= 1);
   }
   console.log(
@@ -115,6 +129,9 @@ try {
         nativeCreditSetSHA256: hash(creditSetConsumer),
         nativeCreditSet: { ...nativeCreditSet, requests: creditRequests.length,
           posts: creditRequests.filter(({ method }) => method === "POST").length, appAttempts },
+        nativeReportsSHA256: hash(reportsConsumer),
+        nativeReports: { ...nativeReports, requests: reportRequests.length,
+          posts: reportRequests.filter(({ method }) => method === "POST").length, appAttempts: reportAppAttempts },
       },
       null,
       2,

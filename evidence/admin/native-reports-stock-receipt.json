@@ -1,0 +1,1003 @@
+{
+  "date": "2026-12-12",
+  "base": "684c0a6",
+  "discuzCommit": "e5ccfa4cb134981ed7de1f7c0cd8f455224e213c",
+  "node": "v26.0.0",
+  "package": "tsdm-sdk@0.2.1",
+  "archiveSHA256": "ae0557dff8ef92d743cb76963087031058cc3d45772e7dee1215f31025ea177d",
+  "baseline": {
+    "archiveSHA256": "2ffaf0228b581f1f4ea732cb816f3ed1fe22c2e908c5e85a94c0babe0bf6922d",
+    "stockFailure": "The installed SDK must read the native ACP report lists",
+    "installedFailure": "client.readNativeAdminReports is not a function"
+  },
+  "installedChecks": {
+    "sdkInstall": "passed",
+    "typecheck": "strict NodeNext, ES2023, types: [], noEmit",
+    "nativeReports": {
+      "cases": 38,
+      "requests": 171,
+      "posts": 18,
+      "appAttempts": 0
+    },
+    "nativeCreditCases": 49,
+    "nativeSessionCases": 59,
+    "legacyAdminCases": 40,
+    "directGuideCases": 50
+  },
+  "creditRegression": {
+    "cache": "sql-only",
+    "appAttempts": 0,
+    "sdkRequests": 35,
+    "creditPosts": 2
+  },
+  "filesSHA256": {
+    "docs/admin.md": "62bedd8b87a4bbdccbd80002efa7086a120fc69fc6bc0b294575acefdee1fbf8",
+    "scripts/check-installed-admin.mjs": "b16599ee2a088bd8cd76c83d1a450c7f41534b26e096bd029793423afad26634",
+    "src/forum-client/admin/native-client.ts": "d7c379b18da46f6fc6ae2f6a538e73942282e217289f12a16a83aeafd4041445",
+    "src/forum-client/admin/native-reports.ts": "05e6382ec10067ef597531e1be02038add04a611f939f011d8be57a5c0bd5096",
+    "src/forum-client/admin/native-panel.ts": "f485389c0ee17f52bb9fe499c00c0b5a820035ceae71d48722458a010d16e1a9",
+    "src/forum-client/admin/types.ts": "aeab6eeef4459777411e1eedd1ccee001c76b5b75d218fdf4dd5fdb83f7d368a",
+    "src/index.ts": "a483ea68b8ed780fcb460b9a46fed36b9328f9bb633736f69e5912b1320edddc",
+    "tests/install/native-admin-reports.mjs": "189c9cd568a01c23732f78215677db91408ab0ae6067dd1f1e283b76dcfed5a9",
+    "evidence/admin/native-reports-stock.md": "d9408adde5b9198383bad6f3cdd1a4356a8ce43a003017b66ed6bd27f91b7ce7",
+    "evidence/native-port/notice-cutoff/stock-lab/account-cleanup-stock.mjs": "cbea3757634833c7c0429e6d5a5bbdb4d197945b87fcf98ab8653ea1993ee48e",
+    "evidence/native-port/notice-cutoff/stock-lab/admin-reports-live-cases.mjs": "9478c76f6c420b74060039e2b402e81417050b0d8dc5e36d2ad0554f0f77f041",
+    "evidence/native-port/notice-cutoff/stock-lab/admin-reports.stock.sha256": "542656c4988d805fbd6232c61656e1f910eca71163011e43a7987ff7e76673c8",
+    "evidence/native-port/notice-cutoff/stock-lab/poke-ignore-fixture.php": "18e9abd2b8374b10077482c13771533ba934ad27182a4f6e97867df73dcc308d",
+    "evidence/native-port/notice-cutoff/stock-lab/replay.sh": "ce2a043757d0d8e7399e64ced765c408dc0b1193fd9682c26e7865defad621e6"
+  },
+  "stock": {
+    "sql": {
+      "cache": "sql-only",
+      "sdkRequests": 53,
+      "reportRequests": 26,
+      "trace": [
+        {
+          "method": "GET",
+          "path": "/admin.php",
+          "action": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/home.php",
+          "action": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/admin.php",
+          "action": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/home.php",
+          "action": null,
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/admin.php",
+          "action": null,
+          "status": 302
+        },
+        {
+          "method": "GET",
+          "path": "/admin.php",
+          "action": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/home.php",
+          "action": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/admin.php",
+          "action": "report",
+          "status": 200,
+          "report": {
+            "scope": "pending",
+            "page": 1
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/admin.php",
+          "action": "report",
+          "status": 200,
+          "report": {
+            "scope": "pending",
+            "page": 2
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/admin.php",
+          "action": "report",
+          "status": 200,
+          "report": {
+            "scope": "resolved",
+            "page": 1
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/admin.php",
+          "action": "report",
+          "status": 200,
+          "report": {
+            "scope": "resolved",
+            "page": 2
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/admin.php",
+          "action": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/home.php",
+          "action": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/admin.php",
+          "action": "report",
+          "status": 200,
+          "report": {
+            "scope": "pending",
+            "page": 2
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/admin.php",
+          "action": "report",
+          "status": 200,
+          "report": {
+            "scope": "pending",
+            "operation": "resolve",
+            "ids": [
+              "803"
+            ],
+            "reward": 0,
+            "message": ""
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/admin.php",
+          "action": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/home.php",
+          "action": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/admin.php",
+          "action": "report",
+          "status": 200,
+          "report": {
+            "scope": "resolved",
+            "page": 1
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/admin.php",
+          "action": "report",
+          "status": 200,
+          "report": {
+            "scope": "pending",
+            "page": 1
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/admin.php",
+          "action": "report",
+          "status": 200,
+          "report": {
+            "scope": "pending",
+            "page": 2
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/admin.php",
+          "action": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/home.php",
+          "action": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/admin.php",
+          "action": "report",
+          "status": 200,
+          "report": {
+            "scope": "pending",
+            "page": 2
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/admin.php",
+          "action": "report",
+          "status": 200,
+          "report": {
+            "scope": "pending",
+            "operation": "delete",
+            "ids": [
+              "802"
+            ]
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/admin.php",
+          "action": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/home.php",
+          "action": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/admin.php",
+          "action": "report",
+          "status": 200,
+          "report": {
+            "scope": "pending",
+            "page": 1
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/admin.php",
+          "action": "report",
+          "status": 200,
+          "report": {
+            "scope": "pending",
+            "page": 2
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/admin.php",
+          "action": "report",
+          "status": 200,
+          "report": {
+            "scope": "resolved",
+            "page": 1
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/admin.php",
+          "action": "report",
+          "status": 200,
+          "report": {
+            "scope": "resolved",
+            "page": 2
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/admin.php",
+          "action": "report",
+          "status": 200,
+          "report": {
+            "scope": "resolved",
+            "page": 1
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/admin.php",
+          "action": "report",
+          "status": 200,
+          "report": {
+            "scope": "resolved",
+            "page": 2
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/admin.php",
+          "action": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/home.php",
+          "action": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/admin.php",
+          "action": "report",
+          "status": 200,
+          "report": {
+            "scope": "resolved",
+            "page": 2
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/admin.php",
+          "action": "report",
+          "status": 200,
+          "report": {
+            "scope": "resolved",
+            "operation": "delete",
+            "ids": [
+              "902"
+            ]
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/admin.php",
+          "action": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/home.php",
+          "action": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/admin.php",
+          "action": "report",
+          "status": 200,
+          "report": {
+            "scope": "pending",
+            "page": 1
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/admin.php",
+          "action": "report",
+          "status": 200,
+          "report": {
+            "scope": "pending",
+            "page": 2
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/admin.php",
+          "action": "report",
+          "status": 200,
+          "report": {
+            "scope": "resolved",
+            "page": 1
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/admin.php",
+          "action": "report",
+          "status": 200,
+          "report": {
+            "scope": "resolved",
+            "page": 2
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/admin.php",
+          "action": "report",
+          "status": 200,
+          "report": {
+            "scope": "pending",
+            "page": 1
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/admin.php",
+          "action": "report",
+          "status": 200,
+          "report": {
+            "scope": "pending",
+            "page": 2
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/admin.php",
+          "action": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/home.php",
+          "action": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/admin.php",
+          "action": "report",
+          "status": 200,
+          "report": {
+            "scope": "pending",
+            "page": 2
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/admin.php",
+          "action": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/home.php",
+          "action": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/admin.php",
+          "action": "logout",
+          "status": 302
+        },
+        {
+          "method": "GET",
+          "path": "/admin.php",
+          "action": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/home.php",
+          "action": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/admin.php",
+          "action": null,
+          "status": 200
+        }
+      ],
+      "discovery": {
+        "pending": 24,
+        "resolved": 24,
+        "pagesPerScope": 2
+      },
+      "rejected": [
+        "invalid-input",
+        "invalid-input",
+        "invalid-input",
+        "invalid-input",
+        "not-confirmed",
+        "stale"
+      ],
+      "resolvedRow": {
+        "id": "803",
+        "url": "https://report-target.invalid/pending/803",
+        "message": "Fixture report 803",
+        "uid": 2,
+        "num": 1,
+        "dateline": 1796422391,
+        "opuid": 1,
+        "opname": "labfounder",
+        "optime": 1797027188,
+        "opresult": "ignore",
+        "fid": 3
+      },
+      "deleted": {
+        "pending": "802",
+        "resolved": "902"
+      },
+      "remaining": 46,
+      "unchangedRpc": [],
+      "unchangedNotices": [],
+      "reportPosts": 3,
+      "appAttempts": 0,
+      "routeViolations": 0
+    },
+    "redis": {
+      "cache": "redis",
+      "sdkRequests": 53,
+      "reportRequests": 26,
+      "trace": [
+        {
+          "method": "GET",
+          "path": "/admin.php",
+          "action": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/home.php",
+          "action": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/admin.php",
+          "action": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/home.php",
+          "action": null,
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/admin.php",
+          "action": null,
+          "status": 302
+        },
+        {
+          "method": "GET",
+          "path": "/admin.php",
+          "action": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/home.php",
+          "action": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/admin.php",
+          "action": "report",
+          "status": 200,
+          "report": {
+            "scope": "pending",
+            "page": 1
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/admin.php",
+          "action": "report",
+          "status": 200,
+          "report": {
+            "scope": "pending",
+            "page": 2
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/admin.php",
+          "action": "report",
+          "status": 200,
+          "report": {
+            "scope": "resolved",
+            "page": 1
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/admin.php",
+          "action": "report",
+          "status": 200,
+          "report": {
+            "scope": "resolved",
+            "page": 2
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/admin.php",
+          "action": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/home.php",
+          "action": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/admin.php",
+          "action": "report",
+          "status": 200,
+          "report": {
+            "scope": "pending",
+            "page": 2
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/admin.php",
+          "action": "report",
+          "status": 200,
+          "report": {
+            "scope": "pending",
+            "operation": "resolve",
+            "ids": [
+              "803"
+            ],
+            "reward": 0,
+            "message": ""
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/admin.php",
+          "action": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/home.php",
+          "action": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/admin.php",
+          "action": "report",
+          "status": 200,
+          "report": {
+            "scope": "resolved",
+            "page": 1
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/admin.php",
+          "action": "report",
+          "status": 200,
+          "report": {
+            "scope": "pending",
+            "page": 1
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/admin.php",
+          "action": "report",
+          "status": 200,
+          "report": {
+            "scope": "pending",
+            "page": 2
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/admin.php",
+          "action": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/home.php",
+          "action": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/admin.php",
+          "action": "report",
+          "status": 200,
+          "report": {
+            "scope": "pending",
+            "page": 2
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/admin.php",
+          "action": "report",
+          "status": 200,
+          "report": {
+            "scope": "pending",
+            "operation": "delete",
+            "ids": [
+              "802"
+            ]
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/admin.php",
+          "action": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/home.php",
+          "action": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/admin.php",
+          "action": "report",
+          "status": 200,
+          "report": {
+            "scope": "pending",
+            "page": 1
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/admin.php",
+          "action": "report",
+          "status": 200,
+          "report": {
+            "scope": "pending",
+            "page": 2
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/admin.php",
+          "action": "report",
+          "status": 200,
+          "report": {
+            "scope": "resolved",
+            "page": 1
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/admin.php",
+          "action": "report",
+          "status": 200,
+          "report": {
+            "scope": "resolved",
+            "page": 2
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/admin.php",
+          "action": "report",
+          "status": 200,
+          "report": {
+            "scope": "resolved",
+            "page": 1
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/admin.php",
+          "action": "report",
+          "status": 200,
+          "report": {
+            "scope": "resolved",
+            "page": 2
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/admin.php",
+          "action": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/home.php",
+          "action": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/admin.php",
+          "action": "report",
+          "status": 200,
+          "report": {
+            "scope": "resolved",
+            "page": 2
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/admin.php",
+          "action": "report",
+          "status": 200,
+          "report": {
+            "scope": "resolved",
+            "operation": "delete",
+            "ids": [
+              "902"
+            ]
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/admin.php",
+          "action": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/home.php",
+          "action": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/admin.php",
+          "action": "report",
+          "status": 200,
+          "report": {
+            "scope": "pending",
+            "page": 1
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/admin.php",
+          "action": "report",
+          "status": 200,
+          "report": {
+            "scope": "pending",
+            "page": 2
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/admin.php",
+          "action": "report",
+          "status": 200,
+          "report": {
+            "scope": "resolved",
+            "page": 1
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/admin.php",
+          "action": "report",
+          "status": 200,
+          "report": {
+            "scope": "resolved",
+            "page": 2
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/admin.php",
+          "action": "report",
+          "status": 200,
+          "report": {
+            "scope": "pending",
+            "page": 1
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/admin.php",
+          "action": "report",
+          "status": 200,
+          "report": {
+            "scope": "pending",
+            "page": 2
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/admin.php",
+          "action": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/home.php",
+          "action": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/admin.php",
+          "action": "report",
+          "status": 200,
+          "report": {
+            "scope": "pending",
+            "page": 2
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/admin.php",
+          "action": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/home.php",
+          "action": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/admin.php",
+          "action": "logout",
+          "status": 302
+        },
+        {
+          "method": "GET",
+          "path": "/admin.php",
+          "action": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/home.php",
+          "action": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/admin.php",
+          "action": null,
+          "status": 200
+        }
+      ],
+      "discovery": {
+        "pending": 24,
+        "resolved": 24,
+        "pagesPerScope": 2
+      },
+      "rejected": [
+        "invalid-input",
+        "invalid-input",
+        "invalid-input",
+        "invalid-input",
+        "not-confirmed",
+        "stale"
+      ],
+      "resolvedRow": {
+        "id": "803",
+        "url": "https://report-target.invalid/pending/803",
+        "message": "Fixture report 803",
+        "uid": 2,
+        "num": 1,
+        "dateline": 1796422391,
+        "opuid": 1,
+        "opname": "labfounder",
+        "optime": 1797027188,
+        "opresult": "ignore",
+        "fid": 3
+      },
+      "deleted": {
+        "pending": "802",
+        "resolved": "902"
+      },
+      "remaining": 46,
+      "unchangedRpc": [],
+      "unchangedNotices": [],
+      "reportPosts": 3,
+      "appAttempts": 0,
+      "routeViolations": 0
+    }
+  }
+}

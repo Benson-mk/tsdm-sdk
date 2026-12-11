@@ -144,6 +144,32 @@ export interface AdminCreditAdjustment extends AdminWriteIntent {
   readonly memberIds: readonly string[];
   readonly deltas: Readonly<Record<string, number>>;
 }
+export interface NativeAdminReport {
+  readonly id: string;
+  /** The target displayed by the forum, which can refer to an external site. */
+  readonly target: string;
+  readonly reportedAt: string;
+  readonly reason: string;
+  readonly excerpt: string | null;
+  readonly reporter: { readonly memberId: string; readonly name: string } | null;
+  readonly reward: { readonly title: string; readonly values: readonly number[] } | null;
+  readonly resolution: { readonly operator: string; readonly processedAt: string; readonly value: number; readonly creditTitle: string | null } | null;
+}
+export interface NativeAdminReports {
+  readonly kind: "native-admin-reports";
+  readonly scope: AdminReportScope;
+  readonly page: number;
+  readonly pages: number;
+  readonly total: number;
+  readonly nextURL: string | null;
+  readonly reports: readonly NativeAdminReport[];
+}
+export type NativeAdminReportEffect = AdminFailure | { readonly kind: "stale" } | {
+  readonly kind: "native-reports-observed";
+  readonly operation: "resolve" | "delete";
+  readonly reportIds: readonly string[];
+};
+
 export interface AdminDuplicate {
   readonly kind: "duplicate";
   readonly operation: string;

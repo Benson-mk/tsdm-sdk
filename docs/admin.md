@@ -268,6 +268,31 @@ export async function reviewNativeCreditEdit(
 
 The result verifies the complete displayed vector. The stock handler computes a delta from its own snapshot and sends a generic acknowledgement. A competing writer can still alter the observed outcome after preflight. The result gives no independent measurement of notification delivery.
 
+## Native ACP reports
+
+Use `readNativeAdminReports(access, "pending")` or `readNativeAdminReports(access, "resolved")` with the authorized `createNativeAdminClient` access. These are forum-wide ACP scopes. Each page contains the report IDs and the display fields served by that tab. A pending row identifies the displayed reporter and any offered credit choices. A resolved row carries the handler, displayed processing time and result. Treat the displayed report target as untrusted text. Follow a continuation with `openNextNativeAdminReports(page)`.
+
+Approve the exact report IDs on one reviewed page before calling `resolveNativeAdminReports(page, decisions, true)` for pending reports or `deleteNativeAdminReports(page, ids, true)` for either scope. An optional signed `reward` must be offered by that row. Omitting it requests zero where the form permits zero. An optional `message` requires an offered message control. The SDK refreshes the operator and the source page before one submission. Use a fresh page for another action.
+
+```ts
+import { createNativeAdminClient, type NativeAdminAccess,
+  type NativeAdminReport, type AdminReportDecision } from "tsdm-sdk";
+
+export async function reviewPendingReport(
+  client: ReturnType<typeof createNativeAdminClient>,
+  access: NativeAdminAccess,
+  review: (reports: readonly NativeAdminReport[]) => Promise<AdminReportDecision | null>,
+) {
+  const page = await client.readNativeAdminReports(access, "pending");
+  if (page.kind !== "native-admin-reports") return page;
+  const decision = await review(page.reports);
+  if (!decision) return { kind: "not-confirmed" } as const;
+  return client.resolveNativeAdminReports(page, [decision], true);
+}
+```
+
+A `native-reports-observed` resolution has matching rows in fresh resolved history. For deletion it means the IDs were absent across fresh complete scans of both scopes. A generic ACP success message is only an acknowledgement. Reconcile fresh state after `uncertain` before deciding whether to submit again. Offset pages can shift under competing writes. The result does not verify credit ledger entries, notification delivery or server-side deduplication.
+
 ## Direct Python requests
 
 Use an authenticated `requests.Session` with retries disabled and a fixed canonical origin. Review the status, capability, target and limits before sending an effect. Keep passwords, the returned token and form hashes private. The helper keeps them in memory and returns the private HTTP response only to the caller responsible for decoding it. The caller must reauthenticate deliberately after loss of authorization and drop the token before changing the member session.

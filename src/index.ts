@@ -664,7 +664,8 @@ export type { NativeAdminAccess, NativeAdminClientOptions, NativeAdminClosed, Na
   NativeAdminGroupChangeResult, NativeAdminGroupChoice, NativeAdminGroupExpiry, NativeAdminGroupOption, NativeAdminGroupOptions,
   NativeAdminGroupState, NativeAdminMemberAvatar, NativeAdminMemberRestriction, NativeAdminMemberRestrictionChange,
   NativeAdminMemberRestrictionResult, NativeAdminMemberRestrictionReview, NativeAdminPostComment, NativeAdminPostComments,
-  NativeAdminPostCommentDeleteResult, NativeAdminCredits, NativeAdminCreditSet, NativeAdminCreditSetResult } from "./forum-client/admin/types.js";
+  NativeAdminPostCommentDeleteResult, NativeAdminCredits, NativeAdminCreditSet, NativeAdminCreditSetResult,
+  NativeAdminReport, NativeAdminReportEffect, NativeAdminReports } from "./forum-client/admin/types.js";
 export type {
   AdminAccess, AdminAction, AdminBan, AdminBanAcknowledged, AdminBanChange,
   AdminCleanup, AdminCleanupCheckpoint, AdminCleanupEffect, AdminClientOptions,

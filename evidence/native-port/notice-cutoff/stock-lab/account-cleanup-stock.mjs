@@ -1,3 +1,4 @@
+import { exerciseStockAdminReports, stockReportRequest } from "./admin-reports-live-cases.mjs";
 import assert from "node:assert/strict";
 import * as sdk from "tsdm-sdk";
 import { exerciseCleanupOverlap } from "./account-cleanup-races.mjs";
@@ -79,6 +80,10 @@ export async function accountCleanupBaseline({ origin, founder, member, observer
   let executeSdkRestrictions;
   const restrictionsCase = process.env.TSDM_NATIVE_ACP_SDK_RESTRICTIONS === "1";
   let executeSdkCreditSet;
+  const reportCase = process.env.TSDM_NATIVE_ACP_SDK_REPORTS === "1";
+  let reportAppAttempts = 0;
+  let reportRouteViolations = 0;
+  let executeSdkReports;
   const sdkSessionState = {};
   if (process.env.TSDM_NATIVE_ACP_SDK_SESSION === "1") {
     if (avatarMode !== undefined) state("seed-native-avatar", avatarMode);
@@ -104,6 +109,15 @@ export async function accountCleanupBaseline({ origin, founder, member, observer
         if (creditSetCase && /tsdmapp/i.test(decodeURIComponent(address.href))) {
           creditAppAttempts++;
           throw new Error("Attempted TSDMApp request during the stock credit replay");
+        }
+        let report;
+        if (reportCase) {
+          if (/tsdmapp/i.test(decodeURIComponent(address.href))) {
+            reportAppAttempts++;
+            throw new Error("Attempted TSDMApp request during the stock report replay");
+          }
+          try { report = stockReportRequest(address, request); }
+          catch (error) { reportRouteViolations++; throw error; }
         }
         const action = actionName(address);
         const operation = address.searchParams.get("operation");
@@ -283,7 +297,7 @@ export async function accountCleanupBaseline({ origin, founder, member, observer
           (postCommentDelete && postCommentsAlteration === "lost-delete-response") || (creditSet && dropCreditResponse));
         if (creditSet) dropCreditResponse = false;
         sdkTrace.push({ method: request.method, effect: request.effect, path: address.pathname, action, operation,
-          status: result.status, frame, memberCleanup, othersCleanup, groupEdit, restrictionChange, avatarReset, postCommentSearch, postCommentDelete, creditTarget, creditSet, ...(lostResponse ? { lostResponse } : {}) });
+          status: result.status, frame, memberCleanup, othersCleanup, groupEdit, restrictionChange, avatarReset, postCommentSearch, postCommentDelete, creditTarget, creditSet, report, ...(lostResponse ? { lostResponse } : {}) });
         if (lostResponse) throw new Error("Discarded disposable forum response after submission");
         const headers = Object.fromEntries(Object.entries(result.headers).filter(([, value]) => typeof value === "string"));
         return { status: result.status, url: address.href, body, headers,
@@ -336,6 +350,7 @@ export async function accountCleanupBaseline({ origin, founder, member, observer
       requests: () => sdkTrace, mode: avatarMode });
     if (restrictionsCase) executeSdkRestrictions = () => exerciseStockMemberRestrictions({ panel, access: grant, state,
       requests: () => sdkTrace, alter: value => { restrictionsAlteration = value; } });
+    if (reportCase) executeSdkReports = () => exerciseStockAdminReports({ panel, access: grant, state, requests: () => sdkTrace });
     if (creditSetCase) executeSdkCreditSet = () => exerciseStockMemberCreditSet({ panel, access: grant, state,
       requests: () => sdkTrace, dropNextResponse: () => { dropCreditResponse = true; } });
     if (groupsCase) executeSdkGroups = () => exerciseStockMemberGroups({ panel, access: grant, state, requests: () => sdkTrace });
@@ -371,6 +386,14 @@ export async function accountCleanupBaseline({ origin, founder, member, observer
     await admin(action(login), { method: "POST", body: loginFields.toString() });
   }
 
+  if (executeSdkReports) {
+    assert.equal(scenario, "baseline");
+    const reports = await executeSdkReports();
+    await finishAdminSession();
+    assert.equal(reportAppAttempts, 0);
+    assert.equal(reportRouteViolations, 0);
+    return { trace, sdkTrace, sdkSessionState, reports: { ...reports, appAttempts: reportAppAttempts, routeViolations: reportRouteViolations } };
+  }
   if (executeSdkCreditSet) {
     assert.equal(scenario, "baseline");
     const creditSet = await executeSdkCreditSet();

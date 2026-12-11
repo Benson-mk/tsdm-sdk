@@ -5,6 +5,7 @@ import { createNativeAdminGroups } from "./native-groups.js";
 import { createNativeAdminOthers } from "./native-member-others.js";
 import { createNativeAdminPanel } from "./native-panel.js";
 import { createNativeAdminPostComments } from "./native-post-comments.js";
+import { createNativeAdminReports } from "./native-reports.js";
 import { createNativeAdminRestrictions } from "./native-restrictions.js";
 import { createNativeAdminSessions } from "./native-session.js";
 import type { AdminCredentials, AdminFailure, NativeAdminAccess, NativeAdminClientOptions, NativeAdminClosed, NativeAdminLogin,
@@ -12,7 +13,8 @@ import type { AdminCredentials, AdminFailure, NativeAdminAccess, NativeAdminClie
   AdminMemberLookup, NativeAdminGroup, NativeAdminGroupChange, NativeAdminGroupChangeResult, NativeAdminGroupOptions,
   NativeAdminOthersRestrictionCleanup, NativeAdminOthersRestrictionIntent, NativeAdminMemberRestriction,
   NativeAdminMemberAvatar, NativeAdminMemberRestrictionChange, NativeAdminMemberRestrictionResult, NativeAdminMemberRestrictionReview, NativeAdminPostComments,
-  NativeAdminPostCommentDeleteResult, NativeAdminCredits, NativeAdminCreditSet, NativeAdminCreditSetResult } from "./types.js";
+  NativeAdminPostCommentDeleteResult, NativeAdminCredits, NativeAdminCreditSet, NativeAdminCreditSetResult,
+  AdminReportDecision, AdminReportScope, NativeAdminReports, NativeAdminReportEffect } from "./types.js";
 
 export function createNativeAdminClient(options: NativeAdminClientOptions): {
   readNativeAdminAccess(url: string): Promise<NativeAdminAccess | AdminFailure>;
@@ -30,6 +32,10 @@ export function createNativeAdminClient(options: NativeAdminClientOptions): {
     approved: boolean): Promise<NativeAdminOthersCleanupResult>;
   readNativeAdminCredits(access: NativeAdminAccess, target: string | AdminMemberLookup): Promise<NativeAdminCredits | AdminFailure>;
   setNativeAdminCredits(page: NativeAdminCredits, intent: NativeAdminCreditSet, approved: boolean): Promise<NativeAdminCreditSetResult>;
+  readNativeAdminReports(access: NativeAdminAccess, scope: AdminReportScope): Promise<NativeAdminReports | AdminFailure>;
+  openNextNativeAdminReports(page: NativeAdminReports): Promise<NativeAdminReports | AdminFailure>;
+  resolveNativeAdminReports(page: NativeAdminReports, decisions: readonly AdminReportDecision[], approved: boolean): Promise<NativeAdminReportEffect>;
+  deleteNativeAdminReports(page: NativeAdminReports, ids: readonly string[], approved: boolean): Promise<NativeAdminReportEffect>;
   readNativeAdminGroup(access: NativeAdminAccess, target: string | AdminMemberLookup, options?: NativeAdminGroupOptions):
     Promise<NativeAdminGroup | AdminFailure>;
   readNativeAdminPostComments(access: NativeAdminAccess, memberId: string): Promise<NativeAdminPostComments | AdminFailure>;
@@ -47,5 +53,5 @@ export function createNativeAdminClient(options: NativeAdminClientOptions): {
   return { readNativeAdminAccess: panel.readNativeAdminAccess, ...createNativeAdminSessions(panel),
     ...createNativeAdminMemberDeletion(panel), ...createNativeAdminOthers(panel), ...createNativeAdminGroups(panel),
     ...createNativeAdminRestrictions(panel, avatars), readNativeAdminMemberAvatar: avatars.readNativeAdminMemberAvatar,
-    ...createNativeAdminPostComments(panel), ...createNativeAdminCreditEditor(panel) };
+    ...createNativeAdminPostComments(panel), ...createNativeAdminCreditEditor(panel), ...createNativeAdminReports(panel) };
 }

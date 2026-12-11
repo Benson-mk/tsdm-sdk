@@ -150,6 +150,32 @@ if ($arguments[1] === 'enable-pm') {
     echo json_encode(['member' => $member, 'unrelated' => $unrelated, 'termExpiry' => $terms['main']['time'] ?? null,
         'restoreGroup' => $terms['main']['groupid'] ?? null, 'extExpiry' => $terms['ext'] ?? [], 'history' => $history,
         'historyTime' => $historyTime, 'comments' => $comments], JSON_THROW_ON_ERROR);
+} elseif ($arguments[1] === 'seed-native-reports') {
+    require_once libfile('function/cache');
+    table_common_setting::t()->update_setting('report_reward', ['min' => -5, 'max' => 5]);
+    table_common_setting::t()->update_setting('creditstrans', '1');
+    updatecache('setting');
+    foreach (['pending' => 800, 'resolved' => 900] as $scope => $base) {
+        foreach (range(1, 24) as $index) {
+            $id = $base + $index;
+            $url = "https://report-target.invalid/$scope/$id";
+            $resolved = $scope === 'resolved';
+            DB::insert('common_report', ['id' => $id, 'urlkey' => md5($url), 'url' => $url, 'message' => "Fixture report $id",
+                'uid' => 2, 'username' => 'labmember', 'num' => 1, 'dateline' => TIMESTAMP - 7 * 86400 + $index,
+                'opuid' => $resolved ? 1 : 0, 'opname' => $resolved ? 'labfounder' : '',
+                'optime' => $resolved ? TIMESTAMP - 6 * 86400 + $index : 0, 'opresult' => $resolved ? 'ignore' : '', 'fid' => 2 + $index % 2]);
+        }
+    }
+    echo '{}';
+} elseif ($arguments[1] === 'move-native-report') {
+    DB::update('common_report', ['opuid' => 1, 'opname' => 'labfounder', 'optime' => TIMESTAMP, 'opresult' => 'ignore'], ['id' => 801]);
+    echo '{}';
+} elseif ($arguments[1] === 'observe-native-reports') {
+    $reports = rows('SELECT id, url, message, uid, num, dateline, opuid, opname, optime, opresult, fid FROM %t ORDER BY id',
+        'common_report', ['uid', 'num', 'dateline', 'opuid', 'optime', 'fid']);
+    $rpc = rows("SELECT logid, uid, relatedid FROM %t WHERE uid = 2 AND operation = 'RPC' ORDER BY logid", 'common_credit_log', ['logid', 'uid', 'relatedid']);
+    $notices = rows("SELECT id, uid FROM %t WHERE uid = 2 AND type = 'report' ORDER BY id", 'home_notification', ['uid']);
+    echo json_encode(['rows' => $reports, 'rpc' => $rpc, 'notices' => $notices], JSON_THROW_ON_ERROR);
 } elseif ($arguments[1] === 'seed-native-credit-set') {
     require_once libfile('function/cache');
     table_common_setting::t()->update_setting('extcredits', [
