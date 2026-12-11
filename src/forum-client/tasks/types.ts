@@ -191,6 +191,32 @@ export type MagicEffectResult =
   | { kind: "not-confirmed" }
   | TaskMagicFailure;
 
+export interface PreparedBlogCall {
+  readonly blogId: string;
+  readonly blogURL: string;
+  readonly magicId: string;
+  readonly name: string;
+  readonly count: number;
+}
+export interface BlogCallRecipient {
+  readonly memberId: string;
+  readonly username: string;
+}
+export type BlogCallPreparation =
+  | { kind: "blog-call-form"; form: PreparedBlogCall }
+  | TaskMagicFailure
+  | TaskMagicHandoff;
+export type BlogCallResult =
+  | {
+      kind: "used" | "partially-used" | "uncertain";
+      blogId: string;
+      magicId: string;
+      recipients: readonly BlogCallRecipient[] | null;
+      remainingCount: number | null;
+    }
+  | { kind: "not-confirmed" }
+  | TaskMagicFailure;
+
 export interface TaskMagicClient {
   readTasks(tab: ForumTaskTab): Promise<ForumTaskListResult>;
   readTask(taskId: string): Promise<ForumTaskDetailResult>;
@@ -203,6 +229,9 @@ export interface TaskMagicClient {
     action: PreparedForumTaskAction,
     approved: boolean,
   ): Promise<ForumTaskEffectResult>;
+  /** Prepare the native Call action offered by an owned blog article. */
+  prepareBlogCall(blogId: string): Promise<BlogCallPreparation>;
+  confirmBlogCall(form: PreparedBlogCall, usernames: readonly string[], approved: boolean): Promise<BlogCallResult>;
   readMagicShop(page?: number): Promise<MagicShopResult>;
   readMagicInventory(page?: number): Promise<MagicInventoryResult>;
   readMagicLog(

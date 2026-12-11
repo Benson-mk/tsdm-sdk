@@ -14,7 +14,9 @@ import {
   descendants,
   element,
   hasClass,
+  hiddenInMarkup,
   label,
+  visibleLabel,
   type Element,
   type Node,
 } from "../html.js";
@@ -24,10 +26,11 @@ import { taskLink } from "./tasks.js";
 const tag = (node: Element, name: string) => node.tagName === name;
 const matches = (scope: Node, predicate: (node: Element) => boolean) =>
   descendants(scope, predicate);
-function activeTab(scope: Node, base: string, params: Record<string, string>) {
-  return matches(scope, (node) => tag(node, "li") && hasClass(node, "a")).some(
+function activeTab(scope: Node, base: string, params: Record<string, string>, visibleOnly = false) {
+  const visible = (node: Element) => !visibleOnly || !hiddenInMarkup(node);
+  return matches(scope, (node) => tag(node, "li") && hasClass(node, "a") && visible(node)).some(
     (tab) =>
-      matches(tab, (node) => tag(node, "a")).some((link) =>
+      matches(tab, (node) => tag(node, "a") && visible(node)).some((link) =>
         homeRoute(attr(link, "href"), base, params, ["page"]),
       ),
   );
@@ -36,6 +39,23 @@ const count = (value: string) =>
   /^\d+$/.test(value) && Number.isSafeInteger(Number(value))
     ? Number(value)
     : null;
+export const nativeMagicEmpty = (node: Element) =>
+  tag(node, "p") && hasClass(node, "emp") && ["No Data", "暂无数据", "暫無資料", "沒有相關資料"].includes(visibleLabel(node));
+
+export function nativeMagicPaging(scope: Node, base: string, params: Record<string, string>, page: number) {
+  const [pager, ...extra] = matches(scope, (node) => hasClass(node, "pg") && !hiddenInMarkup(node));
+  if (!pager) return page === 1 ? { page, pages: 1 } : null;
+  const [current, ...others] = matches(pager, (node) => tag(node, "strong") && !hiddenInMarkup(node));
+  if (extra.length || others.length || count(visibleLabel(current)) !== page) return null;
+  let pages = page;
+  for (const link of matches(pager, (node) => tag(node, "a") && !hiddenInMarkup(node))) {
+    const route = homeRoute(attr(link, "href"), base, params, ["page"]);
+    const index = route && (route.searchParams.has("page") ? count(route.searchParams.get("page")!) : 1);
+    if (!index) return null;
+    pages = Math.max(pages, index);
+  }
+  return { page, pages };
+}
 export function nativeTaskList(doc: Node, base: string, tab: ForumTaskTab) {
   const scope = byId(doc, "ct");
   if (!scope || !activeTab(scope, base, { mod: "task", item: tab }))
@@ -106,16 +126,18 @@ export function nativeMagicPage(
   base: string,
   mode: "shop" | "mybox",
   page: number,
+  strict = false,
 ) {
   const scope = byId(doc, "ct");
-  if (!scope || !activeTab(scope, base, { mod: "magic", action: mode }))
+  if (!scope || !activeTab(scope, base, { mod: "magic", action: mode }, strict))
     return null;
-  const main = matches(scope, (node) => hasClass(node, "mn"))[0];
-  if (!main) return null;
-  const grid = matches(
+  const [main, ...otherMain] = matches(scope, (node) => hasClass(node, "mn") && (!strict || !hiddenInMarkup(node)));
+  if (!main || (strict && otherMain.length)) return null;
+  const [grid, ...otherGrids] = matches(
     main,
-    (node) => tag(node, "ul") && hasClass(node, "mgcl"),
-  )[0];
+    (node) => tag(node, "ul") && hasClass(node, "mgcl") && (!strict || !hiddenInMarkup(node)),
+  );
+  if (strict && (otherGrids.length || (!grid && matches(main, nativeMagicEmpty).length !== 1))) return null;
   if (
     !grid &&
     !matches(main, (node) => tag(node, "p") && hasClass(node, "emp")).length
@@ -145,6 +167,8 @@ export function nativeMagicPage(
         })
       : []),
   );
+  const strictPaging = strict && nativeMagicPaging(main, base, { mod: "magic", action: mode }, page);
+  if (strict && !strictPaging) return null;
   const summary = label(matches(main, (node) => hasClass(node, "tbmu"))[0]);
   const caps = /(\d+)\s*\/\s*(\d+)/.exec(summary);
   const used = count(caps?.[1] ?? ""),
@@ -171,7 +195,10 @@ export function nativeMagicPage(
     const name =
       paragraphs[0] &&
       label(matches(paragraphs[0], (node) => tag(node, "strong"))[0]);
-    if (!box || !identifier || !name || seen.has(identifier)) continue;
+    if (!box || !identifier || !name || seen.has(identifier)) {
+      if (strict) return null;
+      continue;
+    }
     seen.add(identifier);
     const picture = matches(box, (node) => tag(node, "img"))[0];
     const description = label(
@@ -179,7 +206,8 @@ export function nativeMagicPage(
     );
     const imageURL = picture ? href(attr(picture, "src"), base) : null;
     const common = { identifier, name, description, imageURL };
-    const links = matches(row, (node) => tag(node, "a"));
+    if (strict && hiddenInMarkup(row)) return null;
+    const links = matches(row, (node) => tag(node, "a") && (!strict || !hiddenInMarkup(node)));
     if (mode === "shop") {
       const priceNode =
         paragraphs[1] &&
@@ -217,8 +245,10 @@ export function nativeMagicPage(
           : [];
       });
       const first = ids[0];
-      if (!first || ids.some((entry) => entry.magicId !== first.magicId))
+      if (!first || ids.some((entry) => entry.magicId !== first.magicId)) {
+        if (strict) return null;
         continue;
+      }
       const numbers = paragraphs[1]
         ? matches(
             paragraphs[1],
@@ -226,6 +256,7 @@ export function nativeMagicPage(
           ).map(label)
         : [];
       const quantity = count(numbers[0] ?? "");
+      if (strict && !quantity) return null;
       inventory.push(
         Object.freeze({
           ...common,
@@ -240,5 +271,6 @@ export function nativeMagicPage(
       );
     }
   }
-  return { capacity, page, pages, shop, inventory };
+  if (strict && grid && !shop.length && !inventory.length) return null;
+  return { capacity, page, pages: strictPaging ? strictPaging.pages : pages, shop, inventory };
 }

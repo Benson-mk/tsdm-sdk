@@ -1,0 +1,9 @@
+{
+  "archiveSHA256": "52a4e6ecd3d13b58376219d7bb18a29360a24d171ed189f9f7bef2c59211f7b0",
+  "checks": [
+    "Stock login and owned article expose Call"
+  ],
+  "appAttempts": 0,
+  "trace": [],
+  "submitted": []
+}

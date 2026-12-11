@@ -507,6 +507,7 @@ export type {
   MagicCapacity, MagicItem, MagicShopItem, MagicInventoryItem, MagicPage,
   MagicShopResult, MagicInventoryResult, MagicLogDirection, MagicLogEntry,
   MagicLogResult, MagicOperation, MagicField, MagicPurchaseTerms, PreparedMagicForm,
+  PreparedBlogCall, BlogCallPreparation, BlogCallRecipient, BlogCallResult,
   MagicPreparation, MagicEffectResult,
 } from "./forum-client/tasks/types.js";
 

@@ -1,0 +1,4 @@
+services:
+  forum:
+    volumes:
+      - ${TSDM_CALL_LAB:?Set the Call fixture directory}/fixture.php:/call-fixture.php:ro

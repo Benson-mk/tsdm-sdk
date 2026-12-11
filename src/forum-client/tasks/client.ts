@@ -16,6 +16,7 @@ import { id, int, record, rows, string } from "../activity-protocol.js";
 import type { NoticeSession } from "../notice-transport.js";
 import { nativeTaskList } from "./native.js";
 import { magicClient } from "./magic.js";
+import { blogCallClient } from "./blog-call.js";
 import { taskResult } from "./task-result.js";
 import { query } from "../posts/forms.js";
 import {
@@ -179,5 +180,6 @@ export function createTaskMagicClient(
     prepareTaskAction,
     confirmTaskAction,
     ...magicClient(host),
+    ...blogCallClient(host),
   };
 }

@@ -58,6 +58,12 @@ Each task or magic read checks the exact operation in plugin `status` from the c
 
 Keep the original SDK handles in memory for the session. A declined action sends no effect. After dispatch, the handle is consumed. `uncertain` means the forum may already have acted. Refresh the task, inventory or log before another deliberate attempt.
 
+### Call friends from an owned blog
+
+Use `prepareBlogCall(blogId)` to open the signed-in member's article, check the available card in My Magic Items, and qualify the offered Call dialog. The form carries the exact article, the card name and the observed quantity. Present those details and the intended usernames to the member. To send one card to up to ten friends after confirmation, pass the original form and the approved names to `confirmBlogCall(form, usernames, true)`.
+
+A native receipt returns the exact usernames and profile IDs the server accepted. A fresh inventory read checks the card decrement. The SDK returns `used` for every approved recipient, `partially-used` for a confirmed subset, or `uncertain` when the response or inventory is inconclusive. An uncertain result can still include an observed remaining quantity. Use fresh forum observations before offering another use. The original form is spent on its first dispatch.
+
 ## Direct Python requests
 
 Use an authenticated `requests.Session` configured for one attempt. Before invoking an effect, check that the forum offered the exact action for the selected task or magic and present the conditions, target and cost to the member. For `magic_write`, pass the ordered pairs from the current POST form and update only the visible controls the member approved. Keep the server's `formhash` and hidden fields private. Pass `legacy=True` for writes prepared from a native page or form. The structured write mode applies to an operation offered and qualified in v4.

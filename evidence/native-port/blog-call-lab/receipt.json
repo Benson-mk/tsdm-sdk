@@ -1,0 +1,356 @@
+{
+  "date": "2026-12-12",
+  "discuzCommit": "e5ccfa4cb134981ed7de1f7c0cd8f455224e213c",
+  "cleanReplays": 2,
+  "installedTaskObservations": 55,
+  "installedTypecheck": "strict NodeNext, ES2023, types: [], noEmit",
+  "archiveSHA256": "3b7ef25eff820a1d8573fa2ef50a62364f1cb8d049b7738b4342d02fc49b311d",
+  "checks": [
+    "Stock login and owned article expose Call",
+    "Reject malformed, foreign, and changed offers before POST",
+    "One-shot authority requires explicit approval, valid names and the original continuity",
+    "One POST notifies exactly two queued friends and verifies the card decrement",
+    "A lost response stays uncertain despite a fresh inventory observation and is never resent",
+    "Report the successful subset and verify removal of the final owned card",
+    "Independent stock usage page and primary database verify all exact blog effects"
+  ],
+  "appAttempts": 0,
+  "trace": [
+    {
+      "method": "GET",
+      "path": "/home.php?mod=space&uid=2&do=blog&id=1",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/home.php?mod=space&uid=2&do=blog&id=1",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/home.php?mod=space&uid=2&do=blog&id=1",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/home.php?mod=magic&action=mybox",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/home.php?mod=magic&mid=call&idtype=blogid&id=1&infloat=yes&handlekey=magics&inajax=1&ajaxtarget=fwin_content_magics",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/home.php?mod=space&uid=2&do=blog&id=1",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/home.php?mod=magic&action=mybox",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/home.php?mod=magic&mid=call&idtype=blogid&id=1&infloat=yes&handlekey=magics&inajax=1&ajaxtarget=fwin_content_magics",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/home.php?mod=space&uid=2&do=blog&id=1",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/home.php?mod=magic&action=mybox",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/home.php?mod=magic&mid=call&idtype=blogid&id=1&infloat=yes&handlekey=magics&inajax=1&ajaxtarget=fwin_content_magics",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/home.php?mod=magic&action=mybox&infloat=yes&inajax=1",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/home.php?mod=magic&action=mybox",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/home.php?mod=space&uid=2&do=blog&id=1",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/home.php?mod=magic&action=mybox",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/home.php?mod=magic&mid=call&idtype=blogid&id=1&infloat=yes&handlekey=magics&inajax=1&ajaxtarget=fwin_content_magics",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/home.php?mod=magic&action=mybox&infloat=yes&inajax=1",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/home.php?mod=magic&action=mybox",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/home.php?mod=space&uid=2&do=blog&id=1",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/home.php?mod=magic&action=mybox",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/home.php?mod=magic&mid=call&idtype=blogid&id=1&infloat=yes&handlekey=magics&inajax=1&ajaxtarget=fwin_content_magics",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/home.php?mod=magic&action=mybox&infloat=yes&inajax=1",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/home.php?mod=magic&action=mybox",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/home.php?mod=space&uid=2&do=blog&id=1",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/home.php?mod=magic&action=mybox",
+      "status": 200
+    }
+  ],
+  "submitted": [
+    [
+      [
+        "formhash",
+        "[redacted]"
+      ],
+      [
+        "handlekey",
+        "magics"
+      ],
+      [
+        "operation",
+        "use"
+      ],
+      [
+        "magicid",
+        "1"
+      ],
+      [
+        "id",
+        "'.1.'"
+      ],
+      [
+        "idtype",
+        "'.blogid.'"
+      ],
+      [
+        "fusername[]",
+        "callalice"
+      ],
+      [
+        "fusername[]",
+        "callbobby"
+      ],
+      [
+        "usesubmit",
+        "yes"
+      ],
+      [
+        "operation",
+        "use"
+      ],
+      [
+        "magicid",
+        "1"
+      ],
+      [
+        "idtype",
+        "blogid"
+      ],
+      [
+        "id",
+        "1"
+      ]
+    ],
+    [
+      [
+        "formhash",
+        "[redacted]"
+      ],
+      [
+        "handlekey",
+        "magics"
+      ],
+      [
+        "operation",
+        "use"
+      ],
+      [
+        "magicid",
+        "1"
+      ],
+      [
+        "id",
+        "'.1.'"
+      ],
+      [
+        "idtype",
+        "'.blogid.'"
+      ],
+      [
+        "fusername[]",
+        "callcarol"
+      ],
+      [
+        "usesubmit",
+        "yes"
+      ],
+      [
+        "operation",
+        "use"
+      ],
+      [
+        "magicid",
+        "1"
+      ],
+      [
+        "idtype",
+        "blogid"
+      ],
+      [
+        "id",
+        "1"
+      ]
+    ],
+    [
+      [
+        "formhash",
+        "[redacted]"
+      ],
+      [
+        "handlekey",
+        "magics"
+      ],
+      [
+        "operation",
+        "use"
+      ],
+      [
+        "magicid",
+        "1"
+      ],
+      [
+        "id",
+        "'.1.'"
+      ],
+      [
+        "idtype",
+        "'.blogid.'"
+      ],
+      [
+        "fusername[]",
+        "callcarol"
+      ],
+      [
+        "fusername[]",
+        "calloutside"
+      ],
+      [
+        "usesubmit",
+        "yes"
+      ],
+      [
+        "operation",
+        "use"
+      ],
+      [
+        "magicid",
+        "1"
+      ],
+      [
+        "idtype",
+        "blogid"
+      ],
+      [
+        "id",
+        "1"
+      ]
+    ]
+  ],
+  "evidence": {
+    "owner": 2,
+    "blogId": "1",
+    "magicId": "1",
+    "notified": [
+      3,
+      4,
+      5,
+      5
+    ],
+    "counters": [
+      [
+        2,
+        0
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        5,
+        2
+      ]
+    ],
+    "inventory": 0,
+    "exactTargetLogs": 3
+  },
+  "inputs": {
+    "docs/tasks.md": "d07228f3dedc96072047ee4c5666d1aa9362f7af9da622d473a565ea82d643c2",
+    "evidence/native-port/blog-call-lab/call.stock.sha256": "cf489e5d0c546f9475a4c111ecffb8ee45feee9e653df8f3e3167d6660eee2ff",
+    "evidence/native-port/blog-call-lab/compose.yaml": "d6ba8d19912814a41d45c31ed93e9bb280d98a6568ab752aa640e488242c8fc6",
+    "evidence/native-port/blog-call-lab/consumer.mjs": "15b7a6e495bfbd939e9b04586cf55eff92c09b0373548cb20a02358939c4f1c7",
+    "evidence/native-port/blog-call-lab/fixture.php": "a6ef88329b11af969758d5da9fa472bb94ac68b38ed237b3ee9dba2fdf9f9d47",
+    "evidence/native-port/blog-call-lab/parent-control.json": "5e42cbe84843aa7bc77b51ff875a205bdeaf2135d47bff47d66fdc51cc8b2dfb",
+    "evidence/native-port/blog-call-lab/replay.sh": "814e3640ef60643893bd666b4dba9906ee55729fb9e25204cb5477b1ba066427",
+    "evidence/native-port/space-stock-lab/Dockerfile": "4a5a618f1728ca87958995cfcf103e777d4bda04f1cd76361e713018f35238f6",
+    "evidence/native-port/space-stock-lab/compose.yaml": "0284389c4f84528738c4d36febd10f0088fc0fe4846a04e14d98ddfc14b0e43b",
+    "evidence/native-port/space-stock-lab/https.mjs": "3f7f088f197c18b9a18728d8414fbb24f4033e4f780ccb3a675d97bcc390c6c5",
+    "evidence/native-port/space-stock-lab/stock.sha256": "ac5fade24354c7987f3767d04d34ce2ab6ff398e5a75da8424d13cf475088fe0",
+    "scripts/check-installed-tasks.mjs": "3b8fdb4ce3f40fcbc6196fa7a438815a32b25ccd107a6cbd6bdc5768aa0a1324",
+    "src/forum-client/tasks/blog-call.ts": "b20454f87b255f29a5538bf9633f1fc230ef05a767751b68eafab28521cf2706",
+    "src/forum-client/tasks/client.ts": "4544561dd422cb6960f2a17982135294b2da6708211941c10503d2c00ea92569",
+    "src/forum-client/tasks/native.ts": "d61357908de0c22b6fb08db08f4652115c992d66c3a007d795a55872111a338a",
+    "src/forum-client/tasks/types.ts": "4d261d9084421be305a772a1b9f381075dffaec10d53ad3b448c90c00862d8e7",
+    "src/index.ts": "9fbe25c8e753625269d62d13b47ffcb02c366f851fd7be107d2772d4084d9633",
+    "tests/install/tasks.mjs": "8bf2545bda4bf39a88994a263b840a0339fd56389ec073eaf83da2abbe2e9ee9"
+  }
+}
