@@ -17,7 +17,7 @@ function mailboxAction(link: Element, base: URL, op: string, method: string) {
   return url?.searchParams.size === 5 && stockFormHash.test(url.searchParams.get("formhash") ?? "") ? url : null;
 }
 
-function mailboxRow(body: string, base: URL, memberId: string) {
+function mailboxCell(body: string, base: URL, memberId: string) {
   if (nativeIdentity(body, base) !== memberId) return null;
   const doc = documentFrom(body);
   if (descendants(doc, node => hasClass(node, "alert_error") || attr(node, "id") === "messagelogin").length) return null;
@@ -28,8 +28,23 @@ function mailboxRow(body: string, base: URL, memberId: string) {
   if (rows.length !== 1) return null;
   const fields = children(rows[0]!).filter(element);
   const cell = fields[1];
-  if (fields.length !== 3 || cell?.tagName !== "td") return null;
-  const maskedEmail = children(cell).filter(node => node.nodeName === "#text").map(text).join("").trim();
+  return fields.length === 3 && cell?.tagName === "td" ? cell : null;
+}
+
+function mailboxText(cell: Element) {
+  return children(cell).filter(node => node.nodeName === "#text").map(text).join("").trim();
+}
+
+export function nativeEmptyMailbox(body: string, base: URL, memberId: string): boolean {
+  const cell = mailboxCell(body, base, memberId);
+  return cell !== null && mailboxText(cell) === "Not Set" &&
+    !descendants(cell, node => (node.tagName === "a" || node.tagName === "span") && !hiddenInMarkup(node)).length;
+}
+
+function mailboxRow(body: string, base: URL, memberId: string) {
+  const cell = mailboxCell(body, base, memberId);
+  if (!cell) return null;
+  const maskedEmail = mailboxText(cell);
   if (!/^[^\s@<>]*\*{4}@[^\s@<>]+$/u.test(maskedEmail)) return null;
   const resendLinks = descendants(cell, node => node.tagName === "a" && !hiddenInMarkup(node))
     .map(node => mailboxAction(node, base, "verifyemail", "resend")).filter(url => url !== null);
@@ -37,6 +52,11 @@ function mailboxRow(body: string, base: URL, memberId: string) {
   if (resendLinks.length === 1 && !verified.length) return { maskedEmail, action: resendLinks[0]! };
   if (!resendLinks.length && verified.length === 1) return { maskedEmail, action: null };
   return null;
+}
+
+export function nativeVerifiedMailbox(body: string, base: URL, memberId: string): string | null {
+  const row = mailboxRow(body, base, memberId);
+  return row?.action === null ? row.maskedEmail : null;
 }
 
 function activationURL(link: string, base: URL) {

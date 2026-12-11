@@ -173,6 +173,17 @@ export type AccountEmailCodeOpenResult = AccountEmailCodeForm | AccountBrowserHa
 type AccountEmailCodeFailure = AccountBrowserHandoff | AccountFailure | AccountEffectFailure | { kind: "not-confirmed" };
 export type AccountEmailCodeSendResult = AccountEmailCodeFailure | { kind: "account-email-code-acknowledged" };
 export type AccountEmailCodeVerifyResult = AccountEmailCodeFailure | AccountChangeForm;
+export interface MailboxBindingForm {
+  readonly kind: "mailbox-binding-form";
+  readonly memberId: string;
+  readonly email: string;
+}
+export type MailboxBindingOpenResult = MailboxBindingForm | AccountBrowserHandoff | AccountFailure;
+export type MailboxBindingResult = AccountEmailCodeFailure | {
+  readonly kind: "mailbox-bound";
+  readonly memberId: string;
+  readonly maskedEmail: string;
+};
 export interface MailboxVerificationOffer {
   readonly kind: "mailbox-verification";
   readonly memberId: string;

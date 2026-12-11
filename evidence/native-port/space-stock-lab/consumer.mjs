@@ -15,6 +15,7 @@ import { exerciseNativeIdentity } from "./space-identity-cases.mjs";
 import { exerciseNativeRegistration } from "./space-registration-cases.mjs";
 import { exerciseNativeMailbox } from "./space-mailbox-cases.mjs";
 import { exerciseNativeEmailCode } from "./space-email-code-cases.mjs";
+import { exerciseNativeFirstMailbox } from "./space-first-mailbox-cases.mjs";
 import { exerciseSpaceAlbums } from "./space-album-cases.mjs";
 
 const [archive, backend, compose, project, scenario] = process.argv.slice(2);
@@ -110,7 +111,7 @@ try {
       });
       break;
     case "email-code":
-      result = await exerciseNativeEmailCode({
+      result = await (process.env.TSDM_NATIVE_EMAIL_CODE_MODE?.startsWith("first-") ? exerciseNativeFirstMailbox : exerciseNativeEmailCode)({
         owner: sessions[2], newJar: () => forum.session(), independentLogin: () => login(member), member, fixture: scenarioFixture,
       });
       break;

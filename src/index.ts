@@ -346,6 +346,9 @@ export type {
   AccountEmailCodeOpenResult,
   AccountEmailCodeSendResult,
   AccountEmailCodeVerifyResult,
+  MailboxBindingForm,
+  MailboxBindingOpenResult,
+  MailboxBindingResult,
 } from "./forum-client/account-client.js";
 
 export { createProfileClient } from "./forum-client/profile-client.js";

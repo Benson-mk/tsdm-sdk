@@ -1,0 +1,1195 @@
+{
+  "base": "7a00268fdfa51fac3095f4cfddbfed38aac9bc56",
+  "discuzCommit": "e5ccfa4cb134981ed7de1f7c0cd8f455224e213c",
+  "node": "v26.0.0",
+  "archiveSHA256": "321d76d79571b430fcecfa5980dd51e1f25dc4c826d3507ecad7e7a3ec06cef1",
+  "filesSHA256": {
+    "docs/account.md": "384a560fe6fee3399ecee659dc7950d5471667c1a6a8d2fb2b5c497b4d9fcde5",
+    "evidence/native-port/native-first-mailbox-stock.md": "b5787fa8ce76da8697c13cbbd9639fb71671d13e378705e4ae17bdeee3476c30",
+    "evidence/native-port/space-stock-lab/consumer.mjs": "7b3cc96fbc70fb210f8a7d92a5efd131f3a85b31ad42b70a0d8fab9d7646ceac",
+    "evidence/native-port/space-stock-lab/space-first-mailbox-cases.mjs": "08f5557abb50e84e2751b8bb2efa102962807cd69a5f70710ff8c80a198d1aed",
+    "evidence/native-port/space-stock-lab/space-email-code-fixture.php": "e8a1cdcf9a463292554392c624c384de3ea8fa45ffd5fc950cd13079942f3957",
+    "src/forum-client/account-client.ts": "f4202a87c34c1a3458363398e481b113e0e0e5002feb7be2a82160d85287f178",
+    "src/forum-client/account-email-code.ts": "1f00d9c17cfe8f603ddf4248ff6f0daa0c9c7efa6735c0823b635761066e467d",
+    "src/forum-client/account-mailbox.ts": "23e38789ddd1b3b591b2c19b2f206504f24285dd0970e7a72959462817a3c784",
+    "src/index.ts": "0e49f8e065665eae2b9d1b92023138d2f8dcd3210e5499484a20ff222e52ac9b"
+  },
+  "installed": {
+    "sdkSmoke": "passed",
+    "packagedGuide": "passed",
+    "observations": 157
+  },
+  "regressions": {
+    "email-regular": {
+      "requests": 32,
+      "appRequests": 0
+    },
+    "email-credential": {
+      "requests": 35,
+      "appRequests": 0
+    },
+    "email-question": {
+      "requests": 35,
+      "appRequests": 0
+    },
+    "email-loss": {
+      "requests": 18,
+      "appRequests": 0
+    },
+    "email-challenge": {
+      "requests": 14,
+      "appRequests": 0
+    },
+    "mailbox": {
+      "requests": 19,
+      "appRequests": 0
+    },
+    "mailbox-loss": {
+      "requests": 19,
+      "appRequests": 0
+    }
+  },
+  "stock": {
+    "binding": {
+      "discuzCommit": "e5ccfa4cb134981ed7de1f7c0cd8f455224e213c",
+      "archiveSHA256": "321d76d79571b430fcecfa5980dd51e1f25dc4c826d3507ecad7e7a3ec06cef1",
+      "mode": "first-regular",
+      "appRequests": 0,
+      "failures": [],
+      "trace": [
+        {
+          "name": "first-owner",
+          "stage": "settings",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        },
+        {
+          "name": "first-owner",
+          "stage": "settings",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        },
+        {
+          "name": "first-owner",
+          "stage": "address-form",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        },
+        {
+          "name": "first-owner",
+          "stage": "settings",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        },
+        {
+          "name": "first-owner",
+          "stage": "address-form",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        },
+        {
+          "name": "first-owner",
+          "stage": "send-code",
+          "method": "GET",
+          "effect": true,
+          "status": 200
+        },
+        {
+          "name": "first-owner",
+          "stage": "settings",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        },
+        {
+          "name": "first-owner",
+          "stage": "address-form",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        },
+        {
+          "name": "first-owner",
+          "stage": "verify-and-bind",
+          "method": "POST",
+          "effect": true,
+          "status": 200
+        },
+        {
+          "name": "first-owner",
+          "stage": "settings",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        },
+        {
+          "name": "first-owner",
+          "stage": "address-form",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        },
+        {
+          "name": "first-owner",
+          "stage": "settings",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        },
+        {
+          "name": "first-owner",
+          "stage": "address-form",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        },
+        {
+          "name": "first-owner",
+          "stage": "verify-and-bind",
+          "method": "POST",
+          "effect": true,
+          "status": 200
+        },
+        {
+          "name": "first-owner",
+          "stage": "settings",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        },
+        {
+          "name": "first-owner",
+          "stage": "address-form",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        },
+        {
+          "name": "first-owner",
+          "stage": "address-form",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        },
+        {
+          "name": "first-readback",
+          "stage": "settings",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        }
+      ],
+      "before": {
+        "members": [
+          {
+            "uid": "1",
+            "email": "founder@example.invalid",
+            "emailstatus": "0"
+          },
+          {
+            "uid": "2",
+            "email": "",
+            "emailstatus": "0"
+          }
+        ],
+        "ucenter": {
+          "uid": 2,
+          "email": ""
+        },
+        "logs": [],
+        "messages": 0
+      },
+      "delivered": {
+        "members": [
+          {
+            "uid": "1",
+            "email": "founder@example.invalid",
+            "emailstatus": "0"
+          },
+          {
+            "uid": "2",
+            "email": "",
+            "emailstatus": "0"
+          }
+        ],
+        "ucenter": {
+          "uid": 2,
+          "email": ""
+        },
+        "logs": [
+          {
+            "logid": "1",
+            "uid": "2",
+            "email": "firstmail@example.test",
+            "emailtype": "0",
+            "svctype": "1",
+            "status": "0",
+            "verify": "0"
+          }
+        ],
+        "messages": 1
+      },
+      "stored": {
+        "members": [
+          {
+            "uid": "1",
+            "email": "founder@example.invalid",
+            "emailstatus": "0"
+          },
+          {
+            "uid": "2",
+            "email": "firstmail@example.test",
+            "emailstatus": "1"
+          }
+        ],
+        "ucenter": {
+          "uid": 2,
+          "email": "firstmail@example.test"
+        },
+        "logs": [
+          {
+            "logid": "1",
+            "uid": "2",
+            "email": "firstmail@example.test",
+            "emailtype": "0",
+            "svctype": "1",
+            "status": "0",
+            "verify": "2"
+          }
+        ],
+        "messages": 1
+      },
+      "verified": {
+        "kind": "mailbox-verified",
+        "memberId": "2",
+        "maskedEmail": "fir****@example.test"
+      },
+      "outcome": "mailbox-bound",
+      "alteredReadback": false,
+      "raceOfferedEditor": false
+    },
+    "stale": {
+      "discuzCommit": "e5ccfa4cb134981ed7de1f7c0cd8f455224e213c",
+      "archiveSHA256": "321d76d79571b430fcecfa5980dd51e1f25dc4c826d3507ecad7e7a3ec06cef1",
+      "mode": "first-stale",
+      "appRequests": 0,
+      "failures": [],
+      "trace": [
+        {
+          "name": "first-owner",
+          "stage": "settings",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        },
+        {
+          "name": "first-owner",
+          "stage": "settings",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        },
+        {
+          "name": "first-owner",
+          "stage": "address-form",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        },
+        {
+          "name": "first-owner",
+          "stage": "settings",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        },
+        {
+          "name": "first-owner",
+          "stage": "address-form",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        },
+        {
+          "name": "first-owner",
+          "stage": "send-code",
+          "method": "GET",
+          "effect": true,
+          "status": 200
+        },
+        {
+          "name": "first-owner",
+          "stage": "settings",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        },
+        {
+          "name": "first-owner",
+          "stage": "address-form",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        },
+        {
+          "name": "first-owner",
+          "stage": "settings",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        },
+        {
+          "name": "first-owner",
+          "stage": "settings",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        },
+        {
+          "name": "first-owner",
+          "stage": "settings",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        }
+      ],
+      "before": {
+        "members": [
+          {
+            "uid": "1",
+            "email": "founder@example.invalid",
+            "emailstatus": "0"
+          },
+          {
+            "uid": "2",
+            "email": "",
+            "emailstatus": "0"
+          }
+        ],
+        "ucenter": {
+          "uid": 2,
+          "email": ""
+        },
+        "logs": [],
+        "messages": 0
+      },
+      "delivered": {
+        "members": [
+          {
+            "uid": "1",
+            "email": "founder@example.invalid",
+            "emailstatus": "0"
+          },
+          {
+            "uid": "2",
+            "email": "",
+            "emailstatus": "0"
+          }
+        ],
+        "ucenter": {
+          "uid": 2,
+          "email": ""
+        },
+        "logs": [
+          {
+            "logid": "1",
+            "uid": "2",
+            "email": "firstmail@example.test",
+            "emailtype": "0",
+            "svctype": "1",
+            "status": "0",
+            "verify": "0"
+          }
+        ],
+        "messages": 1
+      },
+      "intervened": {
+        "members": [
+          {
+            "uid": "1",
+            "email": "founder@example.invalid",
+            "emailstatus": "0"
+          },
+          {
+            "uid": "2",
+            "email": "firstother@example.test",
+            "emailstatus": "1"
+          }
+        ],
+        "ucenter": {
+          "uid": 2,
+          "email": "firstother@example.test"
+        },
+        "logs": [
+          {
+            "logid": "1",
+            "uid": "2",
+            "email": "firstmail@example.test",
+            "emailtype": "0",
+            "svctype": "1",
+            "status": "0",
+            "verify": "0"
+          }
+        ],
+        "messages": 1
+      }
+    },
+    "race": {
+      "discuzCommit": "e5ccfa4cb134981ed7de1f7c0cd8f455224e213c",
+      "archiveSHA256": "321d76d79571b430fcecfa5980dd51e1f25dc4c826d3507ecad7e7a3ec06cef1",
+      "mode": "first-race",
+      "appRequests": 0,
+      "failures": [],
+      "trace": [
+        {
+          "name": "first-owner",
+          "stage": "settings",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        },
+        {
+          "name": "first-owner",
+          "stage": "settings",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        },
+        {
+          "name": "first-owner",
+          "stage": "address-form",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        },
+        {
+          "name": "first-owner",
+          "stage": "settings",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        },
+        {
+          "name": "first-owner",
+          "stage": "address-form",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        },
+        {
+          "name": "first-owner",
+          "stage": "send-code",
+          "method": "GET",
+          "effect": true,
+          "status": 200
+        },
+        {
+          "name": "first-owner",
+          "stage": "settings",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        },
+        {
+          "name": "first-owner",
+          "stage": "address-form",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        },
+        {
+          "name": "first-owner",
+          "stage": "verify-and-bind",
+          "method": "POST",
+          "effect": true,
+          "status": 200
+        },
+        {
+          "name": "first-readback",
+          "stage": "settings",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        }
+      ],
+      "before": {
+        "members": [
+          {
+            "uid": "1",
+            "email": "founder@example.invalid",
+            "emailstatus": "0"
+          },
+          {
+            "uid": "2",
+            "email": "",
+            "emailstatus": "0"
+          }
+        ],
+        "ucenter": {
+          "uid": 2,
+          "email": ""
+        },
+        "logs": [],
+        "messages": 0
+      },
+      "delivered": {
+        "members": [
+          {
+            "uid": "1",
+            "email": "founder@example.invalid",
+            "emailstatus": "0"
+          },
+          {
+            "uid": "2",
+            "email": "",
+            "emailstatus": "0"
+          }
+        ],
+        "ucenter": {
+          "uid": 2,
+          "email": ""
+        },
+        "logs": [
+          {
+            "logid": "1",
+            "uid": "2",
+            "email": "firstmail@example.test",
+            "emailtype": "0",
+            "svctype": "1",
+            "status": "0",
+            "verify": "0"
+          }
+        ],
+        "messages": 1
+      },
+      "stored": {
+        "members": [
+          {
+            "uid": "1",
+            "email": "founder@example.invalid",
+            "emailstatus": "0"
+          },
+          {
+            "uid": "2",
+            "email": "firstother@example.test",
+            "emailstatus": "1"
+          }
+        ],
+        "ucenter": {
+          "uid": 2,
+          "email": "firstother@example.test"
+        },
+        "logs": [
+          {
+            "logid": "1",
+            "uid": "2",
+            "email": "firstmail@example.test",
+            "emailtype": "0",
+            "svctype": "1",
+            "status": "0",
+            "verify": "1"
+          }
+        ],
+        "messages": 1
+      },
+      "verified": {
+        "kind": "mailbox-verified",
+        "memberId": "2",
+        "maskedEmail": "fir****@example.test"
+      },
+      "outcome": "uncertain",
+      "alteredReadback": false,
+      "raceOfferedEditor": true
+    },
+    "loss": {
+      "discuzCommit": "e5ccfa4cb134981ed7de1f7c0cd8f455224e213c",
+      "archiveSHA256": "321d76d79571b430fcecfa5980dd51e1f25dc4c826d3507ecad7e7a3ec06cef1",
+      "mode": "first-loss",
+      "appRequests": 0,
+      "failures": [],
+      "trace": [
+        {
+          "name": "first-owner",
+          "stage": "settings",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        },
+        {
+          "name": "first-owner",
+          "stage": "settings",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        },
+        {
+          "name": "first-owner",
+          "stage": "address-form",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        },
+        {
+          "name": "first-owner",
+          "stage": "settings",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        },
+        {
+          "name": "first-owner",
+          "stage": "address-form",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        },
+        {
+          "name": "first-owner",
+          "stage": "send-code",
+          "method": "GET",
+          "effect": true,
+          "status": 200
+        },
+        {
+          "name": "first-owner",
+          "stage": "settings",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        },
+        {
+          "name": "first-owner",
+          "stage": "address-form",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        },
+        {
+          "name": "first-owner",
+          "stage": "verify-and-bind",
+          "method": "POST",
+          "effect": true,
+          "status": 200,
+          "responseLost": true
+        },
+        {
+          "name": "first-readback",
+          "stage": "settings",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        }
+      ],
+      "before": {
+        "members": [
+          {
+            "uid": "1",
+            "email": "founder@example.invalid",
+            "emailstatus": "0"
+          },
+          {
+            "uid": "2",
+            "email": "",
+            "emailstatus": "0"
+          }
+        ],
+        "ucenter": {
+          "uid": 2,
+          "email": ""
+        },
+        "logs": [],
+        "messages": 0
+      },
+      "delivered": {
+        "members": [
+          {
+            "uid": "1",
+            "email": "founder@example.invalid",
+            "emailstatus": "0"
+          },
+          {
+            "uid": "2",
+            "email": "",
+            "emailstatus": "0"
+          }
+        ],
+        "ucenter": {
+          "uid": 2,
+          "email": ""
+        },
+        "logs": [
+          {
+            "logid": "1",
+            "uid": "2",
+            "email": "firstmail@example.test",
+            "emailtype": "0",
+            "svctype": "1",
+            "status": "0",
+            "verify": "0"
+          }
+        ],
+        "messages": 1
+      },
+      "stored": {
+        "members": [
+          {
+            "uid": "1",
+            "email": "founder@example.invalid",
+            "emailstatus": "0"
+          },
+          {
+            "uid": "2",
+            "email": "firstmail@example.test",
+            "emailstatus": "1"
+          }
+        ],
+        "ucenter": {
+          "uid": 2,
+          "email": "firstmail@example.test"
+        },
+        "logs": [
+          {
+            "logid": "1",
+            "uid": "2",
+            "email": "firstmail@example.test",
+            "emailtype": "0",
+            "svctype": "1",
+            "status": "0",
+            "verify": "1"
+          }
+        ],
+        "messages": 1
+      },
+      "verified": {
+        "kind": "mailbox-verified",
+        "memberId": "2",
+        "maskedEmail": "fir****@example.test"
+      },
+      "outcome": "uncertain",
+      "alteredReadback": false,
+      "raceOfferedEditor": false
+    },
+    "readbackMismatch": {
+      "discuzCommit": "e5ccfa4cb134981ed7de1f7c0cd8f455224e213c",
+      "archiveSHA256": "321d76d79571b430fcecfa5980dd51e1f25dc4c826d3507ecad7e7a3ec06cef1",
+      "mode": "first-readback-mismatch",
+      "appRequests": 0,
+      "failures": [],
+      "trace": [
+        {
+          "name": "first-owner",
+          "stage": "settings",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        },
+        {
+          "name": "first-owner",
+          "stage": "settings",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        },
+        {
+          "name": "first-owner",
+          "stage": "address-form",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        },
+        {
+          "name": "first-owner",
+          "stage": "settings",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        },
+        {
+          "name": "first-owner",
+          "stage": "address-form",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        },
+        {
+          "name": "first-owner",
+          "stage": "send-code",
+          "method": "GET",
+          "effect": true,
+          "status": 200
+        },
+        {
+          "name": "first-owner",
+          "stage": "settings",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        },
+        {
+          "name": "first-owner",
+          "stage": "address-form",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        },
+        {
+          "name": "first-owner",
+          "stage": "verify-and-bind",
+          "method": "POST",
+          "effect": true,
+          "status": 200
+        },
+        {
+          "name": "first-owner",
+          "stage": "settings",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        },
+        {
+          "name": "first-owner",
+          "stage": "address-form",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        },
+        {
+          "name": "first-owner",
+          "stage": "address-form",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        },
+        {
+          "name": "first-readback",
+          "stage": "settings",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        }
+      ],
+      "before": {
+        "members": [
+          {
+            "uid": "1",
+            "email": "founder@example.invalid",
+            "emailstatus": "0"
+          },
+          {
+            "uid": "2",
+            "email": "",
+            "emailstatus": "0"
+          }
+        ],
+        "ucenter": {
+          "uid": 2,
+          "email": ""
+        },
+        "logs": [],
+        "messages": 0
+      },
+      "delivered": {
+        "members": [
+          {
+            "uid": "1",
+            "email": "founder@example.invalid",
+            "emailstatus": "0"
+          },
+          {
+            "uid": "2",
+            "email": "",
+            "emailstatus": "0"
+          }
+        ],
+        "ucenter": {
+          "uid": 2,
+          "email": ""
+        },
+        "logs": [
+          {
+            "logid": "1",
+            "uid": "2",
+            "email": "firstmail@example.test",
+            "emailtype": "0",
+            "svctype": "1",
+            "status": "0",
+            "verify": "0"
+          }
+        ],
+        "messages": 1
+      },
+      "stored": {
+        "members": [
+          {
+            "uid": "1",
+            "email": "founder@example.invalid",
+            "emailstatus": "0"
+          },
+          {
+            "uid": "2",
+            "email": "firstmail@example.test",
+            "emailstatus": "1"
+          }
+        ],
+        "ucenter": {
+          "uid": 2,
+          "email": "firstmail@example.test"
+        },
+        "logs": [
+          {
+            "logid": "1",
+            "uid": "2",
+            "email": "firstmail@example.test",
+            "emailtype": "0",
+            "svctype": "1",
+            "status": "0",
+            "verify": "1"
+          }
+        ],
+        "messages": 1
+      },
+      "verified": {
+        "kind": "mailbox-verified",
+        "memberId": "2",
+        "maskedEmail": "fir****@example.test"
+      },
+      "outcome": "uncertain",
+      "alteredReadback": true,
+      "raceOfferedEditor": false
+    },
+    "duplicate": {
+      "discuzCommit": "e5ccfa4cb134981ed7de1f7c0cd8f455224e213c",
+      "archiveSHA256": "321d76d79571b430fcecfa5980dd51e1f25dc4c826d3507ecad7e7a3ec06cef1",
+      "mode": "first-duplicate",
+      "appRequests": 0,
+      "failures": [],
+      "trace": [
+        {
+          "name": "first-owner",
+          "stage": "settings",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        },
+        {
+          "name": "first-owner",
+          "stage": "settings",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        },
+        {
+          "name": "first-owner",
+          "stage": "address-form",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        },
+        {
+          "name": "first-owner",
+          "stage": "settings",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        },
+        {
+          "name": "first-owner",
+          "stage": "address-form",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        },
+        {
+          "name": "first-owner",
+          "stage": "send-code",
+          "method": "GET",
+          "effect": true,
+          "status": 200
+        },
+        {
+          "name": "first-owner",
+          "stage": "settings",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        },
+        {
+          "name": "first-owner",
+          "stage": "address-form",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        },
+        {
+          "name": "first-owner",
+          "stage": "verify-and-bind",
+          "method": "POST",
+          "effect": true,
+          "status": 200
+        }
+      ],
+      "before": {
+        "members": [
+          {
+            "uid": "1",
+            "email": "firstmail@example.test",
+            "emailstatus": "1"
+          },
+          {
+            "uid": "2",
+            "email": "",
+            "emailstatus": "0"
+          }
+        ],
+        "ucenter": {
+          "uid": 2,
+          "email": ""
+        },
+        "logs": [],
+        "messages": 0
+      },
+      "delivered": {
+        "members": [
+          {
+            "uid": "1",
+            "email": "firstmail@example.test",
+            "emailstatus": "1"
+          },
+          {
+            "uid": "2",
+            "email": "",
+            "emailstatus": "0"
+          }
+        ],
+        "ucenter": {
+          "uid": 2,
+          "email": ""
+        },
+        "logs": [
+          {
+            "logid": "1",
+            "uid": "2",
+            "email": "firstmail@example.test",
+            "emailtype": "0",
+            "svctype": "1",
+            "status": "0",
+            "verify": "0"
+          }
+        ],
+        "messages": 1
+      },
+      "after": {
+        "members": [
+          {
+            "uid": "1",
+            "email": "firstmail@example.test",
+            "emailstatus": "1"
+          },
+          {
+            "uid": "2",
+            "email": "",
+            "emailstatus": "0"
+          }
+        ],
+        "ucenter": {
+          "uid": 2,
+          "email": ""
+        },
+        "logs": [
+          {
+            "logid": "1",
+            "uid": "2",
+            "email": "firstmail@example.test",
+            "emailtype": "0",
+            "svctype": "1",
+            "status": "0",
+            "verify": "1"
+          }
+        ],
+        "messages": 1
+      },
+      "bystander": {
+        "uid": 1,
+        "email": "firstmail@example.test"
+      },
+      "outcome": "refused"
+    },
+    "challenge": {
+      "discuzCommit": "e5ccfa4cb134981ed7de1f7c0cd8f455224e213c",
+      "archiveSHA256": "321d76d79571b430fcecfa5980dd51e1f25dc4c826d3507ecad7e7a3ec06cef1",
+      "mode": "first-challenge",
+      "appRequests": 0,
+      "failures": [],
+      "trace": [
+        {
+          "name": "first-owner",
+          "stage": "settings",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        },
+        {
+          "name": "first-owner",
+          "stage": "settings",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        },
+        {
+          "name": "first-owner",
+          "stage": "address-form",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        },
+        {
+          "name": "first-owner",
+          "stage": "settings",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        },
+        {
+          "name": "first-owner",
+          "stage": "address-form",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        },
+        {
+          "name": "first-owner",
+          "stage": "send-code",
+          "method": "GET",
+          "effect": true,
+          "status": 200
+        }
+      ],
+      "before": {
+        "members": [
+          {
+            "uid": "1",
+            "email": "founder@example.invalid",
+            "emailstatus": "0"
+          },
+          {
+            "uid": "2",
+            "email": "",
+            "emailstatus": "0"
+          }
+        ],
+        "ucenter": {
+          "uid": 2,
+          "email": ""
+        },
+        "logs": [],
+        "messages": 0
+      },
+      "sent": "browser"
+    }
+  }
+}

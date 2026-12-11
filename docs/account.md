@@ -156,6 +156,12 @@ After separate approval, call `verifyNativeAccountEmailCode(form, code, true)` w
 
 Each reviewed form permits one approved send and one approved code submission. An uncertain reply may follow a send or verification attempt. Check the inbox before preparing another send. A `browser` result points to the native account center for interactive security checks. The direct responses and form layouts are qualified against stock Discuz.
 
+### Bind a first email address
+
+For a signed-in member with an empty mailbox, call `openNativeMailboxBinding(memberId, email)` with the member's chosen address. The returned `mailbox-binding-form` binds that exact address and session to the stock empty-address form. Review the address and call `sendNativeMailboxBindingCode(form, true)` after approval. Forward the same-origin `Referer` on the effectful GET and preserve the session.
+
+Enter the code from that mailbox and approve binding before calling `submitNativeMailboxBinding(form, code, true)`. This POST both verifies and binds the first address. `mailbox-bound` means the stock acknowledgement and fresh native settings and form readback confirmed the exact UID, address and verified marker. After `uncertain`, reread account settings before retrying. Another review can use a code the member already received. The existing email-code sender uses the forum's address syntax, which excludes plus aliases in this stock flow. A `browser` result offers the native account center for interactive security checks.
+
 ### Verify a changed email address
 
 After a native email change, call `openNativeMailboxVerification(memberId)` in the signed-in member's jar. Review the current mailbox using the displayed mask. For a `mailbox-verification` offer, call `requestNativeMailboxVerification(offer, true)` after the member approves sending. The SDK rereads that member's settings and dispatches the offered signed GET once. `mailbox-verification-acknowledged` describes the forum's response. Confirm delivery in the recipient's inbox.

@@ -23,8 +23,17 @@ $app->init_user = $app->init_session = $app->init_cron = false;
 $app->init();
 $spool = '/forum/data/registration-fixture-mail/message.*';
 
+function seed_fixture_mailbox(string $address, int $verified, int $uid = 2): void {
+    table_common_member::t()->update($uid, ['email' => $address, 'emailstatus' => $verified]);
+    loaducenter();
+    DB::query('UPDATE '.UC_DBTABLEPRE."members SET email = %s WHERE uid = %d", [$address, $uid]);
+}
+
 switch ($_SERVER['argv'][1] ?? '') {
     case 'setup':
+    case 'setup-first-mailbox':
+    case 'setup-first-mailbox-challenge':
+    case 'setup-first-mailbox-duplicate':
     case 'setup-long-code':
     case 'setup-challenge':
         require_once libfile('function/cache');
@@ -36,15 +45,30 @@ switch ($_SERVER['argv'][1] ?? '') {
             'mailinterval' => 2,
             'mail' => serialize(['mailsend' => 1, 'mailusername' => 0, 'emailcodestatus' => 1, 'emailcodedefaultlength' => $length]),
         ]);
-        if ($_SERVER['argv'][1] === 'setup-challenge') {
+        if (str_ends_with($_SERVER['argv'][1], 'challenge')) {
             $challenge = $settings->fetch_setting('secqaa', true);
             $challenge['allowcode'] = 1;
             $challenge['statuses'] = ['card'];
             $challenge['minposts'] = 0;
             $settings->update_setting('secqaa', $challenge);
         }
+        if (str_starts_with($_SERVER['argv'][1], 'setup-first-mailbox')) {
+            seed_fixture_mailbox('', 0);
+        }
+        if ($_SERVER['argv'][1] === 'setup-first-mailbox-duplicate') {
+            seed_fixture_mailbox('firstmail@example.test', 1, 1);
+        }
         updatecache('setting');
         echo '{}';
+        break;
+    case 'seed-intervening-mailbox':
+        seed_fixture_mailbox('firstother@example.test', 1);
+        echo '{}';
+        break;
+    case 'observe-bystander':
+        loaducenter();
+        $bystander = uc_get_user(1, 1);
+        echo json_encode(['uid' => (int)$bystander[0], 'email' => $bystander[2]], JSON_THROW_ON_ERROR);
         break;
     case 'observe':
         $members = DB::fetch_all('SELECT uid, email, emailstatus FROM %t WHERE uid IN (1, 2) ORDER BY uid', ['common_member']);
@@ -55,11 +79,13 @@ switch ($_SERVER['argv'][1] ?? '') {
             'logs' => $logs, 'messages' => count(glob($spool))], JSON_THROW_ON_ERROR);
         break;
     case 'read-code':
+    case 'read-first-mailbox-code':
         $messages = glob($spool);
         if (count($messages) !== 1) throw new RuntimeException('Expected one captured verification message');
         $email = str_replace("\r\n", "\n", file_get_contents($messages[0]));
         [$headers, $encoded] = explode("\n\n", $email, 2);
-        if (!preg_match('/^To:\s*member@example\.invalid\s*$/m', $headers) ||
+        $address = ($_SERVER['argv'][1] === 'read-first-mailbox-code') ? 'firstmail@example.test' : 'member@example.invalid';
+        if (!preg_match('/^To:\s*'.preg_quote($address, '/').'\s*$/m', $headers) ||
             !str_contains($headers, 'Content-Transfer-Encoding: base64') ||
             !preg_match('/<strong>([0-9]+)<\/strong>/', base64_decode($encoded, true), $match)) {
             throw new RuntimeException('Expected the stock code template for the existing mailbox');

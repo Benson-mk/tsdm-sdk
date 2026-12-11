@@ -1,8 +1,10 @@
-import { accountOpening, accountStep, methods, operationURL, scripts, unwrap } from "./account-forms.js";
+import { accountOpening, accountStep, methods, nativeChangeResult, operationURL, scripts, unwrap } from "./account-forms.js";
+import { nativeEmptyMailbox, nativeVerifiedMailbox } from "./account-mailbox.js";
 import { attr, controlDisabled, descendants, element, fragmentFrom, hasClass, hiddenInMarkup, label, safeURL, visibleLabel, type Element } from "./html.js";
 import type {
   AccountChange, AccountChangeForm, AccountEmailCodeForm, AccountEmailCodeOpenResult,
   AccountEmailCodeSendResult, AccountEmailCodeVerifyResult, AccountFailure,
+  MailboxBindingForm, MailboxBindingOpenResult, MailboxBindingResult,
 } from "./account-client.js";
 import type { HostResponse } from "./types.js";
 
@@ -10,6 +12,15 @@ type Reply = AccountFailure | { kind: "response"; response: HostResponse };
 type Request = (url: URL, session: string, effect?: boolean, body?: URLSearchParams, referer?: string) => Promise<Reply>;
 type SignedEditor = (url: URL, session: string, memberId: string, change: AccountChange) =>
   Promise<AccountChangeForm | { kind: "uncertain" }>;
+type MailboxCheck = { suppliedEmail: string } | { verifiedMask: string };
+type CodeOffer = AccountEmailCodeForm | MailboxBindingForm;
+interface CodeProof {
+  session: string;
+  email: string;
+  formHash: string;
+  sent: boolean;
+  sending: boolean;
+}
 
 const invalid = { kind: "invalid" } as const;
 const unavailable = { kind: "unavailable" } as const;
@@ -25,6 +36,11 @@ const sendCaption = "Verification code sent successfully, please enter the email
 const verificationRefusals = new Set([
   "Verification code verification failed, please try again",
   "Sorry, the verification code is entered incorrectly",
+]);
+const bindingRefusals = new Set([
+  "Invalid email address",
+  "Sorry, the email contains an unusable email domain",
+  "This email address has already been registered",
 ]);
 const sendLimits = new Set([
   "Verification code sending interval is too short, please try again later.",
@@ -78,7 +94,12 @@ interface CodeForm {
   fields: URLSearchParams;
 }
 
-function codeForm(body: string, base: URL, change: AccountChange, formHash: string): CodeForm | null {
+function writableText(node: Element | undefined, id: string) {
+  return node?.tagName === "input" && attr(node, "id") === id && attr(node, "type") === "text" &&
+    !hiddenInMarkup(node) && !attr(node, "value") && !node.attrs.some(({ name }) => name === "readonly");
+}
+
+function codeForm(body: string, base: URL, change: AccountChange, formHash: string, suppliedEmail?: string): CodeForm | null {
   const doc = fragmentFrom(unwrap(body));
   const form = exactlyOne(descendants(doc, node => node.tagName === "form" && attr(node, "name") === "security_verify"));
   if (!form || hiddenInMarkup(form) || attr(form, "method") !== "post" || attr(form, "target") || attr(form, "enctype")) return null;
@@ -95,24 +116,27 @@ function codeForm(body: string, base: URL, change: AccountChange, formHash: stri
     const node = names.get(name);
     return node?.tagName === "input" && attr(node, "type") === "hidden" ? attr(node, "value") : "";
   };
-  const email = hidden("email");
+  const emailInput = names.get("email");
+  const email = suppliedEmail ?? hidden("email");
   const referer = hidden("referer");
   const forward = safeURL(referer, base.href);
-  const seccode = names.get("seccode");
   const send = names.get("seccodesendnew");
   const submit = names.get("security_submit");
   if (hidden("formhash") !== formHash || !emailPattern.test(email) || email.length > 255 ||
       !forward || new URL(forward).origin !== base.origin ||
-      seccode?.tagName !== "input" || attr(seccode, "id") !== "seccode" || attr(seccode, "type") !== "text" ||
-      hiddenInMarkup(seccode) || attr(seccode, "value") || seccode.attrs.some(({ name }) => name === "readonly") ||
+      !writableText(names.get("seccode"), "seccode") ||
       send?.tagName !== "button" || attr(send, "type") !== "button" || attr(send, "onclick") !== "memcp_sendseccode();" ||
       hiddenInMarkup(send) || !stockSendControl.test(scripts(body)) ||
       submit?.tagName !== "button" || attr(submit, "type") !== "submit" || attr(submit, "value") !== "true" || hiddenInMarkup(submit))
     return null;
   const [name, domain] = email.split("@");
   const maskedEmail = `${name!.slice(0, 3)}****@${domain!}`;
-  const parent = names.get("email")?.parentNode;
-  if (!parent || !element(parent) || visibleLabel(parent) !== maskedEmail) return null;
+  if (suppliedEmail !== undefined) {
+    if (!writableText(emailInput, "email")) return null;
+  } else {
+    const parent = emailInput?.parentNode;
+    if (!parent || !element(parent) || visibleLabel(parent) !== maskedEmail) return null;
+  }
   action.searchParams.set("inajax", "1");
   return { action, formHash, email, maskedEmail, fields: new URLSearchParams({ email, referer, formhash: formHash, security_submit: "true" }) };
 }
@@ -145,28 +169,82 @@ function sendReceipt(body: string, base: URL) {
 export function nativeAccountEmailCode(base: URL, session: () => string | null, request: Request, signedEditor: SignedEditor) {
   const center = new URL("/home.php?mod=spacecp&ac=account", base);
   const browser = { kind: "browser", reason: "other-check", destination: center.href } as const;
-  const proofs = new WeakMap<AccountEmailCodeForm, { session: string; email: string; formHash: string; sent: boolean; sending: boolean }>();
+  const proofs = new WeakMap<CodeOffer, CodeProof>();
 
-  async function discover(memberId: string, change: AccountChange, expected: string) {
+  async function discover(memberId: string, change: AccountChange, expected: string, check?: MailboxCheck) {
     const page = reading(await request(center, expected), "html");
     if ("kind" in page) return page;
     const opening = accountOpening(page.body, base, methods[change], memberId);
     const formHash = opening?.searchParams.get("formhash") ?? "";
     if (!opening || opening.searchParams.size !== 8 || !formHashPattern.test(formHash)) return invalid;
+    const suppliedEmail = check && "suppliedEmail" in check ? check.suppliedEmail : undefined;
+    if (suppliedEmail !== undefined && !nativeEmptyMailbox(page.body, base, memberId)) return invalid;
+    if (check && "verifiedMask" in check && nativeVerifiedMailbox(page.body, base, memberId) !== check.verifiedMask) return invalid;
     const methodsPage = reading(await request(opening, expected), "xml");
     if ("kind" in methodsPage) return methodsPage;
+    if (suppliedEmail !== undefined) {
+      const offered = codeForm(methodsPage.body, base, change, formHash, suppliedEmail);
+      if (offered) return offered;
+    }
     const target = emailChoice(methodsPage.body, base, change, formHash);
     if (!target) return browser;
     if ("kind" in target) return target;
     const editor = reading(await request(target, expected), "xml");
     if ("kind" in editor) return editor;
-    return codeForm(editor.body, base, change, formHash) ?? invalid;
+    return codeForm(editor.body, base, change, formHash, suppliedEmail) ?? invalid;
   }
 
-  async function freshForm(form: AccountEmailCodeForm, proof: { session: string; email: string; formHash: string }) {
-    const fresh = await discover(form.memberId, form.change, proof.session);
+  async function freshForm(form: CodeOffer, proof: CodeProof) {
+    const fresh = form.kind === "mailbox-binding-form"
+      ? await discover(form.memberId, "email", proof.session, { suppliedEmail: proof.email })
+      : await discover(form.memberId, form.change, proof.session);
     if ("kind" in fresh) return fresh;
     return fresh.email === proof.email && fresh.formHash === proof.formHash ? fresh : invalid;
+  }
+
+  function remember(form: CodeOffer, offered: CodeForm, expected: string) {
+    proofs.set(form, { session: expected, email: offered.email, formHash: offered.formHash, sent: false, sending: false });
+  }
+
+  function proofFor(form: CodeOffer, kind: CodeOffer["kind"]) {
+    const proof = proofs.get(form);
+    return proof && form.kind === kind ? proof : undefined;
+  }
+
+  async function sendCode(form: CodeOffer, proof: CodeProof | undefined, approved: boolean): Promise<AccountEmailCodeSendResult> {
+    if (approved !== true) return notConfirmed;
+    if (!proof || proof.sent) return invalid;
+    if (session() !== proof.session) return sessionChanged;
+    proof.sent = true;
+    proof.sending = true;
+    try {
+      const fresh = await freshForm(form, proof);
+      if ("kind" in fresh) return fresh;
+      const action = new URL("/misc.php", base);
+      action.search = new URLSearchParams({ ...sendQuery, svctype: "1", email: fresh.email,
+        inajax: "1", infloat: "yes", handlekey: "sendemailseccode" }).toString();
+      const sent = await request(action, proof.session, true, undefined, center.href);
+      if (sent.kind !== "response") return uncertain;
+      if (sent.response.status === 429) return rateLimited;
+      if (sent.response.status !== 200 || !isXml(sent.response)) return uncertain;
+      if (challengeOffered(sent.response.body, base, fresh.email)) return browser;
+      return sendReceipt(sent.response.body, base);
+    } finally {
+      proof.sending = false;
+    }
+  }
+
+  async function submitCode(form: CodeOffer, proof: CodeProof, code: string) {
+    proofs.delete(form);
+    const fresh = await freshForm(form, proof);
+    if ("kind" in fresh) return fresh;
+    fresh.fields.set("seccode", code);
+    const reply = await request(fresh.action, proof.session, true, fresh.fields, center.href);
+    if (reply.kind !== "response" || reply.response.status !== 200 || !isXml(reply.response)) return uncertain;
+    const { body } = reply.response;
+    const message = label(fragmentFrom(unwrap(body)));
+    if (verificationRefusals.has(message)) return refused;
+    return { body, message, maskedEmail: fresh.maskedEmail };
   }
 
   return {
@@ -176,52 +254,52 @@ export function nativeAccountEmailCode(base: URL, session: () => string | null, 
       const offered = await discover(memberId, change, expected);
       if ("kind" in offered) return offered;
       const form: AccountEmailCodeForm = Object.freeze({ kind: "account-email-code-form", memberId, change, maskedEmail: offered.maskedEmail });
-      proofs.set(form, { session: expected, email: offered.email, formHash: offered.formHash, sent: false, sending: false });
+      remember(form, offered, expected);
       return form;
     },
-    async sendNativeAccountEmailCode(form: AccountEmailCodeForm, approved: boolean): Promise<AccountEmailCodeSendResult> {
-      if (approved !== true) return notConfirmed;
-      const proof = proofs.get(form);
-      if (!proof || proof.sent) return invalid;
-      if (session() !== proof.session) return sessionChanged;
-      proof.sent = true;
-      proof.sending = true;
-      try {
-        const fresh = await freshForm(form, proof);
-        if ("kind" in fresh) return fresh;
-        const action = new URL("/misc.php", base);
-        action.search = new URLSearchParams({ ...sendQuery, svctype: "1", email: fresh.email,
-          inajax: "1", infloat: "yes", handlekey: "sendemailseccode" }).toString();
-        const sent = await request(action, proof.session, true, undefined, center.href);
-        if (sent.kind !== "response") return uncertain;
-        if (sent.response.status === 429) return rateLimited;
-        if (sent.response.status !== 200 || !isXml(sent.response)) return uncertain;
-        if (challengeOffered(sent.response.body, base, fresh.email)) return browser;
-        return sendReceipt(sent.response.body, base);
-      } finally {
-        proof.sending = false;
-      }
+    sendNativeAccountEmailCode(form: AccountEmailCodeForm, approved: boolean): Promise<AccountEmailCodeSendResult> {
+      return sendCode(form, proofFor(form, "account-email-code-form"), approved);
     },
     async verifyNativeAccountEmailCode(form: AccountEmailCodeForm, code: string, approved: boolean): Promise<AccountEmailCodeVerifyResult> {
       if (approved !== true) return notConfirmed;
-      const proof = proofs.get(form);
+      const proof = proofFor(form, "account-email-code-form");
       if (!proof || proof.sending || typeof code !== "string" || !/^\d+$/.test(code)) return invalid;
       if (session() !== proof.session) return sessionChanged;
-      proofs.delete(form);
-      const fresh = await freshForm(form, proof);
-      if ("kind" in fresh) return fresh;
-      fresh.fields.set("seccode", code);
-      const reply = await request(fresh.action, proof.session, true, fresh.fields, center.href);
-      if (reply.kind !== "response" || reply.response.status !== 200 || !isXml(reply.response)) return uncertain;
-      const { body } = reply.response;
-      const step = accountStep(body, base, methods[form.change]);
-      if (step.kind !== "signed")
-        return verificationRefusals.has(label(fragmentFrom(unwrap(body)))) ? refused : uncertain;
+      const receipt = await submitCode(form, proof, code);
+      if ("kind" in receipt) return receipt;
+      const step = accountStep(receipt.body, base, methods[form.change]);
+      if (step.kind !== "signed") return uncertain;
       const query = step.url.searchParams;
       if (query.size !== 8 || query.get("formhash") !== proof.formHash ||
           !/^[a-z\d]{6}$/i.test(query.get("idstring") ?? "") || !/^[a-f\d]{16}$/.test(query.get("sign") ?? ""))
         return uncertain;
       return signedEditor(step.url, proof.session, form.memberId, form.change);
+    },
+    async openNativeMailboxBinding(memberId: string, email: string): Promise<MailboxBindingOpenResult> {
+      const expected = session();
+      if (!expected || typeof memberId !== "string" || !/^[1-9]\d*$/.test(memberId) ||
+          typeof email !== "string" || email.length > 255 || !emailPattern.test(email)) return invalid;
+      const offered = await discover(memberId, "email", expected, { suppliedEmail: email });
+      if ("kind" in offered) return offered;
+      const form: MailboxBindingForm = Object.freeze({ kind: "mailbox-binding-form", memberId, email });
+      remember(form, offered, expected);
+      return form;
+    },
+    sendNativeMailboxBindingCode(form: MailboxBindingForm, approved: boolean): Promise<AccountEmailCodeSendResult> {
+      return sendCode(form, proofFor(form, "mailbox-binding-form"), approved);
+    },
+    async submitNativeMailboxBinding(form: MailboxBindingForm, code: string, approved: boolean): Promise<MailboxBindingResult> {
+      if (approved !== true) return notConfirmed;
+      const proof = proofFor(form, "mailbox-binding-form");
+      if (!proof || proof.sending || typeof code !== "string" || !/^\d+$/.test(code)) return invalid;
+      if (session() !== proof.session) return sessionChanged;
+      const receipt = await submitCode(form, proof, code);
+      if ("kind" in receipt) return receipt;
+      if (bindingRefusals.has(receipt.message)) return refused;
+      if (nativeChangeResult(receipt.body) !== "changed" || session() !== proof.session) return uncertain;
+      const exact = await discover(form.memberId, "email", proof.session, { verifiedMask: receipt.maskedEmail });
+      if ("kind" in exact || exact.email !== proof.email) return uncertain;
+      return { kind: "mailbox-bound", memberId: form.memberId, maskedEmail: receipt.maskedEmail };
     },
   };
 }
