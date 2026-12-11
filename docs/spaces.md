@@ -55,6 +55,8 @@ For native statuses, use the offered text form and the exact status or reply add
 
 For native blogs, `publish-blog` uses the offered editor and its privacy controls. Preserve the manual redirect’s `Location` response header when the host can expose it. The SDK qualifies the returned article address, then reads it back and checks the owner, title, body and privacy. [Native blog replay](../evidence/native-port/space-blogs.md)
 
+For named-album details, `read` and `readNext` may return `requires-confirmation`. Stock Discuz can remove an empty album when a different member opens it. After the user approves that possibility, repeat the call with `deliberate: true`. An individual photo opens through the native document handoff. [Native album replay](../evidence/native-port/space-albums.md)
+
 | Read or handoff                        | Same-origin `/home.php` query                                                                           | Observable result                                                                                                           |
 | -------------------------------------- | ------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
 | Member space                           | `mod=space&uid=MEMBER`                                                                                  | Native member-space destination                                                                                             |

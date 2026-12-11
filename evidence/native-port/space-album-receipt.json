@@ -1,0 +1,47 @@
+{
+  "date": "2026-12-12",
+  "discuzCommit": "e5ccfa4cb134981ed7de1f7c0cd8f455224e213c",
+  "archiveSHA256": "c9612b5e8121cee417de56cd5325e98ef7be88b0360b033f1bf2f4c3738719f3",
+  "appRequests": 0,
+  "nativeSDKRequests": 6,
+  "trace": [
+    {
+      "path": "/home.php?mod=space&do=album&uid=1&view=me",
+      "effect": false,
+      "status": 200
+    },
+    {
+      "path": "/home.php?mod=space&do=album&uid=1&id=1",
+      "effect": true,
+      "status": 200
+    },
+    {
+      "path": "/home.php?mod=space&do=album&uid=1&id=3",
+      "effect": true,
+      "status": 200
+    },
+    {
+      "path": "/home.php?mod=space&do=album&uid=1&id=3",
+      "effect": true,
+      "status": 200
+    },
+    {
+      "path": "/home.php?mod=space&do=album&uid=1&id=2",
+      "effect": true,
+      "status": 200
+    },
+    {
+      "path": "/home.php?mod=space&do=album&uid=1&id=2",
+      "effect": true,
+      "status": 200
+    }
+  ],
+  "priorArchive": {
+    "archiveSHA256": "b89741bafd9832e83a1f4a17c10c66cae3ec3c6c38ecabf1763fbcb02a37de03",
+    "nativeSDKRequests": 1,
+    "appRequests": 0,
+    "unapprovedReadWasDispatched": true,
+    "emptyAlbumPresentBefore": true,
+    "emptyAlbumPresentAfter": false
+  }
+}

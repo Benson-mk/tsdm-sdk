@@ -56,6 +56,7 @@ export type SpaceRead =
         | "limited"
         | "unavailable"
         | "requires-acknowledgment"
+        | "requires-confirmation"
         | "session-changed";
       url: string;
       message: string;
@@ -91,6 +92,7 @@ export interface NativeSpaceClientOptions
 }
 export interface SpaceReadIntent {
   acknowledge?: boolean;
+  deliberate?: boolean;
 }
 
 export type SpaceCommand =

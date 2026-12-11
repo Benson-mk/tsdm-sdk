@@ -10,6 +10,8 @@ import { exerciseSpaceStatuses } from "./space-status-cases.mjs";
 
 import { exerciseSpaceBlog } from "./space-blog-cases.mjs";
 
+import { exerciseSpaceAlbums } from "./space-album-cases.mjs";
+
 const [archive, backend, compose, project, scenario] = process.argv.slice(2);
 assert.ok(archive && backend && compose && project && scenario);
 const forum = await localHttps(backend);
@@ -110,6 +112,9 @@ try {
     case "blog":
       assert.deepEqual(scenarioFixture("setup"), { visitorAdminId: 0 });
       result = await exerciseSpaceBlog(context);
+      break;
+    case "album":
+      result = await exerciseSpaceAlbums(context);
       break;
     default:
       throw Error(`Unknown Space replay ${scenario}`);

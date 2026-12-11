@@ -148,17 +148,28 @@ export function createSpaceClient(
       destination: url,
       message,
     });
+    if (nativeOnly && route.view === "photo" && route.url.searchParams.has("id"))
+      return { kind: "invalid", url, message: "Choose an album or a photo destination." };
     if (route.view === "photo" || route.view === "member")
       return handoff(
         "Open the native member space in the same forum session.",
       );
-    const effect = nativeOnly && mayAcknowledgeFollow(route);
-    if (effect && intent?.acknowledge !== true)
+    const mayAcknowledge = nativeOnly && mayAcknowledgeFollow(route);
+    if (mayAcknowledge && intent?.acknowledge !== true)
       return {
         kind: "requires-acknowledgment",
         url,
         message: "Opening this follow page can clear follow notices.",
       };
+    const mayRemoveEmptyAlbum =
+      nativeOnly && route.view === "photos" && route.url.searchParams.get("id") !== "-1";
+    if (mayRemoveEmptyAlbum && intent?.deliberate !== true)
+      return {
+        kind: "requires-confirmation",
+        url,
+        message: "The forum can remove an empty album when another member opens it.",
+      };
+    const effect = mayAcknowledge || mayRemoveEmptyAlbum;
     const continuity = session();
     if (!continuity)
       return {
