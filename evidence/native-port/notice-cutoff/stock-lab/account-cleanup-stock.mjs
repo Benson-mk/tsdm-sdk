@@ -1,3 +1,4 @@
+import { exerciseStockMemberCreditReward, stockCreditRewardRequest } from "./member-credit-reward-cases.mjs";
 import { exerciseStockAdminReports, stockReportRequest } from "./admin-reports-live-cases.mjs";
 import assert from "node:assert/strict";
 import * as sdk from "tsdm-sdk";
@@ -80,6 +81,10 @@ export async function accountCleanupBaseline({ origin, founder, member, observer
   let executeSdkRestrictions;
   const restrictionsCase = process.env.TSDM_NATIVE_ACP_SDK_RESTRICTIONS === "1";
   let executeSdkCreditSet;
+  const rewardCase = process.env.TSDM_NATIVE_ACP_SDK_CREDIT_REWARD === "1";
+  let rewardAppAttempts = 0;
+  let rewardRouteViolations = 0;
+  let executeSdkReward;
   const reportCase = process.env.TSDM_NATIVE_ACP_SDK_REPORTS === "1";
   let reportAppAttempts = 0;
   let reportRouteViolations = 0;
@@ -118,6 +123,15 @@ export async function accountCleanupBaseline({ origin, founder, member, observer
           }
           try { report = stockReportRequest(address, request); }
           catch (error) { reportRouteViolations++; throw error; }
+        }
+        let reward;
+        if (rewardCase) {
+          if (/tsdmapp/i.test(decodeURIComponent(address.href))) {
+            rewardAppAttempts++;
+            throw new Error("Attempted TSDMApp request during the stock reward replay");
+          }
+          try { reward = stockCreditRewardRequest(address, request); }
+          catch (error) { rewardRouteViolations++; throw error; }
         }
         const action = actionName(address);
         const operation = address.searchParams.get("operation");
@@ -297,7 +311,7 @@ export async function accountCleanupBaseline({ origin, founder, member, observer
           (postCommentDelete && postCommentsAlteration === "lost-delete-response") || (creditSet && dropCreditResponse));
         if (creditSet) dropCreditResponse = false;
         sdkTrace.push({ method: request.method, effect: request.effect, path: address.pathname, action, operation,
-          status: result.status, frame, memberCleanup, othersCleanup, groupEdit, restrictionChange, avatarReset, postCommentSearch, postCommentDelete, creditTarget, creditSet, report, ...(lostResponse ? { lostResponse } : {}) });
+          status: result.status, frame, memberCleanup, othersCleanup, groupEdit, restrictionChange, avatarReset, postCommentSearch, postCommentDelete, creditTarget, creditSet, report, reward, ...(lostResponse ? { lostResponse } : {}) });
         if (lostResponse) throw new Error("Discarded disposable forum response after submission");
         const headers = Object.fromEntries(Object.entries(result.headers).filter(([, value]) => typeof value === "string"));
         return { status: result.status, url: address.href, body, headers,
@@ -351,6 +365,7 @@ export async function accountCleanupBaseline({ origin, founder, member, observer
     if (restrictionsCase) executeSdkRestrictions = () => exerciseStockMemberRestrictions({ panel, access: grant, state,
       requests: () => sdkTrace, alter: value => { restrictionsAlteration = value; } });
     if (reportCase) executeSdkReports = () => exerciseStockAdminReports({ panel, access: grant, state, requests: () => sdkTrace });
+    if (rewardCase) executeSdkReward = () => exerciseStockMemberCreditReward({ panel, access: grant, state, requests: () => sdkTrace });
     if (creditSetCase) executeSdkCreditSet = () => exerciseStockMemberCreditSet({ panel, access: grant, state,
       requests: () => sdkTrace, dropNextResponse: () => { dropCreditResponse = true; } });
     if (groupsCase) executeSdkGroups = () => exerciseStockMemberGroups({ panel, access: grant, state, requests: () => sdkTrace });
@@ -393,6 +408,14 @@ export async function accountCleanupBaseline({ origin, founder, member, observer
     assert.equal(reportAppAttempts, 0);
     assert.equal(reportRouteViolations, 0);
     return { trace, sdkTrace, sdkSessionState, reports: { ...reports, appAttempts: reportAppAttempts, routeViolations: reportRouteViolations } };
+  }
+  if (executeSdkReward) {
+    assert.equal(scenario, "baseline");
+    const reward = await executeSdkReward();
+    await finishAdminSession();
+    assert.equal(rewardAppAttempts, 0);
+    assert.equal(rewardRouteViolations, 0);
+    return { trace, sdkTrace, sdkSessionState, reward: { ...reward, appAttempts: rewardAppAttempts, routeViolations: rewardRouteViolations } };
   }
   if (executeSdkCreditSet) {
     assert.equal(scenario, "baseline");

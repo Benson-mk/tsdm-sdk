@@ -293,6 +293,29 @@ export async function reviewPendingReport(
 
 A `native-reports-observed` resolution has matching rows in fresh resolved history. For deletion it means the IDs were absent across fresh complete scans of both scopes. A generic ACP success message is only an acknowledgement. Reconcile fresh state after `uncertain` before deciding whether to submit again. Offset pages can shift under competing writes. The result does not verify credit ledger entries, notification delivery or server-side deduplication.
 
+## Native ACP batch credit rewards
+
+Read `readNativeAdminCredits` for each selected active member under the same ACP access. Use those exact editor results with `prepareNativeAdminCreditReward(access, members, deltas)`. Each selected currency receives the same nonzero signed delta for every selected member. Review the member identities, original balances and deltas in the plan. Then call `applyNativeAdminCreditReward(plan, true)` after approval. The SDK refreshes the exact master-table selection, member balances and each member's `RPR` ledger before one native reward submission.
+
+```ts
+import { createNativeAdminClient, type NativeAdminAccess, type NativeAdminCreditReward,
+  type NativeAdminCredits } from "tsdm-sdk";
+
+export async function reviewNativeCreditReward(
+  client: ReturnType<typeof createNativeAdminClient>,
+  access: NativeAdminAccess,
+  members: readonly NativeAdminCredits[],
+  deltas: Readonly<Record<string, number>>,
+  approve: (plan: NativeAdminCreditReward) => Promise<boolean>,
+) {
+  const plan = await client.prepareNativeAdminCreditReward(access, members, deltas);
+  if (plan.kind !== "native-admin-credit-reward") return plan;
+  return client.applyNativeAdminCreditReward(plan, await approve(plan));
+}
+```
+
+A `native-credit-reward-observed` result requires the expected new balance vectors and one new matching ledger entry for each selected UID. The SDK supports up to 50 distinct members and requires complete English `RPR` pages. A baseline with 50 rows or an offered continuation cannot establish the ledger change. The stock handler writes balances before ledger entries, so a failed observation after dispatch yields `uncertain`. Inspect fresh balances and ledgers before deciding on any further operation. This flow submits no notification continuation. Production schema, App reason requirements and durable request deduplication require separate evidence.
+
 ## Direct Python requests
 
 Use an authenticated `requests.Session` with retries disabled and a fixed canonical origin. Review the status, capability, target and limits before sending an effect. Keep passwords, the returned token and form hashes private. The helper keeps them in memory and returns the private HTTP response only to the caller responsible for decoding it. The caller must reauthenticate deliberately after loss of authorization and drop the token before changing the member session.

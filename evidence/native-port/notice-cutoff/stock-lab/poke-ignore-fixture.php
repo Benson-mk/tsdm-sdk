@@ -150,6 +150,84 @@ if ($arguments[1] === 'enable-pm') {
     echo json_encode(['member' => $member, 'unrelated' => $unrelated, 'termExpiry' => $terms['main']['time'] ?? null,
         'restoreGroup' => $terms['main']['groupid'] ?? null, 'extExpiry' => $terms['ext'] ?? [], 'history' => $history,
         'historyTime' => $historyTime, 'comments' => $comments], JSON_THROW_ON_ERROR);
+} elseif ($arguments[1] === 'seed-native-credit-reward') {
+    require_once libfile('function/cache');
+    require_once libfile('function/credit');
+    table_common_setting::t()->update_setting('extcredits', [
+        1 => ['title' => 'Fixture Coins', 'unit' => 'coins', 'ratio' => 0, 'available' => 1],
+        2 => ['title' => 'Fixture Stars', 'unit' => 'stars', 'ratio' => 0, 'available' => 1],
+        3 => ['title' => 'Fixture Seals', 'unit' => 'seals', 'ratio' => 0, 'available' => 1],
+    ]);
+    updatecache('setting');
+    foreach ([1 => [61, 8, 17, 47], 2 => [46, -5, 23, 41], 3 => [-6, 4, 31, 43]] as $uid => [$coins, $stars, $seals, $disabled]) {
+        DB::update('common_member_count', [
+            'extcredits1' => $coins, 'extcredits2' => $stars, 'extcredits3' => $seals, 'extcredits4' => $disabled,
+        ], ['uid' => $uid]);
+        table_common_member_count::t()->clear_cache($uid);
+        if ($uid !== 3) credit_log($uid, 'RPR', $uid, ['extcredits1' => 1]);
+    }
+    echo '{}';
+} elseif ($arguments[1] === 'probe-native-credit-reward-schema') {
+    // The test changes connection-local settings and leaves the forum write path unchanged.
+    $db = DB::object();
+    $stockMode = $db->result_first('SELECT @@SESSION.sql_mode');
+    $globalMode = $db->result_first('SELECT @@GLOBAL.sql_mode');
+    $omitted = [];
+    foreach ($db->fetch_all('SHOW COLUMNS FROM '.DB::table('common_credit_log')) as $column) {
+        if (preg_match('/^extcredits[3-8]$/', $column['Field'])) {
+            $omitted[] = ['name' => $column['Field'], 'nullable' => $column['Null'], 'default' => $column['Default']];
+        }
+    }
+    $data = ['uid' => 2, 'operation' => 'RPR', 'relatedid' => 4242, 'dateline' => TIMESTAMP, 'extcredits1' => 6, 'extcredits2' => -4];
+    $probeCount = static fn(): int => (int)DB::result_first('SELECT COUNT(*) FROM %t WHERE uid = 2 AND relatedid = 4242', ['common_credit_log']);
+    $db->query('START TRANSACTION');
+    try {
+        $db->query("SET SESSION sql_mode = 'STRICT_TRANS_TABLES'");
+        $strictMode = $db->result_first('SELECT @@SESSION.sql_mode');
+        $strictInsert = DB::insert('common_credit_log', $data, true, false, true);
+        $strictError = $db->errno();
+        $strict = ['sqlMode' => $strictMode, 'inserted' => (bool)$strictInsert, 'errno' => $strictError, 'rows' => $probeCount()];
+        $db->query('SET SESSION sql_mode = '.DB::quote($stockMode));
+        DB::insert('common_credit_log', $data, true);
+        $values = DB::fetch_first('SELECT extcredits3, extcredits4, extcredits5, extcredits6, extcredits7, extcredits8 FROM %t WHERE uid = 2 AND relatedid = 4242',
+            ['common_credit_log']);
+    } finally {
+        $db->query('ROLLBACK');
+        $db->query('SET SESSION sql_mode = '.DB::quote($stockMode));
+    }
+    echo json_encode(['driver' => get_class($db), 'globalMode' => $globalMode, 'stockSessionMode' => $stockMode,
+        'omittedColumns' => $omitted, 'strict' => $strict,
+        'permissive' => ['sqlMode' => $stockMode, 'omittedValues' => array_map('intval', array_values($values)), 'rollbackRows' => $probeCount()]], JSON_THROW_ON_ERROR);
+} elseif (in_array($arguments[1], ['drift-native-credit-reward-ledger', 'fill-native-credit-reward-ledger'], true)) {
+    require_once libfile('function/credit');
+    $count = (int)DB::result_first("SELECT COUNT(*) FROM %t WHERE uid = 2 AND operation = 'RPR'", ['common_credit_log']);
+    $target = $arguments[1] === 'drift-native-credit-reward-ledger' ? $count + 1 : (int)$arguments[2];
+    if ($target < $count || $target > 51) throw new InvalidArgumentException('Out-of-range stock reward ledger fixture count');
+    while ($count++ < $target) credit_log(2, 'RPR', 2, ['extcredits1' => 1]);
+    echo '{}';
+} elseif ($arguments[1] === 'observe-native-credit-reward') {
+    $currency = array_map(static fn(int $i): string => 'extcredits'.$i, range(1, 8));
+    $counts = rows('SELECT uid, '.implode(', ', $currency).' FROM %t WHERE uid IN (1, 2, 3) ORDER BY uid', 'common_member_count', ['uid', ...$currency]);
+    $deltas = implode(', ', array_map(static fn(string $column): string => 'l.'.$column, $currency));
+    $balances = implode(', ', array_map(static fn(string $column): string => 'f.ac_'.$column, $currency));
+    $logs = DB::fetch_all("SELECT l.logid, l.uid, l.operation, l.relatedid, l.dateline, f.uid field_uid, f.dateline field_dateline, $deltas, $balances
+        FROM %t l LEFT JOIN %t f ON f.logid = l.logid WHERE l.uid IN (1, 2, 3) AND l.operation = 'RPR' ORDER BY l.logid",
+        ['common_credit_log', 'common_credit_log_field']);
+    foreach ($logs as &$row) {
+        foreach (['logid', 'uid', 'relatedid', 'dateline', 'field_uid', 'field_dateline'] as $name) {
+            $row[$name] = $row[$name] === null ? null : (int)$row[$name];
+        }
+        $row['delta'] = [];
+        $row['after'] = [];
+        foreach ($currency as $name) {
+            $row['delta'][] = (int)$row[$name];
+            $row['after'][] = $row['ac_'.$name] === null ? null : (int)$row['ac_'.$name];
+            unset($row[$name], $row['ac_'.$name]);
+        }
+    }
+    unset($row);
+    $notices = rows('SELECT id, uid FROM %t WHERE uid IN (1, 2, 3) ORDER BY id', 'home_notification', ['uid']);
+    echo json_encode(['rows' => $counts, 'logs' => $logs, 'notices' => $notices], JSON_THROW_ON_ERROR);
 } elseif ($arguments[1] === 'seed-native-reports') {
     require_once libfile('function/cache');
     table_common_setting::t()->update_setting('report_reward', ['min' => -5, 'max' => 5]);

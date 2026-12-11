@@ -14,7 +14,7 @@ import type { AdminCredentials, AdminFailure, NativeAdminAccess, NativeAdminClie
   NativeAdminOthersRestrictionCleanup, NativeAdminOthersRestrictionIntent, NativeAdminMemberRestriction,
   NativeAdminMemberAvatar, NativeAdminMemberRestrictionChange, NativeAdminMemberRestrictionResult, NativeAdminMemberRestrictionReview, NativeAdminPostComments,
   NativeAdminPostCommentDeleteResult, NativeAdminCredits, NativeAdminCreditSet, NativeAdminCreditSetResult,
-  AdminReportDecision, AdminReportScope, NativeAdminReports, NativeAdminReportEffect } from "./types.js";
+  NativeAdminCreditReward, NativeAdminCreditRewardResult, AdminReportDecision, AdminReportScope, NativeAdminReports, NativeAdminReportEffect } from "./types.js";
 
 export function createNativeAdminClient(options: NativeAdminClientOptions): {
   readNativeAdminAccess(url: string): Promise<NativeAdminAccess | AdminFailure>;
@@ -32,6 +32,9 @@ export function createNativeAdminClient(options: NativeAdminClientOptions): {
     approved: boolean): Promise<NativeAdminOthersCleanupResult>;
   readNativeAdminCredits(access: NativeAdminAccess, target: string | AdminMemberLookup): Promise<NativeAdminCredits | AdminFailure>;
   setNativeAdminCredits(page: NativeAdminCredits, intent: NativeAdminCreditSet, approved: boolean): Promise<NativeAdminCreditSetResult>;
+  prepareNativeAdminCreditReward(access: NativeAdminAccess, members: readonly NativeAdminCredits[],
+    deltas: Readonly<Record<string, number>>): Promise<NativeAdminCreditReward | AdminFailure>;
+  applyNativeAdminCreditReward(plan: NativeAdminCreditReward, approved: boolean): Promise<NativeAdminCreditRewardResult>;
   readNativeAdminReports(access: NativeAdminAccess, scope: AdminReportScope): Promise<NativeAdminReports | AdminFailure>;
   openNextNativeAdminReports(page: NativeAdminReports): Promise<NativeAdminReports | AdminFailure>;
   resolveNativeAdminReports(page: NativeAdminReports, decisions: readonly AdminReportDecision[], approved: boolean): Promise<NativeAdminReportEffect>;

@@ -493,6 +493,17 @@ export type NativeAdminCreditSetResult = AdminFailure | { readonly kind: "stale"
   readonly page: NativeAdminCredits;
 };
 
+export interface NativeAdminCreditReward {
+  readonly kind: "native-admin-credit-reward";
+  readonly members: readonly NativeAdminCredits[];
+  readonly deltas: Readonly<Record<string, number>>;
+}
+export type NativeAdminCreditRewardResult = AdminFailure | { readonly kind: "stale" } | {
+  readonly kind: "native-credit-reward-observed";
+  readonly members: readonly NativeAdminCredits[];
+  readonly deltas: Readonly<Record<string, number>>;
+};
+
 export interface NativeAdminGroupOption {
   readonly id: string;
   readonly title: string;

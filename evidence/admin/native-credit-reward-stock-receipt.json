@@ -1,0 +1,2156 @@
+{
+  "discuzCommit": "e5ccfa4cb134981ed7de1f7c0cd8f455224e213c",
+  "base": "41ae527b893bfd73c60a000642b8cf8b1045a68e",
+  "node": "v26.0.0",
+  "archiveSHA256": "edb3c15b9dd2679366b7fffd572e311eb426c5de23cd5d618e10015ef8d1bea1",
+  "filesSHA256": {
+    "docs/admin.md": "0ac73af37731ad5d757c97b0b6855e4d8b1cac87e01e2054034528ccb68023bb",
+    "evidence/admin/native-credit-reward-stock.md": "5e131bb7429466b54c17507838f90554f85bc374ceff6bbef9ec3fbee362142d",
+    "evidence/native-port/notice-cutoff/stock-lab/account-cleanup-stock.mjs": "e0b839c9832dfb9d88cac7755c300c5c44ab468fadbafa0b73d02ac12d2b7b57",
+    "evidence/native-port/notice-cutoff/stock-lab/member-credit-reward-cases.mjs": "7c739fcdabbd3f50345f08fc46667652f53bc1e3ab3d4590b07370722c3eff74",
+    "evidence/native-port/notice-cutoff/stock-lab/member-credit-reward.stock.sha256": "aeef033c4445745f958ec0eece8e2531dbdc4066cc0d5cb908dadb2d67432bd6",
+    "evidence/native-port/notice-cutoff/stock-lab/poke-ignore-fixture.php": "fe9fa93734b26303f751e4f34be12b485a84eff97691b8938664142ffe61dcac",
+    "evidence/native-port/notice-cutoff/stock-lab/replay.sh": "595deac96f9e91528969828d35be88f32a8deb122dfc9a067fd134ff672c054d",
+    "scripts/check-installed-admin.mjs": "7f530a83ee775bf955ef352f8c3b52bd570f56e965256da192fcfade9d50190b",
+    "src/forum-client/admin/native-client.ts": "273e799fae108fb7e0ecd70392be8cd35d45069910bd12ae461a1b3d262f60fb",
+    "src/forum-client/admin/native-credit-set.ts": "7453416ac63db49167d325f8c4eceab2f305d273ebd5ab0152f53a5ddc38970c",
+    "src/forum-client/admin/native-reward-ledger.ts": "6a1ddf15a504dd2ee9089d0f5c9b62dab27807a43f82cc17615694373933095b",
+    "src/forum-client/admin/native-rewards.ts": "8ac63f23179f8dad523a53710ecc96b991a7f238fbe511101459b48af11862f3",
+    "src/forum-client/admin/types.ts": "02e76b99d5751db2418e3e5b2293001a48d418e24046de20ccf5ea04ab102ebd",
+    "src/index.ts": "3600ac479049e7932a8ac891ccea7fa65a1faa78c8625148a01eaa0f931a013b",
+    "tests/install/native-admin-credit-reward.mjs": "b6fb4027e290c9150ac4012dd8e22a542392b722cd141922bb79e96204798b9d"
+  },
+  "installed": {
+    "sdkSmoke": "passed",
+    "adminCases": 40,
+    "guideCases": 50,
+    "nativeSessionCases": 59,
+    "creditSetCases": 49,
+    "reportsCases": 38,
+    "rewardCases": 21
+  },
+  "stock": {
+    "sql": {
+      "cache": "sql-only",
+      "appAttempts": 0,
+      "requests": 45,
+      "trace": [
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": null,
+          "operation": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": false,
+          "path": "/home.php",
+          "action": null,
+          "operation": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": null,
+          "operation": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": false,
+          "path": "/home.php",
+          "action": null,
+          "operation": null,
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "effect": true,
+          "path": "/admin.php",
+          "action": null,
+          "operation": null,
+          "status": 302
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": null,
+          "operation": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": false,
+          "path": "/home.php",
+          "action": null,
+          "operation": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": "members",
+          "operation": "credit",
+          "status": 200,
+          "reward": {
+            "kind": "credit",
+            "uid": "3"
+          }
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": "members",
+          "operation": "credit",
+          "status": 200,
+          "reward": {
+            "kind": "credit",
+            "uid": "2"
+          }
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": "members",
+          "operation": "reward",
+          "status": 200,
+          "reward": {
+            "kind": "preview",
+            "memberIds": [
+              "2",
+              "3"
+            ]
+          }
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": "logs",
+          "operation": "credit",
+          "status": 200,
+          "reward": {
+            "kind": "ledger",
+            "uid": "2",
+            "operation": "RPR"
+          }
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": "logs",
+          "operation": "credit",
+          "status": 200,
+          "reward": {
+            "kind": "ledger",
+            "uid": "3",
+            "operation": "RPR"
+          }
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": null,
+          "operation": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": false,
+          "path": "/home.php",
+          "action": null,
+          "operation": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": "members",
+          "operation": "reward",
+          "status": 200,
+          "reward": {
+            "kind": "preview",
+            "memberIds": [
+              "2",
+              "3"
+            ]
+          }
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": "members",
+          "operation": "credit",
+          "status": 200,
+          "reward": {
+            "kind": "credit",
+            "uid": "2"
+          }
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": "members",
+          "operation": "credit",
+          "status": 200,
+          "reward": {
+            "kind": "credit",
+            "uid": "3"
+          }
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": "logs",
+          "operation": "credit",
+          "status": 200,
+          "reward": {
+            "kind": "ledger",
+            "uid": "2",
+            "operation": "RPR"
+          }
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": "members",
+          "operation": "reward",
+          "status": 200,
+          "reward": {
+            "kind": "preview",
+            "memberIds": [
+              "2",
+              "3"
+            ]
+          }
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": "logs",
+          "operation": "credit",
+          "status": 200,
+          "reward": {
+            "kind": "ledger",
+            "uid": "2",
+            "operation": "RPR"
+          }
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": "logs",
+          "operation": "credit",
+          "status": 200,
+          "reward": {
+            "kind": "ledger",
+            "uid": "3",
+            "operation": "RPR"
+          }
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": null,
+          "operation": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": false,
+          "path": "/home.php",
+          "action": null,
+          "operation": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": "members",
+          "operation": "reward",
+          "status": 200,
+          "reward": {
+            "kind": "preview",
+            "memberIds": [
+              "2",
+              "3"
+            ]
+          }
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": "members",
+          "operation": "credit",
+          "status": 200,
+          "reward": {
+            "kind": "credit",
+            "uid": "2"
+          }
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": "members",
+          "operation": "credit",
+          "status": 200,
+          "reward": {
+            "kind": "credit",
+            "uid": "3"
+          }
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": "logs",
+          "operation": "credit",
+          "status": 200,
+          "reward": {
+            "kind": "ledger",
+            "uid": "2",
+            "operation": "RPR"
+          }
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": "logs",
+          "operation": "credit",
+          "status": 200,
+          "reward": {
+            "kind": "ledger",
+            "uid": "3",
+            "operation": "RPR"
+          }
+        },
+        {
+          "method": "POST",
+          "effect": true,
+          "path": "/admin.php",
+          "action": "members",
+          "operation": "reward",
+          "status": 200,
+          "reward": {
+            "kind": "submit",
+            "memberIds": [
+              "2",
+              "3"
+            ],
+            "adjustmentMode": "0",
+            "deltas": {
+              "1": 6,
+              "2": -4
+            }
+          }
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": null,
+          "operation": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": false,
+          "path": "/home.php",
+          "action": null,
+          "operation": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": "members",
+          "operation": "credit",
+          "status": 200,
+          "reward": {
+            "kind": "credit",
+            "uid": "2"
+          }
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": "members",
+          "operation": "credit",
+          "status": 200,
+          "reward": {
+            "kind": "credit",
+            "uid": "3"
+          }
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": "logs",
+          "operation": "credit",
+          "status": 200,
+          "reward": {
+            "kind": "ledger",
+            "uid": "2",
+            "operation": "RPR"
+          }
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": "logs",
+          "operation": "credit",
+          "status": 200,
+          "reward": {
+            "kind": "ledger",
+            "uid": "3",
+            "operation": "RPR"
+          }
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": "members",
+          "operation": "reward",
+          "status": 200,
+          "reward": {
+            "kind": "preview",
+            "memberIds": [
+              "2",
+              "3"
+            ]
+          }
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": "logs",
+          "operation": "credit",
+          "status": 200,
+          "reward": {
+            "kind": "ledger",
+            "uid": "2",
+            "operation": "RPR"
+          }
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": "members",
+          "operation": "reward",
+          "status": 200,
+          "reward": {
+            "kind": "preview",
+            "memberIds": [
+              "2",
+              "3"
+            ]
+          }
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": "logs",
+          "operation": "credit",
+          "status": 200,
+          "reward": {
+            "kind": "ledger",
+            "uid": "2",
+            "operation": "RPR"
+          }
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": null,
+          "operation": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": false,
+          "path": "/home.php",
+          "action": null,
+          "operation": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": "logout",
+          "operation": null,
+          "status": 302
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": null,
+          "operation": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": false,
+          "path": "/home.php",
+          "action": null,
+          "operation": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": null,
+          "operation": null,
+          "status": 200
+        }
+      ],
+      "reward": {
+        "schema": {
+          "driver": "db_driver_mysqli",
+          "globalMode": "STRICT_TRANS_TABLES,ERROR_FOR_DIVISION_BY_ZERO,NO_AUTO_CREATE_USER,NO_ENGINE_SUBSTITUTION",
+          "stockSessionMode": "",
+          "omittedColumns": [
+            {
+              "name": "extcredits3",
+              "nullable": "NO",
+              "default": null
+            },
+            {
+              "name": "extcredits4",
+              "nullable": "NO",
+              "default": null
+            },
+            {
+              "name": "extcredits5",
+              "nullable": "NO",
+              "default": null
+            },
+            {
+              "name": "extcredits6",
+              "nullable": "NO",
+              "default": null
+            },
+            {
+              "name": "extcredits7",
+              "nullable": "NO",
+              "default": null
+            },
+            {
+              "name": "extcredits8",
+              "nullable": "NO",
+              "default": null
+            }
+          ],
+          "strict": {
+            "sqlMode": "STRICT_TRANS_TABLES",
+            "inserted": false,
+            "errno": 1364,
+            "rows": 0
+          },
+          "permissive": {
+            "sqlMode": "",
+            "omittedValues": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "rollbackRows": 0
+          }
+        },
+        "original": {
+          "rows": [
+            {
+              "uid": 1,
+              "extcredits1": 61,
+              "extcredits2": 8,
+              "extcredits3": 17,
+              "extcredits4": 47,
+              "extcredits5": 0,
+              "extcredits6": 0,
+              "extcredits7": 0,
+              "extcredits8": 0
+            },
+            {
+              "uid": 2,
+              "extcredits1": 46,
+              "extcredits2": -5,
+              "extcredits3": 23,
+              "extcredits4": 41,
+              "extcredits5": 0,
+              "extcredits6": 0,
+              "extcredits7": 0,
+              "extcredits8": 0
+            },
+            {
+              "uid": 3,
+              "extcredits1": -6,
+              "extcredits2": 4,
+              "extcredits3": 31,
+              "extcredits4": 43,
+              "extcredits5": 0,
+              "extcredits6": 0,
+              "extcredits7": 0,
+              "extcredits8": 0
+            }
+          ],
+          "logs": [
+            {
+              "logid": 4,
+              "uid": 1,
+              "operation": "RPR",
+              "relatedid": 1,
+              "dateline": 1797029183,
+              "field_uid": 1,
+              "field_dateline": 1797029183,
+              "delta": [
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "after": [
+                61,
+                8,
+                17,
+                47,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "logid": 5,
+              "uid": 2,
+              "operation": "RPR",
+              "relatedid": 2,
+              "dateline": 1797029183,
+              "field_uid": 2,
+              "field_dateline": 1797029183,
+              "delta": [
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "after": [
+                46,
+                -5,
+                23,
+                41,
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          ],
+          "notices": []
+        },
+        "before": {
+          "rows": [
+            {
+              "uid": 1,
+              "extcredits1": 61,
+              "extcredits2": 8,
+              "extcredits3": 17,
+              "extcredits4": 47,
+              "extcredits5": 0,
+              "extcredits6": 0,
+              "extcredits7": 0,
+              "extcredits8": 0
+            },
+            {
+              "uid": 2,
+              "extcredits1": 46,
+              "extcredits2": -5,
+              "extcredits3": 23,
+              "extcredits4": 41,
+              "extcredits5": 0,
+              "extcredits6": 0,
+              "extcredits7": 0,
+              "extcredits8": 0
+            },
+            {
+              "uid": 3,
+              "extcredits1": -6,
+              "extcredits2": 4,
+              "extcredits3": 31,
+              "extcredits4": 43,
+              "extcredits5": 0,
+              "extcredits6": 0,
+              "extcredits7": 0,
+              "extcredits8": 0
+            }
+          ],
+          "logs": [
+            {
+              "logid": 4,
+              "uid": 1,
+              "operation": "RPR",
+              "relatedid": 1,
+              "dateline": 1797029183,
+              "field_uid": 1,
+              "field_dateline": 1797029183,
+              "delta": [
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "after": [
+                61,
+                8,
+                17,
+                47,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "logid": 5,
+              "uid": 2,
+              "operation": "RPR",
+              "relatedid": 2,
+              "dateline": 1797029183,
+              "field_uid": 2,
+              "field_dateline": 1797029183,
+              "delta": [
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "after": [
+                46,
+                -5,
+                23,
+                41,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "logid": 7,
+              "uid": 2,
+              "operation": "RPR",
+              "relatedid": 2,
+              "dateline": 1797029183,
+              "field_uid": 2,
+              "field_dateline": 1797029183,
+              "delta": [
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "after": [
+                46,
+                -5,
+                23,
+                41,
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          ],
+          "notices": []
+        },
+        "after": {
+          "rows": [
+            {
+              "uid": 1,
+              "extcredits1": 61,
+              "extcredits2": 8,
+              "extcredits3": 17,
+              "extcredits4": 47,
+              "extcredits5": 0,
+              "extcredits6": 0,
+              "extcredits7": 0,
+              "extcredits8": 0
+            },
+            {
+              "uid": 2,
+              "extcredits1": 52,
+              "extcredits2": -9,
+              "extcredits3": 23,
+              "extcredits4": 41,
+              "extcredits5": 0,
+              "extcredits6": 0,
+              "extcredits7": 0,
+              "extcredits8": 0
+            },
+            {
+              "uid": 3,
+              "extcredits1": 0,
+              "extcredits2": 0,
+              "extcredits3": 31,
+              "extcredits4": 43,
+              "extcredits5": 0,
+              "extcredits6": 0,
+              "extcredits7": 0,
+              "extcredits8": 0
+            }
+          ],
+          "logs": [
+            {
+              "logid": 4,
+              "uid": 1,
+              "operation": "RPR",
+              "relatedid": 1,
+              "dateline": 1797029183,
+              "field_uid": 1,
+              "field_dateline": 1797029183,
+              "delta": [
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "after": [
+                61,
+                8,
+                17,
+                47,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "logid": 5,
+              "uid": 2,
+              "operation": "RPR",
+              "relatedid": 2,
+              "dateline": 1797029183,
+              "field_uid": 2,
+              "field_dateline": 1797029183,
+              "delta": [
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "after": [
+                46,
+                -5,
+                23,
+                41,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "logid": 7,
+              "uid": 2,
+              "operation": "RPR",
+              "relatedid": 2,
+              "dateline": 1797029183,
+              "field_uid": 2,
+              "field_dateline": 1797029183,
+              "delta": [
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "after": [
+                46,
+                -5,
+                23,
+                41,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "logid": 8,
+              "uid": 2,
+              "operation": "RPR",
+              "relatedid": 2,
+              "dateline": 1797029184,
+              "field_uid": 2,
+              "field_dateline": 1797029184,
+              "delta": [
+                6,
+                -4,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "after": [
+                52,
+                -9,
+                23,
+                41,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "logid": 9,
+              "uid": 3,
+              "operation": "RPR",
+              "relatedid": 3,
+              "dateline": 1797029184,
+              "field_uid": 3,
+              "field_dateline": 1797029184,
+              "delta": [
+                6,
+                -4,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "after": [
+                0,
+                0,
+                31,
+                43,
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          ],
+          "notices": []
+        },
+        "newLogs": [
+          {
+            "logid": 8,
+            "uid": 2,
+            "operation": "RPR",
+            "relatedid": 2,
+            "dateline": 1797029184,
+            "field_uid": 2,
+            "field_dateline": 1797029184,
+            "delta": [
+              6,
+              -4,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "after": [
+              52,
+              -9,
+              23,
+              41,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "logid": 9,
+            "uid": 3,
+            "operation": "RPR",
+            "relatedid": 3,
+            "dateline": 1797029184,
+            "field_uid": 3,
+            "field_dateline": 1797029184,
+            "delta": [
+              6,
+              -4,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "after": [
+              0,
+              0,
+              31,
+              43,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "duplicate": "invalid-input",
+        "forged": "invalid-input",
+        "declined": "not-confirmed",
+        "copied": "invalid-input",
+        "stale": "stale",
+        "approved": "native-credit-reward-observed",
+        "reused": "invalid-input",
+        "rejected": [
+          {
+            "count": 50,
+            "result": "invalid-response"
+          },
+          {
+            "count": 51,
+            "result": "invalid-response"
+          }
+        ],
+        "rewardPosts": 1,
+        "appAttempts": 0,
+        "routeViolations": 0
+      }
+    },
+    "redis": {
+      "cache": "redis",
+      "appAttempts": 0,
+      "requests": 45,
+      "trace": [
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": null,
+          "operation": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": false,
+          "path": "/home.php",
+          "action": null,
+          "operation": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": null,
+          "operation": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": false,
+          "path": "/home.php",
+          "action": null,
+          "operation": null,
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "effect": true,
+          "path": "/admin.php",
+          "action": null,
+          "operation": null,
+          "status": 302
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": null,
+          "operation": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": false,
+          "path": "/home.php",
+          "action": null,
+          "operation": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": "members",
+          "operation": "credit",
+          "status": 200,
+          "reward": {
+            "kind": "credit",
+            "uid": "2"
+          }
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": "members",
+          "operation": "credit",
+          "status": 200,
+          "reward": {
+            "kind": "credit",
+            "uid": "3"
+          }
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": "members",
+          "operation": "reward",
+          "status": 200,
+          "reward": {
+            "kind": "preview",
+            "memberIds": [
+              "2",
+              "3"
+            ]
+          }
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": "logs",
+          "operation": "credit",
+          "status": 200,
+          "reward": {
+            "kind": "ledger",
+            "uid": "2",
+            "operation": "RPR"
+          }
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": "logs",
+          "operation": "credit",
+          "status": 200,
+          "reward": {
+            "kind": "ledger",
+            "uid": "3",
+            "operation": "RPR"
+          }
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": null,
+          "operation": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": false,
+          "path": "/home.php",
+          "action": null,
+          "operation": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": "members",
+          "operation": "reward",
+          "status": 200,
+          "reward": {
+            "kind": "preview",
+            "memberIds": [
+              "2",
+              "3"
+            ]
+          }
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": "members",
+          "operation": "credit",
+          "status": 200,
+          "reward": {
+            "kind": "credit",
+            "uid": "2"
+          }
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": "members",
+          "operation": "credit",
+          "status": 200,
+          "reward": {
+            "kind": "credit",
+            "uid": "3"
+          }
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": "logs",
+          "operation": "credit",
+          "status": 200,
+          "reward": {
+            "kind": "ledger",
+            "uid": "2",
+            "operation": "RPR"
+          }
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": "members",
+          "operation": "reward",
+          "status": 200,
+          "reward": {
+            "kind": "preview",
+            "memberIds": [
+              "2",
+              "3"
+            ]
+          }
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": "logs",
+          "operation": "credit",
+          "status": 200,
+          "reward": {
+            "kind": "ledger",
+            "uid": "2",
+            "operation": "RPR"
+          }
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": "logs",
+          "operation": "credit",
+          "status": 200,
+          "reward": {
+            "kind": "ledger",
+            "uid": "3",
+            "operation": "RPR"
+          }
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": null,
+          "operation": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": false,
+          "path": "/home.php",
+          "action": null,
+          "operation": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": "members",
+          "operation": "reward",
+          "status": 200,
+          "reward": {
+            "kind": "preview",
+            "memberIds": [
+              "2",
+              "3"
+            ]
+          }
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": "members",
+          "operation": "credit",
+          "status": 200,
+          "reward": {
+            "kind": "credit",
+            "uid": "2"
+          }
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": "members",
+          "operation": "credit",
+          "status": 200,
+          "reward": {
+            "kind": "credit",
+            "uid": "3"
+          }
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": "logs",
+          "operation": "credit",
+          "status": 200,
+          "reward": {
+            "kind": "ledger",
+            "uid": "2",
+            "operation": "RPR"
+          }
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": "logs",
+          "operation": "credit",
+          "status": 200,
+          "reward": {
+            "kind": "ledger",
+            "uid": "3",
+            "operation": "RPR"
+          }
+        },
+        {
+          "method": "POST",
+          "effect": true,
+          "path": "/admin.php",
+          "action": "members",
+          "operation": "reward",
+          "status": 200,
+          "reward": {
+            "kind": "submit",
+            "memberIds": [
+              "2",
+              "3"
+            ],
+            "adjustmentMode": "0",
+            "deltas": {
+              "1": 6,
+              "2": -4
+            }
+          }
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": null,
+          "operation": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": false,
+          "path": "/home.php",
+          "action": null,
+          "operation": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": "members",
+          "operation": "credit",
+          "status": 200,
+          "reward": {
+            "kind": "credit",
+            "uid": "2"
+          }
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": "members",
+          "operation": "credit",
+          "status": 200,
+          "reward": {
+            "kind": "credit",
+            "uid": "3"
+          }
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": "logs",
+          "operation": "credit",
+          "status": 200,
+          "reward": {
+            "kind": "ledger",
+            "uid": "2",
+            "operation": "RPR"
+          }
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": "logs",
+          "operation": "credit",
+          "status": 200,
+          "reward": {
+            "kind": "ledger",
+            "uid": "3",
+            "operation": "RPR"
+          }
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": "members",
+          "operation": "reward",
+          "status": 200,
+          "reward": {
+            "kind": "preview",
+            "memberIds": [
+              "2",
+              "3"
+            ]
+          }
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": "logs",
+          "operation": "credit",
+          "status": 200,
+          "reward": {
+            "kind": "ledger",
+            "uid": "2",
+            "operation": "RPR"
+          }
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": "members",
+          "operation": "reward",
+          "status": 200,
+          "reward": {
+            "kind": "preview",
+            "memberIds": [
+              "2",
+              "3"
+            ]
+          }
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": "logs",
+          "operation": "credit",
+          "status": 200,
+          "reward": {
+            "kind": "ledger",
+            "uid": "2",
+            "operation": "RPR"
+          }
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": null,
+          "operation": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": false,
+          "path": "/home.php",
+          "action": null,
+          "operation": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": "logout",
+          "operation": null,
+          "status": 302
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": null,
+          "operation": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": false,
+          "path": "/home.php",
+          "action": null,
+          "operation": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": null,
+          "operation": null,
+          "status": 200
+        }
+      ],
+      "reward": {
+        "schema": {
+          "driver": "db_driver_mysqli",
+          "globalMode": "STRICT_TRANS_TABLES,ERROR_FOR_DIVISION_BY_ZERO,NO_AUTO_CREATE_USER,NO_ENGINE_SUBSTITUTION",
+          "stockSessionMode": "",
+          "omittedColumns": [
+            {
+              "name": "extcredits3",
+              "nullable": "NO",
+              "default": null
+            },
+            {
+              "name": "extcredits4",
+              "nullable": "NO",
+              "default": null
+            },
+            {
+              "name": "extcredits5",
+              "nullable": "NO",
+              "default": null
+            },
+            {
+              "name": "extcredits6",
+              "nullable": "NO",
+              "default": null
+            },
+            {
+              "name": "extcredits7",
+              "nullable": "NO",
+              "default": null
+            },
+            {
+              "name": "extcredits8",
+              "nullable": "NO",
+              "default": null
+            }
+          ],
+          "strict": {
+            "sqlMode": "STRICT_TRANS_TABLES",
+            "inserted": false,
+            "errno": 1364,
+            "rows": 0
+          },
+          "permissive": {
+            "sqlMode": "",
+            "omittedValues": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "rollbackRows": 0
+          }
+        },
+        "original": {
+          "rows": [
+            {
+              "uid": 1,
+              "extcredits1": 61,
+              "extcredits2": 8,
+              "extcredits3": 17,
+              "extcredits4": 47,
+              "extcredits5": 0,
+              "extcredits6": 0,
+              "extcredits7": 0,
+              "extcredits8": 0
+            },
+            {
+              "uid": 2,
+              "extcredits1": 46,
+              "extcredits2": -5,
+              "extcredits3": 23,
+              "extcredits4": 41,
+              "extcredits5": 0,
+              "extcredits6": 0,
+              "extcredits7": 0,
+              "extcredits8": 0
+            },
+            {
+              "uid": 3,
+              "extcredits1": -6,
+              "extcredits2": 4,
+              "extcredits3": 31,
+              "extcredits4": 43,
+              "extcredits5": 0,
+              "extcredits6": 0,
+              "extcredits7": 0,
+              "extcredits8": 0
+            }
+          ],
+          "logs": [
+            {
+              "logid": 4,
+              "uid": 1,
+              "operation": "RPR",
+              "relatedid": 1,
+              "dateline": 1797029183,
+              "field_uid": 1,
+              "field_dateline": 1797029183,
+              "delta": [
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "after": [
+                61,
+                8,
+                17,
+                47,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "logid": 5,
+              "uid": 2,
+              "operation": "RPR",
+              "relatedid": 2,
+              "dateline": 1797029183,
+              "field_uid": 2,
+              "field_dateline": 1797029183,
+              "delta": [
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "after": [
+                46,
+                -5,
+                23,
+                41,
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          ],
+          "notices": []
+        },
+        "before": {
+          "rows": [
+            {
+              "uid": 1,
+              "extcredits1": 61,
+              "extcredits2": 8,
+              "extcredits3": 17,
+              "extcredits4": 47,
+              "extcredits5": 0,
+              "extcredits6": 0,
+              "extcredits7": 0,
+              "extcredits8": 0
+            },
+            {
+              "uid": 2,
+              "extcredits1": 46,
+              "extcredits2": -5,
+              "extcredits3": 23,
+              "extcredits4": 41,
+              "extcredits5": 0,
+              "extcredits6": 0,
+              "extcredits7": 0,
+              "extcredits8": 0
+            },
+            {
+              "uid": 3,
+              "extcredits1": -6,
+              "extcredits2": 4,
+              "extcredits3": 31,
+              "extcredits4": 43,
+              "extcredits5": 0,
+              "extcredits6": 0,
+              "extcredits7": 0,
+              "extcredits8": 0
+            }
+          ],
+          "logs": [
+            {
+              "logid": 4,
+              "uid": 1,
+              "operation": "RPR",
+              "relatedid": 1,
+              "dateline": 1797029183,
+              "field_uid": 1,
+              "field_dateline": 1797029183,
+              "delta": [
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "after": [
+                61,
+                8,
+                17,
+                47,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "logid": 5,
+              "uid": 2,
+              "operation": "RPR",
+              "relatedid": 2,
+              "dateline": 1797029183,
+              "field_uid": 2,
+              "field_dateline": 1797029183,
+              "delta": [
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "after": [
+                46,
+                -5,
+                23,
+                41,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "logid": 7,
+              "uid": 2,
+              "operation": "RPR",
+              "relatedid": 2,
+              "dateline": 1797029184,
+              "field_uid": 2,
+              "field_dateline": 1797029184,
+              "delta": [
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "after": [
+                46,
+                -5,
+                23,
+                41,
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          ],
+          "notices": []
+        },
+        "after": {
+          "rows": [
+            {
+              "uid": 1,
+              "extcredits1": 61,
+              "extcredits2": 8,
+              "extcredits3": 17,
+              "extcredits4": 47,
+              "extcredits5": 0,
+              "extcredits6": 0,
+              "extcredits7": 0,
+              "extcredits8": 0
+            },
+            {
+              "uid": 2,
+              "extcredits1": 52,
+              "extcredits2": -9,
+              "extcredits3": 23,
+              "extcredits4": 41,
+              "extcredits5": 0,
+              "extcredits6": 0,
+              "extcredits7": 0,
+              "extcredits8": 0
+            },
+            {
+              "uid": 3,
+              "extcredits1": 0,
+              "extcredits2": 0,
+              "extcredits3": 31,
+              "extcredits4": 43,
+              "extcredits5": 0,
+              "extcredits6": 0,
+              "extcredits7": 0,
+              "extcredits8": 0
+            }
+          ],
+          "logs": [
+            {
+              "logid": 4,
+              "uid": 1,
+              "operation": "RPR",
+              "relatedid": 1,
+              "dateline": 1797029183,
+              "field_uid": 1,
+              "field_dateline": 1797029183,
+              "delta": [
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "after": [
+                61,
+                8,
+                17,
+                47,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "logid": 5,
+              "uid": 2,
+              "operation": "RPR",
+              "relatedid": 2,
+              "dateline": 1797029183,
+              "field_uid": 2,
+              "field_dateline": 1797029183,
+              "delta": [
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "after": [
+                46,
+                -5,
+                23,
+                41,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "logid": 7,
+              "uid": 2,
+              "operation": "RPR",
+              "relatedid": 2,
+              "dateline": 1797029184,
+              "field_uid": 2,
+              "field_dateline": 1797029184,
+              "delta": [
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "after": [
+                46,
+                -5,
+                23,
+                41,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "logid": 8,
+              "uid": 2,
+              "operation": "RPR",
+              "relatedid": 2,
+              "dateline": 1797029184,
+              "field_uid": 2,
+              "field_dateline": 1797029184,
+              "delta": [
+                6,
+                -4,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "after": [
+                52,
+                -9,
+                23,
+                41,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "logid": 9,
+              "uid": 3,
+              "operation": "RPR",
+              "relatedid": 3,
+              "dateline": 1797029184,
+              "field_uid": 3,
+              "field_dateline": 1797029184,
+              "delta": [
+                6,
+                -4,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "after": [
+                0,
+                0,
+                31,
+                43,
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          ],
+          "notices": []
+        },
+        "newLogs": [
+          {
+            "logid": 8,
+            "uid": 2,
+            "operation": "RPR",
+            "relatedid": 2,
+            "dateline": 1797029184,
+            "field_uid": 2,
+            "field_dateline": 1797029184,
+            "delta": [
+              6,
+              -4,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "after": [
+              52,
+              -9,
+              23,
+              41,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "logid": 9,
+            "uid": 3,
+            "operation": "RPR",
+            "relatedid": 3,
+            "dateline": 1797029184,
+            "field_uid": 3,
+            "field_dateline": 1797029184,
+            "delta": [
+              6,
+              -4,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "after": [
+              0,
+              0,
+              31,
+              43,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "duplicate": "invalid-input",
+        "forged": "invalid-input",
+        "declined": "not-confirmed",
+        "copied": "invalid-input",
+        "stale": "stale",
+        "approved": "native-credit-reward-observed",
+        "reused": "invalid-input",
+        "rejected": [
+          {
+            "count": 50,
+            "result": "invalid-response"
+          },
+          {
+            "count": 51,
+            "result": "invalid-response"
+          }
+        ],
+        "rewardPosts": 1,
+        "appAttempts": 0,
+        "routeViolations": 0
+      }
+    }
+  },
+  "regressions": {
+    "credit-regression": {
+      "cache": "sql-only",
+      "requests": 35,
+      "appAttempts": 0
+    },
+    "reports-regression": {
+      "cache": "sql-only",
+      "requests": 53,
+      "appAttempts": 0
+    }
+  }
+}

@@ -3,6 +3,7 @@ import {
   changed, direct, editorFields, editorTarget, exactAction, invalid, malformed,
   memberEditorRoute, named, one, onlyKnownControls, resolveMemberEditor, stale, successReceipt, type NativeAdminPanel, type Scope,
 } from "./native-panel.js";
+import { createNativeAdminCreditRewards } from "./native-rewards.js";
 import type { AdminCreditType, AdminFailure, AdminMemberLookup, NativeAdminAccess, NativeAdminCredits,
   NativeAdminCreditSet, NativeAdminCreditSetResult } from "./types.js";
 
@@ -128,5 +129,11 @@ export function createNativeAdminCreditEditor(panel: NativeAdminPanel) {
     }
   }
 
-  return { readNativeAdminCredits, setNativeAdminCredits };
+  const rewards = createNativeAdminCreditRewards(panel, {
+    isInteger: nativeCreditInteger,
+    owns: (scope, member) => editors.get(member)?.scope === scope,
+    read: readNativeAdminCredits,
+    matches: sameCreditEditor,
+  });
+  return { readNativeAdminCredits, setNativeAdminCredits, ...rewards };
 }
