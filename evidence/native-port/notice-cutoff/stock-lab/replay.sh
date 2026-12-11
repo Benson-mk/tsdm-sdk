@@ -34,6 +34,14 @@ if [ "${TSDM_NATIVE_CALL_NOTICE:-0}" = 1 ]; then
     (cd "$TSDM_DISCUZ_UPSTREAM" && shasum -a 256 -c "$TSDM_CALL_LAB/call.stock.sha256") >&2
     set -- "$@" -f "$TSDM_CALL_LAB/compose.yaml"
 fi
+if [ "${TSDM_NATIVE_VISIT_COMMENT:-0}" = 1 ]; then
+    export TSDM_NATIVE_NOTICE_ACK="${TSDM_NATIVE_NOTICE_ACK:-1}"
+    export TSDM_NATIVE_VISIT_COMMENT_PATCH="${TSDM_NATIVE_VISIT_COMMENT_PATCH:-1}"
+    TSDM_VISIT_LAB=$(cd "$lab/../../visit-lab" && pwd)
+    export TSDM_VISIT_LAB
+    (cd "$TSDM_DISCUZ_UPSTREAM" && shasum -a 256 -c "$TSDM_VISIT_LAB/visit.stock.sha256") >&2
+    set -- "$@" -f "$TSDM_VISIT_LAB/compose.yaml"
+fi
 cleanup() {
     docker compose "$@" -p "$project" down >&2 || true
     cd /
@@ -42,7 +50,7 @@ cleanup() {
 trap 'cleanup "$@"' EXIT
 cd "$consumer"
 printf '%s\n' '{"private":true,"type":"module"}' > package.json
-cp "$lab/consumer.mjs" "$lab/races.mjs" "$lab/notice-page-cases.mjs" "$lab/follow-cleanup-cases.mjs" "$lab/delnotice-cases.mjs" "$lab/delnotice-races.mjs" "$lab/call-notice-cases.mjs" "$base/https.mjs" .
+cp "$lab/consumer.mjs" "$lab/races.mjs" "$lab/notice-page-cases.mjs" "$lab/follow-cleanup-cases.mjs" "$lab/delnotice-cases.mjs" "$lab/delnotice-races.mjs" "$lab/call-notice-cases.mjs" "$lab/visit-comment-cases.mjs" "$base/https.mjs" .
 npm install --offline --ignore-scripts --engine-strict --no-audit --no-fund --cache "$consumer/npm-cache" "$archive" >&2
 docker compose "$@" -p "$project" up --build --wait -d >&2
 backend=$(docker compose "$@" -p "$project" port forum 8080)

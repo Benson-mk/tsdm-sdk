@@ -7,6 +7,7 @@ import { localHttps } from "./https.mjs";
 import { noticeRaces, refillPromptAfter } from "./races.mjs";
 import { exerciseNoticePages } from "./notice-page-cases.mjs";
 import { exerciseFollowCleanup } from "./follow-cleanup-cases.mjs";
+import { exerciseVisitComment } from "./visit-comment-cases.mjs";
 import { exerciseCallNotice } from "./call-notice-cases.mjs";
 import { exerciseDelete } from "./delnotice-cases.mjs";
 import { deleteRaceLab } from "./delnotice-races.mjs";
@@ -41,8 +42,8 @@ const trace = [];
 let appAttempts = 0;
 
 function fixture(file, command, ...args) {
-  return JSON.parse(execFileSync("docker", ["compose", ...composeFiles, "-p", project, "exec", "-T", "-e", "TSDM_STOCK_MEMBER_KEY", "-e", "TSDM_CALL_MEMBER_KEY", "forum", "php", file, ...(command ? [command, ...args] : [])], {
-    env: { ...process.env, TSDM_STOCK_MEMBER_KEY: member.key, TSDM_CALL_MEMBER_KEY: member.key }, encoding: "utf8", timeout: 30000,
+  return JSON.parse(execFileSync("docker", ["compose", ...composeFiles, "-p", project, "exec", "-T", "-e", "TSDM_STOCK_MEMBER_KEY", "-e", "TSDM_CALL_MEMBER_KEY", "-e", "TSDM_VISIT_MEMBER_KEY", "forum", "php", file, ...(command ? [command, ...args] : [])], {
+    env: { ...process.env, TSDM_STOCK_MEMBER_KEY: member.key, TSDM_CALL_MEMBER_KEY: member.key, TSDM_VISIT_MEMBER_KEY: member.key }, encoding: "utf8", timeout: 30000,
   }));
 }
 
@@ -480,7 +481,25 @@ async function exerciseQuietPolling() {
 
 try {
   await install();
-  if (process.env.TSDM_NATIVE_CALL_NOTICE === "1") {
+  if (process.env.TSDM_NATIVE_VISIT_COMMENT === "1") {
+    const configuration = fixture("/notice-fixture/state.php", "verify-ack-config");
+    assert.deepEqual(configuration, { keyConfigured: runAck, writerInstalled: true, driver: "db_driver_mysqli" });
+    const seeds = fixture("/visit-fixture.php", "setup");
+    const jars = new Map();
+    for (const account of [seeds.actor, ...seeds.friends, seeds.noFriends]) {
+      jars.set(account.uid, await login({ name: account.username, key: member.key }));
+    }
+    const result = await exerciseVisitComment({ origin: forum.origin, jars, seeds,
+      noticeClient: uid => client(jars.get(uid), String(uid)), checkHeader, lab: deleteRaceLab(base, compose, project),
+      state: (operation, ...args) => fixture("/notice-fixture/visit-comment-fixture.php", operation, ...args),
+      observe: () => fixture("/visit-fixture.php", "observe"), guardEnabled: runAck });
+    assert.equal(appAttempts + result.appAttempts, 0);
+    console.log(JSON.stringify({ discuzCommit: "e5ccfa4cb134981ed7de1f7c0cd8f455224e213c",
+      archiveSHA256: createHash("sha256").update(readFileSync(archive)).digest("hex"),
+      node: process.version, configuration, candidateApplied: process.env.TSDM_NATIVE_VISIT_COMMENT_PATCH === "1",
+      cache: useRedis ? "redis" : "sql-only", noticeRequests: trace, ...result }, null, 2));
+    assert.deepEqual(result.failures, [], "The native Visit wall notice batch must coordinate with cutoff acknowledgment");
+  } else if (process.env.TSDM_NATIVE_CALL_NOTICE === "1") {
     const configuration = fixture("/notice-fixture/state.php", "verify-ack-config");
     assert.deepEqual(configuration, { keyConfigured: runAck, writerInstalled: true, driver: "db_driver_mysqli" });
     const seeds = fixture("/call-fixture.php", "setup");

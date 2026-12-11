@@ -1,0 +1,4835 @@
+{
+  "date": "2026-12-12",
+  "discuzCommit": "e5ccfa4cb134981ed7de1f7c0cd8f455224e213c",
+  "archiveSHA256": "d6b2ff9b9d47d350b4052c9add043ccbe9ac7d61a39971f1fc49d65351b378a9",
+  "node": "v26.0.0",
+  "inputs": {
+    "evidence/native-port/blog-call-lab/call.stock.sha256": "cf489e5d0c546f9475a4c111ecffb8ee45feee9e653df8f3e3167d6660eee2ff",
+    "evidence/native-port/blog-call-lab/compose.yaml": "d6ba8d19912814a41d45c31ed93e9bb280d98a6568ab752aa640e488242c8fc6",
+    "evidence/native-port/blog-call-lab/fixture.php": "a6ef88329b11af969758d5da9fa472bb94ac68b38ed237b3ee9dba2fdf9f9d47",
+    "evidence/native-port/notice-cutoff/README.md": "dfbd99ac471bc49cec351a6c6473aed7f3f9935cb554020758784f055f463401",
+    "evidence/native-port/notice-cutoff/alternate-writers.md": "18de747fcfb55cae53f7ad3e8896fc41f9dac9237bc7403ffc8b7908f8e3833a",
+    "evidence/native-port/notice-cutoff/forum_notice/atomic-writer.patch": "728e30e6254191c87f2102a3ce401bb61bedf3eb69cf05f4fbe1f3a621921554",
+    "evidence/native-port/notice-cutoff/forum_notice/authority.php": "54f875f3327e951f46dc1040f7f96d3e9e5dafd5ca297252c9b2237d1b615e14",
+    "evidence/native-port/notice-cutoff/forum_notice/call-notice.patch": "3f3dc1b64f39debd655a83b8be7816e439ef72e3db73767faa2bc694dfb0658e",
+    "evidence/native-port/notice-cutoff/forum_notice/delnotice.patch": "996bee6d1e0ba0b2c0b5d6e7239e1da92d56f4d0f006754214512d229f90fd0f",
+    "evidence/native-port/notice-cutoff/forum_notice/discuz_plugin_forum_notice.json": "8654d36018e9fefbc5957cb90cd6421bb52b7a8d51ecdddad97ee7d87eddfda7",
+    "evidence/native-port/notice-cutoff/forum_notice/follow-cleanup.patch": "7143bd0243ed9922da547af8a83eda3de72a462ff9ab308bfd655f29fe842928",
+    "evidence/native-port/notice-cutoff/forum_notice/follow-cleanup.php": "57b63c322e2a7f64d66545abe039e8848ade49568561691f8f2d9d7cf5c9c9c7",
+    "evidence/native-port/notice-cutoff/forum_notice/notice-page.patch": "9be66cfd9aad2c2a093cdbb3b80ce479dfe3eefdae744fb8d9ccae9e11b09d51",
+    "evidence/native-port/notice-cutoff/forum_notice/notice-page.php": "185bcc8b2fb667bdb33abd278cce847f0a6d6b86a9b765349a90fe9534cd1caa",
+    "evidence/native-port/notice-cutoff/forum_notice/primary-prompt.patch": "f36088bfc5deb6954b2b98485caa1d13ba7a9f2f84ebebd6e750c45fb4aec542",
+    "evidence/native-port/notice-cutoff/forum_notice/quiet-bootstrap.patch": "a1b59631c08a3f77e6715ad107b70b91d004b813bd314d7acd7b9e46b1d03ee3",
+    "evidence/native-port/notice-cutoff/forum_notice/seen.inc.php": "6de5048eb744e5b40fe405e42c1d8537f50965a558c60d75caf8592748da53d4",
+    "evidence/native-port/notice-cutoff/forum_notice/storage.php": "679bf076d6299f2d17ead49d7ea0a14b7e0fbb474c179e805634ed0839169e33",
+    "evidence/native-port/notice-cutoff/forum_notice/unread.inc.php": "ef6a73889680ddc545a67e2b492851db4f4ef0a0e25e0b786da5f0a12e519240",
+    "evidence/native-port/notice-cutoff/forum_notice/visit-comment.patch": "b7ee24c651dfeb2e1796b09cc04b76f307c6a7d20e6c6cd6efe3397bd551c15c",
+    "evidence/native-port/notice-cutoff/stock-lab/Dockerfile.redis": "050859e4ada7b1643154961daa5327175212ccca4360c5b89741e53206fd8575",
+    "evidence/native-port/notice-cutoff/stock-lab/call-notice-cases.mjs": "a549be4d6aacc3588978eb5db04f442dec2627ba70e1630331d7f69254110394",
+    "evidence/native-port/notice-cutoff/stock-lab/call-notice-fixture.php": "852dbc91eeded7ded2ac452e4f701b75fb599efc2637bbe79bfaeedbff7b78cc",
+    "evidence/native-port/notice-cutoff/stock-lab/compose.yaml": "f1f278549bb1de624a753d1de4a3276586d65b9c516ecfe5ad2bca7fa7514186",
+    "evidence/native-port/notice-cutoff/stock-lab/consumer.mjs": "3d146177d38e51331550d5161c937c9603c4215751ded42234ac38a8645c6281",
+    "evidence/native-port/notice-cutoff/stock-lab/delnotice-cases.mjs": "39fd84ec3a80f4d6231d9537a2d89f9fd149e80d466287df7eb27aca795767f4",
+    "evidence/native-port/notice-cutoff/stock-lab/delnotice-races.mjs": "034a326a6792eed59569cd604ccb40f5afc2cdd243b12a0a31e9ffbf5cb66f17",
+    "evidence/native-port/notice-cutoff/stock-lab/follow-cleanup-cases.mjs": "83daf5a2d503879de7f6d1a17e5e33ccc54e38b1dd5ecc408e7a5b2e4b117e91",
+    "evidence/native-port/notice-cutoff/stock-lab/notice-page-cases.mjs": "8c48891d2eaf8b4af36ea4bdf3f07ae2d817e2780ad30e6b1540d688b8eaa975",
+    "evidence/native-port/notice-cutoff/stock-lab/races.mjs": "2666353ead62db43178fe41bd5ccd711eeada61e9b81425022d4364877e4193c",
+    "evidence/native-port/notice-cutoff/stock-lab/redis-compose.yaml": "e16bf938a1b4773ab4331ad03c72b1c445a3005600374f2f65d79b898389c10b",
+    "evidence/native-port/notice-cutoff/stock-lab/replay.sh": "ea02d61b12a7cfe90bce9c0da80427d0c9c2dffcb8db12cea4ef40402f2626d2",
+    "evidence/native-port/notice-cutoff/stock-lab/state.php": "595ffa1f299df58c3192baf635a720f41b7986cba6072c39fe4c2530bd99b78c",
+    "evidence/native-port/notice-cutoff/stock-lab/stock.sha256": "7d7b12b2dba66d04b209b147dba401ec1101ee45add6ad68253add84fdbff9cd",
+    "evidence/native-port/notice-cutoff/stock-lab/visit-comment-cases.mjs": "27ce32064d19aeb70f1c374f1f62d5857efbbdcb5b3c1e55faf596e888ab3c53",
+    "evidence/native-port/notice-cutoff/stock-lab/visit-comment-fixture.php": "18e14874d15560fb26780f15f4d3f70fb56a6308fbf1af69bd66bff8a396b265",
+    "evidence/native-port/space-stock-lab/Dockerfile": "4a5a618f1728ca87958995cfcf103e777d4bda04f1cd76361e713018f35238f6",
+    "evidence/native-port/space-stock-lab/compose.yaml": "0284389c4f84528738c4d36febd10f0088fc0fe4846a04e14d98ddfc14b0e43b",
+    "evidence/native-port/space-stock-lab/configure.php": "06b73fd88e75750130a29f884194f9b5a075e852cd0f0ae0daa941fdf1406503",
+    "evidence/native-port/space-stock-lab/https.mjs": "3f7f088f197c18b9a18728d8414fbb24f4033e4f780ccb3a675d97bcc390c6c5",
+    "evidence/native-port/space-stock-lab/stock.sha256": "ac5fade24354c7987f3767d04d34ce2ab6ff398e5a75da8424d13cf475088fe0",
+    "evidence/native-port/visit-lab/compose.yaml": "76140eada00cf039f7c7cbebea25fec67f55715f8af3b67c0044d8002ba69276",
+    "evidence/native-port/visit-lab/fixture.php": "ec15ec46c26103cf25bb401464ec906b96a275c62e2b1c77ffcde59ccdf8dc15",
+    "evidence/native-port/visit-lab/visit.stock.sha256": "aa4a06d241bd85369703bddd99099cc3ecfddaf45c80d8b1186491d0f388c1d5"
+  },
+  "runs": {
+    "sql": {
+      "configuration": {
+        "keyConfigured": true,
+        "writerInstalled": true,
+        "driver": "db_driver_mysqli"
+      },
+      "candidateApplied": true,
+      "cache": "sql-only",
+      "checks": [
+        "Single-recipient wall parity and final card",
+        "Visit first",
+        "Acknowledgment first",
+        "Second-recipient counter failure preserves walls and stops card accounting",
+        "Plain Visit and Poke preserve their stock behavior"
+      ],
+      "appAttempts": 0,
+      "requests": [
+        {
+          "method": "GET",
+          "path": "/home.php?mod=magic&action=mybox",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/home.php?mod=space&uid=3&do=home",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/home.php?mod=magic&action=mybox&operation=use&magicid=1&infloat=yes&handlekey=magics&inajax=1&ajaxtarget=fwin_content_magics",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/home.php?mod=magic&action=mybox",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/home.php?mod=magic&action=mybox&infloat=yes&inajax=1",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/home.php?mod=magic&action=mybox",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/home.php?mod=magic&action=mybox",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/home.php?mod=magic&action=mybox",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/home.php?mod=space&uid=3&do=home",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/home.php?mod=magic&action=mybox&operation=use&magicid=1&infloat=yes&handlekey=magics&inajax=1&ajaxtarget=fwin_content_magics",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/home.php?mod=magic&action=mybox",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/home.php?mod=magic&action=mybox&infloat=yes&inajax=1",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/home.php?mod=magic&action=mybox",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/home.php?mod=magic&action=mybox",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/home.php?mod=space&uid=3&do=home",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/home.php?mod=magic&action=mybox&operation=use&magicid=1&infloat=yes&handlekey=magics&inajax=1&ajaxtarget=fwin_content_magics",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/home.php?mod=magic&action=mybox",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/home.php?mod=magic&action=mybox&infloat=yes&inajax=1",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/home.php?mod=magic&action=mybox",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/home.php?mod=magic&action=mybox",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/home.php?mod=space&uid=3&do=home",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/home.php?mod=magic&action=mybox&operation=use&magicid=1&infloat=yes&handlekey=magics&inajax=1&ajaxtarget=fwin_content_magics",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/home.php?mod=magic&action=mybox",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/home.php?mod=magic&action=mybox&infloat=yes&inajax=1",
+          "status": 503
+        },
+        {
+          "method": "GET",
+          "path": "/home.php?mod=magic&action=mybox",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/home.php?mod=magic&action=mybox",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/home.php?mod=space&uid=3&do=home",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/home.php?mod=magic&action=mybox&operation=use&magicid=1&infloat=yes&handlekey=magics&inajax=1&ajaxtarget=fwin_content_magics",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/home.php?mod=magic&action=mybox",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/home.php?mod=magic&action=mybox&infloat=yes&inajax=1",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/home.php?mod=magic&action=mybox",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/home.php?mod=magic&action=mybox",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/home.php?mod=space&uid=3&do=home",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/home.php?mod=magic&action=mybox&operation=use&magicid=1&infloat=yes&handlekey=magics&inajax=1&ajaxtarget=fwin_content_magics",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/home.php?mod=magic&action=mybox",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/home.php?mod=magic&action=mybox&infloat=yes&inajax=1",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/home.php?mod=magic&action=mybox",
+          "status": 200
+        }
+      ],
+      "noticeRequests": [
+        {
+          "method": "GET",
+          "path": "/plugin.php?id=forum_notice%3Aunread&since=0&limit=200",
+          "status": 200,
+          "continuation": false,
+          "acknowledgement": false,
+          "nativePage": false,
+          "authority": {
+            "present": true,
+            "exactTime": true,
+            "hashValid": true
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/plugin.php?id=forum_notice%3Aunread&since=0&limit=200",
+          "status": 200,
+          "continuation": false,
+          "acknowledgement": false,
+          "nativePage": false,
+          "authority": {
+            "present": true,
+            "exactTime": true,
+            "hashValid": true
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/plugin.php?id=forum_notice%3Aunread&since=0&limit=200",
+          "status": 200,
+          "continuation": false,
+          "acknowledgement": false,
+          "nativePage": false,
+          "authority": {
+            "present": true,
+            "exactTime": true,
+            "hashValid": true
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/plugin.php?id=forum_notice%3Aunread&since=0&limit=200",
+          "status": 200,
+          "continuation": false,
+          "acknowledgement": false,
+          "nativePage": false,
+          "authority": {
+            "present": true,
+            "exactTime": true,
+            "hashValid": true
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/plugin.php?id=forum_notice%3Aseen",
+          "status": 200,
+          "continuation": false,
+          "acknowledgement": true,
+          "nativePage": false
+        },
+        {
+          "method": "GET",
+          "path": "/plugin.php?id=forum_notice%3Aunread&since=0&limit=200",
+          "status": 200,
+          "continuation": false,
+          "acknowledgement": false,
+          "nativePage": false,
+          "authority": {
+            "present": true,
+            "exactTime": true,
+            "hashValid": true
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/plugin.php?id=forum_notice%3Aunread&since=0&limit=200",
+          "status": 200,
+          "continuation": false,
+          "acknowledgement": false,
+          "nativePage": false,
+          "authority": {
+            "present": true,
+            "exactTime": true,
+            "hashValid": true
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/plugin.php?id=forum_notice%3Aunread&since=0&limit=200",
+          "status": 200,
+          "continuation": false,
+          "acknowledgement": false,
+          "nativePage": false,
+          "authority": {
+            "present": true,
+            "exactTime": true,
+            "hashValid": true
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/plugin.php?id=forum_notice%3Aunread&since=0&limit=200",
+          "status": 200,
+          "continuation": false,
+          "acknowledgement": false,
+          "nativePage": false,
+          "authority": {
+            "present": true,
+            "exactTime": true,
+            "hashValid": true
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/plugin.php?id=forum_notice%3Aseen",
+          "status": 200,
+          "continuation": false,
+          "acknowledgement": true,
+          "nativePage": false
+        },
+        {
+          "method": "GET",
+          "path": "/plugin.php?id=forum_notice%3Aunread&since=0&limit=200",
+          "status": 200,
+          "continuation": false,
+          "acknowledgement": false,
+          "nativePage": false,
+          "authority": {
+            "present": true,
+            "exactTime": true,
+            "hashValid": true
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/plugin.php?id=forum_notice%3Aunread&since=0&limit=200",
+          "status": 200,
+          "continuation": false,
+          "acknowledgement": false,
+          "nativePage": false,
+          "authority": {
+            "present": true,
+            "exactTime": true,
+            "hashValid": true
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/plugin.php?id=forum_notice%3Aseen",
+          "status": 200,
+          "continuation": false,
+          "acknowledgement": true,
+          "nativePage": false
+        },
+        {
+          "method": "GET",
+          "path": "/plugin.php?id=forum_notice%3Aunread&since=0&limit=200",
+          "status": 200,
+          "continuation": false,
+          "acknowledgement": false,
+          "nativePage": false,
+          "authority": {
+            "present": true,
+            "exactTime": true,
+            "hashValid": true
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/plugin.php?id=forum_notice%3Aunread&since=0&limit=200",
+          "status": 200,
+          "continuation": false,
+          "acknowledgement": false,
+          "nativePage": false,
+          "authority": {
+            "present": true,
+            "exactTime": true,
+            "hashValid": true
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/plugin.php?id=forum_notice%3Aunread&since=0&limit=200",
+          "status": 200,
+          "continuation": false,
+          "acknowledgement": false,
+          "nativePage": false,
+          "authority": {
+            "present": true,
+            "exactTime": true,
+            "hashValid": true
+          }
+        }
+      ],
+      "browserReads": [
+        {
+          "path": "/home.php?mod=space&uid=5&do=wall&cid=1",
+          "status": 200
+        },
+        {
+          "path": "/home.php?mod=space&uid=5&do=wall&cid=2",
+          "status": 200
+        },
+        {
+          "path": "/home.php?mod=space&uid=6&do=wall&cid=3",
+          "status": 200
+        },
+        {
+          "path": "/home.php?mod=space&uid=5&do=wall&cid=4",
+          "status": 200
+        },
+        {
+          "path": "/home.php?mod=space&uid=6&do=wall&cid=5",
+          "status": 200
+        },
+        {
+          "path": "/home.php?mod=space&uid=5&do=wall&cid=6",
+          "status": 200
+        },
+        {
+          "path": "/home.php?mod=space&uid=6&do=wall&cid=7",
+          "status": 200
+        }
+      ],
+      "exitCode": 0,
+      "failures": [],
+      "races": [
+        {
+          "order": "Visit first",
+          "cutoff": 1797017495,
+          "firstEdge": {
+            "requester": "60",
+            "blocker": "57",
+            "table": "pre_common_member",
+            "index": "PRIMARY",
+            "record": "6"
+          },
+          "secondEdge": {
+            "requester": "62",
+            "blocker": "60",
+            "table": "pre_common_member",
+            "index": "PRIMARY",
+            "record": "5"
+          },
+          "acknowledgment": "newer-unread",
+          "deadlocks": 0,
+          "before": {
+            "walls": [],
+            "notices": [
+              [
+                8,
+                4,
+                "system",
+                1,
+                1797017434,
+                3,
+                3
+              ],
+              [
+                6,
+                5,
+                "system",
+                1,
+                1797017434,
+                3,
+                3
+              ],
+              [
+                9,
+                5,
+                "comment",
+                1,
+                1797017434,
+                0,
+                0
+              ],
+              [
+                7,
+                6,
+                "system",
+                1,
+                1797017434,
+                3,
+                3
+              ]
+            ],
+            "badgeTotalsAndPMs": [
+              [
+                2,
+                0,
+                0
+              ],
+              [
+                3,
+                0,
+                0
+              ],
+              [
+                4,
+                1,
+                5
+              ],
+              [
+                5,
+                2,
+                7
+              ],
+              [
+                6,
+                1,
+                6
+              ]
+            ],
+            "rawMaps": [
+              {
+                "uid": 4,
+                "data": "a:1:{s:6:\"system\";i:1;}"
+              },
+              {
+                "uid": 5,
+                "data": "a:1:{s:6:\"system\";i:1;}"
+              }
+            ],
+            "inventory": [
+              {
+                "uid": 3,
+                "magicid": 1,
+                "num": 2
+              },
+              {
+                "uid": 4,
+                "magicid": 1,
+                "num": 1
+              }
+            ],
+            "logs": []
+          },
+          "heldSnapshot": {
+            "walls": [
+              {
+                "cid": 2,
+                "uid": 5,
+                "id": 5,
+                "idtype": "uid",
+                "authorid": 3,
+                "author": "visitauthor",
+                "message": "I'm here again",
+                "dateline": 1797017495
+              },
+              {
+                "cid": 3,
+                "uid": 6,
+                "id": 6,
+                "idtype": "uid",
+                "authorid": 3,
+                "author": "visitauthor",
+                "message": "I'm here again",
+                "dateline": 1797017495
+              }
+            ],
+            "notices": [
+              [
+                8,
+                4,
+                "system",
+                1,
+                1797017434,
+                3,
+                3
+              ],
+              [
+                6,
+                5,
+                "system",
+                1,
+                1797017434,
+                3,
+                3
+              ],
+              [
+                9,
+                5,
+                "comment",
+                1,
+                1797017434,
+                0,
+                0
+              ],
+              [
+                7,
+                6,
+                "system",
+                1,
+                1797017434,
+                3,
+                3
+              ]
+            ],
+            "badgeTotalsAndPMs": [
+              [
+                2,
+                0,
+                0
+              ],
+              [
+                3,
+                0,
+                0
+              ],
+              [
+                4,
+                1,
+                5
+              ],
+              [
+                5,
+                2,
+                7
+              ],
+              [
+                6,
+                1,
+                6
+              ]
+            ],
+            "rawMaps": [
+              {
+                "uid": 4,
+                "data": "a:1:{s:6:\"system\";i:1;}"
+              },
+              {
+                "uid": 5,
+                "data": "a:1:{s:6:\"system\";i:1;}"
+              }
+            ],
+            "inventory": [
+              {
+                "uid": 3,
+                "magicid": 1,
+                "num": 2
+              },
+              {
+                "uid": 4,
+                "magicid": 1,
+                "num": 1
+              }
+            ],
+            "logs": []
+          },
+          "after": {
+            "walls": [
+              {
+                "cid": 2,
+                "uid": 5,
+                "id": 5,
+                "idtype": "uid",
+                "authorid": 3,
+                "author": "visitauthor",
+                "message": "I'm here again",
+                "dateline": 1797017495
+              },
+              {
+                "cid": 3,
+                "uid": 6,
+                "id": 6,
+                "idtype": "uid",
+                "authorid": 3,
+                "author": "visitauthor",
+                "message": "I'm here again",
+                "dateline": 1797017495
+              }
+            ],
+            "notices": [
+              [
+                8,
+                4,
+                "system",
+                1,
+                1797017434,
+                3,
+                3
+              ],
+              [
+                6,
+                5,
+                "system",
+                1,
+                1797017434,
+                3,
+                3
+              ],
+              [
+                9,
+                5,
+                "comment",
+                1,
+                1797017434,
+                0,
+                0
+              ],
+              [
+                10,
+                5,
+                "comment",
+                1,
+                1797017495,
+                0,
+                0
+              ],
+              [
+                7,
+                6,
+                "system",
+                1,
+                1797017434,
+                3,
+                3
+              ],
+              [
+                11,
+                6,
+                "comment",
+                1,
+                1797017495,
+                0,
+                0
+              ]
+            ],
+            "badgeTotalsAndPMs": [
+              [
+                2,
+                0,
+                0
+              ],
+              [
+                3,
+                0,
+                0
+              ],
+              [
+                4,
+                1,
+                5
+              ],
+              [
+                5,
+                3,
+                7
+              ],
+              [
+                6,
+                2,
+                6
+              ]
+            ],
+            "rawMaps": [
+              {
+                "uid": 4,
+                "data": "a:1:{s:6:\"system\";i:1;}"
+              },
+              {
+                "uid": 5,
+                "data": "a:1:{s:6:\"system\";i:1;}"
+              }
+            ],
+            "inventory": [
+              {
+                "uid": 3,
+                "magicid": 1,
+                "num": 1
+              },
+              {
+                "uid": 4,
+                "magicid": 1,
+                "num": 1
+              }
+            ],
+            "logs": [
+              {
+                "uid": 3,
+                "magicid": 1,
+                "action": 2,
+                "dateline": 1797017495,
+                "amount": 1,
+                "credit": 0,
+                "price": 0,
+                "targetid": 3,
+                "idtype": "uid",
+                "targetuid": 0
+              }
+            ]
+          },
+          "followup": {
+            "cutoff": 1797017496,
+            "acknowledgment": "cleared",
+            "cleared": {
+              "walls": [
+                {
+                  "cid": 2,
+                  "uid": 5,
+                  "id": 5,
+                  "idtype": "uid",
+                  "authorid": 3,
+                  "author": "visitauthor",
+                  "message": "I'm here again",
+                  "dateline": 1797017495
+                },
+                {
+                  "cid": 3,
+                  "uid": 6,
+                  "id": 6,
+                  "idtype": "uid",
+                  "authorid": 3,
+                  "author": "visitauthor",
+                  "message": "I'm here again",
+                  "dateline": 1797017495
+                }
+              ],
+              "notices": [
+                [
+                  8,
+                  4,
+                  "system",
+                  1,
+                  1797017434,
+                  3,
+                  3
+                ],
+                [
+                  6,
+                  5,
+                  "system",
+                  0,
+                  1797017434,
+                  0,
+                  3
+                ],
+                [
+                  9,
+                  5,
+                  "comment",
+                  0,
+                  1797017434,
+                  0,
+                  0
+                ],
+                [
+                  10,
+                  5,
+                  "comment",
+                  0,
+                  1797017495,
+                  0,
+                  0
+                ],
+                [
+                  7,
+                  6,
+                  "system",
+                  1,
+                  1797017434,
+                  3,
+                  3
+                ],
+                [
+                  11,
+                  6,
+                  "comment",
+                  1,
+                  1797017495,
+                  0,
+                  0
+                ]
+              ],
+              "badgeTotalsAndPMs": [
+                [
+                  2,
+                  0,
+                  0
+                ],
+                [
+                  3,
+                  0,
+                  0
+                ],
+                [
+                  4,
+                  1,
+                  5
+                ],
+                [
+                  5,
+                  0,
+                  7
+                ],
+                [
+                  6,
+                  2,
+                  6
+                ]
+              ],
+              "rawMaps": [
+                {
+                  "uid": 4,
+                  "data": "a:1:{s:6:\"system\";i:1;}"
+                }
+              ],
+              "inventory": [
+                {
+                  "uid": 3,
+                  "magicid": 1,
+                  "num": 1
+                },
+                {
+                  "uid": 4,
+                  "magicid": 1,
+                  "num": 1
+                }
+              ],
+              "logs": [
+                {
+                  "uid": 3,
+                  "magicid": 1,
+                  "action": 2,
+                  "dateline": 1797017495,
+                  "amount": 1,
+                  "credit": 0,
+                  "price": 0,
+                  "targetid": 3,
+                  "idtype": "uid",
+                  "targetuid": 0
+                }
+              ]
+            }
+          }
+        },
+        {
+          "order": "Acknowledgment first",
+          "cutoff": 1797017497,
+          "firstEdge": {
+            "requester": "94",
+            "blocker": "92",
+            "table": "pre_home_notification",
+            "index": "PRIMARY",
+            "record": "12"
+          },
+          "secondEdge": {
+            "requester": "97",
+            "blocker": "94",
+            "table": "pre_common_member",
+            "index": "PRIMARY",
+            "record": "5"
+          },
+          "acknowledgment": "cleared",
+          "deadlocks": 0,
+          "before": {
+            "walls": [],
+            "notices": [
+              [
+                14,
+                4,
+                "system",
+                1,
+                1797017436,
+                3,
+                3
+              ],
+              [
+                12,
+                5,
+                "system",
+                1,
+                1797017436,
+                3,
+                3
+              ],
+              [
+                15,
+                5,
+                "comment",
+                1,
+                1797017436,
+                0,
+                0
+              ],
+              [
+                13,
+                6,
+                "system",
+                1,
+                1797017436,
+                3,
+                3
+              ]
+            ],
+            "badgeTotalsAndPMs": [
+              [
+                2,
+                0,
+                0
+              ],
+              [
+                3,
+                0,
+                0
+              ],
+              [
+                4,
+                1,
+                5
+              ],
+              [
+                5,
+                2,
+                7
+              ],
+              [
+                6,
+                1,
+                6
+              ]
+            ],
+            "rawMaps": [
+              {
+                "uid": 4,
+                "data": "a:1:{s:6:\"system\";i:1;}"
+              },
+              {
+                "uid": 5,
+                "data": "a:1:{s:6:\"system\";i:1;}"
+              }
+            ],
+            "inventory": [
+              {
+                "uid": 3,
+                "magicid": 1,
+                "num": 2
+              },
+              {
+                "uid": 4,
+                "magicid": 1,
+                "num": 1
+              }
+            ],
+            "logs": []
+          },
+          "heldSnapshot": {
+            "walls": [
+              {
+                "cid": 4,
+                "uid": 5,
+                "id": 5,
+                "idtype": "uid",
+                "authorid": 3,
+                "author": "visitauthor",
+                "message": "I'm here again",
+                "dateline": 1797017497
+              },
+              {
+                "cid": 5,
+                "uid": 6,
+                "id": 6,
+                "idtype": "uid",
+                "authorid": 3,
+                "author": "visitauthor",
+                "message": "I'm here again",
+                "dateline": 1797017497
+              }
+            ],
+            "notices": [
+              [
+                14,
+                4,
+                "system",
+                1,
+                1797017436,
+                3,
+                3
+              ],
+              [
+                12,
+                5,
+                "system",
+                1,
+                1797017436,
+                3,
+                3
+              ],
+              [
+                15,
+                5,
+                "comment",
+                1,
+                1797017436,
+                0,
+                0
+              ],
+              [
+                13,
+                6,
+                "system",
+                1,
+                1797017436,
+                3,
+                3
+              ]
+            ],
+            "badgeTotalsAndPMs": [
+              [
+                2,
+                0,
+                0
+              ],
+              [
+                3,
+                0,
+                0
+              ],
+              [
+                4,
+                1,
+                5
+              ],
+              [
+                5,
+                2,
+                7
+              ],
+              [
+                6,
+                1,
+                6
+              ]
+            ],
+            "rawMaps": [
+              {
+                "uid": 4,
+                "data": "a:1:{s:6:\"system\";i:1;}"
+              },
+              {
+                "uid": 5,
+                "data": "a:1:{s:6:\"system\";i:1;}"
+              }
+            ],
+            "inventory": [
+              {
+                "uid": 3,
+                "magicid": 1,
+                "num": 2
+              },
+              {
+                "uid": 4,
+                "magicid": 1,
+                "num": 1
+              }
+            ],
+            "logs": []
+          },
+          "after": {
+            "walls": [
+              {
+                "cid": 4,
+                "uid": 5,
+                "id": 5,
+                "idtype": "uid",
+                "authorid": 3,
+                "author": "visitauthor",
+                "message": "I'm here again",
+                "dateline": 1797017497
+              },
+              {
+                "cid": 5,
+                "uid": 6,
+                "id": 6,
+                "idtype": "uid",
+                "authorid": 3,
+                "author": "visitauthor",
+                "message": "I'm here again",
+                "dateline": 1797017497
+              }
+            ],
+            "notices": [
+              [
+                14,
+                4,
+                "system",
+                1,
+                1797017436,
+                3,
+                3
+              ],
+              [
+                12,
+                5,
+                "system",
+                0,
+                1797017436,
+                0,
+                3
+              ],
+              [
+                15,
+                5,
+                "comment",
+                0,
+                1797017436,
+                0,
+                0
+              ],
+              [
+                16,
+                5,
+                "comment",
+                1,
+                1797017497,
+                0,
+                0
+              ],
+              [
+                13,
+                6,
+                "system",
+                1,
+                1797017436,
+                3,
+                3
+              ],
+              [
+                17,
+                6,
+                "comment",
+                1,
+                1797017497,
+                0,
+                0
+              ]
+            ],
+            "badgeTotalsAndPMs": [
+              [
+                2,
+                0,
+                0
+              ],
+              [
+                3,
+                0,
+                0
+              ],
+              [
+                4,
+                1,
+                5
+              ],
+              [
+                5,
+                1,
+                7
+              ],
+              [
+                6,
+                2,
+                6
+              ]
+            ],
+            "rawMaps": [
+              {
+                "uid": 4,
+                "data": "a:1:{s:6:\"system\";i:1;}"
+              }
+            ],
+            "inventory": [
+              {
+                "uid": 3,
+                "magicid": 1,
+                "num": 1
+              },
+              {
+                "uid": 4,
+                "magicid": 1,
+                "num": 1
+              }
+            ],
+            "logs": [
+              {
+                "uid": 3,
+                "magicid": 1,
+                "action": 2,
+                "dateline": 1797017497,
+                "amount": 1,
+                "credit": 0,
+                "price": 0,
+                "targetid": 3,
+                "idtype": "uid",
+                "targetuid": 0
+              }
+            ]
+          }
+        }
+      ],
+      "rollback": {
+        "before": {
+          "walls": [],
+          "notices": [
+            [
+              20,
+              4,
+              "system",
+              1,
+              1797017437,
+              3,
+              3
+            ],
+            [
+              18,
+              5,
+              "system",
+              1,
+              1797017437,
+              3,
+              3
+            ],
+            [
+              21,
+              5,
+              "comment",
+              1,
+              1797017437,
+              0,
+              0
+            ],
+            [
+              19,
+              6,
+              "system",
+              1,
+              1797017437,
+              3,
+              3
+            ]
+          ],
+          "badgeTotalsAndPMs": [
+            [
+              2,
+              0,
+              0
+            ],
+            [
+              3,
+              0,
+              0
+            ],
+            [
+              4,
+              1,
+              5
+            ],
+            [
+              5,
+              2,
+              7
+            ],
+            [
+              6,
+              1,
+              6
+            ]
+          ],
+          "rawMaps": [
+            {
+              "uid": 4,
+              "data": "a:1:{s:6:\"system\";i:1;}"
+            },
+            {
+              "uid": 5,
+              "data": "a:1:{s:6:\"system\";i:1;}"
+            }
+          ],
+          "inventory": [
+            {
+              "uid": 3,
+              "magicid": 1,
+              "num": 2
+            },
+            {
+              "uid": 4,
+              "magicid": 1,
+              "num": 1
+            }
+          ],
+          "logs": []
+        },
+        "after": {
+          "walls": [
+            {
+              "cid": 6,
+              "uid": 5,
+              "id": 5,
+              "idtype": "uid",
+              "authorid": 3,
+              "author": "visitauthor",
+              "message": "I'm here again",
+              "dateline": 1797017497
+            },
+            {
+              "cid": 7,
+              "uid": 6,
+              "id": 6,
+              "idtype": "uid",
+              "authorid": 3,
+              "author": "visitauthor",
+              "message": "I'm here again",
+              "dateline": 1797017497
+            }
+          ],
+          "notices": [
+            [
+              20,
+              4,
+              "system",
+              1,
+              1797017437,
+              3,
+              3
+            ],
+            [
+              18,
+              5,
+              "system",
+              1,
+              1797017437,
+              3,
+              3
+            ],
+            [
+              21,
+              5,
+              "comment",
+              1,
+              1797017437,
+              0,
+              0
+            ],
+            [
+              19,
+              6,
+              "system",
+              1,
+              1797017437,
+              3,
+              3
+            ]
+          ],
+          "badgeTotalsAndPMs": [
+            [
+              2,
+              0,
+              0
+            ],
+            [
+              3,
+              0,
+              0
+            ],
+            [
+              4,
+              1,
+              5
+            ],
+            [
+              5,
+              2,
+              7
+            ],
+            [
+              6,
+              1,
+              6
+            ]
+          ],
+          "rawMaps": [
+            {
+              "uid": 4,
+              "data": "a:1:{s:6:\"system\";i:1;}"
+            },
+            {
+              "uid": 5,
+              "data": "a:1:{s:6:\"system\";i:1;}"
+            }
+          ],
+          "inventory": [
+            {
+              "uid": 3,
+              "magicid": 1,
+              "num": 2
+            },
+            {
+              "uid": 4,
+              "magicid": 1,
+              "num": 1
+            }
+          ],
+          "logs": []
+        },
+        "survivingDirectRows": 0,
+        "result": {
+          "kind": "uncertain",
+          "magicId": "1",
+          "method": "comment",
+          "remainingCount": 2,
+          "recipients": null
+        }
+      }
+    },
+    "redis": {
+      "configuration": {
+        "keyConfigured": true,
+        "writerInstalled": true,
+        "driver": "db_driver_mysqli"
+      },
+      "candidateApplied": true,
+      "cache": "redis",
+      "checks": [
+        "Single-recipient wall parity and final card",
+        "Visit first",
+        "Acknowledgment first",
+        "Second-recipient counter failure preserves walls and stops card accounting",
+        "Plain Visit and Poke preserve their stock behavior"
+      ],
+      "appAttempts": 0,
+      "requests": [
+        {
+          "method": "GET",
+          "path": "/home.php?mod=magic&action=mybox",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/home.php?mod=space&uid=3&do=home",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/home.php?mod=magic&action=mybox&operation=use&magicid=1&infloat=yes&handlekey=magics&inajax=1&ajaxtarget=fwin_content_magics",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/home.php?mod=magic&action=mybox",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/home.php?mod=magic&action=mybox&infloat=yes&inajax=1",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/home.php?mod=magic&action=mybox",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/home.php?mod=magic&action=mybox",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/home.php?mod=magic&action=mybox",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/home.php?mod=space&uid=3&do=home",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/home.php?mod=magic&action=mybox&operation=use&magicid=1&infloat=yes&handlekey=magics&inajax=1&ajaxtarget=fwin_content_magics",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/home.php?mod=magic&action=mybox",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/home.php?mod=magic&action=mybox&infloat=yes&inajax=1",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/home.php?mod=magic&action=mybox",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/home.php?mod=magic&action=mybox",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/home.php?mod=space&uid=3&do=home",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/home.php?mod=magic&action=mybox&operation=use&magicid=1&infloat=yes&handlekey=magics&inajax=1&ajaxtarget=fwin_content_magics",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/home.php?mod=magic&action=mybox",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/home.php?mod=magic&action=mybox&infloat=yes&inajax=1",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/home.php?mod=magic&action=mybox",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/home.php?mod=magic&action=mybox",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/home.php?mod=space&uid=3&do=home",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/home.php?mod=magic&action=mybox&operation=use&magicid=1&infloat=yes&handlekey=magics&inajax=1&ajaxtarget=fwin_content_magics",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/home.php?mod=magic&action=mybox",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/home.php?mod=magic&action=mybox&infloat=yes&inajax=1",
+          "status": 503
+        },
+        {
+          "method": "GET",
+          "path": "/home.php?mod=magic&action=mybox",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/home.php?mod=magic&action=mybox",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/home.php?mod=space&uid=3&do=home",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/home.php?mod=magic&action=mybox&operation=use&magicid=1&infloat=yes&handlekey=magics&inajax=1&ajaxtarget=fwin_content_magics",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/home.php?mod=magic&action=mybox",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/home.php?mod=magic&action=mybox&infloat=yes&inajax=1",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/home.php?mod=magic&action=mybox",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/home.php?mod=magic&action=mybox",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/home.php?mod=space&uid=3&do=home",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/home.php?mod=magic&action=mybox&operation=use&magicid=1&infloat=yes&handlekey=magics&inajax=1&ajaxtarget=fwin_content_magics",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/home.php?mod=magic&action=mybox",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/home.php?mod=magic&action=mybox&infloat=yes&inajax=1",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/home.php?mod=magic&action=mybox",
+          "status": 200
+        }
+      ],
+      "noticeRequests": [
+        {
+          "method": "GET",
+          "path": "/plugin.php?id=forum_notice%3Aunread&since=0&limit=200",
+          "status": 200,
+          "continuation": false,
+          "acknowledgement": false,
+          "nativePage": false,
+          "authority": {
+            "present": true,
+            "exactTime": true,
+            "hashValid": true
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/plugin.php?id=forum_notice%3Aunread&since=0&limit=200",
+          "status": 200,
+          "continuation": false,
+          "acknowledgement": false,
+          "nativePage": false,
+          "authority": {
+            "present": true,
+            "exactTime": true,
+            "hashValid": true
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/plugin.php?id=forum_notice%3Aunread&since=0&limit=200",
+          "status": 200,
+          "continuation": false,
+          "acknowledgement": false,
+          "nativePage": false,
+          "authority": {
+            "present": true,
+            "exactTime": true,
+            "hashValid": true
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/plugin.php?id=forum_notice%3Aunread&since=0&limit=200",
+          "status": 200,
+          "continuation": false,
+          "acknowledgement": false,
+          "nativePage": false,
+          "authority": {
+            "present": true,
+            "exactTime": true,
+            "hashValid": true
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/plugin.php?id=forum_notice%3Aseen",
+          "status": 200,
+          "continuation": false,
+          "acknowledgement": true,
+          "nativePage": false
+        },
+        {
+          "method": "GET",
+          "path": "/plugin.php?id=forum_notice%3Aunread&since=0&limit=200",
+          "status": 200,
+          "continuation": false,
+          "acknowledgement": false,
+          "nativePage": false,
+          "authority": {
+            "present": true,
+            "exactTime": true,
+            "hashValid": true
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/plugin.php?id=forum_notice%3Aunread&since=0&limit=200",
+          "status": 200,
+          "continuation": false,
+          "acknowledgement": false,
+          "nativePage": false,
+          "authority": {
+            "present": true,
+            "exactTime": true,
+            "hashValid": true
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/plugin.php?id=forum_notice%3Aunread&since=0&limit=200",
+          "status": 200,
+          "continuation": false,
+          "acknowledgement": false,
+          "nativePage": false,
+          "authority": {
+            "present": true,
+            "exactTime": true,
+            "hashValid": true
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/plugin.php?id=forum_notice%3Aunread&since=0&limit=200",
+          "status": 200,
+          "continuation": false,
+          "acknowledgement": false,
+          "nativePage": false,
+          "authority": {
+            "present": true,
+            "exactTime": true,
+            "hashValid": true
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/plugin.php?id=forum_notice%3Aseen",
+          "status": 200,
+          "continuation": false,
+          "acknowledgement": true,
+          "nativePage": false
+        },
+        {
+          "method": "GET",
+          "path": "/plugin.php?id=forum_notice%3Aunread&since=0&limit=200",
+          "status": 200,
+          "continuation": false,
+          "acknowledgement": false,
+          "nativePage": false,
+          "authority": {
+            "present": true,
+            "exactTime": true,
+            "hashValid": true
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/plugin.php?id=forum_notice%3Aunread&since=0&limit=200",
+          "status": 200,
+          "continuation": false,
+          "acknowledgement": false,
+          "nativePage": false,
+          "authority": {
+            "present": true,
+            "exactTime": true,
+            "hashValid": true
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/plugin.php?id=forum_notice%3Aseen",
+          "status": 200,
+          "continuation": false,
+          "acknowledgement": true,
+          "nativePage": false
+        },
+        {
+          "method": "GET",
+          "path": "/plugin.php?id=forum_notice%3Aunread&since=0&limit=200",
+          "status": 200,
+          "continuation": false,
+          "acknowledgement": false,
+          "nativePage": false,
+          "authority": {
+            "present": true,
+            "exactTime": true,
+            "hashValid": true
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/plugin.php?id=forum_notice%3Aunread&since=0&limit=200",
+          "status": 200,
+          "continuation": false,
+          "acknowledgement": false,
+          "nativePage": false,
+          "authority": {
+            "present": true,
+            "exactTime": true,
+            "hashValid": true
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/plugin.php?id=forum_notice%3Aunread&since=0&limit=200",
+          "status": 200,
+          "continuation": false,
+          "acknowledgement": false,
+          "nativePage": false,
+          "authority": {
+            "present": true,
+            "exactTime": true,
+            "hashValid": true
+          }
+        }
+      ],
+      "browserReads": [
+        {
+          "path": "/home.php?mod=space&uid=5&do=wall&cid=1",
+          "status": 200
+        },
+        {
+          "path": "/home.php?mod=space&uid=5&do=wall&cid=2",
+          "status": 200
+        },
+        {
+          "path": "/home.php?mod=space&uid=6&do=wall&cid=3",
+          "status": 200
+        },
+        {
+          "path": "/home.php?mod=space&uid=5&do=wall&cid=4",
+          "status": 200
+        },
+        {
+          "path": "/home.php?mod=space&uid=6&do=wall&cid=5",
+          "status": 200
+        },
+        {
+          "path": "/home.php?mod=space&uid=5&do=wall&cid=6",
+          "status": 200
+        },
+        {
+          "path": "/home.php?mod=space&uid=6&do=wall&cid=7",
+          "status": 200
+        }
+      ],
+      "exitCode": 0,
+      "failures": [],
+      "races": [
+        {
+          "order": "Visit first",
+          "cutoff": 1797017526,
+          "firstEdge": {
+            "requester": "60",
+            "blocker": "57",
+            "table": "pre_common_member",
+            "index": "PRIMARY",
+            "record": "6"
+          },
+          "secondEdge": {
+            "requester": "62",
+            "blocker": "60",
+            "table": "pre_common_member",
+            "index": "PRIMARY",
+            "record": "5"
+          },
+          "acknowledgment": "newer-unread",
+          "deadlocks": 0,
+          "before": {
+            "walls": [],
+            "notices": [
+              [
+                8,
+                4,
+                "system",
+                1,
+                1797017465,
+                3,
+                3
+              ],
+              [
+                6,
+                5,
+                "system",
+                1,
+                1797017465,
+                3,
+                3
+              ],
+              [
+                9,
+                5,
+                "comment",
+                1,
+                1797017465,
+                0,
+                0
+              ],
+              [
+                7,
+                6,
+                "system",
+                1,
+                1797017465,
+                3,
+                3
+              ]
+            ],
+            "badgeTotalsAndPMs": [
+              [
+                2,
+                0,
+                0
+              ],
+              [
+                3,
+                0,
+                0
+              ],
+              [
+                4,
+                1,
+                5
+              ],
+              [
+                5,
+                2,
+                7
+              ],
+              [
+                6,
+                1,
+                6
+              ]
+            ],
+            "rawMaps": [
+              {
+                "uid": 4,
+                "data": "a:1:{s:6:\"system\";i:1;}"
+              },
+              {
+                "uid": 5,
+                "data": "a:1:{s:6:\"system\";i:1;}"
+              }
+            ],
+            "inventory": [
+              {
+                "uid": 3,
+                "magicid": 1,
+                "num": 2
+              },
+              {
+                "uid": 4,
+                "magicid": 1,
+                "num": 1
+              }
+            ],
+            "logs": []
+          },
+          "heldSnapshot": {
+            "walls": [
+              {
+                "cid": 2,
+                "uid": 5,
+                "id": 5,
+                "idtype": "uid",
+                "authorid": 3,
+                "author": "visitauthor",
+                "message": "I'm here again",
+                "dateline": 1797017526
+              },
+              {
+                "cid": 3,
+                "uid": 6,
+                "id": 6,
+                "idtype": "uid",
+                "authorid": 3,
+                "author": "visitauthor",
+                "message": "I'm here again",
+                "dateline": 1797017526
+              }
+            ],
+            "notices": [
+              [
+                8,
+                4,
+                "system",
+                1,
+                1797017465,
+                3,
+                3
+              ],
+              [
+                6,
+                5,
+                "system",
+                1,
+                1797017465,
+                3,
+                3
+              ],
+              [
+                9,
+                5,
+                "comment",
+                1,
+                1797017465,
+                0,
+                0
+              ],
+              [
+                7,
+                6,
+                "system",
+                1,
+                1797017465,
+                3,
+                3
+              ]
+            ],
+            "badgeTotalsAndPMs": [
+              [
+                2,
+                0,
+                0
+              ],
+              [
+                3,
+                0,
+                0
+              ],
+              [
+                4,
+                1,
+                5
+              ],
+              [
+                5,
+                2,
+                7
+              ],
+              [
+                6,
+                1,
+                6
+              ]
+            ],
+            "rawMaps": [
+              {
+                "uid": 4,
+                "data": "a:1:{s:6:\"system\";i:1;}"
+              },
+              {
+                "uid": 5,
+                "data": "a:1:{s:6:\"system\";i:1;}"
+              }
+            ],
+            "inventory": [
+              {
+                "uid": 3,
+                "magicid": 1,
+                "num": 2
+              },
+              {
+                "uid": 4,
+                "magicid": 1,
+                "num": 1
+              }
+            ],
+            "logs": []
+          },
+          "after": {
+            "walls": [
+              {
+                "cid": 2,
+                "uid": 5,
+                "id": 5,
+                "idtype": "uid",
+                "authorid": 3,
+                "author": "visitauthor",
+                "message": "I'm here again",
+                "dateline": 1797017526
+              },
+              {
+                "cid": 3,
+                "uid": 6,
+                "id": 6,
+                "idtype": "uid",
+                "authorid": 3,
+                "author": "visitauthor",
+                "message": "I'm here again",
+                "dateline": 1797017526
+              }
+            ],
+            "notices": [
+              [
+                8,
+                4,
+                "system",
+                1,
+                1797017465,
+                3,
+                3
+              ],
+              [
+                6,
+                5,
+                "system",
+                1,
+                1797017465,
+                3,
+                3
+              ],
+              [
+                9,
+                5,
+                "comment",
+                1,
+                1797017465,
+                0,
+                0
+              ],
+              [
+                10,
+                5,
+                "comment",
+                1,
+                1797017526,
+                0,
+                0
+              ],
+              [
+                7,
+                6,
+                "system",
+                1,
+                1797017465,
+                3,
+                3
+              ],
+              [
+                11,
+                6,
+                "comment",
+                1,
+                1797017526,
+                0,
+                0
+              ]
+            ],
+            "badgeTotalsAndPMs": [
+              [
+                2,
+                0,
+                0
+              ],
+              [
+                3,
+                0,
+                0
+              ],
+              [
+                4,
+                1,
+                5
+              ],
+              [
+                5,
+                3,
+                7
+              ],
+              [
+                6,
+                2,
+                6
+              ]
+            ],
+            "rawMaps": [
+              {
+                "uid": 4,
+                "data": "a:1:{s:6:\"system\";i:1;}"
+              },
+              {
+                "uid": 5,
+                "data": "a:1:{s:6:\"system\";i:1;}"
+              }
+            ],
+            "inventory": [
+              {
+                "uid": 3,
+                "magicid": 1,
+                "num": 1
+              },
+              {
+                "uid": 4,
+                "magicid": 1,
+                "num": 1
+              }
+            ],
+            "logs": [
+              {
+                "uid": 3,
+                "magicid": 1,
+                "action": 2,
+                "dateline": 1797017526,
+                "amount": 1,
+                "credit": 0,
+                "price": 0,
+                "targetid": 3,
+                "idtype": "uid",
+                "targetuid": 0
+              }
+            ]
+          },
+          "followup": {
+            "cutoff": 1797017527,
+            "acknowledgment": "cleared",
+            "cleared": {
+              "walls": [
+                {
+                  "cid": 2,
+                  "uid": 5,
+                  "id": 5,
+                  "idtype": "uid",
+                  "authorid": 3,
+                  "author": "visitauthor",
+                  "message": "I'm here again",
+                  "dateline": 1797017526
+                },
+                {
+                  "cid": 3,
+                  "uid": 6,
+                  "id": 6,
+                  "idtype": "uid",
+                  "authorid": 3,
+                  "author": "visitauthor",
+                  "message": "I'm here again",
+                  "dateline": 1797017526
+                }
+              ],
+              "notices": [
+                [
+                  8,
+                  4,
+                  "system",
+                  1,
+                  1797017465,
+                  3,
+                  3
+                ],
+                [
+                  6,
+                  5,
+                  "system",
+                  0,
+                  1797017465,
+                  0,
+                  3
+                ],
+                [
+                  9,
+                  5,
+                  "comment",
+                  0,
+                  1797017465,
+                  0,
+                  0
+                ],
+                [
+                  10,
+                  5,
+                  "comment",
+                  0,
+                  1797017526,
+                  0,
+                  0
+                ],
+                [
+                  7,
+                  6,
+                  "system",
+                  1,
+                  1797017465,
+                  3,
+                  3
+                ],
+                [
+                  11,
+                  6,
+                  "comment",
+                  1,
+                  1797017526,
+                  0,
+                  0
+                ]
+              ],
+              "badgeTotalsAndPMs": [
+                [
+                  2,
+                  0,
+                  0
+                ],
+                [
+                  3,
+                  0,
+                  0
+                ],
+                [
+                  4,
+                  1,
+                  5
+                ],
+                [
+                  5,
+                  0,
+                  7
+                ],
+                [
+                  6,
+                  2,
+                  6
+                ]
+              ],
+              "rawMaps": [
+                {
+                  "uid": 4,
+                  "data": "a:1:{s:6:\"system\";i:1;}"
+                }
+              ],
+              "inventory": [
+                {
+                  "uid": 3,
+                  "magicid": 1,
+                  "num": 1
+                },
+                {
+                  "uid": 4,
+                  "magicid": 1,
+                  "num": 1
+                }
+              ],
+              "logs": [
+                {
+                  "uid": 3,
+                  "magicid": 1,
+                  "action": 2,
+                  "dateline": 1797017526,
+                  "amount": 1,
+                  "credit": 0,
+                  "price": 0,
+                  "targetid": 3,
+                  "idtype": "uid",
+                  "targetuid": 0
+                }
+              ]
+            }
+          }
+        },
+        {
+          "order": "Acknowledgment first",
+          "cutoff": 1797017528,
+          "firstEdge": {
+            "requester": "94",
+            "blocker": "92",
+            "table": "pre_home_notification",
+            "index": "PRIMARY",
+            "record": "12"
+          },
+          "secondEdge": {
+            "requester": "97",
+            "blocker": "94",
+            "table": "pre_common_member",
+            "index": "PRIMARY",
+            "record": "5"
+          },
+          "acknowledgment": "cleared",
+          "deadlocks": 0,
+          "before": {
+            "walls": [],
+            "notices": [
+              [
+                14,
+                4,
+                "system",
+                1,
+                1797017467,
+                3,
+                3
+              ],
+              [
+                12,
+                5,
+                "system",
+                1,
+                1797017467,
+                3,
+                3
+              ],
+              [
+                15,
+                5,
+                "comment",
+                1,
+                1797017467,
+                0,
+                0
+              ],
+              [
+                13,
+                6,
+                "system",
+                1,
+                1797017467,
+                3,
+                3
+              ]
+            ],
+            "badgeTotalsAndPMs": [
+              [
+                2,
+                0,
+                0
+              ],
+              [
+                3,
+                0,
+                0
+              ],
+              [
+                4,
+                1,
+                5
+              ],
+              [
+                5,
+                2,
+                7
+              ],
+              [
+                6,
+                1,
+                6
+              ]
+            ],
+            "rawMaps": [
+              {
+                "uid": 4,
+                "data": "a:1:{s:6:\"system\";i:1;}"
+              },
+              {
+                "uid": 5,
+                "data": "a:1:{s:6:\"system\";i:1;}"
+              }
+            ],
+            "inventory": [
+              {
+                "uid": 3,
+                "magicid": 1,
+                "num": 2
+              },
+              {
+                "uid": 4,
+                "magicid": 1,
+                "num": 1
+              }
+            ],
+            "logs": []
+          },
+          "heldSnapshot": {
+            "walls": [
+              {
+                "cid": 4,
+                "uid": 5,
+                "id": 5,
+                "idtype": "uid",
+                "authorid": 3,
+                "author": "visitauthor",
+                "message": "I'm here again",
+                "dateline": 1797017528
+              },
+              {
+                "cid": 5,
+                "uid": 6,
+                "id": 6,
+                "idtype": "uid",
+                "authorid": 3,
+                "author": "visitauthor",
+                "message": "I'm here again",
+                "dateline": 1797017528
+              }
+            ],
+            "notices": [
+              [
+                14,
+                4,
+                "system",
+                1,
+                1797017467,
+                3,
+                3
+              ],
+              [
+                12,
+                5,
+                "system",
+                1,
+                1797017467,
+                3,
+                3
+              ],
+              [
+                15,
+                5,
+                "comment",
+                1,
+                1797017467,
+                0,
+                0
+              ],
+              [
+                13,
+                6,
+                "system",
+                1,
+                1797017467,
+                3,
+                3
+              ]
+            ],
+            "badgeTotalsAndPMs": [
+              [
+                2,
+                0,
+                0
+              ],
+              [
+                3,
+                0,
+                0
+              ],
+              [
+                4,
+                1,
+                5
+              ],
+              [
+                5,
+                2,
+                7
+              ],
+              [
+                6,
+                1,
+                6
+              ]
+            ],
+            "rawMaps": [
+              {
+                "uid": 4,
+                "data": "a:1:{s:6:\"system\";i:1;}"
+              },
+              {
+                "uid": 5,
+                "data": "a:1:{s:6:\"system\";i:1;}"
+              }
+            ],
+            "inventory": [
+              {
+                "uid": 3,
+                "magicid": 1,
+                "num": 2
+              },
+              {
+                "uid": 4,
+                "magicid": 1,
+                "num": 1
+              }
+            ],
+            "logs": []
+          },
+          "after": {
+            "walls": [
+              {
+                "cid": 4,
+                "uid": 5,
+                "id": 5,
+                "idtype": "uid",
+                "authorid": 3,
+                "author": "visitauthor",
+                "message": "I'm here again",
+                "dateline": 1797017528
+              },
+              {
+                "cid": 5,
+                "uid": 6,
+                "id": 6,
+                "idtype": "uid",
+                "authorid": 3,
+                "author": "visitauthor",
+                "message": "I'm here again",
+                "dateline": 1797017528
+              }
+            ],
+            "notices": [
+              [
+                14,
+                4,
+                "system",
+                1,
+                1797017467,
+                3,
+                3
+              ],
+              [
+                12,
+                5,
+                "system",
+                0,
+                1797017467,
+                0,
+                3
+              ],
+              [
+                15,
+                5,
+                "comment",
+                0,
+                1797017467,
+                0,
+                0
+              ],
+              [
+                16,
+                5,
+                "comment",
+                1,
+                1797017528,
+                0,
+                0
+              ],
+              [
+                13,
+                6,
+                "system",
+                1,
+                1797017467,
+                3,
+                3
+              ],
+              [
+                17,
+                6,
+                "comment",
+                1,
+                1797017528,
+                0,
+                0
+              ]
+            ],
+            "badgeTotalsAndPMs": [
+              [
+                2,
+                0,
+                0
+              ],
+              [
+                3,
+                0,
+                0
+              ],
+              [
+                4,
+                1,
+                5
+              ],
+              [
+                5,
+                1,
+                7
+              ],
+              [
+                6,
+                2,
+                6
+              ]
+            ],
+            "rawMaps": [
+              {
+                "uid": 4,
+                "data": "a:1:{s:6:\"system\";i:1;}"
+              }
+            ],
+            "inventory": [
+              {
+                "uid": 3,
+                "magicid": 1,
+                "num": 1
+              },
+              {
+                "uid": 4,
+                "magicid": 1,
+                "num": 1
+              }
+            ],
+            "logs": [
+              {
+                "uid": 3,
+                "magicid": 1,
+                "action": 2,
+                "dateline": 1797017528,
+                "amount": 1,
+                "credit": 0,
+                "price": 0,
+                "targetid": 3,
+                "idtype": "uid",
+                "targetuid": 0
+              }
+            ]
+          }
+        }
+      ],
+      "rollback": {
+        "before": {
+          "walls": [],
+          "notices": [
+            [
+              20,
+              4,
+              "system",
+              1,
+              1797017468,
+              3,
+              3
+            ],
+            [
+              18,
+              5,
+              "system",
+              1,
+              1797017468,
+              3,
+              3
+            ],
+            [
+              21,
+              5,
+              "comment",
+              1,
+              1797017468,
+              0,
+              0
+            ],
+            [
+              19,
+              6,
+              "system",
+              1,
+              1797017468,
+              3,
+              3
+            ]
+          ],
+          "badgeTotalsAndPMs": [
+            [
+              2,
+              0,
+              0
+            ],
+            [
+              3,
+              0,
+              0
+            ],
+            [
+              4,
+              1,
+              5
+            ],
+            [
+              5,
+              2,
+              7
+            ],
+            [
+              6,
+              1,
+              6
+            ]
+          ],
+          "rawMaps": [
+            {
+              "uid": 4,
+              "data": "a:1:{s:6:\"system\";i:1;}"
+            },
+            {
+              "uid": 5,
+              "data": "a:1:{s:6:\"system\";i:1;}"
+            }
+          ],
+          "inventory": [
+            {
+              "uid": 3,
+              "magicid": 1,
+              "num": 2
+            },
+            {
+              "uid": 4,
+              "magicid": 1,
+              "num": 1
+            }
+          ],
+          "logs": []
+        },
+        "after": {
+          "walls": [
+            {
+              "cid": 6,
+              "uid": 5,
+              "id": 5,
+              "idtype": "uid",
+              "authorid": 3,
+              "author": "visitauthor",
+              "message": "I'm here again",
+              "dateline": 1797017528
+            },
+            {
+              "cid": 7,
+              "uid": 6,
+              "id": 6,
+              "idtype": "uid",
+              "authorid": 3,
+              "author": "visitauthor",
+              "message": "I'm here again",
+              "dateline": 1797017528
+            }
+          ],
+          "notices": [
+            [
+              20,
+              4,
+              "system",
+              1,
+              1797017468,
+              3,
+              3
+            ],
+            [
+              18,
+              5,
+              "system",
+              1,
+              1797017468,
+              3,
+              3
+            ],
+            [
+              21,
+              5,
+              "comment",
+              1,
+              1797017468,
+              0,
+              0
+            ],
+            [
+              19,
+              6,
+              "system",
+              1,
+              1797017468,
+              3,
+              3
+            ]
+          ],
+          "badgeTotalsAndPMs": [
+            [
+              2,
+              0,
+              0
+            ],
+            [
+              3,
+              0,
+              0
+            ],
+            [
+              4,
+              1,
+              5
+            ],
+            [
+              5,
+              2,
+              7
+            ],
+            [
+              6,
+              1,
+              6
+            ]
+          ],
+          "rawMaps": [
+            {
+              "uid": 4,
+              "data": "a:1:{s:6:\"system\";i:1;}"
+            },
+            {
+              "uid": 5,
+              "data": "a:1:{s:6:\"system\";i:1;}"
+            }
+          ],
+          "inventory": [
+            {
+              "uid": 3,
+              "magicid": 1,
+              "num": 2
+            },
+            {
+              "uid": 4,
+              "magicid": 1,
+              "num": 1
+            }
+          ],
+          "logs": []
+        },
+        "survivingDirectRows": 0,
+        "result": {
+          "kind": "uncertain",
+          "magicId": "1",
+          "method": "comment",
+          "remainingCount": 2,
+          "recipients": null
+        }
+      }
+    },
+    "gate-off": {
+      "configuration": {
+        "keyConfigured": false,
+        "writerInstalled": true,
+        "driver": "db_driver_mysqli"
+      },
+      "candidateApplied": true,
+      "cache": "sql-only",
+      "checks": [
+        "Single-recipient wall parity and final card",
+        "Second-recipient counter failure preserves walls and stops card accounting",
+        "Plain Visit and Poke preserve their stock behavior"
+      ],
+      "appAttempts": 0,
+      "requests": [
+        {
+          "method": "GET",
+          "path": "/home.php?mod=magic&action=mybox",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/home.php?mod=space&uid=3&do=home",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/home.php?mod=magic&action=mybox&operation=use&magicid=1&infloat=yes&handlekey=magics&inajax=1&ajaxtarget=fwin_content_magics",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/home.php?mod=magic&action=mybox",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/home.php?mod=magic&action=mybox&infloat=yes&inajax=1",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/home.php?mod=magic&action=mybox",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/home.php?mod=magic&action=mybox",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/home.php?mod=magic&action=mybox",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/home.php?mod=space&uid=3&do=home",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/home.php?mod=magic&action=mybox&operation=use&magicid=1&infloat=yes&handlekey=magics&inajax=1&ajaxtarget=fwin_content_magics",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/home.php?mod=magic&action=mybox",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/home.php?mod=magic&action=mybox&infloat=yes&inajax=1",
+          "status": 503
+        },
+        {
+          "method": "GET",
+          "path": "/home.php?mod=magic&action=mybox",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/home.php?mod=magic&action=mybox",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/home.php?mod=space&uid=3&do=home",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/home.php?mod=magic&action=mybox&operation=use&magicid=1&infloat=yes&handlekey=magics&inajax=1&ajaxtarget=fwin_content_magics",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/home.php?mod=magic&action=mybox",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/home.php?mod=magic&action=mybox&infloat=yes&inajax=1",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/home.php?mod=magic&action=mybox",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/home.php?mod=magic&action=mybox",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/home.php?mod=space&uid=3&do=home",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/home.php?mod=magic&action=mybox&operation=use&magicid=1&infloat=yes&handlekey=magics&inajax=1&ajaxtarget=fwin_content_magics",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/home.php?mod=magic&action=mybox",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/home.php?mod=magic&action=mybox&infloat=yes&inajax=1",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/home.php?mod=magic&action=mybox",
+          "status": 200
+        }
+      ],
+      "noticeRequests": [
+        {
+          "method": "GET",
+          "path": "/plugin.php?id=forum_notice%3Aunread&since=0&limit=200",
+          "status": 200,
+          "continuation": false,
+          "acknowledgement": false,
+          "nativePage": false
+        },
+        {
+          "method": "GET",
+          "path": "/plugin.php?id=forum_notice%3Aunread&since=0&limit=200",
+          "status": 200,
+          "continuation": false,
+          "acknowledgement": false,
+          "nativePage": false
+        },
+        {
+          "method": "GET",
+          "path": "/plugin.php?id=forum_notice%3Aunread&since=0&limit=200",
+          "status": 200,
+          "continuation": false,
+          "acknowledgement": false,
+          "nativePage": false
+        },
+        {
+          "method": "GET",
+          "path": "/plugin.php?id=forum_notice%3Aunread&since=0&limit=200",
+          "status": 200,
+          "continuation": false,
+          "acknowledgement": false,
+          "nativePage": false
+        }
+      ],
+      "browserReads": [
+        {
+          "path": "/home.php?mod=space&uid=5&do=wall&cid=1",
+          "status": 200
+        },
+        {
+          "path": "/home.php?mod=space&uid=5&do=wall&cid=2",
+          "status": 200
+        },
+        {
+          "path": "/home.php?mod=space&uid=6&do=wall&cid=3",
+          "status": 200
+        }
+      ],
+      "exitCode": 0,
+      "failures": [],
+      "races": [],
+      "rollback": {
+        "before": {
+          "walls": [],
+          "notices": [
+            [
+              8,
+              4,
+              "system",
+              1,
+              1797017496,
+              3,
+              3
+            ],
+            [
+              6,
+              5,
+              "system",
+              1,
+              1797017496,
+              3,
+              3
+            ],
+            [
+              9,
+              5,
+              "comment",
+              1,
+              1797017496,
+              0,
+              0
+            ],
+            [
+              7,
+              6,
+              "system",
+              1,
+              1797017496,
+              3,
+              3
+            ]
+          ],
+          "badgeTotalsAndPMs": [
+            [
+              2,
+              0,
+              0
+            ],
+            [
+              3,
+              0,
+              0
+            ],
+            [
+              4,
+              1,
+              5
+            ],
+            [
+              5,
+              2,
+              7
+            ],
+            [
+              6,
+              1,
+              6
+            ]
+          ],
+          "rawMaps": [
+            {
+              "uid": 4,
+              "data": "a:1:{s:6:\"system\";i:1;}"
+            },
+            {
+              "uid": 5,
+              "data": "a:1:{s:6:\"system\";i:1;}"
+            }
+          ],
+          "inventory": [
+            {
+              "uid": 3,
+              "magicid": 1,
+              "num": 2
+            },
+            {
+              "uid": 4,
+              "magicid": 1,
+              "num": 1
+            }
+          ],
+          "logs": []
+        },
+        "after": {
+          "walls": [
+            {
+              "cid": 2,
+              "uid": 5,
+              "id": 5,
+              "idtype": "uid",
+              "authorid": 3,
+              "author": "visitauthor",
+              "message": "I'm here again",
+              "dateline": 1797017556
+            },
+            {
+              "cid": 3,
+              "uid": 6,
+              "id": 6,
+              "idtype": "uid",
+              "authorid": 3,
+              "author": "visitauthor",
+              "message": "I'm here again",
+              "dateline": 1797017556
+            }
+          ],
+          "notices": [
+            [
+              8,
+              4,
+              "system",
+              1,
+              1797017496,
+              3,
+              3
+            ],
+            [
+              6,
+              5,
+              "system",
+              1,
+              1797017496,
+              3,
+              3
+            ],
+            [
+              9,
+              5,
+              "comment",
+              1,
+              1797017496,
+              0,
+              0
+            ],
+            [
+              10,
+              5,
+              "comment",
+              1,
+              1797017556,
+              0,
+              0
+            ],
+            [
+              7,
+              6,
+              "system",
+              1,
+              1797017496,
+              3,
+              3
+            ],
+            [
+              11,
+              6,
+              "comment",
+              1,
+              1797017556,
+              0,
+              0
+            ]
+          ],
+          "badgeTotalsAndPMs": [
+            [
+              2,
+              0,
+              0
+            ],
+            [
+              3,
+              0,
+              0
+            ],
+            [
+              4,
+              1,
+              5
+            ],
+            [
+              5,
+              2,
+              7
+            ],
+            [
+              6,
+              1,
+              6
+            ]
+          ],
+          "rawMaps": [
+            {
+              "uid": 4,
+              "data": "a:1:{s:6:\"system\";i:1;}"
+            },
+            {
+              "uid": 5,
+              "data": "a:1:{s:6:\"system\";i:1;}"
+            }
+          ],
+          "inventory": [
+            {
+              "uid": 3,
+              "magicid": 1,
+              "num": 2
+            },
+            {
+              "uid": 4,
+              "magicid": 1,
+              "num": 1
+            }
+          ],
+          "logs": []
+        },
+        "survivingDirectRows": 2,
+        "result": {
+          "kind": "uncertain",
+          "magicId": "1",
+          "method": "comment",
+          "remainingCount": 2,
+          "recipients": null
+        }
+      }
+    },
+    "red-final": {
+      "configuration": {
+        "keyConfigured": true,
+        "writerInstalled": true,
+        "driver": "db_driver_mysqli"
+      },
+      "candidateApplied": false,
+      "cache": "sql-only",
+      "checks": [
+        "Single-recipient wall parity and final card",
+        "Plain Visit and Poke preserve their stock behavior"
+      ],
+      "appAttempts": 0,
+      "requests": [
+        {
+          "method": "GET",
+          "path": "/home.php?mod=magic&action=mybox",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/home.php?mod=space&uid=3&do=home",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/home.php?mod=magic&action=mybox&operation=use&magicid=1&infloat=yes&handlekey=magics&inajax=1&ajaxtarget=fwin_content_magics",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/home.php?mod=magic&action=mybox",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/home.php?mod=magic&action=mybox&infloat=yes&inajax=1",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/home.php?mod=magic&action=mybox",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/home.php?mod=magic&action=mybox",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/home.php?mod=magic&action=mybox",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/home.php?mod=space&uid=3&do=home",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/home.php?mod=magic&action=mybox&operation=use&magicid=1&infloat=yes&handlekey=magics&inajax=1&ajaxtarget=fwin_content_magics",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/home.php?mod=magic&action=mybox",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/home.php?mod=magic&action=mybox&infloat=yes&inajax=1",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/home.php?mod=magic&action=mybox",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/home.php?mod=magic&action=mybox",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/home.php?mod=space&uid=3&do=home",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/home.php?mod=magic&action=mybox&operation=use&magicid=1&infloat=yes&handlekey=magics&inajax=1&ajaxtarget=fwin_content_magics",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/home.php?mod=magic&action=mybox",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/home.php?mod=magic&action=mybox&infloat=yes&inajax=1",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/home.php?mod=magic&action=mybox",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/home.php?mod=magic&action=mybox",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/home.php?mod=space&uid=3&do=home",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/home.php?mod=magic&action=mybox&operation=use&magicid=1&infloat=yes&handlekey=magics&inajax=1&ajaxtarget=fwin_content_magics",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/home.php?mod=magic&action=mybox",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/home.php?mod=magic&action=mybox&infloat=yes&inajax=1",
+          "status": 503
+        },
+        {
+          "method": "GET",
+          "path": "/home.php?mod=magic&action=mybox",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/home.php?mod=magic&action=mybox",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/home.php?mod=space&uid=3&do=home",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/home.php?mod=magic&action=mybox&operation=use&magicid=1&infloat=yes&handlekey=magics&inajax=1&ajaxtarget=fwin_content_magics",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/home.php?mod=magic&action=mybox",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/home.php?mod=magic&action=mybox&infloat=yes&inajax=1",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/home.php?mod=magic&action=mybox",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/home.php?mod=magic&action=mybox",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/home.php?mod=space&uid=3&do=home",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/home.php?mod=magic&action=mybox&operation=use&magicid=1&infloat=yes&handlekey=magics&inajax=1&ajaxtarget=fwin_content_magics",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/home.php?mod=magic&action=mybox",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/home.php?mod=magic&action=mybox&infloat=yes&inajax=1",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/home.php?mod=magic&action=mybox",
+          "status": 200
+        }
+      ],
+      "noticeRequests": [
+        {
+          "method": "GET",
+          "path": "/plugin.php?id=forum_notice%3Aunread&since=0&limit=200",
+          "status": 200,
+          "continuation": false,
+          "acknowledgement": false,
+          "nativePage": false,
+          "authority": {
+            "present": true,
+            "exactTime": true,
+            "hashValid": true
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/plugin.php?id=forum_notice%3Aunread&since=0&limit=200",
+          "status": 200,
+          "continuation": false,
+          "acknowledgement": false,
+          "nativePage": false,
+          "authority": {
+            "present": true,
+            "exactTime": true,
+            "hashValid": true
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/plugin.php?id=forum_notice%3Aunread&since=0&limit=200",
+          "status": 200,
+          "continuation": false,
+          "acknowledgement": false,
+          "nativePage": false,
+          "authority": {
+            "present": true,
+            "exactTime": true,
+            "hashValid": true
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/plugin.php?id=forum_notice%3Aunread&since=0&limit=200",
+          "status": 200,
+          "continuation": false,
+          "acknowledgement": false,
+          "nativePage": false,
+          "authority": {
+            "present": true,
+            "exactTime": true,
+            "hashValid": true
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/plugin.php?id=forum_notice%3Aseen",
+          "status": 200,
+          "continuation": false,
+          "acknowledgement": true,
+          "nativePage": false
+        },
+        {
+          "method": "GET",
+          "path": "/plugin.php?id=forum_notice%3Aunread&since=0&limit=200",
+          "status": 200,
+          "continuation": false,
+          "acknowledgement": false,
+          "nativePage": false,
+          "authority": {
+            "present": true,
+            "exactTime": true,
+            "hashValid": true
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/plugin.php?id=forum_notice%3Aseen",
+          "status": 200,
+          "continuation": false,
+          "acknowledgement": true,
+          "nativePage": false
+        }
+      ],
+      "browserReads": [
+        {
+          "path": "/home.php?mod=space&uid=5&do=wall&cid=1",
+          "status": 200
+        },
+        {
+          "path": "/home.php?mod=space&uid=5&do=wall&cid=6",
+          "status": 200
+        },
+        {
+          "path": "/home.php?mod=space&uid=6&do=wall&cid=7",
+          "status": 200
+        }
+      ],
+      "exitCode": 1,
+      "failures": [
+        {
+          "check": "Visit first",
+          "message": "Only the wall rows may be independently visible before the notice batch commits"
+        },
+        {
+          "check": "Acknowledgment first",
+          "message": "Only the wall rows may be independently visible before the notice batch commits"
+        },
+        {
+          "check": "Second-recipient counter failure preserves walls and stops card accounting",
+          "message": "Expected values to be strictly equal:"
+        }
+      ],
+      "races": [
+        {
+          "order": "Visit first",
+          "cutoff": 1797017585,
+          "firstEdge": {
+            "requester": "60",
+            "blocker": "57",
+            "table": "pre_common_member",
+            "index": "PRIMARY",
+            "record": "6"
+          },
+          "secondEdge": {
+            "requester": "62",
+            "blocker": "60",
+            "table": "pre_common_member",
+            "index": "PRIMARY",
+            "record": "5"
+          },
+          "acknowledgment": "newer-unread",
+          "deadlocks": 0,
+          "before": {
+            "walls": [],
+            "notices": [
+              [
+                8,
+                4,
+                "system",
+                1,
+                1797017524,
+                3,
+                3
+              ],
+              [
+                6,
+                5,
+                "system",
+                1,
+                1797017524,
+                3,
+                3
+              ],
+              [
+                9,
+                5,
+                "comment",
+                1,
+                1797017524,
+                0,
+                0
+              ],
+              [
+                7,
+                6,
+                "system",
+                1,
+                1797017524,
+                3,
+                3
+              ]
+            ],
+            "badgeTotalsAndPMs": [
+              [
+                2,
+                0,
+                0
+              ],
+              [
+                3,
+                0,
+                0
+              ],
+              [
+                4,
+                1,
+                5
+              ],
+              [
+                5,
+                2,
+                7
+              ],
+              [
+                6,
+                1,
+                6
+              ]
+            ],
+            "rawMaps": [
+              {
+                "uid": 4,
+                "data": "a:1:{s:6:\"system\";i:1;}"
+              },
+              {
+                "uid": 5,
+                "data": "a:1:{s:6:\"system\";i:1;}"
+              }
+            ],
+            "inventory": [
+              {
+                "uid": 3,
+                "magicid": 1,
+                "num": 2
+              },
+              {
+                "uid": 4,
+                "magicid": 1,
+                "num": 1
+              }
+            ],
+            "logs": []
+          },
+          "heldSnapshot": {
+            "walls": [
+              {
+                "cid": 2,
+                "uid": 5,
+                "id": 5,
+                "idtype": "uid",
+                "authorid": 3,
+                "author": "visitauthor",
+                "message": "I'm here again",
+                "dateline": 1797017585
+              },
+              {
+                "cid": 3,
+                "uid": 6,
+                "id": 6,
+                "idtype": "uid",
+                "authorid": 3,
+                "author": "visitauthor",
+                "message": "I'm here again",
+                "dateline": 1797017585
+              }
+            ],
+            "notices": [
+              [
+                8,
+                4,
+                "system",
+                1,
+                1797017524,
+                3,
+                3
+              ],
+              [
+                6,
+                5,
+                "system",
+                1,
+                1797017524,
+                3,
+                3
+              ],
+              [
+                9,
+                5,
+                "comment",
+                1,
+                1797017524,
+                0,
+                0
+              ],
+              [
+                10,
+                5,
+                "comment",
+                1,
+                1797017585,
+                0,
+                0
+              ],
+              [
+                7,
+                6,
+                "system",
+                1,
+                1797017524,
+                3,
+                3
+              ],
+              [
+                11,
+                6,
+                "comment",
+                1,
+                1797017585,
+                0,
+                0
+              ]
+            ],
+            "badgeTotalsAndPMs": [
+              [
+                2,
+                0,
+                0
+              ],
+              [
+                3,
+                0,
+                0
+              ],
+              [
+                4,
+                1,
+                5
+              ],
+              [
+                5,
+                2,
+                7
+              ],
+              [
+                6,
+                1,
+                6
+              ]
+            ],
+            "rawMaps": [
+              {
+                "uid": 4,
+                "data": "a:1:{s:6:\"system\";i:1;}"
+              },
+              {
+                "uid": 5,
+                "data": "a:1:{s:6:\"system\";i:1;}"
+              }
+            ],
+            "inventory": [
+              {
+                "uid": 3,
+                "magicid": 1,
+                "num": 2
+              },
+              {
+                "uid": 4,
+                "magicid": 1,
+                "num": 1
+              }
+            ],
+            "logs": []
+          },
+          "after": {
+            "walls": [
+              {
+                "cid": 2,
+                "uid": 5,
+                "id": 5,
+                "idtype": "uid",
+                "authorid": 3,
+                "author": "visitauthor",
+                "message": "I'm here again",
+                "dateline": 1797017585
+              },
+              {
+                "cid": 3,
+                "uid": 6,
+                "id": 6,
+                "idtype": "uid",
+                "authorid": 3,
+                "author": "visitauthor",
+                "message": "I'm here again",
+                "dateline": 1797017585
+              }
+            ],
+            "notices": [
+              [
+                8,
+                4,
+                "system",
+                1,
+                1797017524,
+                3,
+                3
+              ],
+              [
+                6,
+                5,
+                "system",
+                1,
+                1797017524,
+                3,
+                3
+              ],
+              [
+                9,
+                5,
+                "comment",
+                1,
+                1797017524,
+                0,
+                0
+              ],
+              [
+                10,
+                5,
+                "comment",
+                1,
+                1797017585,
+                0,
+                0
+              ],
+              [
+                7,
+                6,
+                "system",
+                1,
+                1797017524,
+                3,
+                3
+              ],
+              [
+                11,
+                6,
+                "comment",
+                1,
+                1797017585,
+                0,
+                0
+              ]
+            ],
+            "badgeTotalsAndPMs": [
+              [
+                2,
+                0,
+                0
+              ],
+              [
+                3,
+                0,
+                0
+              ],
+              [
+                4,
+                1,
+                5
+              ],
+              [
+                5,
+                3,
+                7
+              ],
+              [
+                6,
+                2,
+                6
+              ]
+            ],
+            "rawMaps": [
+              {
+                "uid": 4,
+                "data": "a:1:{s:6:\"system\";i:1;}"
+              },
+              {
+                "uid": 5,
+                "data": "a:1:{s:6:\"system\";i:1;}"
+              }
+            ],
+            "inventory": [
+              {
+                "uid": 3,
+                "magicid": 1,
+                "num": 1
+              },
+              {
+                "uid": 4,
+                "magicid": 1,
+                "num": 1
+              }
+            ],
+            "logs": [
+              {
+                "uid": 3,
+                "magicid": 1,
+                "action": 2,
+                "dateline": 1797017585,
+                "amount": 1,
+                "credit": 0,
+                "price": 0,
+                "targetid": 3,
+                "idtype": "uid",
+                "targetuid": 0
+              }
+            ]
+          }
+        },
+        {
+          "order": "Acknowledgment first",
+          "cutoff": 1797017586,
+          "firstEdge": {
+            "requester": "81",
+            "blocker": "79",
+            "table": "pre_home_notification",
+            "index": "PRIMARY",
+            "record": "12"
+          },
+          "secondEdge": {
+            "requester": "84",
+            "blocker": "81",
+            "table": "pre_common_member",
+            "index": "PRIMARY",
+            "record": "5"
+          },
+          "acknowledgment": "newer-unread",
+          "deadlocks": 0,
+          "before": {
+            "walls": [],
+            "notices": [
+              [
+                14,
+                4,
+                "system",
+                1,
+                1797017525,
+                3,
+                3
+              ],
+              [
+                12,
+                5,
+                "system",
+                1,
+                1797017525,
+                3,
+                3
+              ],
+              [
+                15,
+                5,
+                "comment",
+                1,
+                1797017525,
+                0,
+                0
+              ],
+              [
+                13,
+                6,
+                "system",
+                1,
+                1797017525,
+                3,
+                3
+              ]
+            ],
+            "badgeTotalsAndPMs": [
+              [
+                2,
+                0,
+                0
+              ],
+              [
+                3,
+                0,
+                0
+              ],
+              [
+                4,
+                1,
+                5
+              ],
+              [
+                5,
+                2,
+                7
+              ],
+              [
+                6,
+                1,
+                6
+              ]
+            ],
+            "rawMaps": [
+              {
+                "uid": 4,
+                "data": "a:1:{s:6:\"system\";i:1;}"
+              },
+              {
+                "uid": 5,
+                "data": "a:1:{s:6:\"system\";i:1;}"
+              }
+            ],
+            "inventory": [
+              {
+                "uid": 3,
+                "magicid": 1,
+                "num": 2
+              },
+              {
+                "uid": 4,
+                "magicid": 1,
+                "num": 1
+              }
+            ],
+            "logs": []
+          },
+          "heldSnapshot": {
+            "walls": [
+              {
+                "cid": 4,
+                "uid": 5,
+                "id": 5,
+                "idtype": "uid",
+                "authorid": 3,
+                "author": "visitauthor",
+                "message": "I'm here again",
+                "dateline": 1797017586
+              },
+              {
+                "cid": 5,
+                "uid": 6,
+                "id": 6,
+                "idtype": "uid",
+                "authorid": 3,
+                "author": "visitauthor",
+                "message": "I'm here again",
+                "dateline": 1797017586
+              }
+            ],
+            "notices": [
+              [
+                14,
+                4,
+                "system",
+                1,
+                1797017525,
+                3,
+                3
+              ],
+              [
+                12,
+                5,
+                "system",
+                1,
+                1797017525,
+                3,
+                3
+              ],
+              [
+                15,
+                5,
+                "comment",
+                1,
+                1797017525,
+                0,
+                0
+              ],
+              [
+                16,
+                5,
+                "comment",
+                1,
+                1797017586,
+                0,
+                0
+              ],
+              [
+                13,
+                6,
+                "system",
+                1,
+                1797017525,
+                3,
+                3
+              ],
+              [
+                17,
+                6,
+                "comment",
+                1,
+                1797017586,
+                0,
+                0
+              ]
+            ],
+            "badgeTotalsAndPMs": [
+              [
+                2,
+                0,
+                0
+              ],
+              [
+                3,
+                0,
+                0
+              ],
+              [
+                4,
+                1,
+                5
+              ],
+              [
+                5,
+                2,
+                7
+              ],
+              [
+                6,
+                1,
+                6
+              ]
+            ],
+            "rawMaps": [
+              {
+                "uid": 4,
+                "data": "a:1:{s:6:\"system\";i:1;}"
+              },
+              {
+                "uid": 5,
+                "data": "a:1:{s:6:\"system\";i:1;}"
+              }
+            ],
+            "inventory": [
+              {
+                "uid": 3,
+                "magicid": 1,
+                "num": 2
+              },
+              {
+                "uid": 4,
+                "magicid": 1,
+                "num": 1
+              }
+            ],
+            "logs": []
+          },
+          "after": {
+            "walls": [
+              {
+                "cid": 4,
+                "uid": 5,
+                "id": 5,
+                "idtype": "uid",
+                "authorid": 3,
+                "author": "visitauthor",
+                "message": "I'm here again",
+                "dateline": 1797017586
+              },
+              {
+                "cid": 5,
+                "uid": 6,
+                "id": 6,
+                "idtype": "uid",
+                "authorid": 3,
+                "author": "visitauthor",
+                "message": "I'm here again",
+                "dateline": 1797017586
+              }
+            ],
+            "notices": [
+              [
+                14,
+                4,
+                "system",
+                1,
+                1797017525,
+                3,
+                3
+              ],
+              [
+                12,
+                5,
+                "system",
+                1,
+                1797017525,
+                3,
+                3
+              ],
+              [
+                15,
+                5,
+                "comment",
+                1,
+                1797017525,
+                0,
+                0
+              ],
+              [
+                16,
+                5,
+                "comment",
+                1,
+                1797017586,
+                0,
+                0
+              ],
+              [
+                13,
+                6,
+                "system",
+                1,
+                1797017525,
+                3,
+                3
+              ],
+              [
+                17,
+                6,
+                "comment",
+                1,
+                1797017586,
+                0,
+                0
+              ]
+            ],
+            "badgeTotalsAndPMs": [
+              [
+                2,
+                0,
+                0
+              ],
+              [
+                3,
+                0,
+                0
+              ],
+              [
+                4,
+                1,
+                5
+              ],
+              [
+                5,
+                3,
+                7
+              ],
+              [
+                6,
+                2,
+                6
+              ]
+            ],
+            "rawMaps": [
+              {
+                "uid": 4,
+                "data": "a:1:{s:6:\"system\";i:1;}"
+              },
+              {
+                "uid": 5,
+                "data": "a:1:{s:6:\"system\";i:1;}"
+              }
+            ],
+            "inventory": [
+              {
+                "uid": 3,
+                "magicid": 1,
+                "num": 1
+              },
+              {
+                "uid": 4,
+                "magicid": 1,
+                "num": 1
+              }
+            ],
+            "logs": [
+              {
+                "uid": 3,
+                "magicid": 1,
+                "action": 2,
+                "dateline": 1797017586,
+                "amount": 1,
+                "credit": 0,
+                "price": 0,
+                "targetid": 3,
+                "idtype": "uid",
+                "targetuid": 0
+              }
+            ]
+          }
+        }
+      ],
+      "rollback": {
+        "before": {
+          "walls": [],
+          "notices": [
+            [
+              20,
+              4,
+              "system",
+              1,
+              1797017526,
+              3,
+              3
+            ],
+            [
+              18,
+              5,
+              "system",
+              1,
+              1797017526,
+              3,
+              3
+            ],
+            [
+              21,
+              5,
+              "comment",
+              1,
+              1797017526,
+              0,
+              0
+            ],
+            [
+              19,
+              6,
+              "system",
+              1,
+              1797017526,
+              3,
+              3
+            ]
+          ],
+          "badgeTotalsAndPMs": [
+            [
+              2,
+              0,
+              0
+            ],
+            [
+              3,
+              0,
+              0
+            ],
+            [
+              4,
+              1,
+              5
+            ],
+            [
+              5,
+              2,
+              7
+            ],
+            [
+              6,
+              1,
+              6
+            ]
+          ],
+          "rawMaps": [
+            {
+              "uid": 4,
+              "data": "a:1:{s:6:\"system\";i:1;}"
+            },
+            {
+              "uid": 5,
+              "data": "a:1:{s:6:\"system\";i:1;}"
+            }
+          ],
+          "inventory": [
+            {
+              "uid": 3,
+              "magicid": 1,
+              "num": 2
+            },
+            {
+              "uid": 4,
+              "magicid": 1,
+              "num": 1
+            }
+          ],
+          "logs": []
+        },
+        "after": {
+          "walls": [
+            {
+              "cid": 6,
+              "uid": 5,
+              "id": 5,
+              "idtype": "uid",
+              "authorid": 3,
+              "author": "visitauthor",
+              "message": "I'm here again",
+              "dateline": 1797017586
+            },
+            {
+              "cid": 7,
+              "uid": 6,
+              "id": 6,
+              "idtype": "uid",
+              "authorid": 3,
+              "author": "visitauthor",
+              "message": "I'm here again",
+              "dateline": 1797017586
+            }
+          ],
+          "notices": [
+            [
+              20,
+              4,
+              "system",
+              1,
+              1797017526,
+              3,
+              3
+            ],
+            [
+              18,
+              5,
+              "system",
+              1,
+              1797017526,
+              3,
+              3
+            ],
+            [
+              21,
+              5,
+              "comment",
+              1,
+              1797017526,
+              0,
+              0
+            ],
+            [
+              22,
+              5,
+              "comment",
+              1,
+              1797017586,
+              0,
+              0
+            ],
+            [
+              19,
+              6,
+              "system",
+              1,
+              1797017526,
+              3,
+              3
+            ],
+            [
+              23,
+              6,
+              "comment",
+              1,
+              1797017586,
+              0,
+              0
+            ]
+          ],
+          "badgeTotalsAndPMs": [
+            [
+              2,
+              0,
+              0
+            ],
+            [
+              3,
+              0,
+              0
+            ],
+            [
+              4,
+              1,
+              5
+            ],
+            [
+              5,
+              2,
+              7
+            ],
+            [
+              6,
+              1,
+              6
+            ]
+          ],
+          "rawMaps": [
+            {
+              "uid": 4,
+              "data": "a:1:{s:6:\"system\";i:1;}"
+            },
+            {
+              "uid": 5,
+              "data": "a:1:{s:6:\"system\";i:1;}"
+            }
+          ],
+          "inventory": [
+            {
+              "uid": 3,
+              "magicid": 1,
+              "num": 2
+            },
+            {
+              "uid": 4,
+              "magicid": 1,
+              "num": 1
+            }
+          ],
+          "logs": []
+        },
+        "survivingDirectRows": 2,
+        "result": {
+          "kind": "uncertain",
+          "magicId": "1",
+          "method": "comment",
+          "remainingCount": 2,
+          "recipients": null
+        }
+      }
+    }
+  },
+  "callRegression": {
+    "checks": [
+      "Call first",
+      "Acknowledgment first",
+      "Second-recipient counter failure rolls back the notice batch before stock accounting"
+    ],
+    "appAttempts": 0,
+    "requests": 23
+  }
+}

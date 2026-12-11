@@ -18,7 +18,7 @@ The three projections are `home_notification` unread rows, the total `common_mem
 ## Integration order
 
 1. The follow/follower clears now use the notice page’s verified transaction protocol. Acquire the existing recipient member row on the guarded writer’s primary connection before reading any state used for a mutation decision. Resolve the implicit subtype, page-unread predicate, and follow-key checks against that preimage. Keep the stock pre-clear page and follower display data, row predicates, badge-key arithmetic, and total-only fallback. Commit their database changes together. The signed SDK cutoff applies to `forum_notice:seen`, and the stock navigations retain their existing scope. [Shared lock][storage] · [Notice handler][notice] · [Followers][followers] · [Badge update][badges]
-2. Call now puts its direct notice rows and total increments under the same protocol. It locks recipients in UID order and retains the stock map omission and separate accounting. Apply the same notice boundary to Visit → comment after verifying its wall effects. Serialize the Poke reply’s sender decrement and the single-recipient row deletes using the same member-first order. Treat its outbound grouped notice and any browser follow-up as their existing separate operations. [Call replay][call-replay] · [Visit][visit] · [Poke][poke] · [Delete predicates][deletes]
+2. Call and Visit → comment now put their direct notice rows and total increments under the same protocol. Both lock recipients in UID order and retain the stock map omission and separate accounting. Visit preserves the preceding wall writes. Serialize the Poke reply’s sender decrement and the single-recipient row deletes using the same member-first order. Treat its outbound grouped notice and any browser follow-up as their existing separate operations. [Call replay][call-replay] · [Visit comment replay][visit-comment-replay] · [Poke][poke] · [Delete predicates][deletes]
 3. Coordinate the remaining Poke writes and qualify enabled expiry and account-maintenance paths before enabling cutoff authority for affected accounts. Account deletion and ban cleanup can touch other recipients’ rows, so locking only the subject UID gives incomplete coverage. Account moves also affect the lock row’s existence. Keep a separate qualification for those broader operations. [Activation gate][gate] · [Delete predicates][deletes] · [Split][split]
 
 ## E2E forms to qualify
@@ -31,7 +31,7 @@ The three projections are `home_notification` unread rows, the total `common_mem
 
 Compare candidate runs with reset stock baselines. For a direct magic producer, exhaust a signed poll with older unread rows before the form, verify `newer-unread` for an insert at or after its cutoff, then clear from a fresh poll whose cutoff is strictly later than the insert. Record route and response, primary rows and `from_num`, raw total and map, separate notice and PM controls, other-member state, and zero SDK requests to TSDMApp. [Guarded clear][cutoff] · [HTTPS fixture][consumer] · [Header controls][header]
 
-**Trade-offs.** Preserve route-specific stock deltas, including pre-existing projection differences, and assert each projection independently. A deterministic UID order bounds lock-order ambiguity for a magic batch while the transaction holds its recipients together. Stage high-traffic single-recipient handlers first and leave broad lifecycle qualification as an explicit activation dependency. The Call replay covers both commit orders in the pinned stock lab. The Visit and Poke form cases still need execution.
+**Trade-offs.** Preserve route-specific stock deltas, including pre-existing projection differences, and assert each projection independently. A deterministic UID order bounds lock-order ambiguity for a magic batch while the transaction holds its recipients together. Stage high-traffic single-recipient handlers first and leave broad lifecycle qualification as an explicit activation dependency. The Call and Visit-comment replays cover both commit orders in the pinned stock lab. The Poke reply and ignore form cases still need execution against cutoff acknowledgment.
 
 [sql]: lab/receipt.json#L5
 [https]: stock-lab/receipt.json#L22
@@ -49,6 +49,7 @@ Compare candidate runs with reset stock baselines. For a direct magic producer, 
 [feed]: https://github.com/DiscuzTeam/DiscuzX/blob/e5ccfa4cb134981ed7de1f7c0cd8f455224e213c/upload/source/app/home/child/follow/feed.php#L65
 [followers]: https://github.com/DiscuzTeam/DiscuzX/blob/e5ccfa4cb134981ed7de1f7c0cd8f455224e213c/upload/source/app/home/child/follow/follower.php#L14
 [deletes]: https://github.com/DiscuzTeam/DiscuzX/blob/e5ccfa4cb134981ed7de1f7c0cd8f455224e213c/upload/source/class/table/table_home_notification.php#L30
+[visit-comment-replay]: README.md#visit-wall-message-notices
 [call-replay]: README.md#call-magic-notices
 [call]: https://github.com/DiscuzTeam/DiscuzX/blob/e5ccfa4cb134981ed7de1f7c0cd8f455224e213c/upload/source/class/magic/magic_call.php#L39
 [visit]: https://github.com/DiscuzTeam/DiscuzX/blob/e5ccfa4cb134981ed7de1f7c0cd8f455224e213c/upload/source/class/magic/magic_visit.php#L77
