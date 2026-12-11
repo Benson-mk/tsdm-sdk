@@ -53,6 +53,8 @@ For native walls, `post-wall` qualifies the quick form for the wall owner. `repl
 
 For native statuses, use the offered text form and the exact status or reply address. The SDK opens the native reply or deletion form and checks the corresponding result. Status publication and deletion on stock Discuz use redirects followed by independent readback. The pinned reply handler needs a compatible database schema. [Native status replay](../evidence/native-port/space-status.md)
 
+For native blogs, `publish-blog` uses the offered editor and its privacy controls. Preserve the manual redirect’s `Location` response header when the host can expose it. The SDK qualifies the returned article address, then reads it back and checks the owner, title, body and privacy. [Native blog replay](../evidence/native-port/space-blogs.md)
+
 | Read or handoff                        | Same-origin `/home.php` query                                                                           | Observable result                                                                                                           |
 | -------------------------------------- | ------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
 | Member space                           | `mod=space&uid=MEMBER`                                                                                  | Native member-space destination                                                                                             |

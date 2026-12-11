@@ -3,7 +3,7 @@ set -eu
 archive=$(cd "$(dirname "$1")" && pwd)/$(basename "$1")
 scenario=$2
 case "$scenario" in
-    follow|greeting|wall|status) ;;
+    follow|greeting|wall|status|blog) ;;
     *) printf 'Unknown Space replay %s\n' "$scenario" >&2; exit 2 ;;
 esac
 lab=$(cd "$(dirname "$0")" && pwd)

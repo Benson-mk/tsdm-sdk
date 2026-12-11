@@ -48,6 +48,7 @@ type Plan = {
   success: string;
   target: string | null;
   receiptFields?: Record<string, string>;
+  nativeBlogPrivacy?: string | null;
   statusPublication?: { url: string; previousIds: Set<string> };
   statusRemoval?: { url: string; actorUrl: string; id: string; reply: boolean };
 };
@@ -842,22 +843,16 @@ function blogPlan(
   form: Element,
 ): Plan | null {
   const offered = (name: string, value: string) =>
-    field(form, name).some(
-      (select) =>
-        select.tagName === "select" &&
-        descendants(
-          select,
-          (option) =>
-            option.tagName === "option" &&
-            !controlDisabled(option) &&
-            attr(option, "value") === value,
-        ).length > 0,
-    );
+    field(form, name).filter((node) => node.tagName === "select").flatMap((select) =>
+      descendants(select, (option) => option.tagName === "option" &&
+        !controlDisabled(option) && attr(option, "value") === value),
+    )[0];
   const category = c.category ?? "0";
+  const privacy = offered("friend", c.privacy);
   if (
     !textInput(c.subject, 255) ||
     !textInput(c.message) ||
-    !offered("friend", c.privacy) ||
+    !privacy ||
     !["0", "1", "2", "3", "4"].includes(c.privacy) ||
     c.privacy === "2" ||
     (c.privacy === "4" && !textInput(c.password, 100)) ||
@@ -868,8 +863,11 @@ function blogPlan(
     !field(form, "message").length
   )
     return null;
+  const ownerOnly = c.privacy === "3" ? label(privacy) : "";
   return {
     ac: "blog",
+    // The public article has no privacy badge. The owner-only label comes from the stock form.
+    ...(c.privacy === "0" ? { nativeBlogPrivacy: null } : ownerOnly ? { nativeBlogPrivacy: ownerOnly } : {}),
     key: "",
     target: null,
     success: "do_success",
@@ -949,6 +947,22 @@ function nativeWallReceipt(response: HostResponse, doc: Node, url: URL, plan: Pl
   return Boolean(forward && forumURL(forward.replaceAll("&amp;", "&"), url.origin));
 }
 
+function nativeBlogDestination(response: HostResponse, source: URL, owner: string) {
+  if (response.url !== source.href || response.redirect === "followed" || response.status !== 301)
+    return null;
+  const locations = Object.entries(response.headers ?? {}).filter(([name]) => name.toLowerCase() === "location");
+  const value = locations.length === 1 ? locations[0]?.[1] : undefined;
+  const location = typeof value === "string" ? value : value?.length === 1 ? value[0] : undefined;
+  const url = location && forumURL(location, source.origin);
+  if (!url || url.pathname !== "/home.php" || url.hash) return null;
+  const p = url.searchParams;
+  if ([...p.keys()].length !== 5 || p.get("quickforward") !== "1" ||
+    p.get("mod") !== "space" || p.get("do") !== "blog" || p.get("uid") !== owner ||
+    !positive(p.get("id"))) return null;
+  p.delete("quickforward");
+  return url;
+}
+
 function writeResult(
   response: HostResponse,
   url: URL,
@@ -963,7 +977,7 @@ function writeResult(
   const payload = json(response);
   const nativeGreeting = nativeOnly && plan.ac === "poke";
   const nativeWall = nativeOnly && plan.ac === "comment";
-  const strictNative = nativeGreeting || nativeWall;
+  const strictNative = nativeGreeting || nativeWall || (nativeOnly && plan.ac === "blog");
   const key = str(payload?.message_key);
   const message = str(payload?.message) ?? "";
   const viewer = readAccount(payload ?? {});
@@ -1720,6 +1734,23 @@ export function spaceEffects(
           body,
         });
         if (options.session() !== record.session) return { kind: "uncertain" };
+        if (nativeOnly && plan.nativeBlogPrivacy !== undefined && response.status === 301) {
+          const destination = nativeBlogDestination(response, url, identity.accountId);
+          if (!destination) return { kind: "uncertain" };
+          const observed = await read(destination.href);
+          if (options.session() !== record.session || observed.kind !== "page" || observed.view !== "blog" ||
+            observed.account.kind !== "member" || observed.account.id !== identity.accountId)
+            return { kind: "uncertain" };
+          const article = observed.entries[0];
+          if (!article || article.id !== destination.searchParams.get("id") ||
+            article.author?.id !== identity.accountId || article.pending ||
+            article.title !== plan.fields.subject!.replace(/\s+/g, " ") ||
+            article.text !== label(documentFrom(plan.fields.message!)) ||
+            !article.content.every((node) => node.kind === "text" || (node.kind === "element" && node.tag === "br")) ||
+            article.privacy !== plan.nativeBlogPrivacy)
+            return { kind: "uncertain" };
+          return { kind: "confirmed", action: identity.action, messageKey: null, destination: destination.href, savedName: null };
+        }
         const statusReadback = plan.statusPublication ?? plan.statusRemoval;
         if (statusReadback && response.url === url.href &&
           response.redirect === "opaque" && [301, 302, 303].includes(response.status)) {

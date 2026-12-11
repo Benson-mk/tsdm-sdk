@@ -1,0 +1,111 @@
+{
+  "archiveSHA256": "b89741bafd9832e83a1f4a17c10c66cae3ec3c6c38ecabf1763fbcb02a37de03",
+  "node": "v26.0.0",
+  "npm": "11.12.1",
+  "typescript": "Version 6.0.3",
+  "installedPackageTypecheck": "strict NodeNext, ES2023, types: [], noEmit",
+  "spaceGuideSHA256": "46668c9c2cb0abf83ef49a9e28ae0564f3d89bf59f78a2f0c0048cd3f711f10c",
+  "spaceAssertions": 90,
+  "inputs": [
+    {
+      "path": "docs/spaces.md",
+      "sha256": "46668c9c2cb0abf83ef49a9e28ae0564f3d89bf59f78a2f0c0048cd3f711f10c"
+    },
+    {
+      "path": "evidence/native-port/space-stock-lab/Dockerfile",
+      "sha256": "4a5a618f1728ca87958995cfcf103e777d4bda04f1cd76361e713018f35238f6"
+    },
+    {
+      "path": "evidence/native-port/space-stock-lab/compose.yaml",
+      "sha256": "0284389c4f84528738c4d36febd10f0088fc0fe4846a04e14d98ddfc14b0e43b"
+    },
+    {
+      "path": "evidence/native-port/space-stock-lab/configure.php",
+      "sha256": "06b73fd88e75750130a29f884194f9b5a075e852cd0f0ae0daa941fdf1406503"
+    },
+    {
+      "path": "evidence/native-port/space-stock-lab/consumer.mjs",
+      "sha256": "bbd8dd9b8d3c9dc6495b82969cea4f0c44f80e9de7f3ce19e9a1657e3e1767ee"
+    },
+    {
+      "path": "evidence/native-port/space-stock-lab/https.mjs",
+      "sha256": "3f7f088f197c18b9a18728d8414fbb24f4033e4f780ccb3a675d97bcc390c6c5"
+    },
+    {
+      "path": "evidence/native-port/space-stock-lab/replay.sh",
+      "sha256": "cbbf5c2c0f335b910a95c2d9bf72f550dd646ecc7c8141044f259a746dbacc79"
+    },
+    {
+      "path": "evidence/native-port/space-stock-lab/space-blog-cases.mjs",
+      "sha256": "00abc4c4a70651d47aebd28cc4aa45b70f8f9da75a472acd8e118130f480ddd1"
+    },
+    {
+      "path": "evidence/native-port/space-stock-lab/space-blog-fixture.php",
+      "sha256": "b12e55a42ed54291044ca7bf4bf47fa3e9b182eb3097348d2445a737e466a6c1"
+    },
+    {
+      "path": "evidence/native-port/space-stock-lab/space-follow-cases.mjs",
+      "sha256": "e77ca852a87f995c503bf1b6f35ba5a37a6b47c124225717bee800484d1cb13c"
+    },
+    {
+      "path": "evidence/native-port/space-stock-lab/space-follow-fixture.php",
+      "sha256": "d237ce7989d611a16b6b5d507c17641d604c8e39174c3f91ef4bbfb5a070c127"
+    },
+    {
+      "path": "evidence/native-port/space-stock-lab/space-greeting-cases.mjs",
+      "sha256": "8617e3985c4c6fb50e5ae914554a9f404cee3188040f8fb63ba6ae86e2363480"
+    },
+    {
+      "path": "evidence/native-port/space-stock-lab/space-greeting-fixture.php",
+      "sha256": "3bafb0d7e32a2acc53f58ec5d1d989a78fb9af89a3711eabae94bca86a682147"
+    },
+    {
+      "path": "evidence/native-port/space-stock-lab/space-status-cases.mjs",
+      "sha256": "e3d77fd319fbcf4432d939e0294722dfdfcaa8e11ad28645bf64ab34185d8f0c"
+    },
+    {
+      "path": "evidence/native-port/space-stock-lab/space-status-fixture.php",
+      "sha256": "acb0c67cc7b070ee9c8269ac18168cd04835872b70abb1d33d324241b73eb200"
+    },
+    {
+      "path": "evidence/native-port/space-stock-lab/space-wall-cases.mjs",
+      "sha256": "ac735700056ad5cecca87ca549fb98f08254abee96e122290c5005d8eae62771"
+    },
+    {
+      "path": "evidence/native-port/space-stock-lab/space-wall-fixture.php",
+      "sha256": "024ecb5bddf1a88205fea0edd57707bfd63164b6b882fedcae1d97320e1bad9b"
+    },
+    {
+      "path": "evidence/native-port/space-stock-lab/stock.sha256",
+      "sha256": "820a7cb8571e35a51df69dd880b33b91943c7723cace0c4418f943ee1f2e9f0a"
+    },
+    {
+      "path": "src/forum-client/spaces/client.ts",
+      "sha256": "dd16126f592ae90a80d95c6c65db5ce074f68b0ced2acc6c38e1e70025ce0517"
+    },
+    {
+      "path": "src/forum-client/spaces/effects.ts",
+      "sha256": "4639e92aa0db63749eb55935b2585495b567b49fcbe63d73394dc8558754451d"
+    },
+    {
+      "path": "src/forum-client/spaces/model.ts",
+      "sha256": "c65a5f877f65219a79af13dd076707a923f09445ac03817cb0f506895394be96"
+    },
+    {
+      "path": "src/forum-client/spaces/native.ts",
+      "sha256": "19bd0f1502f68ab3e6503f112f3c8be47af855d07f3b6d42888d8417ba1dfde2"
+    },
+    {
+      "path": "src/forum-client/spaces/routes.ts",
+      "sha256": "1cd710cae181636f45a290f55b6c4fdb24c1dde2f744e28062935f0367257f6f"
+    },
+    {
+      "path": "src/forum-client/spaces/structured.ts",
+      "sha256": "a9a91f3dec36fdb3abf0715ba3e37497ed128cab77040a28ba8161fb453f807c"
+    },
+    {
+      "path": "src/index.ts",
+      "sha256": "c6a918675dfa27db2b835c68741edc73f62b66461dcddb33a104fc2ca6614eb9"
+    }
+  ]
+}

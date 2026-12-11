@@ -1,0 +1,522 @@
+{
+  "date": "2026-12-12",
+  "discuzCommit": "e5ccfa4cb134981ed7de1f7c0cd8f455224e213c",
+  "archiveSHA256": "b89741bafd9832e83a1f4a17c10c66cae3ec3c6c38ecabf1763fbcb02a37de03",
+  "appRequests": 0,
+  "observations": [
+    "stock list 1→1 []",
+    "SDK list 1→1 []",
+    "stock list 2→1 []",
+    "SDK list 2→1 []",
+    "stock list 2→2 []",
+    "SDK list 2→2 []",
+    "privacy choice withheld from the offered form",
+    "prepare Public stock article",
+    "deliberate and one-shot Public stock article",
+    "offered controls Public stock article",
+    "persisted metadata and content Public stock article",
+    "stock redirect identifies SQL article Public stock article",
+    "confirmed SDK destination Public stock article",
+    "prepare Owner only article",
+    "deliberate and one-shot Owner only article",
+    "offered controls Owner only article",
+    "persisted metadata and content Owner only article",
+    "stock redirect identifies SQL article Owner only article",
+    "confirmed SDK destination Owner only article",
+    "stock list 1→1 [1,2]",
+    "SDK list 1→1 [1,2]",
+    "stock list 2→1 [1]",
+    "SDK list 2→1 [1]",
+    "stock list 2→2 []",
+    "SDK list 2→2 []",
+    "stock detail 1→1",
+    "SDK detail 1→1",
+    "stock detail 2→1",
+    "SDK detail 2→1",
+    "stock detail 1→2",
+    "SDK detail 1→2",
+    "stock withholding at /home.php?mod=space&uid=1&do=blog&id=2",
+    "SDK withholding at /home.php?mod=space&uid=1&do=blog&id=2",
+    "stock withholding at /home.php?mod=space&uid=2&do=blog&id=1",
+    "SDK withholding at /home.php?mod=space&uid=2&do=blog&id=1",
+    "stock withholding at /home.php?mod=space&uid=1&do=blog&id=99999",
+    "SDK withholding at /home.php?mod=space&uid=1&do=blog&id=99999",
+    "another served article cannot be relabeled as the requested detail",
+    "prepare Opaque control",
+    "deliberate and one-shot Opaque control",
+    "offered controls Opaque control",
+    "persisted metadata and content Opaque control",
+    "stock redirect identifies SQL article Opaque control",
+    "uncertain SDK destination Opaque control",
+    "prepare Earlier target control",
+    "deliberate and one-shot Earlier target control",
+    "offered controls Earlier target control",
+    "persisted metadata and content Earlier target control",
+    "stock redirect identifies SQL article Earlier target control",
+    "uncertain SDK destination Earlier target control",
+    "prepare Privacy readback control",
+    "deliberate and one-shot Privacy readback control",
+    "offered controls Privacy readback control",
+    "persisted metadata and content Privacy readback control",
+    "stock redirect identifies SQL article Privacy readback control",
+    "uncertain SDK destination Privacy readback control",
+    "privacy label verification was exercised when readback was attempted"
+  ],
+  "failures": [],
+  "trace": [
+    {
+      "actor": "1",
+      "method": "GET",
+      "route": "/home.php?mod=space&uid=1&do=blog&view=me",
+      "status": 200
+    },
+    {
+      "actor": "2",
+      "method": "GET",
+      "route": "/home.php?mod=space&uid=1&do=blog&view=me",
+      "status": 200
+    },
+    {
+      "actor": "2",
+      "method": "GET",
+      "route": "/home.php?mod=space&uid=2&do=blog&view=me",
+      "status": 200
+    },
+    {
+      "actor": "1",
+      "method": "GET",
+      "route": "/home.php?mod=spacecp&ac=blog",
+      "status": 200,
+      "form": {
+        "action": "home.php?mod=spacecp&ac=blog&blogid=",
+        "privacy": [
+          "0",
+          "1",
+          "2",
+          "4"
+        ],
+        "categories": [
+          "0",
+          "addoption"
+        ],
+        "submit": "true"
+      }
+    },
+    {
+      "actor": "1",
+      "method": "GET",
+      "route": "/home.php?mod=spacecp&ac=blog",
+      "status": 200,
+      "form": {
+        "action": "home.php?mod=spacecp&ac=blog&blogid=",
+        "privacy": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "categories": [
+          "0",
+          "addoption"
+        ],
+        "submit": "true"
+      }
+    },
+    {
+      "actor": "1",
+      "method": "POST",
+      "route": "/home.php?mod=spacecp&ac=blog&blogid=",
+      "status": 301,
+      "fields": {
+        "blogsubmit": "true",
+        "plaintext": "1",
+        "subject": "Public stock article",
+        "message": "Keep &lt;b&gt; &amp; plain\nSecond line",
+        "classid": "0",
+        "friend": "0",
+        "tags": ""
+      },
+      "offeredHash": true,
+      "location": "home.php?mod=space&uid=1&do=blog&quickforward=1&id=1"
+    },
+    {
+      "actor": "1",
+      "method": "GET",
+      "route": "/home.php?mod=space&uid=1&do=blog&id=1",
+      "status": 200
+    },
+    {
+      "actor": "1",
+      "method": "GET",
+      "route": "/home.php?mod=spacecp&ac=blog",
+      "status": 200,
+      "form": {
+        "action": "home.php?mod=spacecp&ac=blog&blogid=",
+        "privacy": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "categories": [
+          "0",
+          "addoption"
+        ],
+        "submit": "true"
+      }
+    },
+    {
+      "actor": "1",
+      "method": "POST",
+      "route": "/home.php?mod=spacecp&ac=blog&blogid=",
+      "status": 301,
+      "fields": {
+        "blogsubmit": "true",
+        "plaintext": "1",
+        "subject": "Owner only article",
+        "message": "Owner only body marker",
+        "classid": "0",
+        "friend": "3",
+        "tags": ""
+      },
+      "offeredHash": true,
+      "location": "home.php?mod=space&uid=1&do=blog&quickforward=1&id=2"
+    },
+    {
+      "actor": "1",
+      "method": "GET",
+      "route": "/home.php?mod=space&uid=1&do=blog&id=2",
+      "status": 200
+    },
+    {
+      "actor": "1",
+      "method": "GET",
+      "route": "/home.php?mod=space&uid=1&do=blog&view=me",
+      "status": 200
+    },
+    {
+      "actor": "2",
+      "method": "GET",
+      "route": "/home.php?mod=space&uid=1&do=blog&view=me",
+      "status": 200
+    },
+    {
+      "actor": "2",
+      "method": "GET",
+      "route": "/home.php?mod=space&uid=2&do=blog&view=me",
+      "status": 200
+    },
+    {
+      "actor": "1",
+      "method": "GET",
+      "route": "/home.php?mod=space&uid=1&do=blog&id=1",
+      "status": 200
+    },
+    {
+      "actor": "2",
+      "method": "GET",
+      "route": "/home.php?mod=space&uid=1&do=blog&id=1",
+      "status": 200
+    },
+    {
+      "actor": "1",
+      "method": "GET",
+      "route": "/home.php?mod=space&uid=1&do=blog&id=2",
+      "status": 200
+    },
+    {
+      "actor": "2",
+      "method": "GET",
+      "route": "/home.php?mod=space&uid=1&do=blog&id=2",
+      "status": 200
+    },
+    {
+      "actor": "2",
+      "method": "GET",
+      "route": "/home.php?mod=space&uid=2&do=blog&id=1",
+      "status": 200
+    },
+    {
+      "actor": "2",
+      "method": "GET",
+      "route": "/home.php?mod=space&uid=1&do=blog&id=99999",
+      "status": 200
+    },
+    {
+      "actor": "1",
+      "method": "GET",
+      "route": "/home.php?mod=space&uid=1&do=blog&id=1",
+      "served": "2",
+      "status": 200
+    },
+    {
+      "actor": "1",
+      "method": "GET",
+      "route": "/home.php?mod=spacecp&ac=blog",
+      "status": 200,
+      "form": {
+        "action": "home.php?mod=spacecp&ac=blog&blogid=",
+        "privacy": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "categories": [
+          "0",
+          "addoption"
+        ],
+        "submit": "true"
+      }
+    },
+    {
+      "actor": "1",
+      "method": "POST",
+      "route": "/home.php?mod=spacecp&ac=blog&blogid=",
+      "status": 301,
+      "fields": {
+        "blogsubmit": "true",
+        "plaintext": "1",
+        "subject": "Opaque control",
+        "message": "A local receipt control",
+        "classid": "0",
+        "friend": "0",
+        "tags": ""
+      },
+      "offeredHash": true,
+      "location": "home.php?mod=space&uid=1&do=blog&quickforward=1&id=3",
+      "withheldLocation": true
+    },
+    {
+      "actor": "1",
+      "method": "GET",
+      "route": "/home.php?mod=spacecp&ac=blog",
+      "status": 200,
+      "form": {
+        "action": "home.php?mod=spacecp&ac=blog&blogid=",
+        "privacy": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "categories": [
+          "0",
+          "addoption"
+        ],
+        "submit": "true"
+      }
+    },
+    {
+      "actor": "1",
+      "method": "POST",
+      "route": "/home.php?mod=spacecp&ac=blog&blogid=",
+      "status": 301,
+      "fields": {
+        "blogsubmit": "true",
+        "plaintext": "1",
+        "subject": "Earlier target control",
+        "message": "Different from the earlier article",
+        "classid": "0",
+        "friend": "0",
+        "tags": ""
+      },
+      "offeredHash": true,
+      "location": "home.php?mod=space&uid=1&do=blog&quickforward=1&id=4",
+      "substitutedLocation": "home.php?mod=space&uid=1&do=blog&quickforward=1&id=1"
+    },
+    {
+      "actor": "1",
+      "method": "GET",
+      "route": "/home.php?mod=space&uid=1&do=blog&id=1",
+      "status": 200
+    },
+    {
+      "actor": "1",
+      "method": "GET",
+      "route": "/home.php?mod=spacecp&ac=blog",
+      "status": 200,
+      "form": {
+        "action": "home.php?mod=spacecp&ac=blog&blogid=",
+        "privacy": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "categories": [
+          "0",
+          "addoption"
+        ],
+        "submit": "true"
+      }
+    },
+    {
+      "actor": "1",
+      "method": "POST",
+      "route": "/home.php?mod=spacecp&ac=blog&blogid=",
+      "status": 301,
+      "fields": {
+        "blogsubmit": "true",
+        "plaintext": "1",
+        "subject": "Privacy readback control",
+        "message": "Local privacy test body",
+        "classid": "0",
+        "friend": "3",
+        "tags": ""
+      },
+      "offeredHash": true,
+      "location": "home.php?mod=space&uid=1&do=blog&quickforward=1&id=5"
+    },
+    {
+      "actor": "1",
+      "method": "GET",
+      "route": "/home.php?mod=space&uid=1&do=blog&id=5",
+      "status": 200,
+      "changedPrivacy": true
+    }
+  ],
+  "independentGets": [
+    {
+      "actor": "1",
+      "path": "/home.php?mod=space&uid=1&do=blog&view=me",
+      "status": 200
+    },
+    {
+      "actor": "2",
+      "path": "/home.php?mod=space&uid=1&do=blog&view=me",
+      "status": 200
+    },
+    {
+      "actor": "2",
+      "path": "/home.php?mod=space&uid=2&do=blog&view=me",
+      "status": 200
+    },
+    {
+      "actor": "1",
+      "path": "/home.php?mod=space&uid=1&do=blog&view=me",
+      "status": 200
+    },
+    {
+      "actor": "2",
+      "path": "/home.php?mod=space&uid=1&do=blog&view=me",
+      "status": 200
+    },
+    {
+      "actor": "2",
+      "path": "/home.php?mod=space&uid=2&do=blog&view=me",
+      "status": 200
+    },
+    {
+      "actor": "1",
+      "path": "/home.php?mod=space&uid=1&do=blog&id=1",
+      "status": 200
+    },
+    {
+      "actor": "2",
+      "path": "/home.php?mod=space&uid=1&do=blog&id=1",
+      "status": 200
+    },
+    {
+      "actor": "1",
+      "path": "/home.php?mod=space&uid=1&do=blog&id=2",
+      "status": 200
+    },
+    {
+      "actor": "2",
+      "path": "/home.php?mod=space&uid=1&do=blog&id=2",
+      "status": 200
+    },
+    {
+      "actor": "2",
+      "path": "/home.php?mod=space&uid=2&do=blog&id=1",
+      "status": 200
+    },
+    {
+      "actor": "2",
+      "path": "/home.php?mod=space&uid=1&do=blog&id=99999",
+      "status": 200
+    }
+  ],
+  "persisted": [
+    {
+      "blogid": "1",
+      "uid": "1",
+      "username": "labfounder",
+      "subject": "Public stock article",
+      "friend": "0",
+      "status": "0",
+      "classid": "0",
+      "body_uid": "1",
+      "message": "Keep &lt;b&gt; &amp; plain<br />\nSecond line",
+      "target_ids": ""
+    },
+    {
+      "blogid": "2",
+      "uid": "1",
+      "username": "labfounder",
+      "subject": "Owner only article",
+      "friend": "3",
+      "status": "0",
+      "classid": "0",
+      "body_uid": "1",
+      "message": "Owner only body marker",
+      "target_ids": ""
+    },
+    {
+      "blogid": "3",
+      "uid": "1",
+      "username": "labfounder",
+      "subject": "Opaque control",
+      "friend": "0",
+      "status": "0",
+      "classid": "0",
+      "body_uid": "1",
+      "message": "A local receipt control",
+      "target_ids": ""
+    },
+    {
+      "blogid": "4",
+      "uid": "1",
+      "username": "labfounder",
+      "subject": "Earlier target control",
+      "friend": "0",
+      "status": "0",
+      "classid": "0",
+      "body_uid": "1",
+      "message": "Different from the earlier article",
+      "target_ids": ""
+    },
+    {
+      "blogid": "5",
+      "uid": "1",
+      "username": "labfounder",
+      "subject": "Privacy readback control",
+      "friend": "3",
+      "status": "0",
+      "classid": "0",
+      "body_uid": "1",
+      "message": "Local privacy test body",
+      "target_ids": ""
+    }
+  ],
+  "priorArchive": {
+    "archiveSHA256": "56b6d3c14c8256adaff4b2386795b4bd717c2f2c90c6260788dd86972b69f191",
+    "appRequests": 0,
+    "nativeSDKRequests": 24,
+    "failedChecks": [
+      "confirmed SDK destination Public stock article",
+      "confirmed SDK destination Owner only article",
+      "SDK list 1→1 [1,2]",
+      "SDK detail 1→1",
+      "SDK detail 2→1",
+      "SDK detail 1→2",
+      "another served article cannot be relabeled as the requested detail"
+    ]
+  }
+}

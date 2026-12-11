@@ -164,9 +164,35 @@ function wallComments(root: Node, route: SpaceRoute) {
     });
 }
 
+function nativeBlogOwner(wrapper: Element, route: SpaceRoute, id: string) {
+  const actions = children(wrapper).find((node) => hasClass(node, "o"));
+  const favorite = actions && byId(actions, "a_favorite");
+  if (favorite) {
+    const url = nativeLink(favorite, route);
+    const p = url?.searchParams;
+    return url?.pathname === "/home.php" && p?.get("mod") === "spacecp" &&
+      p.get("ac") === "favorite" && p.get("type") === "blog" &&
+      p.getAll("id").length === 1 && p.get("id") === id &&
+      p.getAll("spaceuid").length === 1
+      ? positive(p.get("spaceuid"))
+      : null;
+  }
+  if (!wrapper.parentNode) return null;
+  const comments = children(wrapper.parentNode).find((node) => hasClass(node, "ct_vw"));
+  const form = comments && byId(comments, `quickcommentform_${id}`);
+  if (!form || form.tagName !== "form") return null;
+  const [referer, extra] = descendants(form, (node) =>
+    node.tagName === "input" && attr(node, "name") === "referer");
+  const target = referer && !extra && spaceRoute(attr(referer, "value"), route.url.origin);
+  return target && target.view === "blog" && target.url.searchParams.get("id") === id
+    ? target.owner
+    : null;
+}
+
 function nativeEntries(
   doc: Node,
   route: SpaceRoute,
+  nativeOnly: boolean,
 ): (SpaceEntry | null)[] | null {
   const main = byId(doc, "ct");
   const p = route.url.searchParams;
@@ -234,13 +260,24 @@ function nativeEntries(
       });
     }
     case "blog": {
-      const article = byId(doc, "blog_article");
       const wrapper = main && named(main, "vw");
       const id = p.get("id");
-      if (!article || !wrapper || !id) return null;
+      if (!wrapper || !id) return null;
+      const article = nativeOnly
+        ? children(wrapper).find((node) => attr(node, "id") === "blog_article")
+        : byId(doc, "blog_article");
+      if (!article) return null;
+      const owner = nativeOnly ? nativeBlogOwner(wrapper, route, id) : null;
+      if (nativeOnly && (!owner || (route.owner && owner !== route.owner))) return null;
+      const heading = children(wrapper).find((node) => hasClass(node, "h"));
+      const title = first(heading ?? wrapper, (node) => node.tagName === "h1");
+      const meta = heading && named(heading, "xg2");
       return [
         entry(id, {
-          title: label(first(wrapper, (node) => node.tagName === "h1")),
+          author: person(owner, null),
+          title: label(title),
+          privacy: meta ? label(named(meta, "y")) || null : null,
+          pending: Boolean(title && named(title, "xi1")),
           ...message(article, route),
           url: route.url.href,
         }),
@@ -299,9 +336,13 @@ function nativeEntries(
           );
         const blogAuthor =
           meta &&
-          links(meta).find(
-            (candidate) => author(candidate, route)?.id === from,
-          );
+          links(meta).find((candidate) => {
+            const profile = nativeLink(candidate, route);
+            return profile?.pathname === "/home.php" &&
+              profile.searchParams.get("mod") === "space" &&
+              profile.searchParams.get("uid") === from &&
+              !profile.searchParams.has("do");
+          });
         return entry(id, {
           author: person(
             from ?? route.owner,
@@ -389,7 +430,7 @@ export function nativePage(
   if (route.view === "photo") return null;
   const archived = route.url.searchParams.get("archiver") === "1";
   const ended = route.fragment && source.trim() === "false";
-  const rows = ended ? [] : nativeEntries(doc, route);
+  const rows = ended ? [] : nativeEntries(doc, route, nativeOnly);
   if (!rows || rows.some((row) => !row)) return null;
   const entries = rows.filter((row) => row !== null);
   if (
