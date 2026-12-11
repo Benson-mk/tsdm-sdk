@@ -1,0 +1,10 @@
+--- a/source/class/table/table_home_notification.php
++++ b/source/class/table/table_home_notification.php
+@@ -55,0 +56,7 @@
++		$key = getglobal('config/forum_notice/atomic_ack_key');
++		if (is_string($key) && preg_match('/\A[a-f0-9]{64}\z/', $key)
++			&& class_exists('helper_notification') && defined('helper_notification::FORUM_NOTICE_ATOMIC')) {
++			require_once DISCUZ_PLUGIN('forum_notice').'/account-cleanup.php';
++			\ForumNotice\deleteMemberNotices((array) $uid);
++			return;
++		}

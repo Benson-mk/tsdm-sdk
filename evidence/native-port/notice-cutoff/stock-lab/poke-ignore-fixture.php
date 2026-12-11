@@ -33,6 +33,49 @@ if ($arguments[1] === 'enable-pm') {
     table_common_setting::t()->update_setting('pmstatus', '1');
     updatecache('setting');
     echo '{}';
+} elseif ($arguments[1] === 'seed-orphan-notices') {
+    foreach ([0, 77] as $recipient) {
+        foreach ([2, 3] as $author) {
+            DB::insert('home_notification', ['uid' => $recipient, 'new' => 1, 'authorid' => $author,
+                'type' => 'system', 'note' => 'Historical notice for missing member', 'dateline' => TIMESTAMP]);
+        }
+    }
+    echo '{}';
+} elseif ($arguments[1] === 'prepare-lifecycle-barrier') {
+    require_once DISCUZ_PLUGIN('forum_notice').'/storage.php';
+    [$db, , $table] = \ForumNotice\primaryNoticeStorage();
+    $barrier = DB::table('fixture_notice_lifecycle_barrier');
+    \ForumNotice\statement($db, "CREATE TABLE `$barrier` (id INT PRIMARY KEY) ENGINE=InnoDB");
+    \ForumNotice\statement($db, "INSERT INTO `$barrier` VALUES (1)");
+    \ForumNotice\statement($db, "CREATE TRIGGER fixture_hold_notice_lifecycle BEFORE DELETE ON `$table` FOR EACH ROW
+        BEGIN DECLARE blocked INT;
+            SELECT id INTO blocked FROM `$barrier` WHERE id = 1 FOR UPDATE;
+        END");
+    // Match the negative probe for subject 2 and discovered owners 1 and 2.
+    $plan = \ForumNotice\statement($db, "EXPLAIN SELECT uid FROM `$table` FORCE INDEX (PRIMARY)
+        WHERE (uid IN (2) OR authorid IN (2)) AND uid NOT IN (1, 2) LIMIT 1 FOR UPDATE")->fetch_assoc();
+    $environment = \ForumNotice\statement($db, 'SELECT VERSION() AS version, @@autocommit AS autocommit, @@tx_isolation AS isolation')->fetch_assoc();
+    echo json_encode(['plan' => $plan, 'environment' => $environment], JSON_THROW_ON_ERROR);
+} elseif ($arguments[1] === 'restore-lifecycle-barrier') {
+    DB::query('DROP TRIGGER fixture_hold_notice_lifecycle');
+    DB::query('DROP TABLE %t', ['fixture_notice_lifecycle_barrier']);
+    echo '{}';
+} elseif ($arguments[1] === 'publish-newly-affected-recipient') {
+    $_G['uid'] = 2;
+    $_G['member'] = table_common_member::t()->fetch(2);
+    $_G['username'] = $_G['member']['username'];
+    helper_notification::notification_add(3, 'post', 'post_reply',
+        ['from_id' => 82, 'from_idtype' => 'post', 'from_num' => 1, 'tid' => 82, 'subject' => 'Lifecycle overlap fixture'], 0, 1);
+    echo '{}';
+} elseif ($arguments[1] === 'fail-lifecycle-delete') {
+    $table = DB::table('home_notification');
+    DB::query("CREATE TRIGGER fixture_fail_lifecycle_delete BEFORE DELETE ON `$table` FOR EACH ROW
+        BEGIN IF OLD.uid = 2 THEN
+            SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Fixture notice cleanup failure'; END IF; END");
+    echo '{}';
+} elseif ($arguments[1] === 'restore-lifecycle-delete') {
+    DB::query('DROP TRIGGER fixture_fail_lifecycle_delete');
+    echo '{}';
 } elseif ($arguments[1] === 'toggle-poke-eligibility') {
     $block = $arguments[3] === '1';
     require_once libfile('function/cache');

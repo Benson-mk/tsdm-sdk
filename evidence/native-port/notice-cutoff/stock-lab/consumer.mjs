@@ -14,6 +14,7 @@ import { exerciseCallNotice } from "./call-notice-cases.mjs";
 import { exerciseDelete } from "./delnotice-cases.mjs";
 import { promisify } from "node:util";
 import { exerciseExpiry } from "./expiry-cases.mjs";
+import { accountCleanupBaseline } from "./account-cleanup-stock.mjs";
 import { deleteRaceLab } from "./delnotice-races.mjs";
 
 // Failures: App fallback, wrong caller, count or cursor drift, implicit ack,
@@ -486,7 +487,22 @@ async function exerciseQuietPolling() {
 try {
   await install();
   const pokeReply = process.env.TSDM_NATIVE_POKE_REPLY === "1";
-  if (process.env.TSDM_NATIVE_EXPIRY === "1") {
+  if (process.env.TSDM_NATIVE_STOCK_ACCOUNT_CLEANUP === "1") {
+    assert.deepEqual(fixture("/fixture/space-greeting-fixture.php", "setup"), { thirdMemberId: "3" });
+    const state = (command, ...args) => fixture("/notice-fixture/poke-ignore-fixture.php", command, ...args);
+    const run = async operation => {
+      const args = ["compose", ...composeFiles, "-p", project, "exec", "-T", "forum", "php", "/notice-fixture/poke-ignore-fixture.php", operation];
+      const { stdout } = await promisify(execFile)("docker", args, { timeout: 35000 });
+      return JSON.parse(stdout);
+    };
+    state("enable-pm");
+    const result = await accountCleanupBaseline({ origin: forum.origin, founder: await login(founder), member: await login(member),
+      observer: await login({ name: "labthird", key: member.key }), credentials: founder, state, run, client, checkHeader,
+      lab: deleteRaceLab(base, compose, project), scenario: process.env.TSDM_NATIVE_ACCOUNT_CLEANUP_CASE ?? "baseline" });
+    assert.equal(appAttempts, 0);
+    console.log(JSON.stringify({ discuzCommit: "e5ccfa4cb134981ed7de1f7c0cd8f455224e213c", archiveSHA256: createHash("sha256").update(readFileSync(archive)).digest("hex"),
+      guardEnabled: runAck, cache: useRedis ? "redis" : "sql-only", appAttempts, sdkRequests: trace, ...result }, null, 2));
+  } else if (process.env.TSDM_NATIVE_EXPIRY === "1") {
     const configuration = fixture("/notice-fixture/state.php", "verify-ack-config");
     assert.deepEqual(configuration, { keyConfigured: runAck, writerInstalled: true, driver: "db_driver_mysqli" });
     const { candidateApplied } = fixture("/notice-fixture/expiry-fixture.php", "check-hook");
