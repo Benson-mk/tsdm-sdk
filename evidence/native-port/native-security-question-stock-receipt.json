@@ -1,0 +1,240 @@
+{
+  "discuzCommit": "e5ccfa4cb134981ed7de1f7c0cd8f455224e213c",
+  "base": "90bf567bcb27f2881728dd13545a6818e88ef974",
+  "node": "v26.0.0",
+  "archiveSHA256": "0f6720db436084d40ba07ef8086bf3ff1dc9607b0d3950c80167fc372402e005",
+  "filesSHA256": {
+    "evidence/native-port/native-security-question-stock.md": "49385f3e2910574c63bf78b957ead6a40e15c76b062d4a25ebd85cf7616792b0",
+    "evidence/native-port/space-stock-lab/credential.stock.sha256": "210e6c0c419b418357d17b698ad93092f987e3b6fe45b08857fedd48dc1a4c19",
+    "evidence/native-port/space-stock-lab/space-credential-cases.mjs": "627c7b12f51b37a64ebaf29a06dec40feb03b80bc7e0d4543cdb4de07387069a"
+  },
+  "installed": {
+    "observations": 157,
+    "packagedGuide": "passed",
+    "sdkSmoke": "passed"
+  },
+  "credentialRegression": {
+    "requests": 16,
+    "appRequests": 0
+  },
+  "stock": {
+    "discuzCommit": "e5ccfa4cb134981ed7de1f7c0cd8f455224e213c",
+    "archiveSHA256": "0f6720db436084d40ba07ef8086bf3ff1dc9607b0d3950c80167fc372402e005",
+    "appRequests": 0,
+    "failures": [],
+    "mode": "question",
+    "trace": [
+      {
+        "name": "reviewed-owner",
+        "path": "/home.php",
+        "method": "GET",
+        "effect": false,
+        "status": 200,
+        "stage": "settings"
+      },
+      {
+        "name": "reviewed-owner",
+        "path": "/home.php",
+        "method": "GET",
+        "effect": false,
+        "status": 200,
+        "stage": "settings"
+      },
+      {
+        "name": "reviewed-owner",
+        "path": "/home.php",
+        "method": "GET",
+        "effect": false,
+        "status": 200,
+        "stage": "settings"
+      },
+      {
+        "name": "reviewed-owner",
+        "path": "/home.php",
+        "method": "GET",
+        "effect": false,
+        "status": 200,
+        "stage": "prepare"
+      },
+      {
+        "name": "reviewed-owner",
+        "path": "/home.php",
+        "method": "GET",
+        "effect": false,
+        "status": 200,
+        "stage": "prepare"
+      },
+      {
+        "name": "reviewed-owner",
+        "path": "/home.php",
+        "method": "POST",
+        "effect": true,
+        "status": 200,
+        "stage": "verification"
+      },
+      {
+        "name": "reviewed-owner",
+        "path": "/home.php",
+        "method": "GET",
+        "effect": true,
+        "status": 200,
+        "stage": "signed-form"
+      },
+      {
+        "name": "reviewed-owner",
+        "path": "/home.php",
+        "method": "POST",
+        "effect": true,
+        "status": 200,
+        "stage": "change"
+      },
+      {
+        "name": "fresh-exact-answer",
+        "path": "/home.php",
+        "method": "GET",
+        "effect": false,
+        "status": 200,
+        "stage": "settings"
+      },
+      {
+        "name": "fresh-exact-answer",
+        "path": "/member.php",
+        "method": "GET",
+        "effect": false,
+        "status": 200,
+        "stage": "login"
+      },
+      {
+        "name": "fresh-exact-answer",
+        "path": "/member.php",
+        "method": "POST",
+        "effect": true,
+        "status": 200,
+        "stage": "login"
+      },
+      {
+        "name": "fresh-exact-answer",
+        "path": "/home.php",
+        "method": "GET",
+        "effect": false,
+        "status": 200,
+        "stage": "settings"
+      },
+      {
+        "name": "fresh-wrong-answer",
+        "path": "/home.php",
+        "method": "GET",
+        "effect": false,
+        "status": 200,
+        "stage": "settings"
+      },
+      {
+        "name": "fresh-wrong-answer",
+        "path": "/member.php",
+        "method": "GET",
+        "effect": false,
+        "status": 200,
+        "stage": "login"
+      },
+      {
+        "name": "fresh-wrong-answer",
+        "path": "/member.php",
+        "method": "POST",
+        "effect": true,
+        "status": 200,
+        "stage": "login"
+      },
+      {
+        "name": "fresh-wrong-answer",
+        "path": "/home.php",
+        "method": "GET",
+        "effect": false,
+        "status": 200,
+        "stage": "settings"
+      },
+      {
+        "name": "reviewed-owner",
+        "path": "/home.php",
+        "method": "GET",
+        "effect": false,
+        "status": 200,
+        "stage": "settings"
+      },
+      {
+        "name": "reviewed-owner",
+        "path": "/home.php",
+        "method": "GET",
+        "effect": false,
+        "status": 200,
+        "stage": "prepare"
+      },
+      {
+        "name": "reviewed-owner",
+        "path": "/home.php",
+        "method": "GET",
+        "effect": false,
+        "status": 200,
+        "stage": "prepare"
+      },
+      {
+        "name": "reviewed-owner",
+        "path": "/home.php",
+        "method": "POST",
+        "effect": true,
+        "status": 200,
+        "stage": "verification"
+      },
+      {
+        "name": "reviewed-owner",
+        "path": "/home.php",
+        "method": "GET",
+        "effect": true,
+        "status": 200,
+        "stage": "signed-form"
+      },
+      {
+        "name": "reviewed-owner",
+        "path": "/home.php",
+        "method": "POST",
+        "effect": true,
+        "status": 200,
+        "stage": "change"
+      },
+      {
+        "name": "fresh-without-question",
+        "path": "/home.php",
+        "method": "GET",
+        "effect": false,
+        "status": 200,
+        "stage": "settings"
+      },
+      {
+        "name": "fresh-without-question",
+        "path": "/member.php",
+        "method": "GET",
+        "effect": false,
+        "status": 200,
+        "stage": "login"
+      },
+      {
+        "name": "fresh-without-question",
+        "path": "/member.php",
+        "method": "POST",
+        "effect": true,
+        "status": 200,
+        "stage": "login"
+      },
+      {
+        "name": "fresh-without-question",
+        "path": "/home.php",
+        "method": "GET",
+        "effect": false,
+        "status": 200,
+        "stage": "settings"
+      }
+    ],
+    "exactAnswerMemberId": "2",
+    "incorrectAnswerRefused": true,
+    "clearedQuestionMemberId": "2"
+  }
+}

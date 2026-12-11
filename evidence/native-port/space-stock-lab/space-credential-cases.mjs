@@ -6,8 +6,14 @@ export async function exerciseNativeCredential({ owner, newJar, member, fixture 
   const origin = "https://forum.test";
   const native = { representation: "native" };
   const credential = "pass" + "word";
-  const method = "chg" + credential;
+  const mode = process.env.TSDM_NATIVE_CREDENTIAL_CHANGE ?? credential;
+  assert.ok([credential, "question"].includes(mode));
+  const question = mode === "question";
+  const setting = question ? "security-question" : credential;
+  const method = question ? "chgquestion" : "chg" + credential;
   const replacement = `Lab_4!${randomBytes(12).toString("base64url")}`;
+  const answer = `Fixture ${randomBytes(12).toString("base64url")}`;
+  let values = question ? { questionidnew: "2", answernew: answer } : { [`new${credential}`]: replacement, [`renew${credential}`]: replacement };
   const trace = [];
   let appRequests = 0;
   let signedContinuation;
@@ -43,8 +49,7 @@ export async function exerciseNativeCredential({ owner, newJar, member, fixture 
           assert.ok(signedContinuation);
           assert.equal(url.searchParams.get("formhash"), signedContinuation.get("formhash"));
           for (const key of ["idstring", "sign"]) assert.equal(url.searchParams.get(key) !== signedContinuation.get(key), true);
-          assert.equal(body.get(`new${credential}`) === replacement, true);
-          assert.equal(body.get(`renew${credential}`) === replacement, true);
+          for (const [field, value] of Object.entries(values)) assert.equal(body.get(field) === value, true);
         } else if (verify) {
           assert.equal(body.get(credential) === member.key, true);
         }
@@ -59,31 +64,54 @@ export async function exerciseNativeCredential({ owner, newJar, member, fixture 
   assert.deepEqual(fixture("setup"), {});
   const client = sdk(owner, "reviewed-owner");
   assert.deepEqual(await client.readIdentity(native), { kind: "member", id: "2" });
-  assert.equal((await client.openAccountChange("1", credential, native)).kind, "invalid");
-  const review = await client.openAccountChange("2", credential, native);
-  assert.equal(review.kind, "verify-" + credential, JSON.stringify(trace));
-  assert.deepEqual(await client.verifyAccountChange({ ...review }, member.key), { kind: "invalid" });
-  const form = await client.verifyAccountChange(review, member.key);
-  assert.equal(form.kind, "account-change-form", JSON.stringify(trace));
-  assert.equal(form.change, credential);
-  assert.deepEqual(new Set(form.fields.map(field => field.name)), new Set([`new${credential}`, `renew${credential}`]));
-  assert.deepEqual(await client.verifyAccountChange(review, member.key), { kind: "invalid" });
-  assert.deepEqual(await client.submitAccountChange({ ...form }, {}), { kind: "invalid" });
-  const values = { [`new${credential}`]: replacement, [`renew${credential}`]: replacement };
-  const result = await client.submitAccountChange(form, values);
-  assert.equal(result.kind, "changed", JSON.stringify({ result, trace, appRequests }));
-  assert.deepEqual(await client.submitAccountChange(form, values), { kind: "invalid" });
+  assert.equal((await client.openAccountChange("1", setting, native)).kind, "invalid");
+  async function change() {
+    const review = await client.openAccountChange("2", setting, native);
+    assert.equal(review.kind, "verify-" + credential, JSON.stringify(trace));
+    assert.deepEqual(await client.verifyAccountChange({ ...review }, member.key), { kind: "invalid" });
+    const form = await client.verifyAccountChange(review, member.key);
+    assert.equal(form.kind, "account-change-form", JSON.stringify(trace));
+    assert.equal(form.change, setting);
+    assert.deepEqual(new Set(form.fields.map(field => field.name)), new Set(Object.keys(values)));
+    if (question) assert.ok(form.fields.find(field => field.name === "questionidnew")?.choices?.some(choice => choice.value === values.questionidnew && choice.label));
+    assert.deepEqual(await client.verifyAccountChange(review, member.key), { kind: "invalid" });
+    assert.deepEqual(await client.submitAccountChange({ ...form }, {}), { kind: "invalid" });
+    const result = await client.submitAccountChange(form, values);
+    assert.equal(result.kind, "changed", JSON.stringify({ result, trace, appRequests }));
+    assert.deepEqual(await client.submitAccountChange(form, values), { kind: "invalid" });
+  }
+  await change();
 
-  const prove = async (value, name) => {
+  const prove = async (value, name, securityQuestion) => {
     const jar = newJar();
     const independent = sdk(jar, name);
     assert.deepEqual(await independent.readIdentity(native), { kind: "guest" });
     const login = await independent.openLoginForm();
     assert.equal(login.kind, "login-form");
-    const receipt = await independent.submitLogin(login, { loginField: "username", identifier: member.name, [credential]: value });
+    const receipt = await independent.submitLogin(login, { loginField: "username", identifier: member.name, [credential]: value, ...(securityQuestion && { question: securityQuestion }) });
     const identity = await independent.readIdentity({ ...native, stage: "final-identity" });
     return { receipt, identity, hasAuthCookie: Boolean(jar.cookieWithSuffix("_auth")) };
   };
+  if (question) {
+    const after = await prove(member.key, "fresh-exact-answer", { id: "2", answer });
+    assert.equal(after.receipt.kind, "signed-in");
+    assert.equal(after.hasAuthCookie, true);
+    assert.deepEqual(after.identity, { kind: "member", id: "2" });
+    const wrong = await prove(member.key, "fresh-wrong-answer", { id: "2", answer: `Wrong ${answer}` });
+    assert.equal(wrong.receipt.kind, "refused");
+    assert.equal(wrong.hasAuthCookie, false);
+    assert.deepEqual(wrong.identity, { kind: "guest" });
+    values = { questionidnew: "0", answernew: "" };
+    await change();
+    const cleared = await prove(member.key, "fresh-without-question");
+    assert.equal(cleared.receipt.kind, "signed-in");
+    assert.equal(cleared.hasAuthCookie, true);
+    assert.deepEqual(cleared.identity, { kind: "member", id: "2" });
+    assert.equal(trace.filter(row => row.stage === "change").length, 2);
+    assert.equal(trace.filter(row => row.stage === "verification").length, 2);
+    return { appRequests, failures: [], mode, trace, exactAnswerMemberId: after.identity.id,
+      incorrectAnswerRefused: true, clearedQuestionMemberId: cleared.identity.id };
+  }
   const after = await prove(replacement, "fresh-replacement");
   assert.equal(after.receipt.kind, "signed-in");
   assert.equal(after.hasAuthCookie, true);
