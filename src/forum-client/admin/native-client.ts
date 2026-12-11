@@ -1,4 +1,5 @@
 import { createNativeAdminAvatars } from "./native-avatars.js";
+import { createNativeAdminCreditEditor } from "./native-credit-set.js";
 import { createNativeAdminMemberDeletion } from "./native-member-deletion.js";
 import { createNativeAdminGroups } from "./native-groups.js";
 import { createNativeAdminOthers } from "./native-member-others.js";
@@ -11,7 +12,7 @@ import type { AdminCredentials, AdminFailure, NativeAdminAccess, NativeAdminClie
   AdminMemberLookup, NativeAdminGroup, NativeAdminGroupChange, NativeAdminGroupChangeResult, NativeAdminGroupOptions,
   NativeAdminOthersRestrictionCleanup, NativeAdminOthersRestrictionIntent, NativeAdminMemberRestriction,
   NativeAdminMemberAvatar, NativeAdminMemberRestrictionChange, NativeAdminMemberRestrictionResult, NativeAdminMemberRestrictionReview, NativeAdminPostComments,
-  NativeAdminPostCommentDeleteResult } from "./types.js";
+  NativeAdminPostCommentDeleteResult, NativeAdminCredits, NativeAdminCreditSet, NativeAdminCreditSetResult } from "./types.js";
 
 export function createNativeAdminClient(options: NativeAdminClientOptions): {
   readNativeAdminAccess(url: string): Promise<NativeAdminAccess | AdminFailure>;
@@ -27,6 +28,8 @@ export function createNativeAdminClient(options: NativeAdminClientOptions): {
     Promise<NativeAdminOthersRestrictionCleanup | AdminFailure | { readonly kind: "stale" }>;
   applyNativeAdminOthersCleanup(preview: NativeAdminOthersCleanup | NativeAdminOthersRestrictionCleanup,
     approved: boolean): Promise<NativeAdminOthersCleanupResult>;
+  readNativeAdminCredits(access: NativeAdminAccess, target: string | AdminMemberLookup): Promise<NativeAdminCredits | AdminFailure>;
+  setNativeAdminCredits(page: NativeAdminCredits, intent: NativeAdminCreditSet, approved: boolean): Promise<NativeAdminCreditSetResult>;
   readNativeAdminGroup(access: NativeAdminAccess, target: string | AdminMemberLookup, options?: NativeAdminGroupOptions):
     Promise<NativeAdminGroup | AdminFailure>;
   readNativeAdminPostComments(access: NativeAdminAccess, memberId: string): Promise<NativeAdminPostComments | AdminFailure>;
@@ -44,5 +47,5 @@ export function createNativeAdminClient(options: NativeAdminClientOptions): {
   return { readNativeAdminAccess: panel.readNativeAdminAccess, ...createNativeAdminSessions(panel),
     ...createNativeAdminMemberDeletion(panel), ...createNativeAdminOthers(panel), ...createNativeAdminGroups(panel),
     ...createNativeAdminRestrictions(panel, avatars), readNativeAdminMemberAvatar: avatars.readNativeAdminMemberAvatar,
-    ...createNativeAdminPostComments(panel) };
+    ...createNativeAdminPostComments(panel), ...createNativeAdminCreditEditor(panel) };
 }

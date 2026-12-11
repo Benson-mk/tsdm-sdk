@@ -1,0 +1,417 @@
+{
+  "date": "2026-12-12",
+  "base": "2cf579749900f138f9f1484eceb6f014b696132c",
+  "discuzCommit": "e5ccfa4cb134981ed7de1f7c0cd8f455224e213c",
+  "node": "v26.0.0",
+  "package": "tsdm-sdk@0.2.1",
+  "archiveSHA256": "a4623b34de4827ef2172a967c786119949b000ce95410746ddc6f2056dec0ee0",
+  "filesSHA256": {
+    "src/forum-client/admin/native-client.ts": "26b6fa73c0bcc413d7c21ddf2db1fd5f2459cee0b2ad9e5a2f98baa9d463c08c",
+    "src/forum-client/admin/native-panel.ts": "f485389c0ee17f52bb9fe499c00c0b5a820035ceae71d48722458a010d16e1a9",
+    "src/forum-client/admin/native-credit-set.ts": "18de7ed4801aaa7089ec8b763d3495340a774c9899727cd4cf175fd67bb618a5",
+    "src/forum-client/admin/types.ts": "a29b35b3e6f403e38538a8abb0589c6a8ebc5ff0aa485921bc6052ee16a0aa15",
+    "src/index.ts": "b4de33a7acbfba2c350e2db951be22d8f27c786e9a73a3b195c109dc676c5e94",
+    "docs/admin.md": "412278c7622ab567be927a2c6c1d739e75ff737c70254c7df1a249fe39c906b9",
+    "scripts/check-installed-admin.mjs": "b47934e643f53c3cc7968a36f9df440f2b18a6bcf2a80adaae1bae16e44da39d",
+    "tests/install/native-admin-credit-set.mjs": "d7f685ac784097f5d9e8aa1e0663c54edcba1506bbe54ff2dd6c195071f29276",
+    "evidence/admin/native-credit-set-stock.md": "57a32c72c8c90f3aaf0b33f3f28ff0b01f775fe3ff1ae18ff85ded6c6f498236",
+    "evidence/native-port/notice-cutoff/stock-lab/account-cleanup-stock.mjs": "9d1ea3ec0ff9517d042b3b41c95b53b315a45242adbe6c376f579a99dc94c7c2",
+    "evidence/native-port/notice-cutoff/stock-lab/member-credit-set-cases.mjs": "01e6299198e767364689ec394e919d27b4f1cf8fb412d2c66f285863091d9f65",
+    "evidence/native-port/notice-cutoff/stock-lab/member-credit-set.stock.sha256": "2a5afe720c7045197c05b7a82526e5bb36e83279e87470c5f9f9e537ee8fd353",
+    "evidence/native-port/notice-cutoff/stock-lab/poke-ignore-fixture.php": "129bd27a1ec39cfdba70f77de7db11a5445712ef0e4c40744d4ce7cf86a7e70e",
+    "evidence/native-port/notice-cutoff/stock-lab/replay.sh": "4b929d3bf75a5a6c031dd2394528759d9e26e907e1503b54b44e936eb8b346d6"
+  },
+  "installedChecks": {
+    "nativeSession": 59,
+    "legacyAdmin": 40,
+    "sdkInstallSmoke": "passed",
+    "nativeAbsoluteCreditCases": 49,
+    "directGuideCases": 50
+  },
+  "regressions": {
+    "group": {
+      "cache": "sql-only",
+      "appAttempts": 0,
+      "acpAndSessionRequests": 57
+    },
+    "postComments": {
+      "cache": "sql-only",
+      "appAttempts": 0,
+      "acpAndSessionRequests": 50
+    }
+  },
+  "stock": {
+    "sql": {
+      "cache": "sql-only",
+      "appAttempts": 0,
+      "acpAndSessionRequests": 35,
+      "otherNativeSDKRequests": 0,
+      "submissions": [
+        {
+          "uid": "2",
+          "fields": [
+            "anchor",
+            "creditsubmit",
+            "extcreditsnew[1]",
+            "formhash",
+            "reason",
+            "reasonnotify",
+            "scrolltop"
+          ],
+          "changed": [
+            [
+              "extcreditsnew[1]",
+              "-12"
+            ]
+          ],
+          "notify": "0"
+        },
+        {
+          "uid": "2",
+          "fields": [
+            "anchor",
+            "creditsubmit",
+            "extcreditsnew[1]",
+            "formhash",
+            "reason",
+            "reasonnotify",
+            "scrolltop"
+          ],
+          "changed": [
+            [
+              "extcreditsnew[1]",
+              "9"
+            ]
+          ],
+          "notify": "0"
+        }
+      ],
+      "acpSequence": [
+        "GET   200",
+        "GET   200",
+        "GET   200",
+        "GET   200",
+        "POST   302",
+        "GET   200",
+        "GET   200",
+        "GET members credit 200 {\"username\":\"labmember\"}",
+        "GET members credit 200 {\"uid\":\"2\"}",
+        "GET members credit 200 {\"uid\":\"2\"}",
+        "GET   200",
+        "GET   200",
+        "GET members credit 200 {\"uid\":\"2\"}",
+        "GET   200",
+        "GET   200",
+        "GET members credit 200 {\"uid\":\"2\"}",
+        "GET members credit 200 {\"uid\":\"2\"}",
+        "GET   200",
+        "GET   200",
+        "GET members credit 200 {\"uid\":\"2\"}",
+        "POST members credit 200 {\"uid\":\"2\"}",
+        "GET   200",
+        "GET   200",
+        "GET members credit 200 {\"uid\":\"2\"}",
+        "GET   200",
+        "GET   200",
+        "GET members credit 200 {\"uid\":\"2\"}",
+        "POST members credit 200 {\"uid\":\"2\"} response-lost",
+        "GET members credit 200 {\"uid\":\"2\"}",
+        "GET   200",
+        "GET   200",
+        "GET logout  302",
+        "GET   200",
+        "GET   200",
+        "GET   200"
+      ],
+      "balanceReadbacks": {
+        "original": {
+          "balances": [
+            {
+              "uid": 1,
+              "extcredits1": 0,
+              "extcredits2": 2,
+              "extcredits3": 0
+            },
+            {
+              "uid": 2,
+              "extcredits1": 46,
+              "extcredits2": -5,
+              "extcredits3": 23
+            },
+            {
+              "uid": 3,
+              "extcredits1": 61,
+              "extcredits2": 8,
+              "extcredits3": 31
+            }
+          ],
+          "notices": []
+        },
+        "declined": "not-confirmed",
+        "copied": "invalid-input",
+        "noop": [],
+        "drift": "stale",
+        "afterDrift": {
+          "balances": [
+            {
+              "uid": 1,
+              "extcredits1": 0,
+              "extcredits2": 2,
+              "extcredits3": 0
+            },
+            {
+              "uid": 2,
+              "extcredits1": 46,
+              "extcredits2": -6,
+              "extcredits3": 23
+            },
+            {
+              "uid": 3,
+              "extcredits1": 61,
+              "extcredits2": 8,
+              "extcredits3": 31
+            }
+          ],
+          "notices": []
+        },
+        "approved": "native-credits-verified",
+        "afterApproved": {
+          "balances": [
+            {
+              "uid": 1,
+              "extcredits1": 0,
+              "extcredits2": 2,
+              "extcredits3": 0
+            },
+            {
+              "uid": 2,
+              "extcredits1": -12,
+              "extcredits2": -6,
+              "extcredits3": 23
+            },
+            {
+              "uid": 3,
+              "extcredits1": 61,
+              "extcredits2": 8,
+              "extcredits3": 31
+            }
+          ],
+          "notices": []
+        },
+        "lost": "uncertain",
+        "repeated": "invalid-input",
+        "afterLost": {
+          "balances": [
+            {
+              "uid": 1,
+              "extcredits1": 0,
+              "extcredits2": 2,
+              "extcredits3": 0
+            },
+            {
+              "uid": 2,
+              "extcredits1": 9,
+              "extcredits2": -6,
+              "extcredits3": 23
+            },
+            {
+              "uid": 3,
+              "extcredits1": 61,
+              "extcredits2": 8,
+              "extcredits3": 31
+            }
+          ],
+          "notices": []
+        },
+        "creditPosts": 2,
+        "appAttempts": 0
+      }
+    },
+    "redis": {
+      "cache": "redis",
+      "appAttempts": 0,
+      "acpAndSessionRequests": 35,
+      "otherNativeSDKRequests": 0,
+      "submissions": [
+        {
+          "uid": "2",
+          "fields": [
+            "anchor",
+            "creditsubmit",
+            "extcreditsnew[1]",
+            "formhash",
+            "reason",
+            "reasonnotify",
+            "scrolltop"
+          ],
+          "changed": [
+            [
+              "extcreditsnew[1]",
+              "-12"
+            ]
+          ],
+          "notify": "0"
+        },
+        {
+          "uid": "2",
+          "fields": [
+            "anchor",
+            "creditsubmit",
+            "extcreditsnew[1]",
+            "formhash",
+            "reason",
+            "reasonnotify",
+            "scrolltop"
+          ],
+          "changed": [
+            [
+              "extcreditsnew[1]",
+              "9"
+            ]
+          ],
+          "notify": "0"
+        }
+      ],
+      "acpSequence": [
+        "GET   200",
+        "GET   200",
+        "GET   200",
+        "GET   200",
+        "POST   302",
+        "GET   200",
+        "GET   200",
+        "GET members credit 200 {\"username\":\"labmember\"}",
+        "GET members credit 200 {\"uid\":\"2\"}",
+        "GET members credit 200 {\"uid\":\"2\"}",
+        "GET   200",
+        "GET   200",
+        "GET members credit 200 {\"uid\":\"2\"}",
+        "GET   200",
+        "GET   200",
+        "GET members credit 200 {\"uid\":\"2\"}",
+        "GET members credit 200 {\"uid\":\"2\"}",
+        "GET   200",
+        "GET   200",
+        "GET members credit 200 {\"uid\":\"2\"}",
+        "POST members credit 200 {\"uid\":\"2\"}",
+        "GET   200",
+        "GET   200",
+        "GET members credit 200 {\"uid\":\"2\"}",
+        "GET   200",
+        "GET   200",
+        "GET members credit 200 {\"uid\":\"2\"}",
+        "POST members credit 200 {\"uid\":\"2\"} response-lost",
+        "GET members credit 200 {\"uid\":\"2\"}",
+        "GET   200",
+        "GET   200",
+        "GET logout  302",
+        "GET   200",
+        "GET   200",
+        "GET   200"
+      ],
+      "balanceReadbacks": {
+        "original": {
+          "balances": [
+            {
+              "uid": 1,
+              "extcredits1": 0,
+              "extcredits2": 2,
+              "extcredits3": 0
+            },
+            {
+              "uid": 2,
+              "extcredits1": 46,
+              "extcredits2": -5,
+              "extcredits3": 23
+            },
+            {
+              "uid": 3,
+              "extcredits1": 61,
+              "extcredits2": 8,
+              "extcredits3": 31
+            }
+          ],
+          "notices": []
+        },
+        "declined": "not-confirmed",
+        "copied": "invalid-input",
+        "noop": [],
+        "drift": "stale",
+        "afterDrift": {
+          "balances": [
+            {
+              "uid": 1,
+              "extcredits1": 0,
+              "extcredits2": 2,
+              "extcredits3": 0
+            },
+            {
+              "uid": 2,
+              "extcredits1": 46,
+              "extcredits2": -6,
+              "extcredits3": 23
+            },
+            {
+              "uid": 3,
+              "extcredits1": 61,
+              "extcredits2": 8,
+              "extcredits3": 31
+            }
+          ],
+          "notices": []
+        },
+        "approved": "native-credits-verified",
+        "afterApproved": {
+          "balances": [
+            {
+              "uid": 1,
+              "extcredits1": 0,
+              "extcredits2": 2,
+              "extcredits3": 0
+            },
+            {
+              "uid": 2,
+              "extcredits1": -12,
+              "extcredits2": -6,
+              "extcredits3": 23
+            },
+            {
+              "uid": 3,
+              "extcredits1": 61,
+              "extcredits2": 8,
+              "extcredits3": 31
+            }
+          ],
+          "notices": []
+        },
+        "lost": "uncertain",
+        "repeated": "invalid-input",
+        "afterLost": {
+          "balances": [
+            {
+              "uid": 1,
+              "extcredits1": 0,
+              "extcredits2": 2,
+              "extcredits3": 0
+            },
+            {
+              "uid": 2,
+              "extcredits1": 9,
+              "extcredits2": -6,
+              "extcredits3": 23
+            },
+            {
+              "uid": 3,
+              "extcredits1": 61,
+              "extcredits2": 8,
+              "extcredits3": 31
+            }
+          ],
+          "notices": []
+        },
+        "creditPosts": 2,
+        "appAttempts": 0
+      }
+    }
+  }
+}

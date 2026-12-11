@@ -448,6 +448,25 @@ export type NativeAdminOthersCleanupResult = AdminFailure | { readonly kind: "st
   readonly restriction?: { readonly ban: AdminBan; readonly mainExpiresOn: string | null };
 };
 
+export interface NativeAdminCredits {
+  readonly kind: "native-admin-credits";
+  readonly memberId: string;
+  readonly username: string;
+  readonly balances: Readonly<Record<string, number>>;
+  readonly creditTypes: readonly AdminCreditType[];
+}
+export interface NativeAdminCreditSet {
+  /** Absolute target balances for the selected displayed currencies. */
+  readonly balances: Readonly<Record<string, number>>;
+  readonly reason?: string;
+  readonly notify?: boolean;
+}
+export type NativeAdminCreditSetResult = AdminFailure | { readonly kind: "stale" } | {
+  readonly kind: "native-credits-verified";
+  readonly changed: readonly string[];
+  readonly page: NativeAdminCredits;
+};
+
 export interface NativeAdminGroupOption {
   readonly id: string;
   readonly title: string;

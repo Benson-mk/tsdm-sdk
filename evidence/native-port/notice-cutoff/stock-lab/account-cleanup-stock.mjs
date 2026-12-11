@@ -8,6 +8,7 @@ import { exerciseStockPostComments } from "./member-postcomments-live-cases.mjs"
 import { exerciseStockMemberAvatar } from "./member-avatar-live-cases.mjs";
 import { exerciseStockMemberRestrictions } from "./member-restrictions-live-cases.mjs";
 import { exerciseStockMemberGroups } from "./member-groups-live-cases.mjs";
+import { exerciseStockMemberCreditSet } from "./member-credit-set-cases.mjs";
 
 const passwordField = "admin_" + "pass" + "word";
 const attribute = (fragment, name) => fragment.match(new RegExp(`(?:^|\\s)${name}="([^"]*)"`, "i"))?.[1];
@@ -64,6 +65,8 @@ export async function accountCleanupBaseline({ origin, founder, member, observer
   const sdkTrace = [];
   const combinedCase = process.env.TSDM_NATIVE_ACP_SDK_COMBINED;
   const groupsCase = process.env.TSDM_NATIVE_ACP_SDK_GROUPS === "1";
+  const creditSetCase = process.env.TSDM_NATIVE_ACP_SDK_CREDIT_SET === "1";
+  let creditAppAttempts = 0;
   let finishAdminSession;
   let executeSdkDeletion;
   let executeSdkOthers;
@@ -75,6 +78,7 @@ export async function accountCleanupBaseline({ origin, founder, member, observer
   const avatarMode = process.env.TSDM_NATIVE_ACP_SDK_AVATAR;
   let executeSdkRestrictions;
   const restrictionsCase = process.env.TSDM_NATIVE_ACP_SDK_RESTRICTIONS === "1";
+  let executeSdkCreditSet;
   const sdkSessionState = {};
   if (process.env.TSDM_NATIVE_ACP_SDK_SESSION === "1") {
     if (avatarMode !== undefined) state("seed-native-avatar", avatarMode);
@@ -89,6 +93,7 @@ export async function accountCleanupBaseline({ origin, founder, member, observer
     let restrictionsAlteration;
     let postCommentsAlteration;
     let wrongStaticFrameMember = false;
+    let dropCreditResponse = false;
     const panel = sdk.createNativeAdminClient({ origin: panelOrigin, session: () => ({ memberId, continuity: "disposable-acp" }),
       separateAdminCookieBound(session) {
         const cookie = founder.cookieWithSuffix("_adminauth");
@@ -96,6 +101,10 @@ export async function accountCleanupBaseline({ origin, founder, member, observer
       }, transport: {
       async request(destination, request) {
         const address = new URL(destination);
+        if (creditSetCase && /tsdmapp/i.test(decodeURIComponent(address.href))) {
+          creditAppAttempts++;
+          throw new Error("Attempted TSDMApp request during the stock credit replay");
+        }
         const action = actionName(address);
         const operation = address.searchParams.get("operation");
         const avatarAsset = avatarMode !== undefined && /^\/data\/avatar\/(?:noavatar\.svg|000\/00\/00\/0[23]_avatar_middle\.jpg)$/.test(address.pathname);
@@ -138,6 +147,25 @@ export async function accountCleanupBaseline({ origin, founder, member, observer
         let restrictionChange;
         let avatarReset;
         let groupEdit;
+        let creditTarget;
+        let creditSet;
+        if (creditSetCase && action === "members") {
+          const embedded = address.searchParams.get("platform")?.split("?")[1];
+          const params = embedded ? new URLSearchParams(embedded + "&" + address.search.slice(1)) : address.searchParams;
+          assert.equal(params.get("operation"), "credit");
+          const uid = params.get("uid");
+          const username = params.get("username");
+          assert.ok(uid === "2" && username === null || uid === null && username === "labmember");
+          creditTarget = uid ? { uid } : { username };
+          if (request.method === "POST") {
+            assert.equal(uid, "2");
+            const fields = new URLSearchParams(request.body);
+            assert.ok(fields.get("creditsubmit"));
+            assert.match(fields.get("formhash"), /^[a-f0-9]{8}$/);
+            creditSet = { uid, fields: [...fields.keys()].sort(),
+              changed: [...fields].filter(([key]) => key.startsWith("extcreditsnew[")), notify: fields.get("reasonnotify") };
+          }
+        }
         if (request.method === "POST" && operation === "group") {
           assert.ok(groupsCase);
           const fields = new URLSearchParams(request.body);
@@ -252,9 +280,10 @@ export async function accountCleanupBaseline({ origin, founder, member, observer
         }
         const lostResponse = Boolean((othersCleanup && othersAlteration === "lost-write-response") ||
           (restrictionChange && restrictionsAlteration === "lost-write-response") ||
-          (postCommentDelete && postCommentsAlteration === "lost-delete-response"));
+          (postCommentDelete && postCommentsAlteration === "lost-delete-response") || (creditSet && dropCreditResponse));
+        if (creditSet) dropCreditResponse = false;
         sdkTrace.push({ method: request.method, effect: request.effect, path: address.pathname, action, operation,
-          status: result.status, frame, memberCleanup, othersCleanup, groupEdit, restrictionChange, avatarReset, postCommentSearch, postCommentDelete, ...(lostResponse ? { lostResponse } : {}) });
+          status: result.status, frame, memberCleanup, othersCleanup, groupEdit, restrictionChange, avatarReset, postCommentSearch, postCommentDelete, creditTarget, creditSet, ...(lostResponse ? { lostResponse } : {}) });
         if (lostResponse) throw new Error("Discarded disposable forum response after submission");
         const headers = Object.fromEntries(Object.entries(result.headers).filter(([, value]) => typeof value === "string"));
         return { status: result.status, url: address.href, body, headers,
@@ -307,6 +336,8 @@ export async function accountCleanupBaseline({ origin, founder, member, observer
       requests: () => sdkTrace, mode: avatarMode });
     if (restrictionsCase) executeSdkRestrictions = () => exerciseStockMemberRestrictions({ panel, access: grant, state,
       requests: () => sdkTrace, alter: value => { restrictionsAlteration = value; } });
+    if (creditSetCase) executeSdkCreditSet = () => exerciseStockMemberCreditSet({ panel, access: grant, state,
+      requests: () => sdkTrace, dropNextResponse: () => { dropCreditResponse = true; } });
     if (groupsCase) executeSdkGroups = () => exerciseStockMemberGroups({ panel, access: grant, state, requests: () => sdkTrace });
     if (process.env.TSDM_NATIVE_ACP_SDK_DELETE === "1") {
       executeSdkDeletion = subjects => exerciseNativeMemberDeletion({ client: panel, access: grant, subjects, state, requests: () => sdkTrace,
@@ -338,6 +369,14 @@ export async function accountCleanupBaseline({ origin, founder, member, observer
     loginFields.set("admin_questionid", "0");
     loginFields.set("admin_answer", "");
     await admin(action(login), { method: "POST", body: loginFields.toString() });
+  }
+
+  if (executeSdkCreditSet) {
+    assert.equal(scenario, "baseline");
+    const creditSet = await executeSdkCreditSet();
+    await finishAdminSession();
+    assert.equal(creditAppAttempts, 0);
+    return { trace, sdkTrace, sdkSessionState, creditSet: { ...creditSet, appAttempts: creditAppAttempts } };
   }
 
   const banPath = "/admin.php?action=members&operation=ban&uid=2";

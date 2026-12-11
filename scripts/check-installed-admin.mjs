@@ -14,6 +14,7 @@ const consumer = readFileSync(
   new URL("../tests/install/admin.mjs", import.meta.url),
 );
 const sessionConsumer = readFileSync(new URL("../tests/install/native-admin-session.mjs", import.meta.url));
+const creditSetConsumer = readFileSync(new URL("../tests/install/native-admin-credit-set.mjs", import.meta.url));
 const cwd = mkdtempSync(join(tmpdir(), "tsdm-admin-consumer-"));
 const run = (command, args) =>
   execFileSync(command, args, { cwd, encoding: "utf8" });
@@ -63,6 +64,9 @@ try {
   const commentsExample = /## Native ACP post-comment cleanup[\s\S]*?^```ts\n([\s\S]+?)^```$/m.exec(guide.toString());
   assert.ok(commentsExample);
   writeFileSync(join(cwd, "native-post-comment-example.mts"), commentsExample[1]);
+  const creditSetExample = /## Native ACP credit editor[\s\S]*?^```ts\n([\s\S]+?)^```$/m.exec(guide.toString());
+  assert.ok(creditSetExample);
+  writeFileSync(join(cwd, "native-credit-set-example.mts"), creditSetExample[1]);
   writeFileSync(join(cwd, "empty-types.d.ts"), "");
   run(process.execPath, [
     resolve("node_modules/typescript/bin/tsc"),
@@ -81,11 +85,21 @@ try {
     "native-restriction-example.mts",
     "native-avatar-example.mts",
     "native-post-comment-example.mts",
+    "native-credit-set-example.mts",
   ]);
   writeFileSync(join(cwd, "admin.mjs"), consumer);
   const results = JSON.parse(run(process.execPath, ["admin.mjs"]));
   writeFileSync(join(cwd, "native-admin-session.mjs"), sessionConsumer);
   const nativeSession = JSON.parse(run(process.execPath, ["native-admin-session.mjs"]));
+  writeFileSync(join(cwd, "native-admin-credit-set.mjs"), creditSetConsumer);
+  const nativeCreditSet = JSON.parse(run(process.execPath, ["native-admin-credit-set.mjs"]));
+  assert.equal(nativeCreditSet.cases, nativeCreditSet.results.length);
+  const creditRequests = nativeCreditSet.results.flatMap(({ requests }) => requests);
+  const appAttempts = creditRequests.filter(({ url }) => /tsdmapp/i.test(decodeURIComponent(url))).length;
+  assert.equal(appAttempts, 0);
+  for (const { requests } of nativeCreditSet.results) {
+    assert.ok(requests.filter(({ method }) => method === "POST").length <= 1);
+  }
   console.log(
     JSON.stringify(
       {
@@ -98,6 +112,9 @@ try {
         results,
         nativeSessionSHA256: hash(sessionConsumer),
         nativeSession,
+        nativeCreditSetSHA256: hash(creditSetConsumer),
+        nativeCreditSet: { ...nativeCreditSet, requests: creditRequests.length,
+          posts: creditRequests.filter(({ method }) => method === "POST").length, appAttempts },
       },
       null,
       2,

@@ -242,6 +242,32 @@ Call `changeNativeAdminGroup(page, intent, true)` after confirming the full requ
 
 The SDK refreshes the ACP viewer and member editor, and checks the account’s forum clock for timed terms. One approved POST submits the replacement. `native-group-verified` returns the fresh editor once its stored main group, administrator role, expiry, and extended memberships match. `changed: false` reports an already matching editor without a POST. Preserve `uncertain` when an attempted effect lacks a matching receipt or readback. The server decides permissions and can refuse a protected target.
 
+## Native ACP credit editor
+
+Use `readNativeAdminCredits(access, target)` with the access object from `createNativeAdminClient`. Accept a UID string, `{ memberId }`, or `{ username }`. A username lookup resolves the member first and opens the exact UID editor before returning the current balances and the served currency IDs, titles and units.
+
+Review the target member and desired absolute balances with the operator. Supply only the selected currency IDs in `balances` and pass their signed integer target values. `reason` and `notify` are optional. The SDK refreshes the ACP authorization and editor, then submits only changed, enabled balance fields. A verified result includes the fresh editor and the changed IDs. An equal-value request with the same fresh terms returns an empty `changed` list without a credit POST. `stale` requires a fresh review. After `uncertain`, open the exact editor again to inspect the outcome before deciding whether to make another change.
+
+```ts
+import { createNativeAdminClient, type AdminMemberLookup,
+  type NativeAdminAccess, type NativeAdminCredits, type NativeAdminCreditSet } from "tsdm-sdk";
+
+export async function reviewNativeCreditEdit(
+  client: ReturnType<typeof createNativeAdminClient>,
+  access: NativeAdminAccess,
+  target: string | AdminMemberLookup,
+  review: (page: NativeAdminCredits) => Promise<NativeAdminCreditSet | null>,
+) {
+  const page = await client.readNativeAdminCredits(access, target);
+  if (page.kind !== "native-admin-credits") return page;
+  const intent = await review(page);
+  if (!intent) return { kind: "not-confirmed" } as const;
+  return client.setNativeAdminCredits(page, intent, true);
+}
+```
+
+The result verifies the complete displayed vector. The stock handler computes a delta from its own snapshot and sends a generic acknowledgement. A competing writer can still alter the observed outcome after preflight. The result gives no independent measurement of notification delivery.
+
 ## Direct Python requests
 
 Use an authenticated `requests.Session` with retries disabled and a fixed canonical origin. Review the status, capability, target and limits before sending an effect. Keep passwords, the returned token and form hashes private. The helper keeps them in memory and returns the private HTTP response only to the caller responsible for decoding it. The caller must reauthenticate deliberately after loss of authorization and drop the token before changing the member session.

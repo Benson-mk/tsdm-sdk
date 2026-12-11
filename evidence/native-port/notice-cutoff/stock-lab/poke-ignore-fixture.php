@@ -150,6 +150,28 @@ if ($arguments[1] === 'enable-pm') {
     echo json_encode(['member' => $member, 'unrelated' => $unrelated, 'termExpiry' => $terms['main']['time'] ?? null,
         'restoreGroup' => $terms['main']['groupid'] ?? null, 'extExpiry' => $terms['ext'] ?? [], 'history' => $history,
         'historyTime' => $historyTime, 'comments' => $comments], JSON_THROW_ON_ERROR);
+} elseif ($arguments[1] === 'seed-native-credit-set') {
+    require_once libfile('function/cache');
+    table_common_setting::t()->update_setting('extcredits', [
+        1 => ['title' => 'Fixture Coins', 'unit' => 'coins', 'ratio' => 0, 'available' => 1],
+        2 => ['title' => 'Fixture Stars', 'unit' => 'stars', 'ratio' => 0, 'available' => 1],
+    ]);
+    updatecache('setting');
+    foreach ([2 => [46, -5, 23], 3 => [61, 8, 31]] as $uid => [$coins, $stars, $disabled]) {
+        DB::update('common_member_count', ['extcredits1' => $coins, 'extcredits2' => $stars, 'extcredits3' => $disabled], ['uid' => $uid]);
+        table_common_member_count::t()->clear_cache($uid);
+    }
+    echo '{}';
+} elseif ($arguments[1] === 'drift-native-credit-set') {
+    DB::update('common_member_count', ['extcredits2' => -6], ['uid' => 2]);
+    table_common_member_count::t()->clear_cache(2);
+    echo '{}';
+} elseif ($arguments[1] === 'observe-native-credit-set') {
+    $balances = rows('SELECT uid, extcredits1, extcredits2, extcredits3 FROM %t WHERE uid IN (1, 2, 3) ORDER BY uid',
+        'common_member_count', ['uid', 'extcredits1', 'extcredits2', 'extcredits3']);
+    $notices = rows("SELECT id, uid FROM %t WHERE uid IN (1, 2, 3) AND from_idtype = 'changecredits' ORDER BY id",
+        'home_notification', ['uid']);
+    echo json_encode(['balances' => $balances, 'notices' => $notices], JSON_THROW_ON_ERROR);
 } elseif ($arguments[1] === 'seed-native-group-edit') {
     foreach ([[71, 0, 'Fixture discretionary'], [72, 3, 'Fixture fixed moderation'], [73, 0, 'Fixture extended']] as [$id, $role, $title]) {
         DB::insert('common_usergroup', ['groupid' => $id, 'radminid' => $role, 'type' => 'special', 'grouptitle' => $title, 'allowvisit' => 1]);
