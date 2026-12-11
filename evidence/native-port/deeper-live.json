@@ -1,0 +1,79 @@
+{
+  "observedAt": "2026-12-11T06:14:48.084Z",
+  "origin": "https://www.tsdm39.com",
+  "session": "signed-out",
+  "requests": [
+    {
+      "path": "/forum.php?mod=misc&action=viewratings&tid=1273045&pid=78497483&infloat=yes&handlekey=viewratings&inajax=1&ajaxtarget=fwin_content_viewratings",
+      "status": 200,
+      "contentType": "text/xml; charset=utf-8",
+      "challenge": false
+    },
+    {
+      "path": "/data/cache/common_smilies_var.js",
+      "status": 200,
+      "contentType": "application/javascript",
+      "challenge": false
+    },
+    {
+      "path": "/forum.php?mod=collection",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "challenge": false
+    },
+    {
+      "path": "/forum.php?mod=collection&action=view&ctid=1",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "challenge": false
+    },
+    {
+      "path": "/forum.php?mod=collection&action=view&op=comment&ctid=1",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "challenge": false
+    }
+  ],
+  "simulatedApp404s": [
+    "status",
+    "smilies"
+  ],
+  "results": {
+    "ratings": {
+      "cdata": true,
+      "expectedWindow": true,
+      "headers": [
+        "积分",
+        "用户名",
+        "时间",
+        "理由"
+      ],
+      "rows": 4,
+      "sdkResult": "ratings",
+      "decodedRows": 4
+    },
+    "smileys": {
+      "typeAssignments": 13,
+      "arrayPages": 38,
+      "sdkResult": "smileys",
+      "source": "script",
+      "groups": 13,
+      "items": 788
+    },
+    "collections": {
+      "directory": "list",
+      "entries": 1,
+      "id": "1",
+      "detail": "detail",
+      "threads": 1,
+      "comments": "invalid-response",
+      "commentView": {
+        "main": true,
+        "commentList": false,
+        "commentForm": false,
+        "emptyMarker": false
+      }
+    }
+  },
+  "outcome": "observed"
+}
