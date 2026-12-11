@@ -1,0 +1,26 @@
+{
+  "archiveSHA256": "5278384e65517298f97a0fc31e1b41c1bfa0d8113f967a442fa3c07fda241319",
+  "observations": [
+    "E2 ordinary forum settings identifies two logins of one UID and an independent UID"
+  ],
+  "nativeSDKRequests": 0,
+  "appAttempts": 1,
+  "trace": [],
+  "ordinary": [
+    {
+      "method": "GET",
+      "path": "/home.php?mod=spacecp",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/home.php?mod=spacecp",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/home.php?mod=spacecp",
+      "status": 200
+    }
+  ]
+}

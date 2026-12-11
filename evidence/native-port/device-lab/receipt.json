@@ -1,0 +1,452 @@
+{
+  "date": "2026-12-12",
+  "discuzCommit": "e5ccfa4cb134981ed7de1f7c0cd8f455224e213c",
+  "cleanReplays": 2,
+  "installedRegressions": {
+    "sdkTypecheck": "strict NodeNext, ES2023, types: [], noEmit",
+    "profileObservations": 62,
+    "accountObservations": 81
+  },
+  "archiveSHA256": "52a4e6ecd3d13b58376219d7bb18a29360a24d171ed189f9f7bef2c59211f7b0",
+  "observations": [
+    "E1 a failed ordinary login gives no managed credential",
+    "E2 ordinary forum settings identifies two logins of one UID and an independent UID",
+    "E5 native device discovery and separate registration",
+    "E5 unregistered generations are visible and revocable, and duplicate attachment is refused",
+    "E8 binding, formhash, target generation and account are required",
+    "E6 revoke exact offered device generation and independently observe retained revocation",
+    "E7 original saved login is refused while the same member's other login and another member remain valid",
+    "E10 visible removal preserves historical denial",
+    "E11 fresh authentication re-enrolls without reviving the original binding",
+    "E12 expired managed credentials and an unavailable authority refuse access",
+    "E18 no TSDMApp dispatch"
+  ],
+  "nativeSDKRequests": 32,
+  "appAttempts": 0,
+  "trace": [
+    {
+      "session": "login-A",
+      "method": "GET",
+      "path": "/plugin.php?id=forum_device%3Adevices",
+      "status": 200
+    },
+    {
+      "session": "login-A",
+      "method": "GET",
+      "path": "/plugin.php?id=forum_device%3Adevices",
+      "status": 200
+    },
+    {
+      "session": "login-A",
+      "method": "POST",
+      "path": "/plugin.php?id=forum_device%3Adevices",
+      "status": 200
+    },
+    {
+      "session": "login-B",
+      "method": "GET",
+      "path": "/plugin.php?id=forum_device%3Adevices",
+      "status": 200
+    },
+    {
+      "session": "login-B",
+      "method": "POST",
+      "path": "/plugin.php?id=forum_device%3Adevices",
+      "status": 200
+    },
+    {
+      "session": "login-A",
+      "method": "GET",
+      "path": "/plugin.php?id=forum_device%3Adevices",
+      "status": 200
+    },
+    {
+      "session": "original-login-B",
+      "method": "GET",
+      "path": "/plugin.php?id=forum_device%3Aprobe",
+      "status": 200
+    },
+    {
+      "session": "login-D",
+      "method": "GET",
+      "path": "/plugin.php?id=forum_device%3Adevices",
+      "status": 200
+    },
+    {
+      "session": "login-D",
+      "method": "POST",
+      "path": "/plugin.php?id=forum_device%3Adevices",
+      "status": 200
+    },
+    {
+      "session": "login-D",
+      "method": "GET",
+      "path": "/plugin.php?id=forum_device%3Adevices",
+      "status": 200
+    },
+    {
+      "session": "unregistered-login",
+      "method": "GET",
+      "path": "/plugin.php?id=forum_device%3Adevices",
+      "status": 200
+    },
+    {
+      "session": "unregistered-login",
+      "method": "GET",
+      "path": "/plugin.php?id=forum_device%3Adevices",
+      "status": 200
+    },
+    {
+      "session": "unregistered-login",
+      "method": "POST",
+      "path": "/plugin.php?id=forum_device%3Adevices",
+      "status": 409
+    },
+    {
+      "session": "login-A",
+      "method": "GET",
+      "path": "/plugin.php?id=forum_device%3Adevices",
+      "status": 200
+    },
+    {
+      "session": "login-A",
+      "method": "POST",
+      "path": "/plugin.php?id=forum_device%3Adevices",
+      "status": 200
+    },
+    {
+      "session": "login-A",
+      "method": "GET",
+      "path": "/plugin.php?id=forum_device%3Adevices",
+      "status": 200
+    },
+    {
+      "session": "login-A",
+      "method": "GET",
+      "path": "/plugin.php?id=forum_device%3Adevices",
+      "status": 200
+    },
+    {
+      "session": "wrong-probe",
+      "method": "GET",
+      "path": "/plugin.php?id=forum_device%3Aprobe",
+      "status": 200
+    },
+    {
+      "session": "login-A",
+      "method": "GET",
+      "path": "/plugin.php?id=forum_device%3Adevices",
+      "status": 200
+    },
+    {
+      "session": "login-A",
+      "method": "POST",
+      "path": "/plugin.php?id=forum_device%3Adevices",
+      "status": 200
+    },
+    {
+      "session": "login-A",
+      "method": "GET",
+      "path": "/plugin.php?id=forum_device%3Adevices",
+      "status": 200
+    },
+    {
+      "session": "original-login-B",
+      "method": "GET",
+      "path": "/plugin.php?id=forum_device%3Aprobe",
+      "status": 403
+    },
+    {
+      "session": "login-D",
+      "method": "GET",
+      "path": "/plugin.php?id=forum_device%3Adevices",
+      "status": 200
+    },
+    {
+      "session": "login-A",
+      "method": "GET",
+      "path": "/plugin.php?id=forum_device%3Adevices",
+      "status": 200
+    },
+    {
+      "session": "login-A",
+      "method": "POST",
+      "path": "/plugin.php?id=forum_device%3Adevices",
+      "status": 200
+    },
+    {
+      "session": "login-A",
+      "method": "GET",
+      "path": "/plugin.php?id=forum_device%3Adevices",
+      "status": 200
+    },
+    {
+      "session": "original-login-B",
+      "method": "GET",
+      "path": "/plugin.php?id=forum_device%3Aprobe",
+      "status": 403
+    },
+    {
+      "session": "login-D",
+      "method": "GET",
+      "path": "/plugin.php?id=forum_device%3Adevices",
+      "status": 200
+    },
+    {
+      "session": "recovered-login",
+      "method": "GET",
+      "path": "/plugin.php?id=forum_device%3Adevices",
+      "status": 200
+    },
+    {
+      "session": "recovered-login",
+      "method": "POST",
+      "path": "/plugin.php?id=forum_device%3Adevices",
+      "status": 200
+    },
+    {
+      "session": "original-login-B",
+      "method": "GET",
+      "path": "/plugin.php?id=forum_device%3Aprobe",
+      "status": 403
+    },
+    {
+      "session": "login-A",
+      "method": "GET",
+      "path": "/plugin.php?id=forum_device%3Adevices",
+      "status": 503
+    }
+  ],
+  "ordinary": [
+    {
+      "method": "GET",
+      "path": "/home.php?mod=spacecp",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/home.php?mod=spacecp",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/home.php?mod=spacecp",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/home.php?mod=spacecp",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/home.php?mod=spacecp",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/home.php?mod=spacecp",
+      "status": 403
+    },
+    {
+      "method": "GET",
+      "path": "/home.php?mod=spacecp",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/home.php?mod=spacecp",
+      "status": 403
+    },
+    {
+      "method": "POST",
+      "path": "/plugin.php?id=forum_device%3Adevices",
+      "status": 503
+    },
+    {
+      "method": "POST",
+      "path": "/plugin.php?id=forum_device%3Adevices",
+      "status": 403
+    },
+    {
+      "method": "POST",
+      "path": "/plugin.php?id=forum_device%3Adevices",
+      "status": 409
+    },
+    {
+      "method": "POST",
+      "path": "/plugin.php?id=forum_device%3Adevices",
+      "status": 409
+    },
+    {
+      "method": "GET",
+      "path": "/home.php?mod=spacecp",
+      "status": 403
+    },
+    {
+      "method": "GET",
+      "path": "/forum.php",
+      "status": 403
+    },
+    {
+      "method": "POST",
+      "path": "/home.php?mod=spacecp",
+      "status": 403
+    },
+    {
+      "method": "GET",
+      "path": "/home.php?mod=spacecp",
+      "status": 403
+    },
+    {
+      "method": "GET",
+      "path": "/home.php?mod=spacecp",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/home.php?mod=spacecp",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/home.php?mod=spacecp",
+      "status": 403
+    },
+    {
+      "method": "GET",
+      "path": "/forum.php",
+      "status": 403
+    },
+    {
+      "method": "POST",
+      "path": "/home.php?mod=spacecp",
+      "status": 403
+    },
+    {
+      "method": "GET",
+      "path": "/home.php?mod=spacecp",
+      "status": 403
+    },
+    {
+      "method": "GET",
+      "path": "/home.php?mod=spacecp",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/home.php?mod=spacecp",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/home.php?mod=spacecp",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/home.php?mod=spacecp",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/member.php?mod=logging&action=logout",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/home.php?mod=spacecp",
+      "status": 403
+    },
+    {
+      "method": "GET",
+      "path": "/home.php?mod=spacecp",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/home.php?mod=spacecp",
+      "status": 403
+    },
+    {
+      "method": "GET",
+      "path": "/home.php?mod=spacecp",
+      "status": 503
+    },
+    {
+      "method": "GET",
+      "path": "/home.php?mod=spacecp",
+      "status": 200
+    }
+  ],
+  "persisted": [
+    {
+      "uid": 2,
+      "generation": "1",
+      "device": "c676faa6-b811-452e-8ae6-4b692b046287",
+      "removed": false,
+      "state": "active"
+    },
+    {
+      "uid": 2,
+      "generation": "2",
+      "device": "fe13656b-c459-4a63-8ac7-78ab5a5bb5d6",
+      "removed": true,
+      "state": "revoked"
+    },
+    {
+      "uid": 3,
+      "generation": "3",
+      "device": "fe13656b-c459-4a63-8ac7-78ab5a5bb5d6",
+      "removed": false,
+      "state": "ended"
+    },
+    {
+      "uid": 2,
+      "generation": "4",
+      "device": null,
+      "removed": false,
+      "state": "revoked"
+    },
+    {
+      "uid": 2,
+      "generation": "5",
+      "device": "fe13656b-c459-4a63-8ac7-78ab5a5bb5d6",
+      "removed": false,
+      "state": "ended"
+    }
+  ],
+  "inputs": {
+    "docs/account.md": "07bc782733bad078d601bf3335c9bacb6b1fac9e7d33ff6ae93f44c6cf720fa2",
+    "docs/profile.md": "6e03363f49f86a67b5f58018650f80dc8244c24abc9a358bf3dc8024a43b433e",
+    "evidence/native-port/device-lab/bootstrap.patch": "741d63579754d5455cfebd0c7445463830f80fbfe1690cee02c10293a8da0a7e",
+    "evidence/native-port/device-lab/compose.yaml": "37e09700cc64886ad02afe56d378898a40d0b6aaa3cd2359db3bb9b1dafa28d2",
+    "evidence/native-port/device-lab/consumer.mjs": "06f61f1a43d7cabeb546c9f7b51053b794090401b1e4df8d916a437832b7cf65",
+    "evidence/native-port/device-lab/fixture.php": "de835ec67422b634e101034f14e7819aa140ac193f11acf91773487ed53fe4d5",
+    "evidence/native-port/device-lab/forum_device/authority.php": "9f9b4641db78aaeda0866a472529c6851a13afdb35dfadef84b3e0721bdc6108",
+    "evidence/native-port/device-lab/forum_device/devices.inc.php": "c3928b6a1b861e6f6bd216febf1ed1473ee757cb522ec91753c60e512485681d",
+    "evidence/native-port/device-lab/forum_device/discuz_plugin_forum_device.json": "bbc207a27f405b300b5141c6906f478b0d79a405d4d75da6c44dfd3950eae784",
+    "evidence/native-port/device-lab/forum_device/install.php": "c0ae681db04ad09c73fb6cdb3a369f50c025ba06375f4a817def081c4f80e0bf",
+    "evidence/native-port/device-lab/forum_device/probe.inc.php": "17c1701bb2b61bc11160cc3bf1548a888d756df74797d9d1e22a239e80bb70c9",
+    "evidence/native-port/device-lab/forum_device/storage.php": "b558f1bf5283d71f0ab96bea98257f277319f7abbc1e50a2301abe1852154b7e",
+    "evidence/native-port/device-lab/https.mjs": "ed7a1461c4277a79a40dff486eab1541cf8ba58d8bb9328a8f508d5ab6d7c070",
+    "evidence/native-port/device-lab/replay-stock-control.sh": "108f1114c55f491a4ba972563dbcc13f8f3115f4d79746e962d817a4a3e0d987",
+    "evidence/native-port/device-lab/replay.sh": "8aacd6d4bc571e35756589148f6bb58c80db3eb0f65c25efc3e43554bb887ba9",
+    "evidence/native-port/device-lab/stock-control.json": "d0c711d19f28ad7dc7a1b9b8704debb933aa92d518579698817edec211b90313",
+    "evidence/native-port/device-lab/stock-logins.mjs": "662b19443fdf71febc5bcc31653ca3a64142b8959e6555fdd31a95fc99864187",
+    "evidence/native-port/device-lab/stock.sha256": "9e0b3e1597bd9348c1bdd2182412329fb5003d1c0d617137d7f0ad005ab480b5",
+    "evidence/native-port/space-stock-lab/Dockerfile": "4a5a618f1728ca87958995cfcf103e777d4bda04f1cd76361e713018f35238f6",
+    "evidence/native-port/space-stock-lab/compose.yaml": "0284389c4f84528738c4d36febd10f0088fc0fe4846a04e14d98ddfc14b0e43b",
+    "evidence/native-port/space-stock-lab/configure.php": "06b73fd88e75750130a29f884194f9b5a075e852cd0f0ae0daa941fdf1406503",
+    "evidence/native-port/space-stock-lab/stock.sha256": "ac5fade24354c7987f3767d04d34ce2ab6ff398e5a75da8424d13cf475088fe0",
+    "src/forum-client/account-client.ts": "d7e85ae9defcfbd0d2b0b79796523aa6539bafbd9cfea54f6f42ef4dd59eab8a",
+    "src/forum-client/forum-device.ts": "c90e0b18bd0c1d7fe1656afa5b9ddd366bc7b23799c2caacd05f0045f3610061",
+    "src/forum-client/profile-client.ts": "5c349616b3ca1f396810869240836788bf683b53610975f605d7bcc89beb91af",
+    "src/index.ts": "732131a7018615be77e13b8d3bdc2a1079649a1dc2a0f773fb1a596111ac1131"
+  },
+  "stockControl": {
+    "archiveSHA256": "5278384e65517298f97a0fc31e1b41c1bfa0d8113f967a442fa3c07fda241319",
+    "appAttemptsBlocked": 1,
+    "appRequestsSent": 0
+  }
+}

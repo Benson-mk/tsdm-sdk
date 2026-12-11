@@ -1,0 +1,58 @@
+--- a/source/class/discuz/discuz_application.php
++++ b/source/class/discuz/discuz_application.php
+@@ -571,7 +571,9 @@
+ 				$user = getuserbyuid($discuz_uid, 1);
+ 			}
+ 
+-			if(!empty($user) && $user['password'] == $discuz_pw && $user['freeze'] != -2) {
++			require_once DISCUZ_ROOT.'./source/plugin/forum_device/authority.php';
++			if(!empty($user) && $user['password'] == $discuz_pw && $user['freeze'] != -2
++				&& \ForumDevice\admit($user, getcookie($_authkey))) {
+ 				if(isset($user['_inarchive'])) {
+ 					table_common_member_archive::t()->move_to_master($discuz_uid);
+ 				}
+--- a/source/class/class_member.php
++++ b/source/class/class_member.php
+@@ -128,7 +128,7 @@
+ 					require_once $this->extrafile;
+ 				}
+ 
+-				setloginstatus($result['member'], $_GET['cookietime'] ? 2592000 : 0);
++				setloginstatus($result['member'], $_GET['cookietime'] ? 2592000 : 0, true);
+ 				checkfollowfeed();
+ 				if($_G['group']['forcelogin']) {
+ 					if($_G['group']['forcelogin'] == 1) {
+@@ -262,6 +262,10 @@
+ 						'account' => '',
+ 					];
+ 					logger('login', $_G['member'], $_G['member']['uid'], $log);
++				}
++
++				if($loginmessage === 'login_succeed' && !$_G['member']['freeze'] && empty($freeze)) {
++					\ForumDevice\issue((int)$_G['uid'], !empty($_GET['cookietime']));
+ 				}
+ 
+ 				if(empty($_GET['handlekey']) || !empty($_GET['lssubmit'])) {
+@@ -332,6 +336,7 @@
+ 			showmessage('logout_succeed', $_G['siteurl'], ['formhash' => FORMHASH, 'ucsynlogout' => $ucsynlogout, 'referer' => rawurlencode($_G['siteurl'])]);
+ 		}
+ 
++		\ForumDevice\end((int)$_G['uid']);
+ 		clearcookies();
+ 		$_G['groupid'] = $_G['member']['groupid'] = 7;
+ 		$_G['uid'] = $_G['member']['uid'] = 0;
+--- a/source/function/function_member.php
++++ b/source/function/function_member.php
+@@ -76,8 +76,10 @@
+ 	return $return;
+ }
+ 
+-function setloginstatus($member, $cookietime) {
+-	global $_G;
++function setloginstatus($member, $cookietime, $managedInteractive = false) {
++	global $_G;
++	require_once DISCUZ_ROOT.'./source/plugin/forum_device/authority.php';
++	\ForumDevice\checkIssuance((int)$member['uid'], (bool)$managedInteractive);
+ 	$_G['uid'] = intval($member['uid']);
+ 	$_G['username'] = $member['username'];
+ 	$_G['adminid'] = $member['adminid'];

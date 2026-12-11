@@ -1,0 +1,14 @@
+services:
+  forum:
+    volumes:
+      - ${TSDM_DEVICE_OVERLAY_DIR:?Set the device fixture path}:/device-fixture:ro
+    command:
+      - sh
+      - -eu
+      - -c
+      - |
+        cp -R /stock/. /forum/
+        cp -R /device-fixture/forum_device /forum/source/plugin/forum_device
+        patch --batch --forward -p1 < /device-fixture/bootstrap.patch
+        mkdir -p data/log data/plugindata data/download data/addonmd5 data/attachment
+        exec php -d display_errors=0 -S 0.0.0.0:8080 -t /forum

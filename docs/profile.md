@@ -44,6 +44,12 @@ export function ownAccount(options: ProfileClientOptions, memberId: string) {
 
 Privacy-filter and site-blacklist reads check `/plugin.php?id=tsdmapp%3Aapi&action=status` in the current member session. Each operation requires its own name in `block_pages` and `v4: 1`. Use the corresponding native page if the capability is absent or the structured representation is unsupported. A rate limit, explicit refusal or changed session ends the attempt. Submit only controls qualified by the returned form.
 
+### Manage native forum logins
+
+On a forum with the `forum_device` registry and authentication integration, pass `{ representation: "native" }` to `listDevices` and `registerDevice`. The server binds the installation UUID to the current managed forum login. The returned list supplies an immutable `generation` for each record and identifies the current login. `pending` lists managed logins awaiting registration.
+
+Select the exact UUID and generation from the native list. After confirmation call `revokeDevice(uid, id, { representation: "native", generation })`. To retire an unregistered login, pass `null` for `id` and use its generation from `pending`. Reread the registry independently and verify the original saved login using the native status probe in the [account guide](account.md). Remove a retired registered entry with `removeDevice(uid, id, { representation: "native", generation })`. The forum retains the earlier generation's denial after visible removal. The original host session and ordinary forum form hash authorize each operation.
+
 ### Sync through a forum-owned module
 
 On a forum with the `forum_sync:document` module, call `downloadSync(memberId, { representation: "native" })`. Pass that snapshot to the existing `uploadSync(snapshot, confirmedText)`. Both requests use the same member session and the module on the forum’s HTTPS origin. A missing or unavailable module returns a failure. The module needs its own authoritative database table and an operator-managed cutover if existing sync records must carry over.

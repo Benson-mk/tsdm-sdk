@@ -1,3 +1,4 @@
+import { deviceGeneration, deviceUUID, forumDeviceList, nativeDevicePayload } from "./forum-device.js";
 import { selectV4, unsupportedV4 } from "./v4-selection.js";
 import type { HostResponse, NativeReadOptions } from "./types.js";
 import type {
@@ -122,6 +123,18 @@ export interface ForumDevice {
   revokedAt: number;
   notified: boolean;
   current: boolean;
+  /** Present on records issued by the native device registry. */
+  generation?: string;
+  state?: "active" | "ended" | "revoked";
+}
+export interface PendingForumDevice {
+  generation: string;
+  current: boolean;
+  firstSeen: number;
+}
+export interface SelectForumDeviceOptions extends NativeReadOptions {
+  /** Use the exact generation selected from the native list. */
+  generation?: string;
 }
 export interface RegisterForumDevice {
   id: string;
@@ -184,6 +197,16 @@ function device(value: unknown): ForumDevice | null {
     current: row.current === 1,
   };
 }
+function nativeDevice(value: unknown): ForumDevice | null {
+  const row = record(value);
+  const common = device(row);
+  if (!common || !deviceUUID(common.id) || !deviceGeneration(row.generation) ||
+    (row.state !== "active" && row.state !== "ended" && row.state !== "revoked") ||
+    common.revoked !== (row.state === "revoked") || common.revoked !== (common.revokedAt > 0) ||
+    (common.current && row.state !== "active")) return null;
+  return { ...common, generation: row.generation, state: row.state };
+}
+
 function pluginProblem(
   data: Record<string, unknown>,
   status: number,
@@ -382,6 +405,94 @@ export function createProfileClient({
       hash: token(data.formhash),
     } as const;
   }
+  const nativeDevicesURL = new URL(forumDeviceList, base);
+
+  async function listNativeDevices(active: Scope) {
+    const received = await exchange(nativeDevicesURL, active);
+    if (received.kind !== "response") return received;
+    const { response } = received;
+    const data = nativeDevicePayload(response);
+    if (response.status === 429) return { kind: "rate-limited" } as const;
+    if (!data || response.status >= 500) return { kind: "unavailable" } as const;
+    const refused = pluginProblem(data, response.status);
+    if (refused) return refused;
+    if (response.status !== 200 || data.ok !== 1 || data.uid !== active.member ||
+      !Array.isArray(data.devices) || !Array.isArray(data.pending) || !deviceGeneration(data.current_generation) ||
+      !count(data.max) || data.max === 0 || !/^[a-f0-9]{8}$/.test(token(data.formhash)))
+      return { kind: "invalid" } as const;
+    const currentGeneration = data.current_generation;
+    const devices: ForumDevice[] = [];
+    const pending: PendingForumDevice[] = [];
+    const generations = new Set<string>();
+    for (const value of data.devices) {
+      const row = nativeDevice(value);
+      if (!row?.generation || generations.has(row.generation) || devices.some(item => item.id === row.id) ||
+        row.current !== (row.generation === currentGeneration)) return { kind: "invalid" } as const;
+      generations.add(row.generation);
+      devices.push(row);
+    }
+    for (const value of data.pending) {
+      const row = record(value);
+      if (!deviceGeneration(row.generation) || generations.has(row.generation) ||
+        row.current !== (row.generation === currentGeneration) || !count(row.first_seen)) return { kind: "invalid" } as const;
+      generations.add(row.generation);
+      pending.push({ generation: row.generation, current: row.current, firstSeen: row.first_seen });
+    }
+    const current = devices.find(row => row.current)?.id ?? null;
+    if (!generations.has(currentGeneration) || data.current !== (current ?? ""))
+      return { kind: "invalid" } as const;
+    return { kind: "native-device-list", devices, pending, current, currentGeneration,
+      limit: data.max, hash: token(data.formhash) } as const;
+  }
+
+  async function writeNativeDevice(active: Scope, op: "register" | "revoke" | "remove", id: string | null,
+    generation: string, hash: string, registration?: RegisterForumDevice) {
+    const fields = new URLSearchParams({ op, formhash: hash, device: id ?? "", generation });
+    if (registration) {
+      fields.set("platform", registration.platform);
+      fields.set("app_version", registration.appVersion);
+      if (registration.name) fields.set("name", registration.name);
+    }
+    const result = await exchange(nativeDevicesURL, active, { body: fields.toString(), contentType: formContentType });
+    if (result.kind !== "response") return result;
+    const { response } = result;
+    const data = nativeDevicePayload(response);
+    if (response.status === 429) return { kind: "rate-limited" } as const;
+    if (!data || response.status >= 500 || (data.uid !== undefined && data.uid !== active.member))
+      return { kind: "uncertain" } as const;
+    const refused = pluginProblem(data, response.status);
+    if (refused) return refused;
+    if (response.status !== 200 || data.ok !== 1 || data.uid !== active.member || data.op !== op)
+      return { kind: "unverified" } as const;
+    if (op === "remove") return id !== null && data.removed === id && data.generation === generation
+      ? { kind: "removed", id, generation } as const : { kind: "unverified" } as const;
+    if (op === "revoke" && id === null) {
+      const row = record(data.device);
+      return row.device === null && row.generation === generation && row.state === "revoked"
+        ? { kind: "pending-revoked", generation } as const : { kind: "unverified" } as const;
+    }
+    const row = nativeDevice(data.device);
+    if (!row || row.id !== id || row.generation !== generation || row.state !== (op === "revoke" ? "revoked" : "active"))
+      return { kind: "unverified" } as const;
+    if (op === "revoke") return { kind: "revoked", device: row } as const;
+    return flag(data.created) && row.current
+      ? { kind: "registered", device: row, created: data.created === 1 } as const
+      : { kind: "unverified" } as const;
+  }
+
+  async function changeNativeDevice(member: string, id: string | null, op: "revoke" | "remove", generation: unknown) {
+    const active = scope(member);
+    if (!active || !deviceGeneration(generation) || (!deviceUUID(id) && (id !== null || op !== "revoke")))
+      return { kind: "invalid" } as const;
+    const list = await listNativeDevices(active);
+    if (list.kind !== "native-device-list") return list;
+    const matches = id === null
+      ? list.pending.some(row => row.generation === generation)
+      : list.devices.some(row => row.id === id && row.generation === generation);
+    if (!matches || generation === list.currentGeneration) return { kind: "refused", reason: "nodevice" } as const;
+    return writeNativeDevice(active, op, id, generation, list.hash);
+  }
+
   async function writeDevice(
     active: Scope,
     op: "register" | "revoke" | "remove",
@@ -1093,9 +1204,15 @@ export function createProfileClient({
         return { kind: "uploaded", updated: response.updated } as const;
       return { kind: "unverified" } as const;
     },
-    async listDevices(member: string) {
+    async listDevices(member: string, { representation }: NativeReadOptions = {}) {
       const active = scope(member);
       if (!active) return { kind: "invalid" } as const;
+      if (representation === "native") {
+        const result = await listNativeDevices(active);
+        if (result.kind !== "native-device-list") return result;
+        const { devices, pending, current, currentGeneration, limit } = result;
+        return { kind: "devices", devices, pending, current, currentGeneration, limit } as const;
+      }
       const result = await deviceList(active);
       if (result.kind !== "list") return result;
       return {
@@ -1105,7 +1222,7 @@ export function createProfileClient({
         limit: result.limit,
       } as const;
     },
-    async registerDevice(member: string, input: RegisterForumDevice) {
+    async registerDevice(member: string, input: RegisterForumDevice, { representation }: NativeReadOptions = {}) {
       const active = scope(member);
       if (
         !active ||
@@ -1115,6 +1232,14 @@ export function createProfileClient({
       )
         return { kind: "invalid" } as const;
       const registration = { ...input };
+      if (representation === "native") {
+        if (!deviceUUID(registration.id)) return { kind: "invalid" } as const;
+        const list = await listNativeDevices(active);
+        if (list.kind !== "native-device-list") return list;
+        if (list.current !== null && list.current !== registration.id)
+          return { kind: "refused", reason: "conflict" } as const;
+        return writeNativeDevice(active, "register", registration.id, list.currentGeneration, list.hash, registration);
+      }
       const status = await pluginRead(plugin("status"), active);
       if (status.kind !== "data") return status;
       if (status.data.device !== 1) return { kind: "unsupported" } as const;
@@ -1126,10 +1251,12 @@ export function createProfileClient({
         registration,
       );
     },
-    revokeDevice(member: string, id: string) {
-      return changeDevice(member, id, "revoke");
+    revokeDevice(member: string, id: string | null, { representation, generation }: SelectForumDeviceOptions = {}) {
+      if (representation === "native") return changeNativeDevice(member, id, "revoke", generation);
+      return changeDevice(member, id ?? "", "revoke");
     },
-    removeDevice(member: string, id: string) {
+    removeDevice(member: string, id: string, { representation, generation }: SelectForumDeviceOptions = {}) {
+      if (representation === "native") return changeNativeDevice(member, id, "remove", generation);
       return changeDevice(member, id, "remove");
     },
   };

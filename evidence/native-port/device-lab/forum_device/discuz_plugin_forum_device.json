@@ -1,0 +1,22 @@
+{
+  "Title": "Discuz! Plugin",
+  "Data": {
+    "version": "X5.0",
+    "plugin": {
+      "available": "0",
+      "adminid": "1",
+      "name": "Managed Login Research Bench",
+      "identifier": "forum_device",
+      "description": "Operator-enrolled login generations and selective revocation",
+      "datatables": "",
+      "directory": "forum_device/",
+      "copyright": "TSDM SDK contributors",
+      "version": "0.1.0",
+      "__modules": [
+        { "name": "devices", "menu": "", "url": "", "type": "11", "adminid": "0", "displayorder": "0" },
+        { "name": "probe", "menu": "", "url": "", "type": "11", "adminid": "0", "displayorder": "1" }
+      ]
+    },
+    "installfile": "install.php"
+  }
+}

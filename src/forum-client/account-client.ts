@@ -12,7 +12,8 @@ import {
 } from "./account-forms.js";
 import { attr, descendants, documentFrom, fragmentFrom } from "./html.js";
 import { classifyReadFailure } from "./read-failure.js";
-import type { HostResponse, ReadFailureDiagnostics } from "./types.js";
+import { deviceGeneration, forumDeviceProbe, nativeDevicePayload } from "./forum-device.js";
+import type { HostResponse, NativeReadOptions, ReadFailureDiagnostics } from "./types.js";
 
 export type AccountRequest = { fresh: true; session: string } & (
   | {
@@ -74,11 +75,14 @@ export interface AccountStatus {
 export interface StoredDeviceStatusInput {
   memberId: string;
   deviceId: string;
+  /** Required when probing a native managed-login binding. */
+  generation?: string;
 }
 
 export type StoredDeviceStatusResult =
   | AccountFailure
   | (StoredDeviceStatusInput & { kind: "device-revoked" })
+  | (Required<StoredDeviceStatusInput> & { kind: "device-active" })
   | (AccountStatus & { identity: Extract<SessionIdentity, { kind: "member" }> });
 
 export interface LoginForm {
@@ -822,7 +826,8 @@ export function createAccountClient({
     async readStoredDeviceStatus({
       memberId,
       deviceId,
-    }: StoredDeviceStatusInput): Promise<StoredDeviceStatusResult> {
+      generation,
+    }: StoredDeviceStatusInput, { representation }: NativeReadOptions = {}): Promise<StoredDeviceStatusResult> {
       if (
         typeof memberId !== "string" ||
         !uid(memberId) ||
@@ -831,6 +836,21 @@ export function createAccountClient({
         !/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/.test(deviceId)
       )
         return { kind: "invalid" };
+      if (representation === "native") {
+        if (!deviceGeneration(generation)) return { kind: "invalid" };
+        const result = await request(new URL(forumDeviceProbe, base), session());
+        if (result.kind !== "response") return result;
+        const { response } = result;
+        if (response.status === 429) return { kind: "rate-limited" };
+        const data = nativeDevicePayload(response);
+        if (!data || response.status >= 500) return { kind: "unavailable" };
+        const active = response.status === 200 && data.ok === 1;
+        const revoked = response.status === 403 && data.ok === 0 && data.error === "device_revoked";
+        if (!active && !revoked) return { kind: "unavailable" };
+        if (data.uid !== memberId || data.device !== deviceId || data.generation !== generation)
+          return { kind: "invalid" };
+        return { kind: revoked ? "device-revoked" : "device-active", memberId, deviceId, generation };
+      }
       const result = await request(statusURL, session(), false, undefined, deviceId);
       if (result.kind !== "response") return result;
       const data = json(result.response.body);
