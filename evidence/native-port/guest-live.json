@@ -1,0 +1,50 @@
+{
+  "observedAt": "2026-12-11T05:38:53.056Z",
+  "origin": "https://www.tsdm39.com",
+  "session": "signed-out",
+  "requests": [
+    {
+      "path": "/forum.php",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "challenge": false
+    },
+    {
+      "path": "/forum.php?mod=forumdisplay&fid=17",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "challenge": false
+    },
+    {
+      "path": "/forum.php?mod=viewthread&tid=627746&extra=page%3D1",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "challenge": false
+    },
+    {
+      "path": "/forum.php?showoldetails=yes",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "challenge": false
+    }
+  ],
+  "results": {
+    "homepage": {
+      "groups": 6
+    },
+    "board": {
+      "id": "17",
+      "rows": 61
+    },
+    "thread": {
+      "id": "627746",
+      "posts": 1,
+      "readablePosts": 1
+    },
+    "homepageRoster": {
+      "rows": 196,
+      "linkedRows": 196
+    }
+  },
+  "outcome": "verified"
+}
