@@ -7,13 +7,17 @@ export async function exerciseNativeCredential({ owner, newJar, member, fixture 
   const native = { representation: "native" };
   const credential = "pass" + "word";
   const mode = process.env.TSDM_NATIVE_CREDENTIAL_CHANGE ?? credential;
-  assert.ok([credential, "question"].includes(mode));
+  assert.ok([credential, "question", "email"].includes(mode));
   const question = mode === "question";
-  const setting = question ? "security-question" : credential;
-  const method = question ? "chgquestion" : "chg" + credential;
+  const email = mode === "email";
+  const setting = question ? "security-question" : mode;
+  const method = "chg" + mode;
   const replacement = `Lab_4!${randomBytes(12).toString("base64url")}`;
   const answer = `Fixture ${randomBytes(12).toString("base64url")}`;
-  let values = question ? { questionidnew: "2", answernew: answer } : { [`new${credential}`]: replacement, [`renew${credential}`]: replacement };
+  const replacementEmail = "updated+native@example.test";
+  let values = { [`new${credential}`]: replacement, [`renew${credential}`]: replacement };
+  if (question) values = { questionidnew: "2", answernew: answer };
+  if (email) values = { email: replacementEmail };
   const trace = [];
   let appRequests = 0;
   let signedContinuation;
@@ -62,6 +66,7 @@ export async function exerciseNativeCredential({ owner, newJar, member, fixture 
     },
   } });
   assert.deepEqual(fixture("setup"), {});
+  const originalEmailState = email ? fixture("observe-email") : undefined;
   const client = sdk(owner, "reviewed-owner");
   assert.deepEqual(await client.readIdentity(native), { kind: "member", id: "2" });
   assert.equal((await client.openAccountChange("1", setting, native)).kind, "invalid");
@@ -81,6 +86,20 @@ export async function exerciseNativeCredential({ owner, newJar, member, fixture 
     assert.deepEqual(await client.submitAccountChange(form, values), { kind: "invalid" });
   }
   await change();
+
+  if (email) {
+    assert.deepEqual(await client.readIdentity(native), { kind: "member", id: "2" });
+    const stored = fixture("observe-email");
+    assert.deepEqual(originalEmailState.member, { uid: 2, email: "member@example.invalid", verified: true });
+    assert.deepEqual(originalEmailState.ucenter, { uid: 2, email: "member@example.invalid" });
+    assert.deepEqual(stored.member, { uid: 2, email: replacementEmail, verified: false });
+    assert.deepEqual(stored.ucenter, { uid: 2, email: replacementEmail });
+    assert.equal(Number(stored.other.uid), 1);
+    assert.deepEqual(stored.other, originalEmailState.other);
+    assert.equal(trace.filter(row => row.stage === "change").length, 1);
+    assert.equal(trace.filter(row => row.stage === "verification").length, 1);
+    return { appRequests, failures: [], mode, trace, originalEmailState, stored };
+  }
 
   const prove = async (value, name, securityQuestion) => {
     const jar = newJar();

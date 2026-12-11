@@ -1,0 +1,140 @@
+{
+  "discuzCommit": "e5ccfa4cb134981ed7de1f7c0cd8f455224e213c",
+  "base": "94d25ed559eca304d042b3e4d199ece47e852435",
+  "node": "v26.0.0",
+  "archiveSHA256": "0f6720db436084d40ba07ef8086bf3ff1dc9607b0d3950c80167fc372402e005",
+  "filesSHA256": {
+    "evidence/native-port/native-email-change-stock.md": "f3063044ae5a40cd467ada9a660aada1c0831c5a0920605a0e9e84d6a1ba39a1",
+    "evidence/native-port/space-stock-lab/credential.stock.sha256": "b0c3488738da6d0e109ce14a770257a0a169eb84e987725bf13cebe92bc8eb9d",
+    "evidence/native-port/space-stock-lab/space-credential-cases.mjs": "d3ccf9d147682a473ef8c235dcc95d8528bc74dace54cc5fe3ca4005b132bd84",
+    "evidence/native-port/space-stock-lab/space-credential-fixture.php": "d64bf7580d211649ff89082abf4968c43958f8fc3e4a856405ae51290dfb02cc"
+  },
+  "installed": {
+    "observations": 157,
+    "packagedGuide": "passed",
+    "sdkSmoke": "passed"
+  },
+  "regressions": {
+    "securityQuestion": {
+      "requests": 26,
+      "appRequests": 0
+    },
+    "credentialReplacement": {
+      "requests": 16,
+      "appRequests": 0
+    }
+  },
+  "stock": {
+    "discuzCommit": "e5ccfa4cb134981ed7de1f7c0cd8f455224e213c",
+    "archiveSHA256": "0f6720db436084d40ba07ef8086bf3ff1dc9607b0d3950c80167fc372402e005",
+    "appRequests": 0,
+    "failures": [],
+    "mode": "email",
+    "trace": [
+      {
+        "name": "reviewed-owner",
+        "path": "/home.php",
+        "method": "GET",
+        "effect": false,
+        "status": 200,
+        "stage": "settings"
+      },
+      {
+        "name": "reviewed-owner",
+        "path": "/home.php",
+        "method": "GET",
+        "effect": false,
+        "status": 200,
+        "stage": "settings"
+      },
+      {
+        "name": "reviewed-owner",
+        "path": "/home.php",
+        "method": "GET",
+        "effect": false,
+        "status": 200,
+        "stage": "settings"
+      },
+      {
+        "name": "reviewed-owner",
+        "path": "/home.php",
+        "method": "GET",
+        "effect": false,
+        "status": 200,
+        "stage": "prepare"
+      },
+      {
+        "name": "reviewed-owner",
+        "path": "/home.php",
+        "method": "GET",
+        "effect": false,
+        "status": 200,
+        "stage": "prepare"
+      },
+      {
+        "name": "reviewed-owner",
+        "path": "/home.php",
+        "method": "POST",
+        "effect": true,
+        "status": 200,
+        "stage": "verification"
+      },
+      {
+        "name": "reviewed-owner",
+        "path": "/home.php",
+        "method": "GET",
+        "effect": true,
+        "status": 200,
+        "stage": "signed-form"
+      },
+      {
+        "name": "reviewed-owner",
+        "path": "/home.php",
+        "method": "POST",
+        "effect": true,
+        "status": 200,
+        "stage": "change"
+      },
+      {
+        "name": "reviewed-owner",
+        "path": "/home.php",
+        "method": "GET",
+        "effect": false,
+        "status": 200,
+        "stage": "settings"
+      }
+    ],
+    "originalEmailState": {
+      "member": {
+        "uid": 2,
+        "email": "member@example.invalid",
+        "verified": true
+      },
+      "ucenter": {
+        "uid": 2,
+        "email": "member@example.invalid"
+      },
+      "other": {
+        "uid": "1",
+        "email": "founder@example.invalid",
+        "emailstatus": "0"
+      }
+    },
+    "stored": {
+      "member": {
+        "uid": 2,
+        "email": "updated+native@example.test",
+        "verified": false
+      },
+      "ucenter": {
+        "uid": 2,
+        "email": "updated+native@example.test"
+      },
+      "other": {
+        "uid": "1",
+        "email": "founder@example.invalid",
+        "emailstatus": "0"
+      }
+    }
+  }
+}
