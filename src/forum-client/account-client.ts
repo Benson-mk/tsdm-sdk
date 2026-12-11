@@ -13,6 +13,7 @@ import {
 import { attr, byId, descendants, documentFrom, fragmentFrom } from "./html.js";
 import { nativeRegistration } from "./account-registration.js";
 import { nativeMailbox } from "./account-mailbox.js";
+import { nativeAccountEmailCode } from "./account-email-code.js";
 import { classifyReadFailure } from "./read-failure.js";
 import { deviceGeneration, forumDeviceProbe, nativeDevicePayload } from "./forum-device.js";
 import type { HostResponse, NativeReadOptions, ReadFailureDiagnostics } from "./types.js";
@@ -22,7 +23,7 @@ export type AccountRequest = { fresh: true; session: string } & (
       method: "GET";
       effect: boolean;
       body?: never;
-      headers?: Readonly<{ "X-Tsdmapp-Device": string }>;
+      headers?: Readonly<{ "X-Tsdmapp-Device"?: string; Referer?: string }>;
     }
   | { method: "POST"; effect: true; body: string; headers?: Readonly<Record<string, string>> }
 );
@@ -162,6 +163,16 @@ export type AccountChangeOpenResult =
 export type AccountChangeResult =
   AccountFailure | AccountEffectFailure | { kind: "changed" | "unverified" };
 export type AccountEffectFailure = { kind: "uncertain" } | { kind: "refused" };
+export interface AccountEmailCodeForm {
+  readonly kind: "account-email-code-form";
+  readonly memberId: string;
+  readonly change: AccountChange;
+  readonly maskedEmail: string;
+}
+export type AccountEmailCodeOpenResult = AccountEmailCodeForm | AccountBrowserHandoff | AccountFailure;
+type AccountEmailCodeFailure = AccountBrowserHandoff | AccountFailure | AccountEffectFailure | { kind: "not-confirmed" };
+export type AccountEmailCodeSendResult = AccountEmailCodeFailure | { kind: "account-email-code-acknowledged" };
+export type AccountEmailCodeVerifyResult = AccountEmailCodeFailure | AccountChangeForm;
 export interface MailboxVerificationOffer {
   readonly kind: "mailbox-verification";
   readonly memberId: string;
@@ -279,6 +290,7 @@ export function createAccountClient({
   ): Promise<AccountFailure | { kind: "response"; response: HostResponse }> {
     if (!expected || session() !== expected) return { kind: "session-changed" };
     try {
+      const getHeaders = deviceId ? { "X-Tsdmapp-Device": deviceId } : referer ? { Referer: referer } : undefined;
       const response = await transport.request(
         url.href,
         body === undefined
@@ -287,7 +299,7 @@ export function createAccountClient({
               fresh: true,
               session: expected,
               effect,
-              ...(deviceId && { headers: { "X-Tsdmapp-Device": deviceId } }),
+              ...(getHeaders && { headers: getHeaders }),
             }
           : {
               method: "POST",
@@ -562,6 +574,14 @@ export function createAccountClient({
     ...nativeRegistration(base, session, (url, expected, body, referer) =>
       request(url, expected, body !== undefined, body, undefined, referer)),
     ...nativeMailbox(base, session, request),
+    ...nativeAccountEmailCode(
+      base, session, (url, expected, effect, body, referer) => request(url, expected, effect, body, undefined, referer),
+      async (url, expected, memberId, change) => {
+        const editor = await loadStep(url, expected, change, true, url);
+        const view = expose(editor, expected, memberId, change, true);
+        return view.kind === "account-change-form" ? view : { kind: "uncertain" };
+      },
+    ),
     async openAccountChange(
       memberId: string,
       change: AccountChange,

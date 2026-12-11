@@ -148,6 +148,14 @@ After review, call `submitNativeRegistration(form, credentials, true)` with the 
 
 `browser` offers the validated link for layouts with extra controls or a different verification method. Open that destination privately because it includes the email address and registration hash.
 
+### Authorize an account change with an email code
+
+When the forum offers email as a security method, call `openNativeAccountEmailCode(memberId, change)` and review the returned masked mailbox. Call `sendNativeAccountEmailCode(form, true)` after approval. Its GET is effectful and includes a same-origin `Referer`. Forward that header, preserve the session and disable retries and redirect following. `account-email-code-acknowledged` describes the forum response. Use the code the member received in their inbox. Keep the send URL and verification code private.
+
+After separate approval, call `verifyNativeAccountEmailCode(form, code, true)` with the code as a string, preserving leading zeros. Successful verification follows the signed native editor GET and returns the ordinary `account-change-form`. Review the fields and approve the proposed change before calling `submitAccountChange(form, values)`. Opening a fresh email-code form lets the member submit an already delivered code under a new approval.
+
+Each reviewed form permits one approved send and one approved code submission. An uncertain reply may follow a send or verification attempt. Check the inbox before preparing another send. A `browser` result points to the native account center for interactive security checks. The direct responses and form layouts are qualified against stock Discuz.
+
 ### Verify a changed email address
 
 After a native email change, call `openNativeMailboxVerification(memberId)` in the signed-in member's jar. Review the current mailbox using the displayed mask. For a `mailbox-verification` offer, call `requestNativeMailboxVerification(offer, true)` after the member approves sending. The SDK rereads that member's settings and dispatches the offered signed GET once. `mailbox-verification-acknowledged` describes the forum's response. Confirm delivery in the recipient's inbox.

@@ -3,7 +3,7 @@ set -eu
 archive=$(cd "$(dirname "$1")" && pwd)/$(basename "$1")
 scenario=$2
 case "$scenario" in
-    follow|greeting|wall|status|blog|album|registration|identity|credential|mailbox) ;;
+    follow|greeting|wall|status|blog|album|registration|identity|credential|mailbox|email-code) ;;
     *) printf 'Unknown Space replay %s\n' "$scenario" >&2; exit 2 ;;
 esac
 lab=$(cd "$(dirname "$0")" && pwd)
@@ -16,8 +16,12 @@ fi
 if [ "$scenario" = identity ]; then
     (cd "$TSDM_DISCUZ_UPSTREAM" && shasum -a 256 -c "$lab/identity.stock.sha256") >&2
 fi
-if [ "$scenario" = credential ] || [ "$scenario" = mailbox ]; then
+if [ "$scenario" = credential ] || [ "$scenario" = mailbox ] || [ "$scenario" = email-code ]; then
     (cd "$TSDM_DISCUZ_UPSTREAM" && shasum -a 256 -c "$lab/credential.stock.sha256") >&2
+fi
+if [ "$scenario" = email-code ]; then
+    export TSDM_STOCK_MAIL_CAPTURE=1
+    (cd "$TSDM_DISCUZ_UPSTREAM" && shasum -a 256 -c "$lab/email-code.stock.sha256") >&2
 fi
 if [ "$scenario" = mailbox ]; then
     export TSDM_STOCK_MAIL_CAPTURE=1 TSDM_NATIVE_CREDENTIAL_CHANGE=email

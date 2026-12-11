@@ -342,6 +342,10 @@ export type {
   MailboxVerificationOffer,
   MailboxVerificationResult,
   MailboxVerificationState,
+  AccountEmailCodeForm,
+  AccountEmailCodeOpenResult,
+  AccountEmailCodeSendResult,
+  AccountEmailCodeVerifyResult,
 } from "./forum-client/account-client.js";
 
 export { createProfileClient } from "./forum-client/profile-client.js";

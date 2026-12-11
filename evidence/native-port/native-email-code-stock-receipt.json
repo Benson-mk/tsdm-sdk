@@ -1,0 +1,1550 @@
+{
+  "base": "cda27f84db6fba183f5d6202c0393111266f22a4",
+  "discuzCommit": "e5ccfa4cb134981ed7de1f7c0cd8f455224e213c",
+  "node": "v26.0.0",
+  "archiveSHA256": "464d595d80d7690f2a5236a79f1a57679613c052dcc4e5aca2e76479d2499f05",
+  "filesSHA256": {
+    "docs/account.md": "015a923fb26a2056be11a9095ed735c899b6fec63f90e21342857094a96ae943",
+    "evidence/native-port/native-email-code-stock.md": "59069c4ee30d827a9dab43dfc3038f570a4fa2bdc2b16c7085d4592c78d69e51",
+    "evidence/native-port/space-stock-lab/consumer.mjs": "0bddbd095586d4928dbabdea98994460645d2c620f322262fe001c73b65c853d",
+    "evidence/native-port/space-stock-lab/email-code.stock.sha256": "67171dcc989548fe16ca986f9d1c8cc893d21e48dc72171bf56cefd53b49ac5a",
+    "evidence/native-port/space-stock-lab/replay.sh": "a0f0d2bab075bb5fcb338a6cd250ae73f18480ed651ca7c0880e44e45aede598",
+    "evidence/native-port/space-stock-lab/space-email-code-cases.mjs": "6e871e7899c7130332584c3457a822d6a9b0591d2998b7003939176b88ca3a1d",
+    "evidence/native-port/space-stock-lab/space-email-code-fixture.php": "053e0528733745def9a151ab27b51dcb76fdbfc08bb4434a55753e365141bff5",
+    "src/forum-client/account-client.ts": "f88497d99be5f694b7801dc7eee5c14e241e04e760800b41b5f8766ff4042c84",
+    "src/forum-client/account-email-code.ts": "acdd9c59ac5cee55ca00b90ec8385160b74019a1a642923fbf1999c0772f2c9a",
+    "src/index.ts": "8a7bbae96341ce168635cc102f10b5ed5f532cfe64e760a7eeea5975a533a1f9"
+  },
+  "installed": {
+    "sdkSmoke": "passed",
+    "packagedGuide": "passed",
+    "observations": 157
+  },
+  "regressions": {
+    "mailbox": {
+      "requests": 19,
+      "appRequests": 0
+    },
+    "credential": {
+      "requests": 16,
+      "appRequests": 0
+    },
+    "question": {
+      "requests": 26,
+      "appRequests": 0
+    }
+  },
+  "stock": {
+    "email": {
+      "discuzCommit": "e5ccfa4cb134981ed7de1f7c0cd8f455224e213c",
+      "archiveSHA256": "464d595d80d7690f2a5236a79f1a57679613c052dcc4e5aca2e76479d2499f05",
+      "mode": "regular",
+      "appRequests": 0,
+      "failures": [],
+      "trace": [
+        {
+          "name": "email-code-owner",
+          "stage": "settings",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        },
+        {
+          "name": "email-code-owner",
+          "stage": "settings",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        },
+        {
+          "name": "email-code-owner",
+          "stage": "methods",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        },
+        {
+          "name": "email-code-owner",
+          "stage": "code-form",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        },
+        {
+          "name": "email-code-owner",
+          "stage": "settings",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        },
+        {
+          "name": "email-code-owner",
+          "stage": "methods",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        },
+        {
+          "name": "email-code-owner",
+          "stage": "code-form",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        },
+        {
+          "name": "email-code-owner",
+          "stage": "settings",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        },
+        {
+          "name": "email-code-owner",
+          "stage": "methods",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        },
+        {
+          "name": "email-code-owner",
+          "stage": "code-form",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        },
+        {
+          "name": "email-code-owner",
+          "stage": "settings",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        },
+        {
+          "name": "email-code-owner",
+          "stage": "methods",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        },
+        {
+          "name": "email-code-owner",
+          "stage": "code-form",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        },
+        {
+          "name": "email-code-owner",
+          "stage": "send-code",
+          "method": "GET",
+          "effect": true,
+          "status": 200
+        },
+        {
+          "name": "email-code-owner",
+          "stage": "settings",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        },
+        {
+          "name": "email-code-owner",
+          "stage": "methods",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        },
+        {
+          "name": "email-code-owner",
+          "stage": "code-form",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        },
+        {
+          "name": "email-code-owner",
+          "stage": "verify-code",
+          "method": "POST",
+          "effect": true,
+          "status": 200
+        },
+        {
+          "name": "email-code-owner",
+          "stage": "settings",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        },
+        {
+          "name": "email-code-owner",
+          "stage": "methods",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        },
+        {
+          "name": "email-code-owner",
+          "stage": "code-form",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        },
+        {
+          "name": "email-code-owner",
+          "stage": "settings",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        },
+        {
+          "name": "email-code-owner",
+          "stage": "methods",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        },
+        {
+          "name": "email-code-owner",
+          "stage": "code-form",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        },
+        {
+          "name": "email-code-owner",
+          "stage": "verify-code",
+          "method": "POST",
+          "effect": true,
+          "status": 200
+        },
+        {
+          "name": "email-code-owner",
+          "stage": "signed-editor",
+          "method": "GET",
+          "effect": true,
+          "status": 200
+        },
+        {
+          "name": "email-code-owner",
+          "stage": "change",
+          "method": "POST",
+          "effect": true,
+          "status": 200
+        },
+        {
+          "name": "email-code-owner",
+          "stage": "settings",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        },
+        {
+          "name": "email-code-owner",
+          "stage": "settings",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        },
+        {
+          "name": "email-code-owner",
+          "stage": "send-activation",
+          "method": "GET",
+          "effect": true,
+          "status": 200
+        },
+        {
+          "name": "inbox-link",
+          "stage": "activate",
+          "method": "GET",
+          "effect": true,
+          "status": 200
+        },
+        {
+          "name": "email-code-readback",
+          "stage": "settings",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        }
+      ],
+      "proof": {
+        "uid": 2,
+        "type": 0,
+        "service": 1,
+        "sendStatus": 0,
+        "codeLength": 6
+      },
+      "before": {
+        "members": [
+          {
+            "uid": "1",
+            "email": "founder@example.invalid",
+            "emailstatus": "0"
+          },
+          {
+            "uid": "2",
+            "email": "member@example.invalid",
+            "emailstatus": "1"
+          }
+        ],
+        "ucenter": {
+          "uid": 2,
+          "email": "member@example.invalid"
+        },
+        "logs": [],
+        "messages": 0
+      },
+      "delivered": {
+        "members": [
+          {
+            "uid": "1",
+            "email": "founder@example.invalid",
+            "emailstatus": "0"
+          },
+          {
+            "uid": "2",
+            "email": "member@example.invalid",
+            "emailstatus": "1"
+          }
+        ],
+        "ucenter": {
+          "uid": 2,
+          "email": "member@example.invalid"
+        },
+        "logs": [
+          {
+            "logid": "1",
+            "uid": "2",
+            "email": "member@example.invalid",
+            "emailtype": "0",
+            "svctype": "1",
+            "status": "0",
+            "verify": "0"
+          }
+        ],
+        "messages": 1
+      },
+      "afterWrong": {
+        "members": [
+          {
+            "uid": "1",
+            "email": "founder@example.invalid",
+            "emailstatus": "0"
+          },
+          {
+            "uid": "2",
+            "email": "member@example.invalid",
+            "emailstatus": "1"
+          }
+        ],
+        "ucenter": {
+          "uid": 2,
+          "email": "member@example.invalid"
+        },
+        "logs": [
+          {
+            "logid": "1",
+            "uid": "2",
+            "email": "member@example.invalid",
+            "emailtype": "0",
+            "svctype": "1",
+            "status": "0",
+            "verify": "1"
+          }
+        ],
+        "messages": 1
+      },
+      "afterVerification": {
+        "members": [
+          {
+            "uid": "1",
+            "email": "founder@example.invalid",
+            "emailstatus": "0"
+          },
+          {
+            "uid": "2",
+            "email": "member@example.invalid",
+            "emailstatus": "1"
+          }
+        ],
+        "ucenter": {
+          "uid": 2,
+          "email": "member@example.invalid"
+        },
+        "logs": [
+          {
+            "logid": "1",
+            "uid": "2",
+            "email": "member@example.invalid",
+            "emailtype": "0",
+            "svctype": "1",
+            "status": "0",
+            "verify": "2"
+          }
+        ],
+        "messages": 1
+      },
+      "afterSave": {
+        "members": [
+          {
+            "uid": "1",
+            "email": "founder@example.invalid",
+            "emailstatus": "0"
+          },
+          {
+            "uid": "2",
+            "email": "updated+code@example.test",
+            "emailstatus": "0"
+          }
+        ],
+        "ucenter": {
+          "uid": 2,
+          "email": "updated+code@example.test"
+        },
+        "logs": [
+          {
+            "logid": "1",
+            "uid": "2",
+            "email": "member@example.invalid",
+            "emailtype": "0",
+            "svctype": "1",
+            "status": "0",
+            "verify": "2"
+          }
+        ],
+        "messages": 1
+      },
+      "after": {
+        "members": [
+          {
+            "uid": "1",
+            "email": "founder@example.invalid",
+            "emailstatus": "0"
+          },
+          {
+            "uid": "2",
+            "email": "updated+code@example.test",
+            "emailstatus": "1"
+          }
+        ],
+        "ucenter": {
+          "uid": 2,
+          "email": "updated+code@example.test"
+        },
+        "logs": [
+          {
+            "logid": "1",
+            "uid": "2",
+            "email": "member@example.invalid",
+            "emailtype": "0",
+            "svctype": "1",
+            "status": "0",
+            "verify": "2"
+          }
+        ],
+        "messages": 3
+      }
+    },
+    "challenge": {
+      "discuzCommit": "e5ccfa4cb134981ed7de1f7c0cd8f455224e213c",
+      "archiveSHA256": "464d595d80d7690f2a5236a79f1a57679613c052dcc4e5aca2e76479d2499f05",
+      "mode": "challenge",
+      "appRequests": 0,
+      "failures": [],
+      "trace": [
+        {
+          "name": "email-code-owner",
+          "stage": "settings",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        },
+        {
+          "name": "email-code-owner",
+          "stage": "settings",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        },
+        {
+          "name": "email-code-owner",
+          "stage": "methods",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        },
+        {
+          "name": "email-code-owner",
+          "stage": "code-form",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        },
+        {
+          "name": "email-code-owner",
+          "stage": "settings",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        },
+        {
+          "name": "email-code-owner",
+          "stage": "methods",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        },
+        {
+          "name": "email-code-owner",
+          "stage": "code-form",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        },
+        {
+          "name": "email-code-owner",
+          "stage": "settings",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        },
+        {
+          "name": "email-code-owner",
+          "stage": "methods",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        },
+        {
+          "name": "email-code-owner",
+          "stage": "code-form",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        },
+        {
+          "name": "email-code-owner",
+          "stage": "settings",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        },
+        {
+          "name": "email-code-owner",
+          "stage": "methods",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        },
+        {
+          "name": "email-code-owner",
+          "stage": "code-form",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        },
+        {
+          "name": "email-code-owner",
+          "stage": "send-code",
+          "method": "GET",
+          "effect": true,
+          "status": 200
+        }
+      ],
+      "before": {
+        "members": [
+          {
+            "uid": "1",
+            "email": "founder@example.invalid",
+            "emailstatus": "0"
+          },
+          {
+            "uid": "2",
+            "email": "member@example.invalid",
+            "emailstatus": "1"
+          }
+        ],
+        "ucenter": {
+          "uid": 2,
+          "email": "member@example.invalid"
+        },
+        "logs": [],
+        "messages": 0
+      },
+      "sent": "browser"
+    },
+    "loss": {
+      "discuzCommit": "e5ccfa4cb134981ed7de1f7c0cd8f455224e213c",
+      "archiveSHA256": "464d595d80d7690f2a5236a79f1a57679613c052dcc4e5aca2e76479d2499f05",
+      "mode": "loss",
+      "appRequests": 0,
+      "failures": [],
+      "trace": [
+        {
+          "name": "email-code-owner",
+          "stage": "settings",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        },
+        {
+          "name": "email-code-owner",
+          "stage": "settings",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        },
+        {
+          "name": "email-code-owner",
+          "stage": "methods",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        },
+        {
+          "name": "email-code-owner",
+          "stage": "code-form",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        },
+        {
+          "name": "email-code-owner",
+          "stage": "settings",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        },
+        {
+          "name": "email-code-owner",
+          "stage": "methods",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        },
+        {
+          "name": "email-code-owner",
+          "stage": "code-form",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        },
+        {
+          "name": "email-code-owner",
+          "stage": "settings",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        },
+        {
+          "name": "email-code-owner",
+          "stage": "methods",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        },
+        {
+          "name": "email-code-owner",
+          "stage": "code-form",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        },
+        {
+          "name": "email-code-owner",
+          "stage": "settings",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        },
+        {
+          "name": "email-code-owner",
+          "stage": "methods",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        },
+        {
+          "name": "email-code-owner",
+          "stage": "code-form",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        },
+        {
+          "name": "email-code-owner",
+          "stage": "send-code",
+          "method": "GET",
+          "effect": true,
+          "status": 200
+        },
+        {
+          "name": "email-code-owner",
+          "stage": "settings",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        },
+        {
+          "name": "email-code-owner",
+          "stage": "methods",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        },
+        {
+          "name": "email-code-owner",
+          "stage": "code-form",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        },
+        {
+          "name": "email-code-owner",
+          "stage": "verify-code",
+          "method": "POST",
+          "effect": true,
+          "status": 200,
+          "responseLost": true
+        }
+      ],
+      "proof": {
+        "uid": 2,
+        "type": 0,
+        "service": 1,
+        "sendStatus": 0,
+        "codeLength": 6
+      },
+      "before": {
+        "members": [
+          {
+            "uid": "1",
+            "email": "founder@example.invalid",
+            "emailstatus": "0"
+          },
+          {
+            "uid": "2",
+            "email": "member@example.invalid",
+            "emailstatus": "1"
+          }
+        ],
+        "ucenter": {
+          "uid": 2,
+          "email": "member@example.invalid"
+        },
+        "logs": [],
+        "messages": 0
+      },
+      "delivered": {
+        "members": [
+          {
+            "uid": "1",
+            "email": "founder@example.invalid",
+            "emailstatus": "0"
+          },
+          {
+            "uid": "2",
+            "email": "member@example.invalid",
+            "emailstatus": "1"
+          }
+        ],
+        "ucenter": {
+          "uid": 2,
+          "email": "member@example.invalid"
+        },
+        "logs": [
+          {
+            "logid": "1",
+            "uid": "2",
+            "email": "member@example.invalid",
+            "emailtype": "0",
+            "svctype": "1",
+            "status": "0",
+            "verify": "0"
+          }
+        ],
+        "messages": 1
+      },
+      "after": {
+        "members": [
+          {
+            "uid": "1",
+            "email": "founder@example.invalid",
+            "emailstatus": "0"
+          },
+          {
+            "uid": "2",
+            "email": "member@example.invalid",
+            "emailstatus": "1"
+          }
+        ],
+        "ucenter": {
+          "uid": 2,
+          "email": "member@example.invalid"
+        },
+        "logs": [
+          {
+            "logid": "1",
+            "uid": "2",
+            "email": "member@example.invalid",
+            "emailtype": "0",
+            "svctype": "1",
+            "status": "0",
+            "verify": "1"
+          }
+        ],
+        "messages": 1
+      }
+    },
+    "credential": {
+      "discuzCommit": "e5ccfa4cb134981ed7de1f7c0cd8f455224e213c",
+      "archiveSHA256": "464d595d80d7690f2a5236a79f1a57679613c052dcc4e5aca2e76479d2499f05",
+      "mode": "credential",
+      "appRequests": 0,
+      "failures": [],
+      "trace": [
+        {
+          "name": "email-code-owner",
+          "stage": "settings",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        },
+        {
+          "name": "email-code-owner",
+          "stage": "settings",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        },
+        {
+          "name": "email-code-owner",
+          "stage": "methods",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        },
+        {
+          "name": "email-code-owner",
+          "stage": "code-form",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        },
+        {
+          "name": "email-code-owner",
+          "stage": "settings",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        },
+        {
+          "name": "email-code-owner",
+          "stage": "methods",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        },
+        {
+          "name": "email-code-owner",
+          "stage": "code-form",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        },
+        {
+          "name": "email-code-owner",
+          "stage": "settings",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        },
+        {
+          "name": "email-code-owner",
+          "stage": "methods",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        },
+        {
+          "name": "email-code-owner",
+          "stage": "code-form",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        },
+        {
+          "name": "email-code-owner",
+          "stage": "settings",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        },
+        {
+          "name": "email-code-owner",
+          "stage": "methods",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        },
+        {
+          "name": "email-code-owner",
+          "stage": "code-form",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        },
+        {
+          "name": "email-code-owner",
+          "stage": "send-code",
+          "method": "GET",
+          "effect": true,
+          "status": 200
+        },
+        {
+          "name": "email-code-owner",
+          "stage": "settings",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        },
+        {
+          "name": "email-code-owner",
+          "stage": "methods",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        },
+        {
+          "name": "email-code-owner",
+          "stage": "code-form",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        },
+        {
+          "name": "email-code-owner",
+          "stage": "verify-code",
+          "method": "POST",
+          "effect": true,
+          "status": 200
+        },
+        {
+          "name": "email-code-owner",
+          "stage": "settings",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        },
+        {
+          "name": "email-code-owner",
+          "stage": "methods",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        },
+        {
+          "name": "email-code-owner",
+          "stage": "code-form",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        },
+        {
+          "name": "email-code-owner",
+          "stage": "settings",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        },
+        {
+          "name": "email-code-owner",
+          "stage": "methods",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        },
+        {
+          "name": "email-code-owner",
+          "stage": "code-form",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        },
+        {
+          "name": "email-code-owner",
+          "stage": "verify-code",
+          "method": "POST",
+          "effect": true,
+          "status": 200
+        },
+        {
+          "name": "email-code-owner",
+          "stage": "signed-editor",
+          "method": "GET",
+          "effect": true,
+          "status": 200
+        },
+        {
+          "name": "email-code-owner",
+          "stage": "change",
+          "method": "POST",
+          "effect": true,
+          "status": 200
+        },
+        {
+          "name": "fresh-current",
+          "stage": "settings",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        },
+        {
+          "name": "fresh-current",
+          "stage": "login",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        },
+        {
+          "name": "fresh-current",
+          "stage": "login",
+          "method": "POST",
+          "effect": true,
+          "status": 200
+        },
+        {
+          "name": "fresh-current",
+          "stage": "settings",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        },
+        {
+          "name": "fresh-former",
+          "stage": "settings",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        },
+        {
+          "name": "fresh-former",
+          "stage": "login",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        },
+        {
+          "name": "fresh-former",
+          "stage": "login",
+          "method": "POST",
+          "effect": true,
+          "status": 200
+        },
+        {
+          "name": "fresh-former",
+          "stage": "settings",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        }
+      ],
+      "proof": {
+        "uid": 2,
+        "type": 0,
+        "service": 1,
+        "sendStatus": 0,
+        "codeLength": 40
+      },
+      "before": {
+        "members": [
+          {
+            "uid": "1",
+            "email": "founder@example.invalid",
+            "emailstatus": "0"
+          },
+          {
+            "uid": "2",
+            "email": "member@example.invalid",
+            "emailstatus": "1"
+          }
+        ],
+        "ucenter": {
+          "uid": 2,
+          "email": "member@example.invalid"
+        },
+        "logs": [],
+        "messages": 0
+      },
+      "delivered": {
+        "members": [
+          {
+            "uid": "1",
+            "email": "founder@example.invalid",
+            "emailstatus": "0"
+          },
+          {
+            "uid": "2",
+            "email": "member@example.invalid",
+            "emailstatus": "1"
+          }
+        ],
+        "ucenter": {
+          "uid": 2,
+          "email": "member@example.invalid"
+        },
+        "logs": [
+          {
+            "logid": "1",
+            "uid": "2",
+            "email": "member@example.invalid",
+            "emailtype": "0",
+            "svctype": "1",
+            "status": "0",
+            "verify": "0"
+          }
+        ],
+        "messages": 1
+      },
+      "afterVerification": {
+        "members": [
+          {
+            "uid": "1",
+            "email": "founder@example.invalid",
+            "emailstatus": "0"
+          },
+          {
+            "uid": "2",
+            "email": "member@example.invalid",
+            "emailstatus": "1"
+          }
+        ],
+        "ucenter": {
+          "uid": 2,
+          "email": "member@example.invalid"
+        },
+        "logs": [
+          {
+            "logid": "1",
+            "uid": "2",
+            "email": "member@example.invalid",
+            "emailtype": "0",
+            "svctype": "1",
+            "status": "0",
+            "verify": "2"
+          }
+        ],
+        "messages": 1
+      },
+      "afterSave": {
+        "members": [
+          {
+            "uid": "1",
+            "email": "founder@example.invalid",
+            "emailstatus": "0"
+          },
+          {
+            "uid": "2",
+            "email": "member@example.invalid",
+            "emailstatus": "1"
+          }
+        ],
+        "ucenter": {
+          "uid": 2,
+          "email": "member@example.invalid"
+        },
+        "logs": [
+          {
+            "logid": "1",
+            "uid": "2",
+            "email": "member@example.invalid",
+            "emailtype": "0",
+            "svctype": "1",
+            "status": "0",
+            "verify": "2"
+          }
+        ],
+        "messages": 1
+      },
+      "signIn": {
+        "exactMember": "2",
+        "incorrectInput": "refused"
+      }
+    },
+    "question": {
+      "discuzCommit": "e5ccfa4cb134981ed7de1f7c0cd8f455224e213c",
+      "archiveSHA256": "464d595d80d7690f2a5236a79f1a57679613c052dcc4e5aca2e76479d2499f05",
+      "mode": "question",
+      "appRequests": 0,
+      "failures": [],
+      "trace": [
+        {
+          "name": "email-code-owner",
+          "stage": "settings",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        },
+        {
+          "name": "email-code-owner",
+          "stage": "settings",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        },
+        {
+          "name": "email-code-owner",
+          "stage": "methods",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        },
+        {
+          "name": "email-code-owner",
+          "stage": "code-form",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        },
+        {
+          "name": "email-code-owner",
+          "stage": "settings",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        },
+        {
+          "name": "email-code-owner",
+          "stage": "methods",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        },
+        {
+          "name": "email-code-owner",
+          "stage": "code-form",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        },
+        {
+          "name": "email-code-owner",
+          "stage": "settings",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        },
+        {
+          "name": "email-code-owner",
+          "stage": "methods",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        },
+        {
+          "name": "email-code-owner",
+          "stage": "code-form",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        },
+        {
+          "name": "email-code-owner",
+          "stage": "settings",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        },
+        {
+          "name": "email-code-owner",
+          "stage": "methods",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        },
+        {
+          "name": "email-code-owner",
+          "stage": "code-form",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        },
+        {
+          "name": "email-code-owner",
+          "stage": "send-code",
+          "method": "GET",
+          "effect": true,
+          "status": 200
+        },
+        {
+          "name": "email-code-owner",
+          "stage": "settings",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        },
+        {
+          "name": "email-code-owner",
+          "stage": "methods",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        },
+        {
+          "name": "email-code-owner",
+          "stage": "code-form",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        },
+        {
+          "name": "email-code-owner",
+          "stage": "verify-code",
+          "method": "POST",
+          "effect": true,
+          "status": 200
+        },
+        {
+          "name": "email-code-owner",
+          "stage": "settings",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        },
+        {
+          "name": "email-code-owner",
+          "stage": "methods",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        },
+        {
+          "name": "email-code-owner",
+          "stage": "code-form",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        },
+        {
+          "name": "email-code-owner",
+          "stage": "settings",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        },
+        {
+          "name": "email-code-owner",
+          "stage": "methods",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        },
+        {
+          "name": "email-code-owner",
+          "stage": "code-form",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        },
+        {
+          "name": "email-code-owner",
+          "stage": "verify-code",
+          "method": "POST",
+          "effect": true,
+          "status": 200
+        },
+        {
+          "name": "email-code-owner",
+          "stage": "signed-editor",
+          "method": "GET",
+          "effect": true,
+          "status": 200
+        },
+        {
+          "name": "email-code-owner",
+          "stage": "change",
+          "method": "POST",
+          "effect": true,
+          "status": 200
+        },
+        {
+          "name": "fresh-current",
+          "stage": "settings",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        },
+        {
+          "name": "fresh-current",
+          "stage": "login",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        },
+        {
+          "name": "fresh-current",
+          "stage": "login",
+          "method": "POST",
+          "effect": true,
+          "status": 200
+        },
+        {
+          "name": "fresh-current",
+          "stage": "settings",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        },
+        {
+          "name": "fresh-wrong-answer",
+          "stage": "settings",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        },
+        {
+          "name": "fresh-wrong-answer",
+          "stage": "login",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        },
+        {
+          "name": "fresh-wrong-answer",
+          "stage": "login",
+          "method": "POST",
+          "effect": true,
+          "status": 200
+        },
+        {
+          "name": "fresh-wrong-answer",
+          "stage": "settings",
+          "method": "GET",
+          "effect": false,
+          "status": 200
+        }
+      ],
+      "proof": {
+        "uid": 2,
+        "type": 0,
+        "service": 1,
+        "sendStatus": 0,
+        "codeLength": 6
+      },
+      "before": {
+        "members": [
+          {
+            "uid": "1",
+            "email": "founder@example.invalid",
+            "emailstatus": "0"
+          },
+          {
+            "uid": "2",
+            "email": "member@example.invalid",
+            "emailstatus": "1"
+          }
+        ],
+        "ucenter": {
+          "uid": 2,
+          "email": "member@example.invalid"
+        },
+        "logs": [],
+        "messages": 0
+      },
+      "delivered": {
+        "members": [
+          {
+            "uid": "1",
+            "email": "founder@example.invalid",
+            "emailstatus": "0"
+          },
+          {
+            "uid": "2",
+            "email": "member@example.invalid",
+            "emailstatus": "1"
+          }
+        ],
+        "ucenter": {
+          "uid": 2,
+          "email": "member@example.invalid"
+        },
+        "logs": [
+          {
+            "logid": "1",
+            "uid": "2",
+            "email": "member@example.invalid",
+            "emailtype": "0",
+            "svctype": "1",
+            "status": "0",
+            "verify": "0"
+          }
+        ],
+        "messages": 1
+      },
+      "afterVerification": {
+        "members": [
+          {
+            "uid": "1",
+            "email": "founder@example.invalid",
+            "emailstatus": "0"
+          },
+          {
+            "uid": "2",
+            "email": "member@example.invalid",
+            "emailstatus": "1"
+          }
+        ],
+        "ucenter": {
+          "uid": 2,
+          "email": "member@example.invalid"
+        },
+        "logs": [
+          {
+            "logid": "1",
+            "uid": "2",
+            "email": "member@example.invalid",
+            "emailtype": "0",
+            "svctype": "1",
+            "status": "0",
+            "verify": "2"
+          }
+        ],
+        "messages": 1
+      },
+      "afterSave": {
+        "members": [
+          {
+            "uid": "1",
+            "email": "founder@example.invalid",
+            "emailstatus": "0"
+          },
+          {
+            "uid": "2",
+            "email": "member@example.invalid",
+            "emailstatus": "1"
+          }
+        ],
+        "ucenter": {
+          "uid": 2,
+          "email": "member@example.invalid"
+        },
+        "logs": [
+          {
+            "logid": "1",
+            "uid": "2",
+            "email": "member@example.invalid",
+            "emailtype": "0",
+            "svctype": "1",
+            "status": "0",
+            "verify": "2"
+          }
+        ],
+        "messages": 1
+      },
+      "signIn": {
+        "exactMember": "2",
+        "incorrectInput": "refused"
+      }
+    }
+  }
+}
