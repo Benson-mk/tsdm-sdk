@@ -415,6 +415,8 @@ export type { HomepageMessageCheck, PrivateMessagePrompt } from "./forum-client/
 
 export { createSpaceClient } from "./forum-client/spaces/client.js";
 export type {
+  NativeSpaceClientOptions,
+  NativeSpaceRequest,
   PreparedSpaceWrite,
   PrepareSpaceWrite,
   SpaceClient,
@@ -426,6 +428,7 @@ export type {
   SpacePage,
   SpacePreparation,
   SpaceRead,
+  SpaceReadIntent,
   SpaceRequest,
   SpaceView,
 } from "./forum-client/spaces/client.js";

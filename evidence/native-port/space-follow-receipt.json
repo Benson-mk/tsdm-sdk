@@ -1,0 +1,465 @@
+{
+  "date": "2026-12-12",
+  "discuzCommit": "e5ccfa4cb134981ed7de1f7c0cd8f455224e213c",
+  "archiveSHA256": "56b6d3c14c8256adaff4b2386795b4bd717c2f2c90c6260788dd86972b69f191",
+  "liveFollowingPage": {
+    "session": "signed in",
+    "path": "/home.php?mod=follow&do=following",
+    "forumContainer": true,
+    "emptyFollowingMarker": true,
+    "loginPrompt": false,
+    "connectionError": false
+  },
+  "stock": {
+    "discuzCommit": "e5ccfa4cb134981ed7de1f7c0cd8f455224e213c",
+    "archiveSHA256": "56b6d3c14c8256adaff4b2386795b4bd717c2f2c90c6260788dd86972b69f191",
+    "appRequests": 0,
+    "nativeSDKRequests": 28,
+    "trace": [
+      {
+        "path": "/home.php?mod=follow&do=following",
+        "method": "GET",
+        "effect": false,
+        "fields": []
+      },
+      {
+        "path": "/home.php?mod=follow&do=following&uid=2",
+        "method": "GET",
+        "effect": false,
+        "fields": []
+      },
+      {
+        "path": "/home.php?mod=spacecp&ac=follow&op=add&fuid=2&from=head&inajax=1",
+        "method": "POST",
+        "effect": true,
+        "fields": [
+          "handlekey",
+          "hash"
+        ]
+      },
+      {
+        "path": "/home.php?mod=follow&do=following",
+        "method": "GET",
+        "effect": false,
+        "fields": []
+      },
+      {
+        "path": "/home.php?mod=follow&do=follower&uid=2",
+        "method": "GET",
+        "effect": true,
+        "fields": []
+      },
+      {
+        "path": "/home.php?mod=follow&do=follower&uid=2",
+        "method": "GET",
+        "effect": true,
+        "fields": []
+      },
+      {
+        "path": "/home.php?mod=follow&do=following",
+        "method": "GET",
+        "effect": false,
+        "fields": []
+      },
+      {
+        "path": "/home.php?mod=spacecp&ac=follow&op=bkname&fuid=2&handlekey=followbkame_2&inajax=1&infloat=yes",
+        "method": "GET",
+        "effect": false,
+        "fields": []
+      },
+      {
+        "path": "/home.php?mod=spacecp&ac=follow&op=bkname&fuid=2&inajax=1",
+        "method": "POST",
+        "effect": true,
+        "fields": [
+          "bkname",
+          "editbkname",
+          "formhash",
+          "handlekey",
+          "referer"
+        ]
+      },
+      {
+        "path": "/home.php?mod=follow&do=following",
+        "method": "GET",
+        "effect": false,
+        "fields": []
+      },
+      {
+        "path": "/home.php?mod=follow&do=following",
+        "method": "GET",
+        "effect": false,
+        "fields": []
+      },
+      {
+        "path": "/home.php?mod=spacecp&ac=follow&op=del&fuid=2&inajax=1",
+        "method": "POST",
+        "effect": true,
+        "fields": [
+          "handlekey",
+          "hash"
+        ]
+      },
+      {
+        "path": "/home.php?mod=follow&do=following",
+        "method": "GET",
+        "effect": false,
+        "fields": []
+      },
+      {
+        "path": "/home.php?mod=follow&view=follow",
+        "method": "GET",
+        "effect": true,
+        "fields": []
+      },
+      {
+        "path": "/home.php?mod=follow&uid=2&do=view",
+        "method": "GET",
+        "effect": false,
+        "fields": []
+      },
+      {
+        "path": "/home.php?mod=follow&uid=2&do=view",
+        "method": "GET",
+        "effect": false,
+        "fields": []
+      },
+      {
+        "path": "/home.php?mod=spacecp&ac=follow&op=relay&tid=1&feedid=1&handlekey=qrelay_1&inajax=1",
+        "method": "GET",
+        "effect": false,
+        "fields": []
+      },
+      {
+        "path": "/home.php?mod=spacecp&ac=follow&op=relay&tid=1&inajax=1",
+        "method": "POST",
+        "effect": true,
+        "fields": [
+          "formhash",
+          "handlekey",
+          "note",
+          "referer",
+          "relaysubmit",
+          "tid"
+        ]
+      },
+      {
+        "path": "/home.php?mod=follow&uid=1&do=view",
+        "method": "GET",
+        "effect": false,
+        "fields": []
+      },
+      {
+        "path": "/home.php?mod=follow&uid=1&do=view",
+        "method": "GET",
+        "effect": false,
+        "fields": []
+      },
+      {
+        "path": "/home.php?mod=spacecp&ac=follow&op=delete&feedid=2&handlekey=c_delete_2&inajax=1&infloat=yes",
+        "method": "GET",
+        "effect": false,
+        "fields": []
+      },
+      {
+        "path": "/home.php?mod=spacecp&ac=follow&op=delete&feedid=2&inajax=1",
+        "method": "POST",
+        "effect": true,
+        "fields": [
+          "deletesubmit",
+          "formhash",
+          "handlekey",
+          "referer"
+        ]
+      },
+      {
+        "path": "/home.php?mod=follow&uid=1&do=view",
+        "method": "GET",
+        "effect": false,
+        "fields": []
+      },
+      {
+        "path": "/home.php?mod=follow&uid=2&do=view",
+        "method": "GET",
+        "effect": false,
+        "fields": []
+      },
+      {
+        "path": "/home.php?mod=follow&uid=2&do=view",
+        "method": "GET",
+        "effect": false,
+        "fields": []
+      },
+      {
+        "path": "/home.php?mod=spacecp&ac=follow&op=relay&tid=1&feedid=1&handlekey=qrelay_1&inajax=1",
+        "method": "GET",
+        "effect": false,
+        "fields": []
+      },
+      {
+        "path": "/home.php?mod=spacecp&ac=follow&op=relay&tid=1&inajax=1",
+        "method": "POST",
+        "effect": true,
+        "fields": [
+          "addnewreply",
+          "formhash",
+          "handlekey",
+          "note",
+          "referer",
+          "relaysubmit",
+          "tid"
+        ]
+      },
+      {
+        "path": "/home.php?mod=follow&uid=1&do=view",
+        "method": "GET",
+        "effect": false,
+        "fields": []
+      }
+    ]
+  },
+  "pagination": {
+    "discuzCommit": "e5ccfa4cb134981ed7de1f7c0cd8f455224e213c",
+    "archiveSHA256": "56b6d3c14c8256adaff4b2386795b4bd717c2f2c90c6260788dd86972b69f191",
+    "appRequests": 0,
+    "nativeSDKRequests": 34,
+    "trace": [
+      {
+        "path": "/home.php?mod=follow&do=following",
+        "method": "GET",
+        "effect": false,
+        "fields": []
+      },
+      {
+        "path": "/home.php?mod=follow&do=following&uid=2",
+        "method": "GET",
+        "effect": false,
+        "fields": []
+      },
+      {
+        "path": "/home.php?mod=spacecp&ac=follow&op=add&fuid=2&from=head&inajax=1",
+        "method": "POST",
+        "effect": true,
+        "fields": [
+          "handlekey",
+          "hash"
+        ]
+      },
+      {
+        "path": "/home.php?mod=follow&do=following",
+        "method": "GET",
+        "effect": false,
+        "fields": []
+      },
+      {
+        "path": "/home.php?mod=follow&do=follower&uid=2",
+        "method": "GET",
+        "effect": true,
+        "fields": []
+      },
+      {
+        "path": "/home.php?mod=follow&do=follower&uid=2",
+        "method": "GET",
+        "effect": true,
+        "fields": []
+      },
+      {
+        "path": "/home.php?mod=follow&do=following",
+        "method": "GET",
+        "effect": false,
+        "fields": []
+      },
+      {
+        "path": "/home.php?mod=spacecp&ac=follow&op=bkname&fuid=2&handlekey=followbkame_2&inajax=1&infloat=yes",
+        "method": "GET",
+        "effect": false,
+        "fields": []
+      },
+      {
+        "path": "/home.php?mod=spacecp&ac=follow&op=bkname&fuid=2&inajax=1",
+        "method": "POST",
+        "effect": true,
+        "fields": [
+          "bkname",
+          "editbkname",
+          "formhash",
+          "handlekey",
+          "referer"
+        ]
+      },
+      {
+        "path": "/home.php?mod=follow&do=following",
+        "method": "GET",
+        "effect": false,
+        "fields": []
+      },
+      {
+        "path": "/home.php?mod=follow&do=following",
+        "method": "GET",
+        "effect": false,
+        "fields": []
+      },
+      {
+        "path": "/home.php?mod=spacecp&ac=follow&op=del&fuid=2&inajax=1",
+        "method": "POST",
+        "effect": true,
+        "fields": [
+          "handlekey",
+          "hash"
+        ]
+      },
+      {
+        "path": "/home.php?mod=follow&do=following",
+        "method": "GET",
+        "effect": false,
+        "fields": []
+      },
+      {
+        "path": "/home.php?mod=follow&view=follow",
+        "method": "GET",
+        "effect": true,
+        "fields": []
+      },
+      {
+        "path": "/home.php?mod=follow&uid=2&do=view",
+        "method": "GET",
+        "effect": false,
+        "fields": []
+      },
+      {
+        "path": "/home.php?mod=follow&uid=2&do=view",
+        "method": "GET",
+        "effect": false,
+        "fields": []
+      },
+      {
+        "path": "/home.php?mod=spacecp&ac=follow&op=relay&tid=1&feedid=1&handlekey=qrelay_1&inajax=1",
+        "method": "GET",
+        "effect": false,
+        "fields": []
+      },
+      {
+        "path": "/home.php?mod=spacecp&ac=follow&op=relay&tid=1&inajax=1",
+        "method": "POST",
+        "effect": true,
+        "fields": [
+          "formhash",
+          "handlekey",
+          "note",
+          "referer",
+          "relaysubmit",
+          "tid"
+        ]
+      },
+      {
+        "path": "/home.php?mod=follow&uid=1&do=view",
+        "method": "GET",
+        "effect": false,
+        "fields": []
+      },
+      {
+        "path": "/home.php?mod=follow&uid=1&do=view",
+        "method": "GET",
+        "effect": false,
+        "fields": []
+      },
+      {
+        "path": "/home.php?mod=spacecp&ac=follow&op=delete&feedid=2&handlekey=c_delete_2&inajax=1&infloat=yes",
+        "method": "GET",
+        "effect": false,
+        "fields": []
+      },
+      {
+        "path": "/home.php?mod=spacecp&ac=follow&op=delete&feedid=2&inajax=1",
+        "method": "POST",
+        "effect": true,
+        "fields": [
+          "deletesubmit",
+          "formhash",
+          "handlekey",
+          "referer"
+        ]
+      },
+      {
+        "path": "/home.php?mod=follow&uid=1&do=view",
+        "method": "GET",
+        "effect": false,
+        "fields": []
+      },
+      {
+        "path": "/home.php?mod=follow&uid=2&do=view",
+        "method": "GET",
+        "effect": false,
+        "fields": []
+      },
+      {
+        "path": "/home.php?mod=follow&uid=2&do=view",
+        "method": "GET",
+        "effect": false,
+        "fields": []
+      },
+      {
+        "path": "/home.php?mod=spacecp&ac=follow&op=relay&tid=1&feedid=1&handlekey=qrelay_1&inajax=1",
+        "method": "GET",
+        "effect": false,
+        "fields": []
+      },
+      {
+        "path": "/home.php?mod=spacecp&ac=follow&op=relay&tid=1&inajax=1",
+        "method": "POST",
+        "effect": true,
+        "fields": [
+          "addnewreply",
+          "formhash",
+          "handlekey",
+          "note",
+          "referer",
+          "relaysubmit",
+          "tid"
+        ]
+      },
+      {
+        "path": "/home.php?mod=follow&uid=1&do=view",
+        "method": "GET",
+        "effect": false,
+        "fields": []
+      },
+      {
+        "path": "/home.php?mod=follow&do=following&uid=1",
+        "method": "GET",
+        "effect": false,
+        "fields": []
+      },
+      {
+        "path": "/home.php?mod=follow&do=follower&uid=1",
+        "method": "GET",
+        "effect": true,
+        "fields": []
+      },
+      {
+        "path": "/home.php?mod=follow&do=following&uid=1",
+        "method": "GET",
+        "effect": false,
+        "fields": []
+      },
+      {
+        "path": "/home.php?mod=follow&do=following&page=2",
+        "method": "GET",
+        "effect": false,
+        "fields": []
+      },
+      {
+        "path": "/home.php?mod=follow&do=follower&page=2",
+        "method": "GET",
+        "effect": true,
+        "fields": []
+      },
+      {
+        "path": "/home.php?mod=follow&do=following&uid=1&page=2",
+        "method": "GET",
+        "effect": false,
+        "fields": []
+      }
+    ]
+  }
+}

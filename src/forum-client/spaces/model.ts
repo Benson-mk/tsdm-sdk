@@ -55,6 +55,7 @@ export type SpaceRead =
         | "missing"
         | "limited"
         | "unavailable"
+        | "requires-acknowledgment"
         | "session-changed";
       url: string;
       message: string;
@@ -71,10 +72,25 @@ export type SpaceRequest = { fresh: true; session: string } & (
 );
 export interface SpaceClientOptions {
   origin: string;
+  mode?: "auto";
   session(): string | null;
   transport: {
     request(url: string, request: SpaceRequest): Promise<HostResponse>;
   };
+}
+
+export type NativeSpaceRequest =
+  | SpaceRequest
+  | { fresh: true; session: string; method: "GET"; effect: true };
+export interface NativeSpaceClientOptions
+  extends Omit<SpaceClientOptions, "mode" | "transport"> {
+  mode: "native";
+  transport: {
+    request(url: string, request: NativeSpaceRequest): Promise<HostResponse>;
+  };
+}
+export interface SpaceReadIntent {
+  acknowledge?: boolean;
 }
 
 export type SpaceCommand =
@@ -115,6 +131,7 @@ export interface PrepareSpaceWrite {
   accountId: string;
   source: string | null;
   command: SpaceCommand;
+  acknowledge?: boolean;
 }
 export interface PreparedSpaceWrite {
   kind: "prepared";

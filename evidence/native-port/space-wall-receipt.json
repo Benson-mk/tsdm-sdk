@@ -1,0 +1,783 @@
+{
+  "date": "2026-12-12",
+  "discuzCommit": "e5ccfa4cb134981ed7de1f7c0cd8f455224e213c",
+  "archiveSHA256": "56b6d3c14c8256adaff4b2386795b4bd717c2f2c90c6260788dd86972b69f191",
+  "liveWallPage": {
+    "session": "signed in",
+    "path": "/home.php?mod=space&do=wall",
+    "forumContainer": true,
+    "quickForm": true,
+    "commentContainer": true,
+    "loginPrompt": false,
+    "connectionError": false
+  },
+  "appRequests": 0,
+  "observations": [
+    "empty founder wall on stock HTML and SDK readback",
+    "empty member wall on stock HTML and SDK readback",
+    "a quick form with a different wall ID is rejected",
+    "owner control qualifies receipt",
+    "owner control uses the offered form and target",
+    "owner control stored the exact wall, author and content",
+    "owner control callback carries the independently observed CID",
+    "owner control on stock HTML and SDK readback",
+    "owner control focused read on stock HTML and SDK readback",
+    "a member cannot prepare deletion without a stock delete control",
+    "new wall post qualifies receipt",
+    "new wall post uses the offered form and target",
+    "new wall post stored the exact wall, author and content",
+    "new wall post callback carries the independently observed CID",
+    "new wall post on stock HTML and SDK readback",
+    "new wall post focused read on stock HTML and SDK readback",
+    "recipient wall control qualifies receipt",
+    "recipient wall control uses the offered form and target",
+    "recipient wall control stored the exact wall, author and content",
+    "recipient wall control callback carries the independently observed CID",
+    "recipient wall control on stock HTML and SDK readback",
+    "recipient wall control focused read on stock HTML and SDK readback",
+    "a reply form with a different source owner is rejected",
+    "quoted reply qualifies receipt",
+    "quoted reply uses the offered form and target",
+    "quoted reply stored the exact wall, author and content",
+    "quoted reply callback carries the independently observed CID",
+    "quoted reply on stock HTML and SDK readback",
+    "quoted reply focused read on stock HTML and SDK readback",
+    "source wall after quoted reply on stock HTML and SDK readback",
+    "delete quoted reply qualifies receipt",
+    "delete quoted reply uses the offered form and target",
+    "delete removes the exact CID and preserves all other rows",
+    "recipient after delete on stock HTML and SDK readback",
+    "source wall after delete on stock HTML and SDK readback",
+    "focused deleted CID has no stock row",
+    "delete with mismatched receipt CID qualifies receipt",
+    "delete with mismatched receipt CID uses the offered form and target",
+    "mismatched receipt did not change the stored delete target",
+    "source wall final on stock HTML and SDK readback",
+    "recipient wall final on stock HTML and SDK readback"
+  ],
+  "failures": [],
+  "trace": [
+    {
+      "method": "GET",
+      "op": null,
+      "uid": "1",
+      "cid": null,
+      "fields": {},
+      "status": 200,
+      "form": {
+        "id": "quickcommentform_1",
+        "keys": {
+          "id": "1",
+          "idtype": "uid",
+          "cid": null,
+          "handlekey": "qcwall_1",
+          "commentsubmit": "true",
+          "deletesubmit": null,
+          "quickcomment": "true"
+        },
+        "action": "home.php?mod=spacecp&amp;ac=comment"
+      }
+    },
+    {
+      "method": "GET",
+      "op": null,
+      "uid": "2",
+      "cid": null,
+      "fields": {},
+      "status": 200,
+      "form": {
+        "id": "quickcommentform_2",
+        "keys": {
+          "id": "2",
+          "idtype": "uid",
+          "cid": null,
+          "handlekey": "qcwall_2",
+          "commentsubmit": "true",
+          "deletesubmit": null,
+          "quickcomment": "true"
+        },
+        "action": "home.php?mod=spacecp&amp;ac=comment"
+      }
+    },
+    {
+      "method": "GET",
+      "op": null,
+      "uid": "1",
+      "cid": null,
+      "fields": {},
+      "status": 200,
+      "form": {
+        "id": "quickcommentform_1",
+        "keys": {
+          "id": "1",
+          "idtype": "uid",
+          "cid": null,
+          "handlekey": "qcwall_1",
+          "commentsubmit": "true",
+          "deletesubmit": null,
+          "quickcomment": "true"
+        },
+        "action": "home.php?mod=spacecp&amp;ac=comment"
+      }
+    },
+    {
+      "method": "GET",
+      "op": null,
+      "uid": "1",
+      "cid": null,
+      "fields": {},
+      "status": 200,
+      "form": {
+        "id": "quickcommentform_1",
+        "keys": {
+          "id": "1",
+          "idtype": "uid",
+          "cid": null,
+          "handlekey": "qcwall_1",
+          "commentsubmit": "true",
+          "deletesubmit": null,
+          "quickcomment": "true"
+        },
+        "action": "home.php?mod=spacecp&amp;ac=comment"
+      }
+    },
+    {
+      "method": "POST",
+      "op": null,
+      "uid": null,
+      "cid": null,
+      "fields": {
+        "id": "1",
+        "idtype": "uid",
+        "commentsubmit": "true",
+        "quickcomment": "true",
+        "message": "Keep the wall owner note",
+        "referer": "home.php?mod=space&uid=&do=wall",
+        "handlekey": "qcwall_1"
+      },
+      "status": 200,
+      "callbacks": [
+        "if(typeof succeedhandle_qcwall_1=='function') {succeedhandle_qcwall_1('https://127.0.0.1:52672/./home.php?mod=space&uid=&do=wall', 'Operation successful ', {'cid':'1'});}"
+      ],
+      "formHashMatches": true
+    },
+    {
+      "method": "GET",
+      "op": null,
+      "uid": "1",
+      "cid": null,
+      "fields": {},
+      "status": 200,
+      "form": {
+        "id": "quickcommentform_1",
+        "keys": {
+          "id": "1",
+          "idtype": "uid",
+          "cid": null,
+          "handlekey": "qcwall_1",
+          "commentsubmit": "true",
+          "deletesubmit": null,
+          "quickcomment": "true"
+        },
+        "action": "home.php?mod=spacecp&amp;ac=comment"
+      }
+    },
+    {
+      "method": "GET",
+      "op": null,
+      "uid": "1",
+      "cid": "1",
+      "fields": {},
+      "status": 200,
+      "form": {
+        "id": "quickcommentform_1",
+        "keys": {
+          "id": "1",
+          "idtype": "uid",
+          "cid": null,
+          "handlekey": "qcwall_1",
+          "commentsubmit": "true",
+          "deletesubmit": null,
+          "quickcomment": "true"
+        },
+        "action": "home.php?mod=spacecp&amp;ac=comment"
+      }
+    },
+    {
+      "method": "GET",
+      "op": null,
+      "uid": "1",
+      "cid": null,
+      "fields": {},
+      "status": 200,
+      "form": {
+        "id": "quickcommentform_1",
+        "keys": {
+          "id": "1",
+          "idtype": "uid",
+          "cid": null,
+          "handlekey": "qcwall_1",
+          "commentsubmit": "true",
+          "deletesubmit": null,
+          "quickcomment": "true"
+        },
+        "action": "home.php?mod=spacecp&amp;ac=comment"
+      }
+    },
+    {
+      "method": "GET",
+      "op": null,
+      "uid": "1",
+      "cid": null,
+      "fields": {},
+      "status": 200,
+      "form": {
+        "id": "quickcommentform_1",
+        "keys": {
+          "id": "1",
+          "idtype": "uid",
+          "cid": null,
+          "handlekey": "qcwall_1",
+          "commentsubmit": "true",
+          "deletesubmit": null,
+          "quickcomment": "true"
+        },
+        "action": "home.php?mod=spacecp&amp;ac=comment"
+      }
+    },
+    {
+      "method": "POST",
+      "op": null,
+      "uid": null,
+      "cid": null,
+      "fields": {
+        "id": "1",
+        "idtype": "uid",
+        "commentsubmit": "true",
+        "quickcomment": "true",
+        "message": "Stock wall opening",
+        "referer": "home.php?mod=space&uid=&do=wall",
+        "handlekey": "qcwall_1"
+      },
+      "status": 200,
+      "callbacks": [
+        "if(typeof succeedhandle_qcwall_1=='function') {succeedhandle_qcwall_1('https://127.0.0.1:52672/./home.php?mod=space&uid=&do=wall', 'Operation successful ', {'cid':'2'});}"
+      ],
+      "formHashMatches": true
+    },
+    {
+      "method": "GET",
+      "op": null,
+      "uid": "1",
+      "cid": null,
+      "fields": {},
+      "status": 200,
+      "form": {
+        "id": "quickcommentform_1",
+        "keys": {
+          "id": "1",
+          "idtype": "uid",
+          "cid": null,
+          "handlekey": "qcwall_1",
+          "commentsubmit": "true",
+          "deletesubmit": null,
+          "quickcomment": "true"
+        },
+        "action": "home.php?mod=spacecp&amp;ac=comment"
+      }
+    },
+    {
+      "method": "GET",
+      "op": null,
+      "uid": "1",
+      "cid": "2",
+      "fields": {},
+      "status": 200,
+      "form": {
+        "id": "quickcommentform_1",
+        "keys": {
+          "id": "1",
+          "idtype": "uid",
+          "cid": null,
+          "handlekey": "qcwall_1",
+          "commentsubmit": "true",
+          "deletesubmit": null,
+          "quickcomment": "true"
+        },
+        "action": "home.php?mod=spacecp&amp;ac=comment"
+      }
+    },
+    {
+      "method": "GET",
+      "op": null,
+      "uid": "2",
+      "cid": null,
+      "fields": {},
+      "status": 200,
+      "form": {
+        "id": "quickcommentform_2",
+        "keys": {
+          "id": "2",
+          "idtype": "uid",
+          "cid": null,
+          "handlekey": "qcwall_2",
+          "commentsubmit": "true",
+          "deletesubmit": null,
+          "quickcomment": "true"
+        },
+        "action": "home.php?mod=spacecp&amp;ac=comment"
+      }
+    },
+    {
+      "method": "POST",
+      "op": null,
+      "uid": null,
+      "cid": null,
+      "fields": {
+        "id": "2",
+        "idtype": "uid",
+        "commentsubmit": "true",
+        "quickcomment": "true",
+        "message": "Keep the recipient wall note",
+        "referer": "home.php?mod=space&uid=&do=wall",
+        "handlekey": "qcwall_2"
+      },
+      "status": 200,
+      "callbacks": [
+        "if(typeof succeedhandle_qcwall_2=='function') {succeedhandle_qcwall_2('https://127.0.0.1:52672/./home.php?mod=space&uid=&do=wall', 'Operation successful ', {'cid':'3'});}"
+      ],
+      "formHashMatches": true
+    },
+    {
+      "method": "GET",
+      "op": null,
+      "uid": "2",
+      "cid": null,
+      "fields": {},
+      "status": 200,
+      "form": {
+        "id": "quickcommentform_2",
+        "keys": {
+          "id": "2",
+          "idtype": "uid",
+          "cid": null,
+          "handlekey": "qcwall_2",
+          "commentsubmit": "true",
+          "deletesubmit": null,
+          "quickcomment": "true"
+        },
+        "action": "home.php?mod=spacecp&amp;ac=comment"
+      }
+    },
+    {
+      "method": "GET",
+      "op": null,
+      "uid": "2",
+      "cid": "3",
+      "fields": {},
+      "status": 200,
+      "form": {
+        "id": "quickcommentform_2",
+        "keys": {
+          "id": "2",
+          "idtype": "uid",
+          "cid": null,
+          "handlekey": "qcwall_2",
+          "commentsubmit": "true",
+          "deletesubmit": null,
+          "quickcomment": "true"
+        },
+        "action": "home.php?mod=spacecp&amp;ac=comment"
+      }
+    },
+    {
+      "method": "GET",
+      "op": null,
+      "uid": "1",
+      "cid": null,
+      "fields": {},
+      "status": 200,
+      "form": {
+        "id": "quickcommentform_1",
+        "keys": {
+          "id": "1",
+          "idtype": "uid",
+          "cid": null,
+          "handlekey": "qcwall_1",
+          "commentsubmit": "true",
+          "deletesubmit": null,
+          "quickcomment": "true"
+        },
+        "action": "home.php?mod=spacecp&amp;ac=comment"
+      }
+    },
+    {
+      "method": "GET",
+      "op": "reply",
+      "uid": null,
+      "cid": "2",
+      "fields": {},
+      "status": 200,
+      "form": {
+        "id": "replycommentform_",
+        "keys": {
+          "id": "1",
+          "idtype": "uid",
+          "cid": "2",
+          "handlekey": "replycommenthk_2",
+          "commentsubmit": "true",
+          "deletesubmit": null,
+          "quickcomment": null
+        },
+        "action": "home.php?mod=spacecp&amp;ac=comment"
+      }
+    },
+    {
+      "method": "GET",
+      "op": null,
+      "uid": "1",
+      "cid": null,
+      "fields": {},
+      "status": 200,
+      "form": {
+        "id": "quickcommentform_1",
+        "keys": {
+          "id": "1",
+          "idtype": "uid",
+          "cid": null,
+          "handlekey": "qcwall_1",
+          "commentsubmit": "true",
+          "deletesubmit": null,
+          "quickcomment": "true"
+        },
+        "action": "home.php?mod=spacecp&amp;ac=comment"
+      }
+    },
+    {
+      "method": "GET",
+      "op": "reply",
+      "uid": null,
+      "cid": "2",
+      "fields": {},
+      "status": 200,
+      "form": {
+        "id": "replycommentform_",
+        "keys": {
+          "id": "1",
+          "idtype": "uid",
+          "cid": "2",
+          "handlekey": "replycommenthk_2",
+          "commentsubmit": "true",
+          "deletesubmit": null,
+          "quickcomment": null
+        },
+        "action": "home.php?mod=spacecp&amp;ac=comment"
+      }
+    },
+    {
+      "method": "POST",
+      "op": null,
+      "uid": null,
+      "cid": null,
+      "fields": {
+        "id": "1",
+        "idtype": "uid",
+        "commentsubmit": "true",
+        "cid": "2",
+        "message": "Stock wall reply text",
+        "referer": "https://127.0.0.1:52672",
+        "handlekey": "replycommenthk_2"
+      },
+      "status": 200,
+      "callbacks": [
+        "if(typeof succeedhandle_replycommenthk_2=='function') {succeedhandle_replycommenthk_2('https://127.0.0.1:52672', 'Has replied to labmember\\'s message board', {'username':'labmember','cid':'4'});}hideWindow('replycommenthk_2');showDialog('Has replied to labmember\\'s message board', 'right', null, null, 0, null, null, null, null, 2, null);"
+      ],
+      "formHashMatches": true
+    },
+    {
+      "method": "GET",
+      "op": null,
+      "uid": "2",
+      "cid": null,
+      "fields": {},
+      "status": 200,
+      "form": {
+        "id": "quickcommentform_2",
+        "keys": {
+          "id": "2",
+          "idtype": "uid",
+          "cid": null,
+          "handlekey": "qcwall_2",
+          "commentsubmit": "true",
+          "deletesubmit": null,
+          "quickcomment": "true"
+        },
+        "action": "home.php?mod=spacecp&amp;ac=comment"
+      }
+    },
+    {
+      "method": "GET",
+      "op": null,
+      "uid": "2",
+      "cid": "4",
+      "fields": {},
+      "status": 200,
+      "form": {
+        "id": "quickcommentform_2",
+        "keys": {
+          "id": "2",
+          "idtype": "uid",
+          "cid": null,
+          "handlekey": "qcwall_2",
+          "commentsubmit": "true",
+          "deletesubmit": null,
+          "quickcomment": "true"
+        },
+        "action": "home.php?mod=spacecp&amp;ac=comment"
+      }
+    },
+    {
+      "method": "GET",
+      "op": null,
+      "uid": "1",
+      "cid": null,
+      "fields": {},
+      "status": 200,
+      "form": {
+        "id": "quickcommentform_1",
+        "keys": {
+          "id": "1",
+          "idtype": "uid",
+          "cid": null,
+          "handlekey": "qcwall_1",
+          "commentsubmit": "true",
+          "deletesubmit": null,
+          "quickcomment": "true"
+        },
+        "action": "home.php?mod=spacecp&amp;ac=comment"
+      }
+    },
+    {
+      "method": "GET",
+      "op": null,
+      "uid": "2",
+      "cid": null,
+      "fields": {},
+      "status": 200,
+      "form": {
+        "id": "quickcommentform_2",
+        "keys": {
+          "id": "2",
+          "idtype": "uid",
+          "cid": null,
+          "handlekey": "qcwall_2",
+          "commentsubmit": "true",
+          "deletesubmit": null,
+          "quickcomment": "true"
+        },
+        "action": "home.php?mod=spacecp&amp;ac=comment"
+      }
+    },
+    {
+      "method": "GET",
+      "op": "delete",
+      "uid": null,
+      "cid": "4",
+      "fields": {},
+      "status": 200,
+      "form": {
+        "id": "deletecommentform_4",
+        "keys": {
+          "id": null,
+          "idtype": null,
+          "cid": null,
+          "handlekey": "delcommenthk_4",
+          "commentsubmit": null,
+          "deletesubmit": "true",
+          "quickcomment": null
+        },
+        "action": "home.php?mod=spacecp&amp;ac=comment&amp;op=delete&amp;cid=4"
+      }
+    },
+    {
+      "method": "POST",
+      "op": "delete",
+      "uid": null,
+      "cid": "4",
+      "fields": {
+        "deletesubmit": "true",
+        "referer": "https://127.0.0.1:52672",
+        "handlekey": "delcommenthk_4"
+      },
+      "status": 200,
+      "callbacks": [
+        "if(typeof succeedhandle_delcommenthk_4=='function') {succeedhandle_delcommenthk_4('https://127.0.0.1:52672', 'Operation successful ', {'cid':'4'});}hideWindow('delcommenthk_4');showDialog('Operation successful ', 'right', null, null, 0, null, null, null, null, 2, null);"
+      ],
+      "formHashMatches": true
+    },
+    {
+      "method": "GET",
+      "op": null,
+      "uid": "2",
+      "cid": null,
+      "fields": {},
+      "status": 200,
+      "form": {
+        "id": "quickcommentform_2",
+        "keys": {
+          "id": "2",
+          "idtype": "uid",
+          "cid": null,
+          "handlekey": "qcwall_2",
+          "commentsubmit": "true",
+          "deletesubmit": null,
+          "quickcomment": "true"
+        },
+        "action": "home.php?mod=spacecp&amp;ac=comment"
+      }
+    },
+    {
+      "method": "GET",
+      "op": null,
+      "uid": "1",
+      "cid": null,
+      "fields": {},
+      "status": 200,
+      "form": {
+        "id": "quickcommentform_1",
+        "keys": {
+          "id": "1",
+          "idtype": "uid",
+          "cid": null,
+          "handlekey": "qcwall_1",
+          "commentsubmit": "true",
+          "deletesubmit": null,
+          "quickcomment": "true"
+        },
+        "action": "home.php?mod=spacecp&amp;ac=comment"
+      }
+    },
+    {
+      "method": "GET",
+      "op": null,
+      "uid": "1",
+      "cid": null,
+      "fields": {},
+      "status": 200,
+      "form": {
+        "id": "quickcommentform_1",
+        "keys": {
+          "id": "1",
+          "idtype": "uid",
+          "cid": null,
+          "handlekey": "qcwall_1",
+          "commentsubmit": "true",
+          "deletesubmit": null,
+          "quickcomment": "true"
+        },
+        "action": "home.php?mod=spacecp&amp;ac=comment"
+      }
+    },
+    {
+      "method": "GET",
+      "op": "delete",
+      "uid": null,
+      "cid": "2",
+      "fields": {},
+      "status": 200,
+      "form": {
+        "id": "deletecommentform_2",
+        "keys": {
+          "id": null,
+          "idtype": null,
+          "cid": null,
+          "handlekey": "delcommenthk_2",
+          "commentsubmit": null,
+          "deletesubmit": "true",
+          "quickcomment": null
+        },
+        "action": "home.php?mod=spacecp&amp;ac=comment&amp;op=delete&amp;cid=2"
+      }
+    },
+    {
+      "method": "POST",
+      "op": "delete",
+      "uid": null,
+      "cid": "2",
+      "fields": {
+        "deletesubmit": "true",
+        "referer": "https://127.0.0.1:52672",
+        "handlekey": "delcommenthk_2"
+      },
+      "status": 200,
+      "callbacks": [
+        "if(typeof succeedhandle_delcommenthk_2=='function') {succeedhandle_delcommenthk_2('https://127.0.0.1:52672', 'Operation successful ', {'cid':'2'});}hideWindow('delcommenthk_2');showDialog('Operation successful ', 'right', null, null, 0, null, null, null, null, 2, null);"
+      ],
+      "formHashMatches": true
+    },
+    {
+      "method": "GET",
+      "op": null,
+      "uid": "1",
+      "cid": null,
+      "fields": {},
+      "status": 200,
+      "form": {
+        "id": "quickcommentform_1",
+        "keys": {
+          "id": "1",
+          "idtype": "uid",
+          "cid": null,
+          "handlekey": "qcwall_1",
+          "commentsubmit": "true",
+          "deletesubmit": null,
+          "quickcomment": "true"
+        },
+        "action": "home.php?mod=spacecp&amp;ac=comment"
+      }
+    },
+    {
+      "method": "GET",
+      "op": null,
+      "uid": "2",
+      "cid": null,
+      "fields": {},
+      "status": 200,
+      "form": {
+        "id": "quickcommentform_2",
+        "keys": {
+          "id": "2",
+          "idtype": "uid",
+          "cid": null,
+          "handlekey": "qcwall_2",
+          "commentsubmit": "true",
+          "deletesubmit": null,
+          "quickcomment": "true"
+        },
+        "action": "home.php?mod=spacecp&amp;ac=comment"
+      }
+    }
+  ],
+  "final": [
+    {
+      "cid": "1",
+      "uid": "1",
+      "id": "1",
+      "idtype": "uid",
+      "authorid": "1",
+      "author": "labfounder",
+      "message": "Keep the wall owner note",
+      "status": "0"
+    },
+    {
+      "cid": "3",
+      "uid": "2",
+      "id": "2",
+      "idtype": "uid",
+      "authorid": "1",
+      "author": "labfounder",
+      "message": "Keep the recipient wall note",
+      "status": "0"
+    }
+  ]
+}

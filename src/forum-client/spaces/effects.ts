@@ -8,6 +8,7 @@ import {
   controlDisabled,
   descendants,
   documentFrom,
+  hiddenInMarkup,
   label,
   text,
   type Element,
@@ -17,6 +18,7 @@ import { documentScripts } from "./native.js";
 import { readAccount } from "../structured-read.js";
 import type { HostResponse } from "../../index.js";
 import type {
+  NativeSpaceClientOptions,
   PreparedSpaceWrite,
   PrepareSpaceWrite,
   SpaceClientOptions,
@@ -25,6 +27,7 @@ import type {
   SpacePage,
   SpacePreparation,
   SpaceRead,
+  SpaceReadIntent,
 } from "./model.js";
 import { forumURL, spaceRoute, type SpaceRoute } from "./routes.js";
 import { flag, str } from "./structured.js";
@@ -44,6 +47,9 @@ type Plan = {
   key: string;
   success: string;
   target: string | null;
+  receiptFields?: Record<string, string>;
+  statusPublication?: { url: string; previousIds: Set<string> };
+  statusRemoval?: { url: string; actorUrl: string; id: string; reply: boolean };
 };
 const formHash = (value: unknown) =>
   typeof value === "string" && /^[a-z0-9]{8}$/i.test(value) ? value : null;
@@ -486,6 +492,263 @@ function documentForm(
   return matches.length === 1 ? matches[0]! : null;
 }
 
+function statusPublishPlan(
+  observed: SpaceObservation,
+  page: SpacePage,
+  message: string,
+) {
+  const form = observed.doc && byId(observed.doc, "mood_addform");
+  if (!form || form.tagName !== "form" || hiddenInMarkup(form) ||
+    attr(form, "method").toLowerCase() !== "post" || !textInput(message, 200))
+    return null;
+  const source = observed.route.url;
+  const submit = operationURL(attr(form, "action"), source, "/home.php", {
+    mod: "spacecp", ac: "doing",
+  });
+  if (!submit || [...submit.searchParams.keys()].some(key => !["mod", "ac", "view"].includes(key)))
+    return null;
+  const value = (name: string) => {
+    const [control, extra] = field(form, name);
+    return control && !extra && control.tagName === "input"
+      ? attr(control, "value") : null;
+  };
+  const [editor, duplicate] = field(form, "message");
+  const token = formHash(value("formhash"));
+  const refer = value("refer");
+  const topicid = value("topicid");
+  if (!token || !editor || duplicate || editor.tagName !== "textarea" ||
+    value("addsubmit") !== "true" || value("videoposter") !== "" ||
+    !refer || !forumURL(refer, source.origin) || !["", "0"].includes(topicid ?? "-") ||
+    field(form, "id").length || field(form, "type").length) return null;
+  const plan: Plan = {
+    ac: "doing", submit, key: "", success: "do_success", target: null,
+    fields: { addsubmit: "true", message: message.trim(), refer, topicid: topicid!, videoposter: "" },
+    statusPublication: {
+      url: page.url, previousIds: new Set(page.entries.map(row => row.id)),
+    },
+  };
+  return { plan, token };
+}
+
+function followOffer(
+  observed: SpaceObservation,
+  page: SpacePage,
+  memberId: string,
+  op: "add" | "del" | "bkname",
+): URL | null {
+  if (!observed.doc) return null;
+  const header = op === "add" ? byId(observed.doc, "uhd") : null;
+  const root = header
+    ? (byId(header, "unfollowflag") ?? header)
+    : op !== "add"
+      ? byId(observed.doc, "ct")
+      : null;
+  if (!root || /(?:^|;)\s*display\s*:\s*none\b/i.test(attr(root, "style")))
+    return null;
+  if (
+    op === "add"
+      ? page.owner?.id !== memberId
+      : !page.entries.some((row) => row.id === memberId)
+  )
+    return null;
+  const offers = descendants(root, (node) => {
+    const id = attr(node, "id");
+    const matches =
+      op === "bkname"
+        ? id === `fbkname_${memberId}`
+        : id === `a_followmod_${memberId}` || id === "followmod";
+    return node.tagName === "a" && matches;
+  }).flatMap((node) => {
+    const url = operationURL(attr(node, "href"), observed.route.url, "/home.php", {
+      mod: "spacecp",
+      ac: "follow",
+      op,
+      fuid: memberId,
+    });
+    if (!url) return [];
+    const fields = ["mod", "ac", "op", "fuid", ...(op === "bkname" ? ["handlekey"] : ["hash", "from"])];
+    if ([...url.searchParams.keys()].some((key) => !fields.includes(key)))
+      return [];
+    return [url];
+  });
+  return offers.length === 1 ? offers[0]! : null;
+}
+
+type WallCommand = Extract<SpaceCommand, { action: "post-wall" | "reply-wall" | "delete-wall" }>;
+
+function nativeWallPlan(command: WallCommand, owner: string): Plan | null {
+  if (command.action === "delete-wall") {
+    return {
+      ac: "comment", key: `delcommenthk_${command.commentId}`, success: "do_success",
+      fields: { deletesubmit: "true" }, target: command.commentId,
+    };
+  }
+  if (!textInput(command.message)) return null;
+  const reply = command.action === "reply-wall";
+  return {
+    ac: "comment", key: reply ? `replycommenthk_${command.commentId}` : `qcwall_${owner}`,
+    success: reply ? "note_wall_reply_success" : "do_success",
+    // Discuz finds the original comment on this wall before routing the
+    // quoted reply to its author.
+    fields: {
+      id: owner, idtype: "uid", commentsubmit: "true", message: command.message.trim(),
+      ...(reply ? { cid: command.commentId } : { quickcomment: "true" }),
+    },
+    target: reply ? command.commentId : owner,
+  };
+}
+
+function nativeWallOffer(observed: SpaceObservation, plan: Plan, op: "reply" | "delete"): URL | null {
+  const root = observed.doc && byId(observed.doc, `comment_${plan.target}_li`);
+  if (!root || hiddenInMarkup(root) || root.tagName !== "dl") return null;
+  const [link, extra] = descendants(root,
+    (node) => node.tagName === "a" && attr(node, "id") === `c_${plan.target}_${op}`,
+  );
+  if (!link || extra || hiddenInMarkup(link)) return null;
+  const offer = operationURL(attr(link, "href"), observed.route.url, "/home.php", {
+    mod: "spacecp", ac: "comment", op, cid: plan.target!, handlekey: plan.key,
+  });
+  if (!offer) return null;
+  const params = offer.searchParams;
+  if (params.size === 5 || (op === "reply" && params.size === 6 && params.get("feedid") === "")) return offer;
+  return null;
+}
+
+function nativeWallForm(doc: Node, source: URL, plan: Plan) {
+  const remove = plan.fields.deletesubmit === "true";
+  const reply = Boolean(plan.fields.cid);
+  const submitField = remove ? "deletesubmit" : "commentsubmit";
+  const query = {
+    mod: "spacecp", ac: "comment", ...(remove ? { op: "delete", cid: plan.target! } : {}),
+  };
+  const action = new URL("/home.php", source);
+  action.search = new URLSearchParams(query).toString();
+  const form = documentForm(doc, action, submitField);
+  if (!form || hiddenInMarkup(form)) return null;
+  const offered = operationURL(attr(form, "action"), action, action.pathname, query);
+  if (offered?.searchParams.size !== Object.keys(query).length) return null;
+  const id = attr(form, "id");
+  const formName = remove ? "deletecommentform" : reply ? "replycommentform" : "quickcommentform";
+  if (id !== `${formName}_${plan.target}` && !(reply && id === "replycommentform_")) return null;
+
+  const hidden = (name: string) => {
+    const [control, extra] = field(form, name);
+    return control && !extra && control.tagName === "input" && attr(control, "type") === "hidden"
+      ? attr(control, "value") : null;
+  };
+  const token = formHash(hidden("formhash"));
+  const referer = hidden("referer");
+  const { message, ...fields } = plan.fields;
+  if (!token || !referer || !forumURL(referer, source.origin) || hidden("handlekey") !== plan.key ||
+    Object.entries(fields).some(([name, value]) => hidden(name) !== value) ||
+    (!reply && field(form, "cid").length) || (reply && field(form, "quickcomment").length)) return null;
+
+  const [button, extraButton] = field(form, remove ? "deletesubmitbtn" : "commentsubmit_btn");
+  if (!button || extraButton || button.tagName !== "button" || hiddenInMarkup(button) ||
+    attr(button, "type") !== "submit" || attr(button, "value") !== "true") return null;
+  if (!remove) {
+    const [area, extraArea] = field(form, "message");
+    if (!area || extraArea || area.tagName !== "textarea" || hiddenInMarkup(area) ||
+      area.attrs.some(({ name }) => name === "readonly")) return null;
+  }
+  offered.searchParams.set("inajax", "1");
+  return { plan: { ...plan, submit: offered, fields: { ...fields, ...(message !== undefined && { message }), referer } }, token };
+}
+
+function nativeIgnoreOffer(
+  observed: SpaceObservation,
+  page: SpacePage,
+  memberId: string | null,
+): URL | null {
+  const root = observed.doc && byId(observed.doc, memberId ? `poke_${memberId}` : "ct");
+  if (
+    !root || hiddenInMarkup(root) ||
+    (memberId && !page.entries.some((entry) => entry.id === memberId))
+  ) return null;
+  const id = memberId ? `a_p_i_${memberId}` : "a_poke";
+  const [link, extra] = descendants(root,
+    (item) => item.tagName === "a" && attr(item, "id") === id,
+  );
+  if (!link || extra || hiddenInMarkup(link)) return null;
+  const query = {
+    mod: "spacecp", ac: "poke", op: "ignore",
+    ...(memberId ? { uid: memberId, handlekey: "pokeignore" } : {}),
+  };
+  const offer = operationURL(attr(link, "href"), observed.route.url, "/home.php", query);
+  return offer?.searchParams.size === Object.keys(query).length ? offer : null;
+}
+
+function nativeWindowForm(
+  doc: Node,
+  destination: URL,
+  plan: Plan,
+  submitField: string,
+) {
+  const action = new URL(destination);
+  const ignore = submitField === "ignoresubmit";
+  const statusReply = submitField === "commentsubmit" && plan.ac === "doing";
+  const statusDelete = submitField === "deletesubmit" && plan.ac === "doing";
+  if (ignore) {
+    action.searchParams.delete("handlekey");
+    action.searchParams.set("uid", plan.target ?? "0");
+  }
+  const form = documentForm(doc, action, submitField);
+  if (!form) return null;
+  const input = (key: string, tag = "input") => {
+    const controls = field(form, key);
+    return controls.length === 1 && controls[0]!.tagName === tag
+      ? controls[0]!
+      : null;
+  };
+  const value = (key: string, tag?: string) => {
+    const control = input(key, tag);
+    return control ? attr(control, "value") : null;
+  };
+  const token = formHash(value("formhash"));
+  const referer = value("referer");
+  if (
+    !token ||
+    value("handlekey") !== plan.key ||
+    (!statusReply && (!referer || !forumURL(referer, destination.origin))) ||
+    value(submitField, statusDelete ? "button" : "input") !== "true"
+  )
+    return null;
+  if (ignore) {
+    const offered = operationURL(
+      attr(form, "action"), action, action.pathname, Object.fromEntries(action.searchParams),
+    );
+    const button = input("ignoresubmit_btn", "button");
+    const hiddenFields = ["formhash", "referer", "handlekey", "from", submitField].every((key) => {
+      const control = input(key);
+      return control && attr(control, "type") === "hidden";
+    });
+    if (
+      offered?.searchParams.size !== action.searchParams.size || hiddenInMarkup(form) ||
+      attr(form, "id") !== `friendform_${plan.target ?? "0"}` || value("from") !== "" ||
+      !hiddenFields || !button || hiddenInMarkup(button) ||
+      attr(button, "type") !== "submit" || attr(button, "value") !== "true"
+    ) return null;
+  }
+  if (submitField === "editbkname" && !input("bkname")) return null;
+  if (statusReply && !input("message", "textarea")) return null;
+  if (statusDelete &&
+    (attr(form, "id") !== `doingform_${action.searchParams.get("doid")}_${action.searchParams.get("docid")}` ||
+      attr(input(submitField, "button")!, "type") !== "submit"))
+    return null;
+  if (submitField === "relaysubmit") {
+    if (value("tid") !== plan.fields.tid || !input("note", "textarea"))
+      return null;
+    const reply = input("addnewreply");
+    if (
+      plan.fields.addnewreply === "1" &&
+      (!reply || attr(reply, "type") !== "checkbox" || attr(reply, "value") !== "1")
+    )
+      return null;
+  }
+  action.searchParams.set("inajax", "1");
+  return { plan: { ...plan, submit: action, fields: { ...plan.fields, ...(referer ? { referer } : {}) } }, token };
+}
+
 function greetingOffer(
   payload: Fields,
   destination: URL,
@@ -629,6 +892,63 @@ function blogPlan(
   };
 }
 
+function nativeGreetingReceipt(
+  response: HostResponse, doc: Node, url: URL, plan: Plan,
+): boolean {
+  if (
+    !/^(?:text|application)\/xml\b/i.test(response.contentType) ||
+    unwrap(response.body) === response.body
+  ) return false;
+  const [script, extra] = descendants(doc, (node) => node.tagName === "script");
+  if (
+    !script || extra || attr(script, "type") !== "text/javascript" ||
+    attr(script, "reload") !== "1" || attr(script, "src")
+  ) return false;
+  const uid = plan.target ?? "0";
+  const ignore = plan.fields.ignoresubmit === "true";
+  if (!/^\w+$/.test(plan.key) || !/^\d+$/.test(uid)) return false;
+
+  // Discuz chooses the callback from the forwarding URL. Ignore has no
+  // forward and reports success through errorhandle plus the right dialog.
+  const handler = `${ignore ? "error" : "succeed"}handle_${plan.key}`;
+  const literal = String.raw`(?:[^'\\\r\n]|\\['"\\])*`;
+  const forward = ignore ? "" : String.raw`'(?<forward>${literal})',\s*`;
+  const username = ignore ? "" : `'username':'${literal}',`;
+  const callback = new RegExp(
+    String.raw`^\s*if\(typeof ${handler}=='function'\)\s*\{${handler}\(${forward}'(?<message>${literal})',\s*\{${username}'uid':'${uid}','from':''\}\);\}\s*` +
+    String.raw`hideWindow\('${plan.key}'\);showDialog\('\k<message>',\s*'right', null, null, 0, null, null, null, null, (?:null|\d+), null\);\s*$`,
+  );
+  const result = callback.exec(script.childNodes.map(text).join(""));
+  const href = result?.groups?.forward;
+  return Boolean(result?.groups?.message &&
+    (ignore || (href && forumURL(href.replaceAll("&amp;", "&"), url.origin))));
+}
+
+function nativeWallReceipt(response: HostResponse, doc: Node, url: URL, plan: Plan): boolean {
+  if (!/^(?:text|application)\/xml\b/i.test(response.contentType) || unwrap(response.body) === response.body)
+    return false;
+  const [script, extra] = descendants(doc, (node) => node.tagName === "script");
+  if (!script || extra || attr(script, "type") !== "text/javascript" || attr(script, "reload") !== "1" || attr(script, "src"))
+    return false;
+
+  const remove = plan.fields.deletesubmit === "true";
+  const reply = Boolean(plan.fields.cid);
+  if (!/^\w+$/.test(plan.key) || !plan.target || !/^\d+$/.test(plan.target)) return false;
+  const handler = `succeedhandle_${plan.key}`;
+  const literal = String.raw`(?:[^'\\\r\n]|\\['"\\])`;
+  // Stock includes the recipient name only after resolving a quoted reply.
+  const username = reply ? `'username':'${literal}+',` : "";
+  const cid = remove ? plan.target : String.raw`[1-9]\d*`;
+  const dialog = remove || reply
+    ? String.raw`hideWindow\('${plan.key}'\);showDialog\('\k<message>',\s*'right', null, null, 0, null, null, null, null, (?:null|\d+), null\);`
+    : "";
+  const callback = new RegExp(
+    String.raw`^\s*if\(typeof ${handler}=='function'\)\s*\{${handler}\('(?<forward>${literal}+)',\s*'(?<message>${literal}+)',\s*\{${username}'cid':'${cid}'\}\);\}\s*${dialog}\s*$`,
+  );
+  const forward = callback.exec(script.childNodes.map(text).join(""))?.groups?.forward;
+  return Boolean(forward && forumURL(forward.replaceAll("&amp;", "&"), url.origin));
+}
+
 function writeResult(
   response: HostResponse,
   url: URL,
@@ -636,10 +956,14 @@ function writeResult(
   prepared: PreparedSpaceWrite,
   json: (response: HostResponse) => Fields | null,
   identify: Identify,
+  nativeOnly: boolean,
 ): SpaceEffect {
   if (response.redirect !== "none" || response.url !== url.href)
     return { kind: "uncertain" };
   const payload = json(response);
+  const nativeGreeting = nativeOnly && plan.ac === "poke";
+  const nativeWall = nativeOnly && plan.ac === "comment";
+  const strictNative = nativeGreeting || nativeWall;
   const key = str(payload?.message_key);
   const message = str(payload?.message) ?? "";
   const viewer = readAccount(payload ?? {});
@@ -650,7 +974,7 @@ function writeResult(
     return { kind: "login" };
   if (response.status === 403) return { kind: "refused" };
   if (response.status !== 200) return { kind: "uncertain" };
-  if (payload?.type === "result" && payload.schema === 13) {
+  if (!strictNative && payload?.type === "result" && payload.schema === 13) {
     const explicitGreetingSuccess =
       plan.ac === "poke" && key === plan.success && payload.handlekey === "";
     if (
@@ -697,18 +1021,28 @@ function writeResult(
   if (nativeViewer.kind === "member" && nativeViewer.id !== prepared.accountId)
     return { kind: "uncertain" };
   const ownHandler =
-    plan.key &&
+    !strictNative && plan.key &&
     new RegExp(
       String.raw`^\s*(?:if\s*\(\s*typeof\s+(?:succeed|error)handle_${plan.key}\s*={2,3}\s*['"]function['"]\s*\)\s*\{\s*)?(succeed|error)handle_${plan.key}\s*\(\s*(['"])`,
     );
-  const handler = ownHandler
+  const scripts = ownHandler
     ? descendants(native, (node) => node.tagName === "script")
-        .map(
-          (node) => ownHandler.exec(node.childNodes.map(text).join(""))?.[1],
-        )
-        .find(Boolean)
-    : null;
-  if (handler === "succeed")
+        .map((node) => node.childNodes.map(text).join(""))
+        .filter((script) => ownHandler.test(script))
+    : [];
+  const handler = ownHandler ? ownHandler.exec(scripts[0] ?? "")?.[1] : null;
+  if (
+    handler === "succeed" &&
+    plan.receiptFields &&
+    (scripts.length !== 1 ||
+      Object.entries(plan.receiptFields).some(([field, expected]) =>
+        !new RegExp(`['"]${field}['"]\\s*:\\s*['"]${expected}['"]`).test(scripts[0]!),
+      ))
+  )
+    return { kind: "uncertain" };
+  if (handler === "succeed" ||
+    (nativeGreeting && !payload && nativeGreetingReceipt(response, native, url, plan)) ||
+    (nativeWall && !payload && nativeWallReceipt(response, native, url, plan)))
     return {
       kind: "confirmed",
       action: prepared.action,
@@ -730,10 +1064,11 @@ function writeResult(
 }
 
 export function spaceEffects(
-  options: SpaceClientOptions,
+  options: SpaceClientOptions | NativeSpaceClientOptions,
   base: string,
   read: (
     destination: string,
+    intent?: SpaceReadIntent,
     capture?: (value: SpaceObservation) => void,
   ) => Promise<SpaceRead>,
   json: (response: HostResponse) => Fields | null,
@@ -745,6 +1080,7 @@ export function spaceEffects(
     memberId: string,
   ) => Promise<{ kind: "session-changed" | "limited" | "legacy" | "v4" }>,
 ) {
+  const nativeOnly = options.mode === "native";
   const prepared = new WeakMap<
     PreparedSpaceWrite,
     {
@@ -782,6 +1118,61 @@ export function spaceEffects(
     const handle = Object.freeze({ ...identity });
     prepared.set(handle, { plan, token, session: continuity, identity });
     return handle;
+  }
+  async function loadWindowForm(
+    destination: URL,
+    plan: Plan,
+    submitField: string,
+    continuity: string,
+    accountId: string,
+    floating: boolean,
+    windowParams?: Record<string, string>,
+  ): Promise<{ plan: Plan; token: string } | SpacePreparation> {
+    const formKind =
+      plan.ac === "comment" ? "wall"
+      : plan.ac === "poke" ? "greeting"
+      : plan.ac === "doing" ? "status"
+      : "follow";
+    const url = new URL(destination);
+    for (const [name, value] of Object.entries(windowParams ?? {}))
+      url.searchParams.set(name, value);
+    url.searchParams.set("handlekey", plan.key);
+    url.searchParams.set("inajax", "1");
+    if (floating) url.searchParams.set("infloat", "yes");
+    const address = url.href;
+    let response: HostResponse;
+    try {
+      response = await options.transport.request(address, {
+        fresh: true,
+        session: continuity,
+        effect: false,
+        method: "GET",
+      });
+    } catch {
+      return options.session() === continuity
+        ? failure("unavailable", address, `The host could not load the ${formKind} form.`)
+        : { kind: "stale" };
+    }
+    if (options.session() !== continuity) return { kind: "stale" };
+    if (response.status === 401)
+      return failure("login", address, "Sign in through the forum.");
+    if (response.status === 429)
+      return failure("limited", address, "The forum is limiting requests.");
+    if (response.status !== 200 || response.redirect !== "none" || response.url !== address)
+      return failure("incomplete", address, `The forum did not return this ${formKind} form.`);
+    const doc = documentFrom(unwrap(response.body));
+    const viewer = identify(doc, address);
+    if (viewer.kind === "guest" || byId(doc, "messagelogin"))
+      return failure("login", address, "Sign in through the forum.");
+    if (viewer.kind === "member" && viewer.id !== accountId) return { kind: "stale" };
+    if (byId(doc, "seccode") || byId(doc, "secqaa"))
+      return {
+        kind: "document-navigation", url: address, destination: address,
+        message: `Open the ${formKind} form to complete the forum challenge.`,
+      };
+    const form = plan.ac === "comment" ? nativeWallForm(doc, destination, plan) :
+      nativeWindowForm(doc, destination, plan, submitField);
+    return form ?? failure("incomplete", address, `The forum did not offer this ${formKind} form.`);
   }
   return {
     async prepare(request: PrepareSpaceWrite): Promise<SpacePreparation> {
@@ -844,7 +1235,7 @@ export function spaceEffects(
           message: "Open this forum form in the original session.",
         });
         let structuredOffer: ReturnType<typeof greetingOffer> = null;
-        if (!blog) {
+        if (!blog && !nativeOnly) {
           const status = await capability(
             "forms",
             "poke",
@@ -1082,13 +1473,85 @@ export function spaceEffects(
             "The operation requires a matching space page.",
           );
         let observation: SpaceObservation | undefined;
-        const page = await read(route.url.href, (value) => {
+        const page = await read(route.url.href, { acknowledge: input.acknowledge === true }, (value) => {
           observation = value;
         });
         if (options.session() !== continuity) return { kind: "stale" };
         if (page.kind !== "page") return page;
         if (page.account.kind === "guest")
           return failure("login", source, "Sign in through the forum.");
+        if (nativeOnly && (command.action === "reply-status" || command.action === "delete-status")) {
+          if (!observation?.doc ||
+            (page.account.kind === "member" && page.account.id !== accountId))
+            return failure("incomplete", source, "The forum did not offer this status operation.");
+          const detail = new URL("/home.php", base);
+          detail.search = new URLSearchParams({
+            mod: "space", do: "doing", view: "all", doid: command.statusId,
+          }).toString();
+          let full: SpaceObservation | undefined;
+          const parent = await read(detail.href, undefined, captured => { full = captured; });
+          if (options.session() !== continuity) return { kind: "stale" };
+          if (parent.kind !== "page") return parent;
+          if (parent.account.kind !== "member" || parent.account.id !== accountId)
+            return { kind: "stale" };
+          if (!parent.entries.some(row => row.id === command.statusId))
+            return failure("incomplete", source, "The forum did not show the selected status.");
+          const replyId = command.replyId ?? "0";
+          const replyRow = command.replyId && byId(observation.doc, `comment_${replyId}_li`);
+          if (command.action === "delete-status") {
+            const target = command.replyId ?? command.statusId;
+            if (!page.entries.some(row => row.id === target && !row.deleted))
+              return failure("incomplete", source, "The forum did not show the selected status row.");
+            const key = `doinghk_${command.statusId}${command.replyId ? `_${replyId}` : ""}`;
+            const root = command.replyId ? replyRow : observation.doc;
+            const links = root ? descendants(root, node => node.tagName === "a" && !hiddenInMarkup(node)) : [];
+            const fields = { mod: "spacecp", ac: "doing", op: "delete", doid: command.statusId };
+            const offers = links.flatMap(node => {
+              const action = operationURL(attr(node, "href"), route.url, "/home.php", {
+                ...fields, handlekey: key, ...(command.replyId ? { docid: replyId } : {}),
+              });
+              return action && action.searchParams.size === (command.replyId ? 6 : 5) ? [action] : [];
+            });
+            if (offers.length !== 1)
+              return failure("incomplete", source, "The forum did not offer this status deletion.");
+            const destination = new URL(offers[0]!);
+            destination.searchParams.delete("handlekey");
+            destination.searchParams.set("docid", replyId);
+            const opened = await loadWindowForm(destination, {
+              ac: "doing", key, success: "doing_delete_success", target,
+              fields: { deletesubmit: "true" },
+              statusRemoval: {
+                url: command.replyId ? page.url : detail.href,
+                actorUrl: detail.href, id: target, reply: Boolean(command.replyId),
+              },
+            }, "deletesubmit", continuity, accountId, true);
+            if ("kind" in opened) return opened;
+            return remember(opened.plan, opened.token, continuity, accountId, command.action);
+          }
+          const statusButton = full?.doc && descendants(full.doc, node =>
+            node.tagName === "a" && attr(node, "data-doid") === command.statusId &&
+            !hiddenInMarkup(node) && attr(node, "onclick").startsWith(`docomment_get(${command.statusId},`),
+          )[0];
+          const replyButton = replyRow && descendants(replyRow, node =>
+            node.tagName === "a" && !hiddenInMarkup(node) &&
+            new RegExp(`^docomment_form\\(\\s*${command.statusId}\\s*,\\s*${replyId}\\s*,`).test(attr(node, "onclick")),
+          )[0];
+          const key = statusButton && attr(statusButton, "data-key");
+          if (!key || !/^[a-zA-Z0-9_]{1,40}$/.test(key) || !textInput(command.message, 200) ||
+            (command.replyId && (!replyButton || !page.entries.some(entry => entry.id === replyId && entry.author && !entry.deleted))))
+            return failure("incomplete", source, "The forum did not offer this status reply.");
+          const destination = new URL("/home.php", base);
+          destination.search = new URLSearchParams({
+            mod: "spacecp", ac: "doing", op: "comment", doid: command.statusId, docid: replyId,
+          }).toString();
+          const opened = await loadWindowForm(destination, {
+            ac: "doing", key: `msg_${replyId}`, success: "do_success", target: command.replyId ?? command.statusId,
+            fields: { commentsubmit: "true", message: command.message.trim() },
+            receiptFields: { doid: command.statusId },
+          }, "commentsubmit", continuity, accountId, false, { op: "docomment", key });
+          if ("kind" in opened) return opened;
+          return remember(opened.plan, opened.token, continuity, accountId, command.action);
+        }
         if (
           page.account.kind === "unknown" &&
           observation?.doc &&
@@ -1124,9 +1587,94 @@ export function spaceEffects(
         )
           return { kind: "stale" };
         const { payload, doc } = observation;
-        const nativeHash = doc && observedHash(doc, base);
-        token = formHash(payload?.formhash ?? nativeHash);
-        plan = planFor(command, page, observation, accountId);
+        if (nativeOnly && command.action === "post-status") {
+          const own = new URL("/home.php", base);
+          own.search = new URLSearchParams({ mod: "space", do: "doing", uid: accountId, view: "me" }).toString();
+          const before = page.url === own.href ? page : await read(own.href);
+          if (options.session() !== continuity) return { kind: "stale" };
+          if (before.kind !== "page") return before;
+          if (before.account.kind !== "member" || before.account.id !== accountId)
+            return { kind: "stale" };
+          const post = statusPublishPlan(observation, before, command.message);
+          plan = post?.plan ?? null;
+          token = post?.token ?? null;
+        } else if (nativeOnly && (command.action === "post-wall" || command.action === "reply-wall" || command.action === "delete-wall")) {
+          const wallPlan = nativeWallPlan(command, route.owner ?? accountId);
+          const incomplete = () => failure("incomplete", source, "The forum did not offer this wall operation.");
+          if (!wallPlan || !doc) return incomplete();
+          if (command.action === "post-wall") {
+            const opened = nativeWallForm(doc, route.url, wallPlan);
+            if (!opened) return incomplete();
+            ({ plan, token } = opened);
+          } else {
+            const row = page.entries.find((entry) => entry.id === command.commentId);
+            const reply = command.action === "reply-wall";
+            if (!row || (reply && (!row.author?.id || row.author.id === accountId))) return incomplete();
+            const offer = nativeWallOffer(observation, wallPlan, reply ? "reply" : "delete");
+            if (!offer) return incomplete();
+            const opened = await loadWindowForm(offer, wallPlan, reply ? "commentsubmit" : "deletesubmit", continuity, accountId, true);
+            if ("kind" in opened) return opened;
+            ({ plan, token } = opened);
+          }
+        } else if (nativeOnly && (command.action === "ignore-greeting" || command.action === "ignore-all-greetings")) {
+          const target = command.action === "ignore-greeting" ? command.memberId : null;
+          const offer = nativeIgnoreOffer(observation, page, target);
+          if (!offer)
+            return failure("incomplete", source, "The forum did not offer this greeting control.");
+          const opened = await loadWindowForm(offer, {
+            ac: "poke", key: target ? "pokeignore" : "allignore", success: "has_been_hailed_overlooked",
+            target, fields: { ignoresubmit: "true", from: "" },
+          }, "ignoresubmit", continuity, accountId, true);
+          if ("kind" in opened) return opened;
+          ({ plan, token } = opened);
+        } else if (nativeOnly &&
+          (command.action === "follow" || command.action === "unfollow" || command.action === "rename-follow")) {
+          const op = command.action === "follow" ? "add" : command.action === "unfollow" ? "del" : "bkname";
+          const offer = followOffer(observation, page, command.memberId, op);
+          if (!offer)
+            return failure("incomplete", source, "The forum did not offer this follow action.");
+          if (command.action === "rename-follow") {
+            if (typeof command.name !== "string" ||
+              offer.searchParams.get("handlekey") !== `followbkame_${command.memberId}`)
+              return failure("incomplete", source, "The forum did not offer this follow remark form.");
+            offer.searchParams.delete("handlekey");
+            const rename = await loadWindowForm(offer, {
+              ac: "follow", key: `followbkame_${command.memberId}`, success: "follow_remark_succeed",
+              target: command.memberId, fields: { editbkname: "true", bkname: command.name.trim() },
+            }, "editbkname", continuity, accountId, true);
+            if ("kind" in rename) return rename;
+            ({ plan, token } = rename);
+          } else {
+            token = formHash(offer.searchParams.get("hash"));
+            offer.searchParams.delete("hash");
+            offer.searchParams.set("inajax", "1");
+            plan = {
+              ac: "follow", submit: offer, key: "followmod", fields: {},
+              success: op === "add" ? "follow_add_succeed" : "follow_cancel_succeed",
+              target: command.memberId, receiptFields: { fuid: command.memberId, type: op },
+            };
+          }
+        } else {
+          const nativeHash = doc && observedHash(doc, base);
+          token = formHash(payload?.formhash ?? nativeHash);
+          plan = planFor(command, page, observation, accountId);
+          if (plan && nativeOnly &&
+            (command.action === "relay" || command.action === "delete-feed")) {
+            const relay = command.action === "relay";
+            if (!relay &&
+              !nativeAction(observation, "follow", "delete", { feedid: command.feedId }, `c_delete_${command.feedId}`))
+              return failure("incomplete", source, "The forum did not offer this feed deletion form.");
+            const destination = new URL("/home.php", base);
+            destination.search = new URLSearchParams({ mod: "spacecp", ac: "follow", ...plan.query }).toString();
+            const opened = await loadWindowForm(destination, {
+              ...plan,
+              key: relay ? `qrelay_${command.feedId}` : plan.key,
+              receiptFields: relay ? { tid: plan.fields.tid! } : { feedid: command.feedId },
+            }, relay ? "relaysubmit" : "deletesubmit", continuity, accountId, !relay, relay ? { feedid: command.feedId } : undefined);
+            if ("kind" in opened) return opened;
+            ({ plan, token } = opened);
+          }
+        }
       }
       if (!plan || !token)
         return failure(
@@ -1153,10 +1701,13 @@ export function spaceEffects(
           ac: plan.ac,
           ...plan.query,
           ...(plan.ac === "blog" ? {} : { inajax: "1" }),
-          tsdmapp: "json",
+          ...(nativeOnly ? {} : { tsdmapp: "json" }),
         }).toString();
+      const followHash =
+        identity.action === "follow" ||
+        (nativeOnly && identity.action === "unfollow");
       const body = new URLSearchParams({
-        [identity.action === "follow" ? "hash" : "formhash"]: token,
+        [followHash ? "hash" : "formhash"]: token,
         ...plan.fields,
         ...(plan.key ? { handlekey: plan.key } : {}),
       }).toString();
@@ -1168,9 +1719,35 @@ export function spaceEffects(
           effect: true,
           body,
         });
-        return options.session() === record.session
-          ? writeResult(response, url, plan, identity, json, identify)
-          : { kind: "uncertain" };
+        if (options.session() !== record.session) return { kind: "uncertain" };
+        const statusReadback = plan.statusPublication ?? plan.statusRemoval;
+        if (statusReadback && response.url === url.href &&
+          response.redirect === "opaque" && [301, 302, 303].includes(response.status)) {
+          const observed = await read(statusReadback.url);
+          if (options.session() !== record.session || observed.kind !== "page")
+            return { kind: "uncertain" };
+          let actor = observed.account;
+          if (actor.kind === "unknown" && plan.statusRemoval?.reply) {
+            const detail = await read(plan.statusRemoval.actorUrl);
+            if (options.session() !== record.session || detail.kind !== "page")
+              return { kind: "uncertain" };
+            actor = detail.account;
+          }
+          if (actor.kind !== "member" || actor.id !== identity.accountId)
+            return { kind: "uncertain" };
+          if (plan.statusPublication) {
+            const { previousIds } = plan.statusPublication;
+            const matches = observed.entries.filter(row => row.author?.id === identity.accountId &&
+              row.text === plan.fields.message && !previousIds.has(row.id));
+            if (matches.length !== 1) return { kind: "uncertain" };
+          } else if (plan.statusRemoval) {
+            const selected = observed.entries.find(row => row.id === plan.statusRemoval!.id);
+            if (selected ? !selected.deleted : observed.next !== null)
+              return { kind: "uncertain" };
+          }
+          return { kind: "confirmed", action: identity.action, messageKey: null, destination: null, savedName: null };
+        }
+        return writeResult(response, url, plan, identity, json, identify, nativeOnly);
       } catch {
         return { kind: "uncertain" };
       }

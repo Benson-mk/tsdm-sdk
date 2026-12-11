@@ -62,7 +62,8 @@ export function spaceRoute(raw: string, origin: string): SpaceRoute | null {
     if (tab === "following") view = "following";
     if (tab === "follower") view = "followers";
     if (
-      (!tab && (!scope || ["other", "follow"].includes(scope))) ||
+      ((!tab || tab === "feed") &&
+        (!scope || ["other", "follow", "special"].includes(scope))) ||
       (tab === "view" && owner)
     ) {
       view = "timeline";
@@ -76,7 +77,7 @@ export function spaceRoute(raw: string, origin: string): SpaceRoute | null {
     if (
       ac === "follow" &&
       op === "getfeed" &&
-      (owner || ["follow", "other"].includes(p.get("viewtype") ?? ""))
+      (owner || ["follow", "other", "special"].includes(p.get("viewtype") ?? ""))
     ) {
       if (p.has("archiver") && !["0", "1"].includes(p.get("archiver")!))
         return null;
@@ -126,6 +127,13 @@ export function spaceRoute(raw: string, origin: string): SpaceRoute | null {
   return { view, url, owner, page, pageField, scope, fragment };
 }
 
+export function mayAcknowledgeFollow(route: SpaceRoute): boolean {
+  if (route.view === "followers") return true;
+  if (route.view !== "timeline" || route.fragment) return false;
+  const tab = route.url.searchParams.get("do");
+  return tab === "feed" || (!tab && !route.owner);
+}
+
 export function feedPosition(
   route: SpaceRoute,
   archive: boolean,
@@ -145,12 +153,20 @@ export function feedPosition(
   return destination.href;
 }
 
-export function continuation(route: SpaceRoute, raw: string): string | null {
+export function continuation(
+  route: SpaceRoute,
+  raw: string,
+  viewerId?: string,
+): string | null {
   const next = spaceRoute(raw, route.url.origin);
+  const implicitSelf =
+    (route.view === "following" || route.view === "followers") &&
+    route.owner === viewerId &&
+    next?.owner === null;
   if (
     !next ||
     next.view !== route.view ||
-    next.owner !== route.owner ||
+    (next.owner !== route.owner && !implicitSelf) ||
     next.scope !== route.scope
   )
     return null;
@@ -167,6 +183,7 @@ export function continuation(route: SpaceRoute, raw: string): string | null {
       if (
         key !== "inajax" &&
         key !== route.pageField &&
+        !(key === "uid" && implicitSelf) &&
         from.get(key) !== to.get(key)
       )
         return null;

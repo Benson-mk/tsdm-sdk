@@ -15,24 +15,26 @@ import {
 } from "../structured-read.js";
 import type { HostResponse } from "../types.js";
 import type {
+  NativeSpaceClientOptions,
   PreparedSpaceWrite,
   PrepareSpaceWrite,
   SpaceClientOptions,
   SpaceEffect,
   SpacePreparation,
   SpaceRead,
+  SpaceReadIntent,
   SpacePage,
 } from "./model.js";
 import { spaceEffects, type SpaceObservation } from "./effects.js";
 import { documentScripts, named, nativePage } from "./native.js";
-import { spaceRoute } from "./routes.js";
+import { mayAcknowledgeFollow, spaceRoute } from "./routes.js";
 import { str, structuredPage, structuredSpaceName } from "./structured.js";
 
 export type * from "./model.js";
 
 export interface SpaceClient {
-  read(destination: string): Promise<SpaceRead>;
-  readNext(page: SpacePage): Promise<SpaceRead>;
+  read(destination: string, intent?: SpaceReadIntent): Promise<SpaceRead>;
+  readNext(page: SpacePage, intent?: SpaceReadIntent): Promise<SpaceRead>;
   prepare(input: PrepareSpaceWrite): Promise<SpacePreparation>;
   submit(
     handle: PreparedSpaceWrite,
@@ -77,11 +79,11 @@ function json(response: HostResponse) {
   }
 }
 
-export function createSpaceClient({
-  origin,
-  session,
-  transport,
-}: SpaceClientOptions): SpaceClient {
+export function createSpaceClient(
+  options: SpaceClientOptions | NativeSpaceClientOptions,
+): SpaceClient {
+  const { origin, session, transport } = options;
+  const nativeOnly = options.mode === "native";
   const base = new URL(origin).origin;
   async function capability(
     group: V4CapabilityGroup,
@@ -129,6 +131,7 @@ export function createSpaceClient({
   };
   async function read(
     destination: string,
+    intent?: SpaceReadIntent,
     capture?: (value: SpaceObservation) => void,
   ): Promise<SpaceRead> {
     const route = spaceRoute(destination, base);
@@ -149,6 +152,13 @@ export function createSpaceClient({
       return handoff(
         "Open the native member space in the same forum session.",
       );
+    const effect = nativeOnly && mayAcknowledgeFollow(route);
+    if (effect && intent?.acknowledge !== true)
+      return {
+        kind: "requires-acknowledgment",
+        url,
+        message: "Opening this follow page can clear follow notices.",
+      };
     const continuity = session();
     if (!continuity)
       return {
@@ -170,7 +180,7 @@ export function createSpaceClient({
     ): SpaceRead => ({ kind, url, message });
     const selected = new URL(url);
     selected.searchParams.set("tsdmapp", "json");
-    const name = structuredSpaceName(route);
+    const name = nativeOnly ? null : structuredSpaceName(route);
     const status = name
       ? await capability("space_pages", name, continuity)
       : ({ kind: "legacy" } as const);
@@ -185,15 +195,24 @@ export function createSpaceClient({
     const native = new URL(url);
     if (route.fragment || route.view === "status-replies")
       native.searchParams.set("inajax", "1");
-    for (const requestURL of [selected, native]) {
+    for (const requestURL of nativeOnly ? [native] : [selected, native]) {
       let response: HostResponse;
       try {
-        response = await transport.request(requestURL.href, {
-          fresh: true,
+        const request = {
+          fresh: true as const,
           session: continuity,
-          method: "GET",
-          effect: false,
-        });
+          method: "GET" as const,
+        };
+        response =
+          effect && options.mode === "native"
+            ? await options.transport.request(requestURL.href, {
+                ...request,
+                effect: true,
+              })
+            : await transport.request(requestURL.href, {
+                ...request,
+                effect: false,
+              });
       } catch {
         return session() !== continuity
           ? failure("session-changed", "The forum session changed.")
@@ -211,7 +230,7 @@ export function createSpaceClient({
           "invalid",
           "The returned space destination did not match.",
         );
-      const payload = json(response);
+      const payload = nativeOnly ? null : json(response);
       const viewer = readAccount(payload ?? {});
       if (payload?.login !== 1 && viewerChanged(payload, status))
         return failure(
@@ -308,7 +327,7 @@ export function createSpaceClient({
         );
       if (route.view === "greetings" && account.kind === "guest")
         return failure("login", "Sign in to read received greetings.");
-      const result = nativePage(doc, route, account, source);
+      const result = nativePage(doc, route, account, source, nativeOnly);
       if (result) {
         capture?.({ payload, doc, route });
         return remember(result, continuity);
@@ -319,7 +338,10 @@ export function createSpaceClient({
       "The response did not establish the requested space page.",
     );
   }
-  async function readNext(page: SpacePage): Promise<SpaceRead> {
+  async function readNext(
+    page: SpacePage,
+    intent?: SpaceReadIntent,
+  ): Promise<SpaceRead> {
     const previous = pages.get(page);
     if (!previous?.next)
       return {
@@ -333,7 +355,7 @@ export function createSpaceClient({
       message: "The forum session changed.",
     });
     if (session() !== previous.session) return changed();
-    const result = await read(previous.next);
+    const result = await read(previous.next, intent);
     if (session() !== previous.session) return changed();
     if (result.kind !== "page") return result;
     const { account } = result;
@@ -359,13 +381,13 @@ export function createSpaceClient({
     return result;
   }
   return {
-    read,
+    read: (destination, intent) => read(destination, intent),
     readNext,
     ...spaceEffects(
-      { origin, session, transport },
+      options,
       base,
       read,
-      json,
+      nativeOnly ? () => null : json,
       spaceAccount,
       capability,
     ),

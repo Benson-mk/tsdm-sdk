@@ -173,7 +173,8 @@ function nativeEntries(
   switch (route.view) {
     case "timeline": {
       const list = route.fragment ? doc : byId(doc, "followlist");
-      if (!list) return null;
+      if (!list)
+        return main && byId(main, "flw_header") && zeroRows(main) ? [] : null;
       const feeds = nativeFeed(list, route);
       return !route.fragment || feeds.length ? feeds : null;
     }
@@ -226,7 +227,7 @@ function nativeEntries(
         return id
           ? entry(id, {
               author: member,
-              deleted: !member && !body,
+              deleted: !member && !label(body),
               ...message(body, route),
             })
           : null;
@@ -383,6 +384,7 @@ export function nativePage(
   route: SpaceRoute,
   account: Account,
   source: string,
+  nativeOnly = false,
 ): SpacePage | null {
   if (route.view === "photo") return null;
   const archived = route.url.searchParams.get("archiver") === "1";
@@ -399,9 +401,14 @@ export function nativePage(
   const selected = route.url.searchParams.get(
     route.view === "wall" ? "cid" : "doid",
   );
+  const main = byId(doc, "ct");
+  const emptyNativeStatus =
+    nativeOnly && route.view === "statuses" && entries.length === 0 &&
+    byId(doc, "mood_addform") && main && named(main, "emp")?.tagName === "p";
   if (
     selected &&
     ["wall", "statuses"].includes(route.view) &&
+    !emptyNativeStatus &&
     !entries.some((row) => row.id === selected)
   )
     return null;
@@ -409,7 +416,11 @@ export function nativePage(
   const advertised =
     pages && links(pages).find((link) => hasClass(link, "nxt"));
   let next = advertised
-    ? continuation(route, nativeLink(advertised, route)?.href ?? "")
+    ? continuation(
+        route,
+        nativeLink(advertised, route)?.href ?? "",
+        account.kind === "member" ? account.id : undefined,
+      )
     : null;
   if (route.view === "status-replies" && pages && !next) {
     const nextPage = links(pages)
@@ -436,7 +447,9 @@ export function nativePage(
   }
   const owner = person(
     route.owner ??
-      (route.view === "greetings" && account.kind === "member"
+      (account.kind === "member" &&
+      (["greetings", "following", "followers"].includes(route.view) ||
+        (route.view === "timeline" && route.scope !== "other"))
         ? account.id
         : null),
     null,

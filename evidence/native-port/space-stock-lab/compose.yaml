@@ -1,0 +1,38 @@
+services:
+  database:
+    image: mariadb:11.4@sha256:221c31c85c2243416cd7067326bc803694243bcf1d1edd3e655bee3e3124a476
+    environment:
+      MARIADB_DATABASE: forum_sync_stock
+      MARIADB_USER: forum_sync_stock
+      MARIADB_PASSWORD: ${TSDM_STOCK_DB_KEY:?Set a disposable database key}
+      MARIADB_RANDOM_ROOT_PASSWORD: "yes"
+    tmpfs: [/var/lib/mysql]
+    healthcheck:
+      test: [CMD, healthcheck.sh, --connect, --innodb_initialized]
+      interval: 2s
+      retries: 20
+  forum:
+    build: .
+    depends_on:
+      database:
+        condition: service_healthy
+    healthcheck:
+      test: [CMD, php, -r, 'exit(@fsockopen("127.0.0.1", 8080) ? 0 : 1);']
+      interval: 2s
+      retries: 20
+    environment:
+      PHP_CLI_SERVER_WORKERS: "4"
+    working_dir: /forum
+    ports: ['127.0.0.1::8080']
+    tmpfs: [/forum]
+    volumes:
+      - ${TSDM_DISCUZ_UPSTREAM:?Set to the pinned Discuz checkout}/upload:/stock:ro
+      - .:/fixture:ro
+    command:
+      - sh
+      - -eu
+      - -c
+      - |
+        cp -R /stock/. /forum/
+        mkdir -p data/log data/plugindata data/download data/addonmd5 data/attachment
+        exec php -d display_errors=0 -S 0.0.0.0:8080 -t /forum

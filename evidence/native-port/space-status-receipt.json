@@ -1,0 +1,337 @@
+{
+  "date": "2026-12-12",
+  "discuzCommit": "e5ccfa4cb134981ed7de1f7c0cd8f455224e213c",
+  "archiveSHA256": "56b6d3c14c8256adaff4b2386795b4bd717c2f2c90c6260788dd86972b69f191",
+  "stockInstall": {
+    "discuzCommit": "e5ccfa4cb134981ed7de1f7c0cd8f455224e213c",
+    "archiveSHA256": "56b6d3c14c8256adaff4b2386795b4bd717c2f2c90c6260788dd86972b69f191",
+    "replyDefaults": false,
+    "replyPersisted": false,
+    "appRequests": 0,
+    "nativeSDKRequests": 10,
+    "trace": [
+      {
+        "path": "/home.php?mod=space&do=doing&uid=1&view=me",
+        "method": "GET",
+        "effect": false,
+        "status": 200,
+        "fields": []
+      },
+      {
+        "path": "/home.php?mod=space&do=doing&uid=1&view=me",
+        "method": "GET",
+        "effect": false,
+        "status": 200,
+        "fields": []
+      },
+      {
+        "path": "/home.php?mod=spacecp&ac=doing&view=me",
+        "method": "POST",
+        "effect": true,
+        "status": 301,
+        "fields": [
+          "addsubmit",
+          "formhash",
+          "message",
+          "refer",
+          "topicid",
+          "videoposter"
+        ]
+      },
+      {
+        "path": "/home.php?mod=space&do=doing&uid=1&view=me",
+        "method": "GET",
+        "effect": false,
+        "status": 200,
+        "fields": []
+      },
+      {
+        "path": "/home.php?mod=space&do=doing&uid=1&view=me",
+        "method": "GET",
+        "effect": false,
+        "status": 200,
+        "fields": []
+      },
+      {
+        "path": "/home.php?mod=spacecp&ac=doing&op=getcomment&doid=1&inajax=1",
+        "method": "GET",
+        "effect": false,
+        "status": 200,
+        "fields": []
+      },
+      {
+        "path": "/home.php?mod=spacecp&ac=doing&op=getcomment&doid=1&inajax=1",
+        "method": "GET",
+        "effect": false,
+        "status": 200,
+        "fields": []
+      },
+      {
+        "path": "/home.php?mod=space&do=doing&view=all&doid=1",
+        "method": "GET",
+        "effect": false,
+        "status": 200,
+        "fields": []
+      },
+      {
+        "path": "/home.php?mod=spacecp&ac=doing&op=docomment&doid=1&docid=0&key=TB6rPzgZ&handlekey=msg_0&inajax=1",
+        "method": "GET",
+        "effect": false,
+        "status": 200,
+        "fields": []
+      },
+      {
+        "path": "/home.php?mod=spacecp&ac=doing&op=comment&doid=1&docid=0&inajax=1",
+        "method": "POST",
+        "effect": true,
+        "status": 503,
+        "fields": [
+          "commentsubmit",
+          "formhash",
+          "handlekey",
+          "message"
+        ]
+      }
+    ]
+  },
+  "compatibleReplyDefaults": {
+    "discuzCommit": "e5ccfa4cb134981ed7de1f7c0cd8f455224e213c",
+    "archiveSHA256": "56b6d3c14c8256adaff4b2386795b4bd717c2f2c90c6260788dd86972b69f191",
+    "replyDefaults": true,
+    "replyPersisted": true,
+    "appRequests": 0,
+    "nativeSDKRequests": 29,
+    "trace": [
+      {
+        "path": "/home.php?mod=space&do=doing&uid=1&view=me",
+        "method": "GET",
+        "effect": false,
+        "status": 200,
+        "fields": []
+      },
+      {
+        "path": "/home.php?mod=space&do=doing&uid=1&view=me",
+        "method": "GET",
+        "effect": false,
+        "status": 200,
+        "fields": []
+      },
+      {
+        "path": "/home.php?mod=spacecp&ac=doing&view=me",
+        "method": "POST",
+        "effect": true,
+        "status": 301,
+        "fields": [
+          "addsubmit",
+          "formhash",
+          "message",
+          "refer",
+          "topicid",
+          "videoposter"
+        ]
+      },
+      {
+        "path": "/home.php?mod=space&do=doing&uid=1&view=me",
+        "method": "GET",
+        "effect": false,
+        "status": 200,
+        "fields": []
+      },
+      {
+        "path": "/home.php?mod=space&do=doing&uid=1&view=me",
+        "method": "GET",
+        "effect": false,
+        "status": 200,
+        "fields": []
+      },
+      {
+        "path": "/home.php?mod=spacecp&ac=doing&op=getcomment&doid=1&inajax=1",
+        "method": "GET",
+        "effect": false,
+        "status": 200,
+        "fields": []
+      },
+      {
+        "path": "/home.php?mod=spacecp&ac=doing&op=getcomment&doid=1&inajax=1",
+        "method": "GET",
+        "effect": false,
+        "status": 200,
+        "fields": []
+      },
+      {
+        "path": "/home.php?mod=space&do=doing&view=all&doid=1",
+        "method": "GET",
+        "effect": false,
+        "status": 200,
+        "fields": []
+      },
+      {
+        "path": "/home.php?mod=spacecp&ac=doing&op=docomment&doid=1&docid=0&key=umIVu9kr&handlekey=msg_0&inajax=1",
+        "method": "GET",
+        "effect": false,
+        "status": 200,
+        "fields": []
+      },
+      {
+        "path": "/home.php?mod=spacecp&ac=doing&op=comment&doid=1&docid=0&inajax=1",
+        "method": "POST",
+        "effect": true,
+        "status": 200,
+        "fields": [
+          "commentsubmit",
+          "formhash",
+          "handlekey",
+          "message"
+        ]
+      },
+      {
+        "path": "/home.php?mod=spacecp&ac=doing&op=getcomment&doid=1&inajax=1",
+        "method": "GET",
+        "effect": false,
+        "status": 200,
+        "fields": []
+      },
+      {
+        "path": "/home.php?mod=spacecp&ac=doing&op=getcomment&doid=1&inajax=1",
+        "method": "GET",
+        "effect": false,
+        "status": 200,
+        "fields": []
+      },
+      {
+        "path": "/home.php?mod=space&do=doing&view=all&doid=1",
+        "method": "GET",
+        "effect": false,
+        "status": 200,
+        "fields": []
+      },
+      {
+        "path": "/home.php?mod=spacecp&ac=doing&op=docomment&doid=1&docid=1&key=jEhQ9zRc&handlekey=msg_1&inajax=1",
+        "method": "GET",
+        "effect": false,
+        "status": 200,
+        "fields": []
+      },
+      {
+        "path": "/home.php?mod=spacecp&ac=doing&op=comment&doid=1&docid=1&inajax=1",
+        "method": "POST",
+        "effect": true,
+        "status": 200,
+        "fields": [
+          "commentsubmit",
+          "formhash",
+          "handlekey",
+          "message"
+        ]
+      },
+      {
+        "path": "/home.php?mod=spacecp&ac=doing&op=getcomment&doid=1&inajax=1",
+        "method": "GET",
+        "effect": false,
+        "status": 200,
+        "fields": []
+      },
+      {
+        "path": "/home.php?mod=spacecp&ac=doing&op=getcomment&doid=1&inajax=1",
+        "method": "GET",
+        "effect": false,
+        "status": 200,
+        "fields": []
+      },
+      {
+        "path": "/home.php?mod=space&do=doing&view=all&doid=1",
+        "method": "GET",
+        "effect": false,
+        "status": 200,
+        "fields": []
+      },
+      {
+        "path": "/home.php?mod=spacecp&ac=doing&op=delete&doid=1&docid=2&handlekey=doinghk_1_2&inajax=1&infloat=yes",
+        "method": "GET",
+        "effect": false,
+        "status": 200,
+        "fields": []
+      },
+      {
+        "path": "/home.php?mod=spacecp&ac=doing&op=delete&doid=1&docid=2&inajax=1",
+        "method": "POST",
+        "effect": true,
+        "status": 302,
+        "fields": [
+          "deletesubmit",
+          "formhash",
+          "handlekey",
+          "referer"
+        ]
+      },
+      {
+        "path": "/home.php?mod=spacecp&ac=doing&op=getcomment&doid=1&inajax=1",
+        "method": "GET",
+        "effect": false,
+        "status": 200,
+        "fields": []
+      },
+      {
+        "path": "/home.php?mod=space&do=doing&view=all&doid=1",
+        "method": "GET",
+        "effect": false,
+        "status": 200,
+        "fields": []
+      },
+      {
+        "path": "/home.php?mod=spacecp&ac=doing&op=getcomment&doid=1&inajax=1",
+        "method": "GET",
+        "effect": false,
+        "status": 200,
+        "fields": []
+      },
+      {
+        "path": "/home.php?mod=space&do=doing&uid=1&view=me",
+        "method": "GET",
+        "effect": false,
+        "status": 200,
+        "fields": []
+      },
+      {
+        "path": "/home.php?mod=space&do=doing&view=all&doid=1",
+        "method": "GET",
+        "effect": false,
+        "status": 200,
+        "fields": []
+      },
+      {
+        "path": "/home.php?mod=spacecp&ac=doing&op=delete&doid=1&docid=0&handlekey=doinghk_1&inajax=1&infloat=yes",
+        "method": "GET",
+        "effect": false,
+        "status": 200,
+        "fields": []
+      },
+      {
+        "path": "/home.php?mod=spacecp&ac=doing&op=delete&doid=1&docid=0&inajax=1",
+        "method": "POST",
+        "effect": true,
+        "status": 302,
+        "fields": [
+          "deletesubmit",
+          "formhash",
+          "handlekey",
+          "referer"
+        ]
+      },
+      {
+        "path": "/home.php?mod=space&do=doing&view=all&doid=1",
+        "method": "GET",
+        "effect": false,
+        "status": 200,
+        "fields": []
+      },
+      {
+        "path": "/home.php?mod=space&do=doing&uid=1&view=me",
+        "method": "GET",
+        "effect": false,
+        "status": 200,
+        "fields": []
+      }
+    ]
+  }
+}
