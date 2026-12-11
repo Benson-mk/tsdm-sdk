@@ -1,6 +1,9 @@
 import assert from "node:assert/strict";
 
-export function stockReportRequest(address, request) {
+const reward = 5;
+const message = "Fixture reviewed report & follow-up";
+
+export function stockReportRequest(address, request, rewardCase = false) {
   assert.equal(address.origin, "https://forum.test");
   assert.ok(["/home.php", "/admin.php", "/index.php"].includes(address.pathname));
   const params = new URLSearchParams(address.search);
@@ -51,13 +54,97 @@ export function stockReportRequest(address, request) {
     assert.deepEqual(ids, ["803"]);
     expected.push(`reportuids[${id}]`, `creditsvalue[${id}]`, `msg[${id}]`);
     assert.equal(form.get(`reportuids[${id}]`), "2");
-    assert.equal(form.get(`creditsvalue[${id}]`), "0");
-    assert.equal(form.get(`msg[${id}]`), "");
+    assert.equal(form.get(`creditsvalue[${id}]`), rewardCase ? String(reward) : "0");
+    assert.equal(form.get(`msg[${id}]`), rewardCase ? message : "");
   } else {
     assert.deepEqual(ids, [scope === "pending" ? "802" : "902"]);
   }
   assert.deepEqual([...form.keys()].sort(), expected.sort());
-  return { scope, operation: resolve ? "resolve" : "delete", ids, ...(resolve && { reward: 0, message: "" }) };
+  return { scope, operation: resolve ? "resolve" : "delete", ids,
+    ...(resolve && (rewardCase ? { reward, message } : { reward: 0, message: "" })) };
+}
+
+export async function exerciseStockAdminReportReward({ panel, access, state, requests, watchers }) {
+  state("seed-native-credit-set");
+  state("seed-native-reports");
+  const observe = () => state("observe-native-report-reward");
+  const original = observe();
+  const reports = () => state("observe-native-reports").rows;
+  const beforeReports = reports();
+  assert.deepEqual(original.rpc, []);
+  assert.deepEqual(original.notices, []);
+  const first = await panel.readNativeAdminReports(access, "pending");
+  assert.equal(first.kind, "native-admin-reports");
+  const page = await panel.openNextNativeAdminReports(first);
+  assert.equal(page.kind, "native-admin-reports");
+  assert.equal(page.page, 2);
+  const reportId = "803";
+  const offered = page.reports.find(row => row.id === reportId);
+  assert.deepEqual(offered.reporter, { memberId: "2", name: "labmember" });
+  assert.equal(offered.reward.title, "Fixture Coins");
+  assert.ok(offered.reward.values.includes(reward));
+  const decision = { reportId, reward, message };
+  const requestCount = requests().length;
+  assert.equal((await panel.resolveNativeAdminReports(page, [decision], false)).kind, "not-confirmed");
+  assert.equal((await panel.resolveNativeAdminReports({ ...page }, [decision], true)).kind, "invalid-input");
+  assert.equal((await panel.resolveNativeAdminReports(page, [{ ...decision, reward: 6 }], true)).kind, "invalid-input");
+  assert.equal(requests().length, requestCount);
+  assert.deepEqual(observe(), original);
+  assert.deepEqual(reports(), beforeReports);
+
+  const result = await panel.resolveNativeAdminReports(page, [decision], true);
+  assert.deepEqual(result, { kind: "native-reports-observed", operation: "resolve", reportIds: [reportId] },
+    JSON.stringify({ result, routes: requests().slice(requestCount) }));
+  const posts = () => requests().filter(row => row.report?.operation);
+  assert.equal(posts().length, 1);
+  assert.equal(posts()[0].status, 200);
+  assert.deepEqual(posts()[0].report, { scope: "pending", operation: "resolve", ids: [reportId], reward, message });
+  const resolved = await panel.readNativeAdminReports(access, "resolved");
+  assert.equal(resolved.kind, "native-admin-reports");
+  const row = resolved.reports.find(item => item.id === reportId);
+  assert.equal(row.target, offered.target);
+  assert.ok(row.resolution.processedAt);
+  assert.deepEqual([row.resolution.operator, row.resolution.value, row.resolution.creditTitle],
+    ["labfounder", reward, "Fixture Coins"]);
+  const after = observe();
+  assert.deepEqual(after.balances, original.balances.map(row => row.uid === 2 ? { ...row, extcredits1: row.extcredits1 + reward } : row));
+  assert.equal(after.rpc.length, 1);
+  const [{ logid, ...ledger }] = after.rpc;
+  assert.ok(logid > 0);
+  assert.deepEqual(ledger, { uid: 2, relatedid: Number(reportId), extcredits1: reward, extcredits2: 0 });
+  const storedReports = reports();
+  const beforeRow = beforeReports.find(row => row.id === reportId);
+  const stored = storedReports.find(row => row.id === reportId);
+  assert.ok(stored.optime > beforeRow.dateline);
+  assert.deepEqual(storedReports, beforeReports.map(row => row === beforeRow ?
+    { ...row, opuid: 1, opname: "labfounder", optime: stored.optime, opresult: `1\t${reward}` } : row));
+
+  assert.deepEqual(after.notices.map(row => row.type).sort(), ["report", "system"]);
+  assert.deepEqual(after.notices.map(({ uid, new: unread }) => [uid, unread]), [[2, 1], [2, 1]]);
+  const storedNotice = after.notices.find(row => row.type === "report");
+  assert.ok(storedNotice.note.includes("Fixture Coins") && storedNotice.note.includes("+5"));
+  assert.ok(storedNotice.note.includes("Fixture reviewed report &amp; follow-up"));
+  assert.match(after.notices.find(row => row.type === "system").note, /Your user group has been upgraded/);
+  assert.deepEqual(after.prompts, original.prompts.map(row => row.uid === 2 ? { ...row, newprompt: row.newprompt + 2 } : row));
+  const visible = [];
+  for (const [index, watcher] of watchers.entries()) {
+    const poll = await watcher.poll();
+    assert.equal(poll.accountCoverage, "exhausted");
+    const ids = index === 0 ? after.notices.map(row => String(row.id)).sort() : [];
+    assert.deepEqual(poll.rows.map(row => row.id).sort(), ids);
+    assert.equal(poll.forumUnreadCount, ids.length);
+    if (index === 0) {
+      const notice = poll.rows.find(row => row.id === String(storedNotice.id));
+      assert.equal(notice.type, "report");
+      assert.ok(JSON.stringify(notice.body).includes(message));
+    }
+    await watcher.checkHeader(ids.length, 0);
+    visible.push({ uid: index + 2, ids });
+  }
+  assert.equal((await panel.resolveNativeAdminReports(page, [decision], true)).kind, "invalid-input");
+  assert.equal(posts().length, 1);
+  assert.deepEqual(observe(), after);
+  return { reportId, reward, message, original, after, stored, visible, reportPosts: posts().length };
 }
 
 export async function exerciseStockAdminReports({ panel, access, state, requests }) {

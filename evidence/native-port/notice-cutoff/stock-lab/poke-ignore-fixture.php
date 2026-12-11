@@ -254,6 +254,15 @@ if ($arguments[1] === 'enable-pm') {
     $rpc = rows("SELECT logid, uid, relatedid FROM %t WHERE uid = 2 AND operation = 'RPC' ORDER BY logid", 'common_credit_log', ['logid', 'uid', 'relatedid']);
     $notices = rows("SELECT id, uid FROM %t WHERE uid = 2 AND type = 'report' ORDER BY id", 'home_notification', ['uid']);
     echo json_encode(['rows' => $reports, 'rpc' => $rpc, 'notices' => $notices], JSON_THROW_ON_ERROR);
+} elseif ($arguments[1] === 'observe-native-report-reward') {
+    $balances = rows('SELECT uid, extcredits1, extcredits2, extcredits3 FROM %t WHERE uid IN (1, 2, 3) ORDER BY uid',
+        'common_member_count', ['uid', 'extcredits1', 'extcredits2', 'extcredits3']);
+    $rpc = rows("SELECT logid, uid, relatedid, extcredits1, extcredits2 FROM %t WHERE operation = 'RPC' ORDER BY logid",
+        'common_credit_log', ['logid', 'uid', 'relatedid', 'extcredits1', 'extcredits2']);
+    $notices = rows("SELECT id, uid, `new`, type, note FROM %t ORDER BY id", 'home_notification', ['uid', 'new']);
+    $prompts = rows('SELECT uid, newprompt, newpm FROM %t WHERE uid IN (1, 2, 3) ORDER BY uid',
+        'common_member', ['uid', 'newprompt', 'newpm']);
+    echo json_encode(['balances' => $balances, 'rpc' => $rpc, 'notices' => $notices, 'prompts' => $prompts], JSON_THROW_ON_ERROR);
 } elseif ($arguments[1] === 'seed-native-credit-set') {
     require_once libfile('function/cache');
     table_common_setting::t()->update_setting('extcredits', [

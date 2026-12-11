@@ -1,5 +1,5 @@
 import { exerciseStockMemberCreditReward, stockCreditRewardRequest } from "./member-credit-reward-cases.mjs";
-import { exerciseStockAdminReports, stockReportRequest } from "./admin-reports-live-cases.mjs";
+import { exerciseStockAdminReportReward, exerciseStockAdminReports, stockReportRequest } from "./admin-reports-live-cases.mjs";
 import assert from "node:assert/strict";
 import * as sdk from "tsdm-sdk";
 import { exerciseCleanupOverlap } from "./account-cleanup-races.mjs";
@@ -87,10 +87,18 @@ export async function accountCleanupBaseline({ origin, founder, member, observer
   let rewardRouteViolations = 0;
   let executeSdkReward;
   const reportCase = process.env.TSDM_NATIVE_ACP_SDK_REPORTS === "1";
+  const reportRewardCase = process.env.TSDM_NATIVE_ACP_SDK_REPORT_REWARD === "1";
   let reportAppAttempts = 0;
   let reportRouteViolations = 0;
   let executeSdkReports;
   const sdkSessionState = {};
+  const noticeWatchers = () => [member, observer].map((jar, index) => {
+    const noticeClient = client(jar, String(index + 2));
+    return {
+      poll: () => noticeClient.pollUnreadNotices({ since: 0, coverage: "account", policy: "native-quiet-required" }),
+      checkHeader: (count, pmCount) => checkHeader(jar, count, null, pmCount),
+    };
+  });
   if (process.env.TSDM_NATIVE_ACP_SDK_SESSION === "1") {
     if (avatarMode !== undefined) state("seed-native-avatar", avatarMode);
     const sharedCookie = process.env.TSDM_NATIVE_ACP_SHARED_COOKIE === "1";
@@ -122,7 +130,7 @@ export async function accountCleanupBaseline({ origin, founder, member, observer
             reportAppAttempts++;
             throw new Error("Attempted TSDMApp request during the stock report replay");
           }
-          try { report = stockReportRequest(address, request); }
+          try { report = stockReportRequest(address, request, reportRewardCase); }
           catch (error) { reportRouteViolations++; throw error; }
         }
         let reward;
@@ -366,19 +374,17 @@ export async function accountCleanupBaseline({ origin, founder, member, observer
       requests: () => sdkTrace, mode: avatarMode });
     if (restrictionsCase) executeSdkRestrictions = () => exerciseStockMemberRestrictions({ panel, access: grant, state,
       requests: () => sdkTrace, alter: value => { restrictionsAlteration = value; } });
-    if (reportCase) executeSdkReports = () => exerciseStockAdminReports({ panel, access: grant, state, requests: () => sdkTrace });
+    if (reportCase) {
+      const inputs = { panel, access: grant, state, requests: () => sdkTrace };
+      executeSdkReports = reportRewardCase ?
+        () => exerciseStockAdminReportReward({ ...inputs, watchers: noticeWatchers() }) :
+        () => exerciseStockAdminReports(inputs);
+    }
     if (rewardCase) executeSdkReward = () => exerciseStockMemberCreditReward({ panel, access: grant, state, requests: () => sdkTrace });
     if (creditSetCase) {
       const requestLog = () => sdkTrace;
       executeSdkCreditSet = creditNoticeCase ?
-        () => exerciseStockMemberCreditNotice({ panel, access: grant, state, requests: requestLog,
-          watchers: [member, observer].map((jar, index) => {
-            const noticeClient = client(jar, String(index + 2));
-            return {
-              poll: () => noticeClient.pollUnreadNotices({ since: 0, coverage: "account", policy: "native-quiet-required" }),
-              checkHeader: (count, pmCount) => checkHeader(jar, count, null, pmCount),
-            };
-          }) }) :
+        () => exerciseStockMemberCreditNotice({ panel, access: grant, state, requests: requestLog, watchers: noticeWatchers() }) :
         () => exerciseStockMemberCreditSet({ panel, access: grant, state,
           requests: requestLog, dropNextResponse: () => { dropCreditResponse = true; } });
     }

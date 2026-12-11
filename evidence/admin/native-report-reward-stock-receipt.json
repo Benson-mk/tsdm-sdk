@@ -1,0 +1,799 @@
+{
+  "base": "ba08c52b98f2b924f65b0296d4721878ea5557be",
+  "discuzCommit": "e5ccfa4cb134981ed7de1f7c0cd8f455224e213c",
+  "node": "v26.0.0",
+  "archiveSHA256": "edb3c15b9dd2679366b7fffd572e311eb426c5de23cd5d618e10015ef8d1bea1",
+  "filesSHA256": {
+    "evidence/admin/native-report-reward-stock.md": "793d24a7e0298549c0475a43e6316e61a4d9ee49f7d6cccfffd0860897cbdb7c",
+    "evidence/native-port/notice-cutoff/stock-lab/account-cleanup-stock.mjs": "67cb8c2ab03cffad01e1e39640f9320e0fb094147810d600b2b882cdb00ff2b3",
+    "evidence/native-port/notice-cutoff/stock-lab/admin-reports-live-cases.mjs": "70af69d8147364e04a37f2013cb02efa44856d4965b863ab467832d5405fabea",
+    "evidence/native-port/notice-cutoff/stock-lab/poke-ignore-fixture.php": "3914fab5bd67c66c78bfbe1fe86ca98d07138a509eea3a9722c464991d485ddf",
+    "evidence/native-port/notice-cutoff/stock-lab/replay.sh": "f0ab2ac8c98971299c3b589931b7317e62dd6fb07083fe7d439b4c3e421c3666"
+  },
+  "stock": {
+    "sql": {
+      "cache": "sql-only",
+      "appAttempts": 0,
+      "requests": 25,
+      "acpTrace": [
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": null,
+          "operation": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": false,
+          "path": "/home.php",
+          "action": null,
+          "operation": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": null,
+          "operation": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": false,
+          "path": "/home.php",
+          "action": null,
+          "operation": null,
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "effect": true,
+          "path": "/admin.php",
+          "action": null,
+          "operation": null,
+          "status": 302
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": null,
+          "operation": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": false,
+          "path": "/home.php",
+          "action": null,
+          "operation": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": "report",
+          "operation": null,
+          "status": 200,
+          "report": {
+            "scope": "pending",
+            "page": 1
+          }
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": "report",
+          "operation": null,
+          "status": 200,
+          "report": {
+            "scope": "pending",
+            "page": 2
+          }
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": null,
+          "operation": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": false,
+          "path": "/home.php",
+          "action": null,
+          "operation": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": "report",
+          "operation": null,
+          "status": 200,
+          "report": {
+            "scope": "pending",
+            "page": 2
+          }
+        },
+        {
+          "method": "POST",
+          "effect": true,
+          "path": "/admin.php",
+          "action": "report",
+          "operation": "newreport",
+          "status": 200,
+          "report": {
+            "scope": "pending",
+            "operation": "resolve",
+            "ids": [
+              "803"
+            ],
+            "reward": 5,
+            "message": "Fixture reviewed report & follow-up"
+          }
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": null,
+          "operation": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": false,
+          "path": "/home.php",
+          "action": null,
+          "operation": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": "report",
+          "operation": "resolved",
+          "status": 200,
+          "report": {
+            "scope": "resolved",
+            "page": 1
+          }
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": "report",
+          "operation": "resolved",
+          "status": 200,
+          "report": {
+            "scope": "resolved",
+            "page": 1
+          }
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": null,
+          "operation": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": false,
+          "path": "/home.php",
+          "action": null,
+          "operation": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": "logout",
+          "operation": null,
+          "status": 302
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": null,
+          "operation": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": false,
+          "path": "/home.php",
+          "action": null,
+          "operation": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": null,
+          "operation": null,
+          "status": 200
+        }
+      ],
+      "recipientTrace": [
+        {
+          "method": "GET",
+          "path": "/plugin.php?id=forum_notice%3Aunread&since=0&limit=200",
+          "status": 200,
+          "continuation": false,
+          "acknowledgement": false,
+          "nativePage": false,
+          "authority": {
+            "present": true,
+            "exactTime": true,
+            "hashValid": true
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/plugin.php?id=forum_notice%3Aunread&since=0&limit=200",
+          "status": 200,
+          "continuation": false,
+          "acknowledgement": false,
+          "nativePage": false,
+          "authority": {
+            "present": true,
+            "exactTime": true,
+            "hashValid": true
+          }
+        }
+      ],
+      "effect": {
+        "reportId": "803",
+        "reward": 5,
+        "message": "Fixture reviewed report & follow-up",
+        "original": {
+          "balances": [
+            {
+              "uid": 1,
+              "extcredits1": 0,
+              "extcredits2": 2,
+              "extcredits3": 0
+            },
+            {
+              "uid": 2,
+              "extcredits1": 46,
+              "extcredits2": -5,
+              "extcredits3": 23
+            },
+            {
+              "uid": 3,
+              "extcredits1": 61,
+              "extcredits2": 8,
+              "extcredits3": 31
+            }
+          ],
+          "rpc": [],
+          "notices": [],
+          "prompts": [
+            {
+              "uid": 1,
+              "newprompt": 0,
+              "newpm": 0
+            },
+            {
+              "uid": 2,
+              "newprompt": 0,
+              "newpm": 0
+            },
+            {
+              "uid": 3,
+              "newprompt": 0,
+              "newpm": 0
+            }
+          ]
+        },
+        "after": {
+          "balances": [
+            {
+              "uid": 1,
+              "extcredits1": 0,
+              "extcredits2": 2,
+              "extcredits3": 0
+            },
+            {
+              "uid": 2,
+              "extcredits1": 51,
+              "extcredits2": -5,
+              "extcredits3": 23
+            },
+            {
+              "uid": 3,
+              "extcredits1": 61,
+              "extcredits2": 8,
+              "extcredits3": 31
+            }
+          ],
+          "rpc": [
+            {
+              "logid": 4,
+              "uid": 2,
+              "relatedid": 803,
+              "extcredits1": 5,
+              "extcredits2": 0
+            }
+          ],
+          "notices": [
+            {
+              "id": "1",
+              "uid": 2,
+              "new": 1,
+              "type": "system",
+              "note": "Your user group has been upgraded to <a href=\"home.php?mod=spacecp&ac=credit&op=usergroup\">Registered Member</a> &nbsp; <a href=\"home.php?mod=spacecp&ac=usergroup\" target=\"_blank\" class=\"lit\">See what I can do &rsaquo;</a>"
+            },
+            {
+              "id": "2",
+              "uid": 2,
+              "new": 1,
+              "type": "report",
+              "note": "<a href=\"home.php?mod=space&uid=1\">labfounder</a> processed your report <br />Your Fixture Coins&nbsp;+5 <br />Fixture reviewed report &amp; follow-up"
+            }
+          ],
+          "prompts": [
+            {
+              "uid": 1,
+              "newprompt": 0,
+              "newpm": 0
+            },
+            {
+              "uid": 2,
+              "newprompt": 2,
+              "newpm": 0
+            },
+            {
+              "uid": 3,
+              "newprompt": 0,
+              "newpm": 0
+            }
+          ]
+        },
+        "stored": {
+          "id": "803",
+          "url": "https://report-target.invalid/pending/803",
+          "message": "Fixture report 803",
+          "uid": 2,
+          "num": 1,
+          "dateline": 1796424957,
+          "opuid": 1,
+          "opname": "labfounder",
+          "optime": 1797029755,
+          "opresult": "1\t5",
+          "fid": 3
+        },
+        "visible": [
+          {
+            "uid": 2,
+            "ids": [
+              "1",
+              "2"
+            ]
+          },
+          {
+            "uid": 3,
+            "ids": []
+          }
+        ],
+        "reportPosts": 1,
+        "appAttempts": 0,
+        "routeViolations": 0
+      }
+    },
+    "redis": {
+      "cache": "redis",
+      "appAttempts": 0,
+      "requests": 25,
+      "acpTrace": [
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": null,
+          "operation": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": false,
+          "path": "/home.php",
+          "action": null,
+          "operation": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": null,
+          "operation": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": false,
+          "path": "/home.php",
+          "action": null,
+          "operation": null,
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "effect": true,
+          "path": "/admin.php",
+          "action": null,
+          "operation": null,
+          "status": 302
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": null,
+          "operation": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": false,
+          "path": "/home.php",
+          "action": null,
+          "operation": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": "report",
+          "operation": null,
+          "status": 200,
+          "report": {
+            "scope": "pending",
+            "page": 1
+          }
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": "report",
+          "operation": null,
+          "status": 200,
+          "report": {
+            "scope": "pending",
+            "page": 2
+          }
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": null,
+          "operation": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": false,
+          "path": "/home.php",
+          "action": null,
+          "operation": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": "report",
+          "operation": null,
+          "status": 200,
+          "report": {
+            "scope": "pending",
+            "page": 2
+          }
+        },
+        {
+          "method": "POST",
+          "effect": true,
+          "path": "/admin.php",
+          "action": "report",
+          "operation": "newreport",
+          "status": 200,
+          "report": {
+            "scope": "pending",
+            "operation": "resolve",
+            "ids": [
+              "803"
+            ],
+            "reward": 5,
+            "message": "Fixture reviewed report & follow-up"
+          }
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": null,
+          "operation": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": false,
+          "path": "/home.php",
+          "action": null,
+          "operation": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": "report",
+          "operation": "resolved",
+          "status": 200,
+          "report": {
+            "scope": "resolved",
+            "page": 1
+          }
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": "report",
+          "operation": "resolved",
+          "status": 200,
+          "report": {
+            "scope": "resolved",
+            "page": 1
+          }
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": null,
+          "operation": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": false,
+          "path": "/home.php",
+          "action": null,
+          "operation": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": "logout",
+          "operation": null,
+          "status": 302
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": null,
+          "operation": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": false,
+          "path": "/home.php",
+          "action": null,
+          "operation": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": null,
+          "operation": null,
+          "status": 200
+        }
+      ],
+      "recipientTrace": [
+        {
+          "method": "GET",
+          "path": "/plugin.php?id=forum_notice%3Aunread&since=0&limit=200",
+          "status": 200,
+          "continuation": false,
+          "acknowledgement": false,
+          "nativePage": false,
+          "authority": {
+            "present": true,
+            "exactTime": true,
+            "hashValid": true
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/plugin.php?id=forum_notice%3Aunread&since=0&limit=200",
+          "status": 200,
+          "continuation": false,
+          "acknowledgement": false,
+          "nativePage": false,
+          "authority": {
+            "present": true,
+            "exactTime": true,
+            "hashValid": true
+          }
+        }
+      ],
+      "effect": {
+        "reportId": "803",
+        "reward": 5,
+        "message": "Fixture reviewed report & follow-up",
+        "original": {
+          "balances": [
+            {
+              "uid": 1,
+              "extcredits1": 0,
+              "extcredits2": 2,
+              "extcredits3": 0
+            },
+            {
+              "uid": 2,
+              "extcredits1": 46,
+              "extcredits2": -5,
+              "extcredits3": 23
+            },
+            {
+              "uid": 3,
+              "extcredits1": 61,
+              "extcredits2": 8,
+              "extcredits3": 31
+            }
+          ],
+          "rpc": [],
+          "notices": [],
+          "prompts": [
+            {
+              "uid": 1,
+              "newprompt": 0,
+              "newpm": 0
+            },
+            {
+              "uid": 2,
+              "newprompt": 0,
+              "newpm": 0
+            },
+            {
+              "uid": 3,
+              "newprompt": 0,
+              "newpm": 0
+            }
+          ]
+        },
+        "after": {
+          "balances": [
+            {
+              "uid": 1,
+              "extcredits1": 0,
+              "extcredits2": 2,
+              "extcredits3": 0
+            },
+            {
+              "uid": 2,
+              "extcredits1": 51,
+              "extcredits2": -5,
+              "extcredits3": 23
+            },
+            {
+              "uid": 3,
+              "extcredits1": 61,
+              "extcredits2": 8,
+              "extcredits3": 31
+            }
+          ],
+          "rpc": [
+            {
+              "logid": 4,
+              "uid": 2,
+              "relatedid": 803,
+              "extcredits1": 5,
+              "extcredits2": 0
+            }
+          ],
+          "notices": [
+            {
+              "id": "1",
+              "uid": 2,
+              "new": 1,
+              "type": "system",
+              "note": "Your user group has been upgraded to <a href=\"home.php?mod=spacecp&ac=credit&op=usergroup\">Registered Member</a> &nbsp; <a href=\"home.php?mod=spacecp&ac=usergroup\" target=\"_blank\" class=\"lit\">See what I can do &rsaquo;</a>"
+            },
+            {
+              "id": "2",
+              "uid": 2,
+              "new": 1,
+              "type": "report",
+              "note": "<a href=\"home.php?mod=space&uid=1\">labfounder</a> processed your report <br />Your Fixture Coins&nbsp;+5 <br />Fixture reviewed report &amp; follow-up"
+            }
+          ],
+          "prompts": [
+            {
+              "uid": 1,
+              "newprompt": 0,
+              "newpm": 0
+            },
+            {
+              "uid": 2,
+              "newprompt": 2,
+              "newpm": 0
+            },
+            {
+              "uid": 3,
+              "newprompt": 0,
+              "newpm": 0
+            }
+          ]
+        },
+        "stored": {
+          "id": "803",
+          "url": "https://report-target.invalid/pending/803",
+          "message": "Fixture report 803",
+          "uid": 2,
+          "num": 1,
+          "dateline": 1796424957,
+          "opuid": 1,
+          "opname": "labfounder",
+          "optime": 1797029755,
+          "opresult": "1\t5",
+          "fid": 3
+        },
+        "visible": [
+          {
+            "uid": 2,
+            "ids": [
+              "1",
+              "2"
+            ]
+          },
+          {
+            "uid": 3,
+            "ids": []
+          }
+        ],
+        "reportPosts": 1,
+        "appAttempts": 0,
+        "routeViolations": 0
+      }
+    }
+  },
+  "regressions": {
+    "zeroReward": {
+      "requests": 53,
+      "appAttempts": 0
+    },
+    "creditNotice": {
+      "requests": 28,
+      "appAttempts": 0
+    }
+  }
+}

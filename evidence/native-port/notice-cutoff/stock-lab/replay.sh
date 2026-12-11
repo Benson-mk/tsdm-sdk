@@ -62,6 +62,11 @@ if [ "${TSDM_NATIVE_ACP_SDK_REPORTS:-0}" = 1 ]; then
     test "${TSDM_NATIVE_ACP_SDK_SESSION:-0}" = 1
     (cd "$TSDM_DISCUZ_UPSTREAM" && shasum -a 256 -c "$lab/admin-reports.stock.sha256") >&2
 fi
+if [ "${TSDM_NATIVE_ACP_SDK_REPORT_REWARD:-0}" = 1 ]; then
+    test "${TSDM_NATIVE_ACP_SDK_REPORTS:-0}" = 1
+    test "${TSDM_NATIVE_NOTICE_ACK:-0}" = 1
+    (cd "$TSDM_DISCUZ_UPSTREAM" && shasum -a 256 -c "$lab/member-credit-notice.stock.sha256") >&2
+fi
 if [ "${TSDM_NATIVE_ACP_SDK_CREDIT_REWARD:-0}" = 1 ]; then
     test "${TSDM_NATIVE_STOCK_ACCOUNT_CLEANUP:-0}" = 1
     test "${TSDM_NATIVE_ACP_SDK_SESSION:-0}" = 1
