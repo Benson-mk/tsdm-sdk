@@ -22,6 +22,7 @@ services:
       retries: 20
     environment:
       PHP_CLI_SERVER_WORKERS: "4"
+      TSDM_STOCK_MAIL_CAPTURE: ${TSDM_STOCK_MAIL_CAPTURE:-0}
     working_dir: /forum
     ports: ['127.0.0.1::8080']
     tmpfs: [/forum]
@@ -35,4 +36,9 @@ services:
       - |
         cp -R /stock/. /forum/
         mkdir -p data/log data/plugindata data/download data/addonmd5 data/attachment
-        exec php -d display_errors=0 -S 0.0.0.0:8080 -t /forum
+        if [ "$${TSDM_STOCK_MAIL_CAPTURE}" = 1 ]; then
+          set -- -d 'sendmail_path=/bin/sh /fixture/registration-mail.sh'
+        else
+          set --
+        fi
+        exec php "$$@" -d display_errors=0 -S 0.0.0.0:8080 -t /forum

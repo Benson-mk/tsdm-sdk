@@ -10,6 +10,7 @@ import { exerciseSpaceStatuses } from "./space-status-cases.mjs";
 
 import { exerciseSpaceBlog } from "./space-blog-cases.mjs";
 
+import { exerciseNativeRegistration } from "./space-registration-cases.mjs";
 import { exerciseSpaceAlbums } from "./space-album-cases.mjs";
 
 const [archive, backend, compose, project, scenario] = process.argv.slice(2);
@@ -89,6 +90,9 @@ try {
   const context = { origin: forum.origin, sessions, fixture: scenarioFixture };
   let result;
   switch (scenario) {
+    case "registration":
+      result = await exerciseNativeRegistration({ guest: forum.session(), fixture: scenarioFixture });
+      break;
     case "follow":
       result = await exerciseSpaceFollow({
         ...context, founder: sessions[1], member: sessions[2],

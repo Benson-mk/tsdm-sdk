@@ -330,6 +330,13 @@ export type {
   SignInChallenge,
   LogoutResult,
   SessionIdentity,
+  RegistrationEmailForm,
+  RegistrationEmailOpenResult,
+  RegistrationEmailResult,
+  RegistrationContinuationForm,
+  RegistrationContinuationResult,
+  RegistrationCredentials,
+  RegistrationSubmitResult,
 } from "./forum-client/account-client.js";
 
 export { createProfileClient } from "./forum-client/profile-client.js";

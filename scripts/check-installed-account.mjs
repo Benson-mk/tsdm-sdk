@@ -52,6 +52,9 @@ try {
   const example = guide.match(/^```ts\n([\s\S]+?)^```$/m)?.[1];
   assert.ok(example);
   writeFileSync(join(cwd, "account-example.ts"), example);
+  const registration = guide.match(/### Finish registration from the emailed link[\s\S]*?^```ts\n([\s\S]+?)^```$/m)?.[1];
+  assert.ok(registration);
+  writeFileSync(join(cwd, "registration-example.ts"), registration);
   const tsc = join(root, "node_modules/typescript/bin/tsc");
   writeFileSync(
     join(cwd, "tsconfig.json"),
@@ -63,7 +66,7 @@ try {
         strict: true,
         exactOptionalPropertyTypes: true,
       },
-      files: ["account-example.ts"],
+      files: ["account-example.ts", "registration-example.ts"],
     }),
   );
   run(process.execPath, [tsc, "--project", "tsconfig.json"]);

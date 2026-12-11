@@ -19,9 +19,12 @@ function fixture(path) {
 }
 const origin = "https://forum.test";
 const statusPath = "/plugin.php?id=tsdmapp%3Aapi&action=status";
+const registrationPath = "/member.php?mod=register";
 const statusFixture = fixture("tsdmapp/v4/status_v400.json");
 const observations = [];
 const requestCounts = { readGET: 0, logoutGET: 0, POST: 0 };
+const registrationRequests = [];
+const continuationRequests = [];
 function record(operation, expected, observed) {
   assert.deepEqual(observed, expected, operation);
   observations.push({ operation, expected, observed });
@@ -38,6 +41,10 @@ function scenario(steps) {
     session: () => continuity,
     transport: {
       async request(url, options) {
+        if (steps[0]?.path === registrationPath)
+          registrationRequests.push({ url, method: options.method });
+        if (steps.some((step) => step.registrationContinuation))
+          continuationRequests.push({ url, method: options.method });
         const step = steps[sent++];
         if (!step) throw new Error("Unexpected request");
         // Keep assertion failures out of the transport error channel.
@@ -63,7 +70,7 @@ function scenario(steps) {
           url,
           status: step.status ?? 200,
           body: step.body,
-          contentType: "",
+          contentType: step.contentType ?? "",
           redirect: step.redirect ?? "none",
           headers: step.responseHeaders,
         };
@@ -959,4 +966,277 @@ for (const { operation, loginId, nativeId, expected } of [
   );
   done();
 }
-console.log(JSON.stringify({ upstream: pins, requestCounts, observations }));
+const registrationStart = observations.length;
+const registrationEmail = "guest+registration@example.test";
+const emailRegistration = `<!doctype html><html><head><script>var discuz_uid = '0';</script></head><body>
+<form method="post" name="register" id="registerform" enctype="multipart/form-data" action="member.php?mod=register">
+<input type="hidden" name="regsubmit" value="yes">
+<input type="hidden" name="formhash" value="GuestForm">
+<input type="hidden" name="referer" value="${origin}/./">
+<input type="hidden" name="activationauth" value="">
+<input type="hidden" name="hash" value="">
+<div class="rfm"><label for="GuestEmailField">Email:</label>
+<input type="text" id="GuestEmailField" name="GuestEmailField" required>
+<input type="hidden" name="handlekey" value="sendregister"></div>
+<button id="registerformsubmit" type="submit" name="regsubmit" value="true">Submit</button>
+</form></body></html>`;
+const registrationAck = (message) => `<?xml version="1.0" encoding="UTF-8"?>
+<root><![CDATA[<script type="text/javascript" reload="1">if(typeof succeedhandle_sendregister=='function') {succeedhandle_sendregister('${origin}/./', '${message}', {'bbname':'Fixture Forum'});}setTimeout("hideWindow('sendregister')", 10000);</script>]]></root>`;
+const nativeAcceptance = registrationAck("Thank you for registering Fixture Forum,the system has sent you an email with a registration address, hurry to log in to your email to get the registration link for the next step of registration");
+const nativeRefusal = `<root><![CDATA[Invalid email address<script type="text/javascript" reload="1">if(typeof errorhandle_sendregister=='function') {errorhandle_sendregister('Invalid email address', {});}</script>]]></root>`;
+const registrationOpen = { path: registrationPath, body: emailRegistration };
+const registrationPost = {
+  path: `${registrationPath}&inajax=1`,
+  method: "POST",
+  effect: true,
+  headers: { Referer: origin + registrationPath },
+  fields: {
+    regsubmit: "yes",
+    formhash: "GuestForm",
+    referer: origin + "/./",
+    activationauth: "",
+    hash: "",
+    handlekey: "sendregister",
+    GuestEmailField: registrationEmail,
+  },
+  contentType: "text/xml; charset=UTF-8",
+  body: nativeAcceptance,
+};
+{
+  const { client, done } = scenario([registrationOpen, registrationPost]);
+  const form = await client.openNativeRegistration();
+  record("guest can open the native registration email form", {
+    kind: "registration-email-form", label: "Email:",
+  }, form);
+  record("declined registration email sends no POST", { kind: "not-confirmed" },
+    await client.requestNativeRegistrationEmail(form, registrationEmail, false));
+  record("malformed registration email sends no POST", { kind: "invalid" },
+    await client.requestNativeRegistrationEmail(form, "mail@example.test\r\n", true));
+  record("forged registration form sends no POST", { kind: "invalid" },
+    await client.requestNativeRegistrationEmail({ ...form }, registrationEmail, true));
+  record("approved native email step receives a registration-link acknowledgement", { kind: "registration-email-acknowledged" },
+    await client.requestNativeRegistrationEmail(form, registrationEmail, true));
+  record("processed registration form cannot be reused", { kind: "invalid" },
+    await client.requestNativeRegistrationEmail(form, registrationEmail, true));
+  done();
+}
+for (const [name, body] of [
+  ["wrong viewer", emailRegistration.replace("discuz_uid = '0'", "discuz_uid = '31'")],
+  ["foreign action", emailRegistration.replace('action="member.php', 'action="https://elsewhere.test/member.php')],
+  ["foreign form control", emailRegistration.replace("</body>", '<input name="foreign" form="registerform"></body>')],
+  ["unreviewed extra field", emailRegistration.replace("</form>", '<input name="anotherField" required></form>')],
+  ["activation continuation", emailRegistration.replace('name="hash" value=""', 'name="hash" value="example-token"')],
+  ["disabled email", emailRegistration.replace('name="GuestEmailField" required', 'name="GuestEmailField" required disabled')],
+]) {
+  const { client, done } = scenario([{ ...registrationOpen, body }]);
+  record(`unqualified native registration: ${name}`, "browser", (await client.openNativeRegistration()).kind);
+  done();
+}
+for (const [name, response, outcome] of [
+  ["forum refusal", { body: nativeRefusal }, "refused"],
+  ["ordinary success from other operation", { body: registrationAck("Profile changed successfully") }, "uncertain"],
+  ["wrong callback", { body: nativeAcceptance.replaceAll("succeedhandle_sendregister", "succeedhandle_register") }, "uncertain"],
+  ["mail receipt with a foreign destination", { body: nativeAcceptance.replace(origin, "https://elsewhere.test") }, "uncertain"],
+  ["lost response", { lost: true }, "uncertain"],
+  ["redirected response", { redirect: "followed" }, "uncertain"],
+  ["session changed during POST", { rotate: true }, "uncertain"],
+  ["Simplified Chinese receipt", { body: registrationAck("感谢您注册 Fixture Forum，系统给您发送了一封带有注册地址的邮件，快去登录邮箱获取注册链接进行下一步注册吧") }, "registration-email-acknowledged"],
+]) {
+  const { client, done } = scenario([registrationOpen, { ...registrationPost, ...response }]);
+  const form = await client.openNativeRegistration();
+  record(`native registration email: ${name}`, outcome,
+    (await client.requestNativeRegistrationEmail(form, registrationEmail, true)).kind);
+  record(`registration handle is consumed after ${name}`, "invalid",
+    (await client.requestNativeRegistrationEmail(form, registrationEmail, true)).kind);
+  done();
+}
+{
+  const { client, done, rotate } = scenario([registrationOpen]);
+  const form = await client.openNativeRegistration();
+  rotate();
+  record("changed registration continuity prevents sending", "session-changed",
+    (await client.requestNativeRegistrationEmail(form, registrationEmail, true)).kind);
+  done();
+}
+const nativeRegistration = {
+  cases: observations.length - registrationStart,
+  reads: registrationRequests.filter(({ method }) => method === "GET").length,
+  submissions: registrationRequests.filter(({ method }) => method === "POST").length,
+  appRequests: registrationRequests.filter(({ url }) =>
+    ![origin + registrationPath, origin + registrationPost.path].includes(url)).length,
+};
+assert.equal(nativeRegistration.appRequests, 0);
+const continuationStart = observations.length;
+const registrationHash = "FxFixture+Email_Link1=";
+const continuationPath = `${registrationPath}&hash=FxFixture%2BEmail_Link1%3D&email=${registrationEmail}&mobile=no`;
+const continuationHtml = emailRegistration
+  .replace('name="hash" value=""', `name="hash" value="${registrationHash}"`)
+  .replace(/<div class="rfm">[\s\S]+?<\/div>/, `
+<div class="rfm"><label for="OpaqueName">Username:</label>
+<input type="text" id="OpaqueName" name="" maxlength="15" required></div>
+<div class="rfm"><label for="OpaquePass">Password:</label>
+<input type="password" id="OpaquePass" name="" required></div>
+<div class="rfm"><label for="OpaqueConfirm">Confirm Password:</label>
+<input type="password" id="OpaqueConfirm" name="" required></div>
+<div class="rfm"><label for="OpaqueEmail">Email:</label>
+<input type="text" id="OpaqueEmail" name="" value="${registrationEmail}" required></div>
+<span id="seccode_cGuestImage"></span>
+<script type="text/javascript" reload="1">updateseccode('cGuestImage', '<div><sec></div>', 'member::register');</script>
+<input type="checkbox" name="agreebbrule" id="agreebbrule" value="GuestRuleHash" checked>
+<label for="agreebbrule">Agree <a href="javascript:;" onclick="showBBRule()">Site rules</a></label>`)
+  .replace("</body>", '<div id="layer_bbrule" style="display:none"><div class="c">One account per person.</div></div></body>');
+const continuationOpen = { path: continuationPath, body: continuationHtml, registrationContinuation: true };
+const registrationDetails = { username: "NativeExample", password: "Example-Pass-768!", verificationCode: "Sample6", agreeToRules: true };
+const createdIdentity = { kind: "member", id: "734", name: registrationDetails.username };
+const creationCallback = (name = registrationDetails.username, uid = "734") =>
+  `<root><![CDATA[<script type="text/javascript" reload="1">if($('succeedmessage')) {$('succeedmessage').innerHTML = 'Thank you for registering Fixture Forum, now logging into the site as New Member';}if(typeof succeedhandle_register=='function') {succeedhandle_register('index.php', 'Thank you for registering Fixture Forum, now logging into the site as New Member', {'bbname':'Fixture Forum','username':'${name}','usergroup':'New Member','uid':'${uid}'});}</script><script type="text/javascript">setTimeout("window.location.href ='index.php';", 3000);</script>]]></root>`;
+const creationPost = {
+  path: `${registrationPath}&inajax=1&handlekey=register`,
+  method: "POST",
+  effect: true,
+  headers: { Referer: origin + registrationPath },
+  fields: {
+    regsubmit: "yes",
+    formhash: "GuestForm",
+    referer: origin + "/./",
+    activationauth: "",
+    hash: registrationHash,
+    OpaqueName: registrationDetails.username,
+    OpaquePass: registrationDetails.password,
+    OpaqueConfirm: registrationDetails.password,
+    OpaqueEmail: registrationEmail,
+    agreebbrule: "GuestRuleHash",
+    seccodehash: "cGuestImage",
+    seccodemodid: "member::register",
+    seccodeverify: registrationDetails.verificationCode,
+  },
+  contentType: "text/xml; charset=UTF-8",
+  body: creationCallback(),
+};
+const memberSettings = { path: "/home.php?mod=spacecp", body: "<html><head><script>var discuz_uid = '734';</script></head><body></body></html>" };
+{
+  const { client, done } = scenario([registrationOpen, registrationPost, continuationOpen, creationPost, memberSettings]);
+  const first = await client.openNativeRegistration();
+  assert.equal((await client.requestNativeRegistrationEmail(first, registrationEmail, true)).kind, "registration-email-acknowledged");
+  const form = await client.openNativeRegistrationContinuation(origin + continuationPath);
+  record("emailed native link prepares the exact member form", {
+    kind: "registration-continuation-form", usernameLabel: "Username:", needsVerificationImage: true, rules: "One account per person.",
+  }, form);
+  const image = client.registrationVerificationImage(form);
+  assert.equal(image.kind, "verification-image");
+  const destination = new URL(image.destination);
+  const update = destination.searchParams.get("update");
+  assert.match(update, /^\d+$/);
+  destination.searchParams.delete("update");
+  record("registration verification image is scoped to the original guest jar",
+    ["fixture-session", origin + "/misc.php?mod=seccode&idhash=cGuestImage"], [image.session, destination.href]);
+  record("no account creation without confirmation", "not-confirmed",
+    (await client.submitNativeRegistration(form, registrationDetails, false)).kind);
+  for (const [label, details] of [
+    ["required terms", { ...registrationDetails, agreeToRules: false }],
+    ["required image answer", { ...registrationDetails, verificationCode: undefined }],
+  ]) {
+    record(`no continuation POST without ${label}`, "invalid", (await client.submitNativeRegistration(form, details, true)).kind);
+  }
+  record("forged continuation cannot create an account", "invalid",
+    (await client.submitNativeRegistration({ ...form }, registrationDetails, true)).kind);
+  record("native registration verifies the returned account in settings", {
+    kind: "registration-created", identity: createdIdentity,
+  }, await client.submitNativeRegistration(form, registrationDetails, true));
+  record("account creation handle is consumed", "invalid",
+    (await client.submitNativeRegistration(form, registrationDetails, true)).kind);
+  done();
+}
+{
+  const { client, done } = scenario([]);
+  for (const [name, url] of [
+    ["other origin", "https://elsewhere.test" + continuationPath],
+    ["extra action", origin + continuationPath + "&action=activation"],
+    ["duplicate token", origin + continuationPath + "&hash=Duplicates"],
+    ["first step only", origin + registrationPath],
+  ]) {
+    record(`native continuation refuses a link with ${name}`, "invalid",
+      (await client.openNativeRegistrationContinuation(url)).kind);
+  }
+  done();
+}
+for (const [name, body] of [
+  ["wrong server hash", continuationHtml.replace(registrationHash, "UnrelatedToken")],
+  ["wrong server email", continuationHtml.replace(registrationEmail, "other@example.test")],
+  ["unreviewed required field", continuationHtml.replace("</form>", '<input name="foreign" required></form>')],
+  ["verification parameter reused as a field name", continuationHtml.replaceAll("OpaqueName", "seccodehash")],
+  ["duplicate hidden token", continuationHtml.replace("</form>", '<input type="hidden" name="hash" value="Duplicate"></form>')],
+  ["unknown verification module", continuationHtml.replace("member::register", "member::other")],
+  ["guest email reissued", emailRegistration],
+]) {
+  const { client, done } = scenario([{ ...continuationOpen, body }]);
+  record(`unqualified native continuation: ${name}`, "browser",
+    (await client.openNativeRegistrationContinuation(origin + continuationPath)).kind);
+  done();
+}
+{
+  const manualForm = continuationHtml
+    .replace(/<span id="seccode_cGuestImage"><\/span>[\s\S]+?<\/script>/, `
+<div class="rfm"><label for="regmessage">Reason:</label>
+<input id="regmessage" name="regmessage" required></div>`);
+  const { seccodehash, seccodemodid, seccodeverify, ...otherFields } = creationPost.fields;
+  const { client, done } = scenario([
+    { ...continuationOpen, body: manualForm },
+    { ...creationPost, fields: { ...otherFields, regmessage: "Example reason for joining." } },
+    memberSettings,
+  ]);
+  const form = await client.openNativeRegistrationContinuation(origin + continuationPath);
+  record("native form identifies the mandatory review message", "Reason:", form.reviewMessageLabel);
+  record("registration form with no image does not offer a challenge request", "no-image", client.registrationVerificationImage(form).kind);
+  record("native registration requires the offered review message", "invalid",
+    (await client.submitNativeRegistration(form, registrationDetails, true)).kind);
+  record("approved native registration includes the offered review message", "registration-created",
+    (await client.submitNativeRegistration(form, { ...registrationDetails, reviewMessage: "Example reason for joining." }, true)).kind);
+  done();
+}
+for (const [name, response, settings, outcome] of [
+  ["lost creation response", { lost: true }, null, "uncertain"],
+  ["creation account name mismatch", { body: creationCallback("OtherMember") }, null, "uncertain"],
+  ["creation unrelated callback", { body: creationCallback().replaceAll("succeedhandle_register", "succeedhandle_sendregister") }, null, "uncertain"],
+  ["creation forum refusal", { body: nativeRefusal.replaceAll("errorhandle_sendregister", "errorhandle_register") }, null, "refused"],
+  ["creation conflicted current viewer", {}, { ...memberSettings, body: memberSettings.body.replace("734", "735") }, "uncertain"],
+  ["creation reported with settings unavailable", {}, { ...memberSettings, status: 403 }, "registration-account-reported"],
+]) {
+  const { client, done } = scenario([continuationOpen, { ...creationPost, ...response }, ...(settings ? [settings] : [])]);
+  const form = await client.openNativeRegistrationContinuation(origin + continuationPath);
+  record(`native continuation: ${name}`, outcome, (await client.submitNativeRegistration(form, registrationDetails, true)).kind);
+  record(`native continuation remains single-use after ${name}`, "invalid",
+    (await client.submitNativeRegistration(form, registrationDetails, true)).kind);
+  done();
+}
+{
+  const { client, done, rotate } = scenario([continuationOpen]);
+  const form = await client.openNativeRegistrationContinuation(origin + continuationPath);
+  rotate();
+  record("guest jar replacement invalidates the continuation image", "session-changed", client.registrationVerificationImage(form).kind);
+  record("guest jar replacement prevents native continuation POST", "session-changed",
+    (await client.submitNativeRegistration(form, registrationDetails, true)).kind);
+  done();
+}
+{
+  const { client, done } = scenario([continuationOpen, continuationOpen]);
+  const [superseded, latest] = await Promise.all([
+    client.openNativeRegistrationContinuation(origin + continuationPath),
+    client.openNativeRegistrationContinuation(origin + continuationPath),
+  ]);
+  record("parallel continuation reads keep only the latest offer", ["session-changed", "registration-continuation-form"],
+    [superseded.kind, latest.kind]);
+  done();
+}
+const continuationRoutes = new Set([
+  origin + registrationPath, origin + registrationPost.path, origin + continuationPath,
+  origin + creationPost.path, origin + memberSettings.path,
+]);
+const nativeRegistrationContinuation = {
+  cases: observations.length - continuationStart,
+  reads: continuationRequests.filter(({ method }) => method === "GET").length,
+  submissions: continuationRequests.filter(({ method }) => method === "POST").length,
+  appRequests: continuationRequests.filter(({ url }) => !continuationRoutes.has(url)).length,
+};
+assert.equal(nativeRegistrationContinuation.appRequests, 0);
+console.log(JSON.stringify({ upstream: pins, requestCounts, nativeRegistration, nativeRegistrationContinuation, observations }));

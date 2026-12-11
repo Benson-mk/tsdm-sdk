@@ -113,6 +113,39 @@ Forward the response headers from the original request, including `CF-Mitigated`
 
 `challenge.diagnostics` can describe the first qualified challenge in the operation. The host supplies the identity check’s role because it owns the attempt and its cookie jar. Select `final-identity` when confirming after a credential POST, including after an `uncertain` submission result. `possible` leaves the submission’s effect unresolved. For other outcomes after dispatch, retain that uncertainty separately from the result of the identity read. The SDK consumes the submitted form and issues no duplicate POST.
 
+### Request a registration email
+
+Call `openNativeRegistration()` using the provisional signed-out jar. Present the returned `registration-email-form` and its label. After the user approves sending the registration email to their address, call `requestNativeRegistrationEmail(form, email, true)`. Forward its `Referer` header to the configured forum. The SDK submits the served email field and hidden values once and consumes the form before dispatch.
+
+`registration-email-acknowledged` means the forum returned the native registration-link acknowledgement. Email delivery and account creation require the link from the recipient’s inbox. `uncertain` means the SDK lacks a clear receipt after possible dispatch. Check the inbox before considering another attempt. The `browser` result gives the existing forum destination for an interactive challenge or an unrecognized form.
+
+### Finish registration from the emailed link
+
+Pass the absolute link the forum emailed to `openNativeRegistrationContinuation(link)` with an isolated, signed-out jar. Keep the link private. The form can provide rules, a required review message, and a verification image. If the image is offered, use `registrationVerificationImage(form)` to fetch it with the indicated jar and the ordinary registration page as referrer. Present the image for the user to answer. Use the same session through submission and readback.
+
+```ts
+import { createAccountClient, type RegistrationCredentials } from "tsdm-sdk";
+
+type RegistrationClient = ReturnType<typeof createAccountClient>;
+
+export async function createRegisteredMember(
+  client: RegistrationClient,
+  mailedLink: string,
+  review: (form: Awaited<ReturnType<RegistrationClient["openNativeRegistrationContinuation"]>>) =>
+    Promise<RegistrationCredentials | null>,
+) {
+  const form = await client.openNativeRegistrationContinuation(mailedLink);
+  if (form.kind !== "registration-continuation-form") return form;
+  const credentials = await review(form);
+  if (!credentials) return { kind: "not-confirmed" } as const;
+  return client.submitNativeRegistration(form, credentials, true);
+}
+```
+
+After review, call `submitNativeRegistration(form, credentials, true)` with the username and password the user chose. Include `agreeToRules: true` when the user accepted the displayed rules, the user-entered `verificationCode` if an image was offered, and `reviewMessage` if requested. The SDK consumes the form and submits once. `registration-created` means the native receipt named the submitted user and a fresh settings read identified the same UID. `registration-account-reported` means the forum named the new account in its receipt and the SDK could not corroborate the session. Use the verified UID when adopting the provisional jar. A separate moderation review can still limit that account's access. An uncertain result can follow a partial membership write. The original form is consumed, so verify the account state before choosing another attempt.
+
+`browser` offers the validated link for layouts with extra controls or a different verification method. Open that destination privately because it includes the email address and registration hash.
+
 ## Direct HTTP with Python requests or curl
 
 Use one isolated cookie jar per attempt. Disable automatic retries and redirect following on effects. Resolve and validate each supplied URL against the configured HTTPS origin and expected operation before using it. Keep credentials in URL-encoded POST bodies. Parse XML CDATA as HTML and inspect forum messages and AJAX callbacks as data. Leave script execution and browser verification to the user in the browser.

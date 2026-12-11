@@ -1,0 +1,166 @@
+{
+  "discuzCommit": "e5ccfa4cb134981ed7de1f7c0cd8f455224e213c",
+  "base": "47c1b8adb4b6c66c8c2af10512df61b6b0b53412",
+  "node": "v26.0.0",
+  "archiveSHA256": "397d8f08c136673d4e8d8a6fca29cfc22f7bae2b8c324885d65cd654059252e7",
+  "filesSHA256": {
+    "src/forum-client/account-client.ts": "74e7ab31b50758061b5bce2d8fe7060327c1f2532af29a870ad5cb167e7067f0",
+    "src/forum-client/account-registration.ts": "16c53821ad61d96e7334191dd01268db47db6dfd9d8780bd9ae123dafa912616",
+    "src/index.ts": "666f6a799374893cdd7fc96891c8d055eead42c7582ff26835b02e064a7ec75c",
+    "docs/account.md": "d935c7e338475f1bef8aff53bf4c0a59a68f17a216d41f1f8dcb4c73eae47c0d",
+    "scripts/check-installed-account.mjs": "83099df48d443483a30182eb41c887a36403a5ab716998c3b2807c96978c43a2",
+    "tests/install/account.mjs": "3995620bb5f9b6b287007cc37c53ef7626fc61e524bb02ac5225dc8e10c6c826",
+    "evidence/native-port/native-registration-stock.md": "9481f25068159fc8bc8fee27e0a841cf9124dab1037fc5eb3e8798094c4b4fb2",
+    "evidence/native-port/space-stock-lab/compose.yaml": "44fb731da545fe8b7f0cc99072cc5cc515bf6538be3e75ab357733af6de652b1",
+    "evidence/native-port/space-stock-lab/replay.sh": "672ed29917840058aee3f1b7df7ad990f26db1be71d5df993bf1490e279d4655",
+    "evidence/native-port/space-stock-lab/consumer.mjs": "57351df4aa623d3293c4959cb16e3c2108bf4f86484b3ebc33fc41830b61ecca",
+    "evidence/native-port/space-stock-lab/registration.stock.sha256": "a3f423c41c1082bbb4afff97376a1a62ebe13c484e42d328f6356276a5ad7578",
+    "evidence/native-port/space-stock-lab/registration-mail.sh": "4c87f5bbd2ff18140becd291a6fe1985ebb7f595f3786e277427491d9373ff4e",
+    "evidence/native-port/space-stock-lab/space-registration-cases.mjs": "5d8b20645915ac14286c88b7922c6ef78e660ffc5b3fee855b376c5c9477286e",
+    "evidence/native-port/space-stock-lab/space-registration-fixture.php": "517675a1b4b9ea906b75ec178984bbc08dd73eca0c1b91b3ee01010d60d7a358"
+  },
+  "installed": {
+    "email": {
+      "cases": 29,
+      "reads": 16,
+      "submissions": 9,
+      "appRequests": 0
+    },
+    "continuation": {
+      "cases": 38,
+      "reads": 23,
+      "submissions": 9,
+      "appRequests": 0
+    },
+    "observations": 148,
+    "sdkSmoke": "passed"
+  },
+  "spaceFollowRegression": {
+    "requests": 28,
+    "appRequests": 0
+  },
+  "cases": {
+    "stock": {
+      "discuzCommit": "e5ccfa4cb134981ed7de1f7c0cd8f455224e213c",
+      "archiveSHA256": "397d8f08c136673d4e8d8a6fca29cfc22f7bae2b8c324885d65cd654059252e7",
+      "appRequests": 0,
+      "failures": [],
+      "schema": "stock",
+      "result": "uncertain",
+      "trace": [
+        {
+          "route": "/member.php",
+          "mod": "register",
+          "method": "GET",
+          "status": 200,
+          "contentType": "text/html; charset=utf-8",
+          "confirmation": false,
+          "continuation": false
+        },
+        {
+          "route": "/member.php",
+          "mod": "register",
+          "method": "POST",
+          "status": 200,
+          "contentType": "text/xml; charset=utf-8",
+          "confirmation": true,
+          "continuation": false
+        },
+        {
+          "route": "/member.php",
+          "mod": "register",
+          "method": "GET",
+          "status": 200,
+          "contentType": "text/html; charset=utf-8",
+          "confirmation": false,
+          "continuation": true
+        },
+        {
+          "route": "/member.php",
+          "mod": "register",
+          "method": "POST",
+          "status": 503,
+          "contentType": "text/html; charset=utf-8",
+          "databaseError": true,
+          "confirmation": true,
+          "continuation": true
+        }
+      ],
+      "stored": {
+        "sent": 1,
+        "forum": {
+          "uid": "3",
+          "username": "nativefixture",
+          "email": "native+signup@example.test",
+          "emailstatus": "1"
+        },
+        "profile": null,
+        "extensions": {
+          "home": false,
+          "forum": false
+        },
+        "ucenter": {
+          "uid": 3,
+          "username": "nativefixture",
+          "email": "native+signup@example.test"
+        }
+      }
+    },
+    "compatible": {
+      "discuzCommit": "e5ccfa4cb134981ed7de1f7c0cd8f455224e213c",
+      "archiveSHA256": "397d8f08c136673d4e8d8a6fca29cfc22f7bae2b8c324885d65cd654059252e7",
+      "appRequests": 0,
+      "failures": [],
+      "schema": "default",
+      "trace": [
+        {
+          "route": "/member.php",
+          "mod": "register",
+          "method": "GET",
+          "status": 200,
+          "contentType": "text/html; charset=utf-8",
+          "confirmation": false,
+          "continuation": false
+        },
+        {
+          "route": "/member.php",
+          "mod": "register",
+          "method": "POST",
+          "status": 200,
+          "contentType": "text/xml; charset=utf-8",
+          "confirmation": true,
+          "continuation": false
+        },
+        {
+          "route": "/member.php",
+          "mod": "register",
+          "method": "GET",
+          "status": 200,
+          "contentType": "text/html; charset=utf-8",
+          "confirmation": false,
+          "continuation": true
+        },
+        {
+          "route": "/member.php",
+          "mod": "register",
+          "method": "POST",
+          "status": 200,
+          "contentType": "text/xml; charset=utf-8",
+          "confirmation": true,
+          "continuation": true
+        },
+        {
+          "route": "/home.php",
+          "mod": "spacecp",
+          "method": "GET",
+          "status": 200,
+          "contentType": "text/html; charset=utf-8",
+          "confirmation": false
+        }
+      ],
+      "accountId": "3",
+      "storedEmailVerified": true,
+      "mailMessages": 1
+    }
+  }
+}

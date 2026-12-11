@@ -11,6 +11,7 @@ import {
   type AccountStep,
 } from "./account-forms.js";
 import { attr, descendants, documentFrom, fragmentFrom } from "./html.js";
+import { nativeRegistration } from "./account-registration.js";
 import { classifyReadFailure } from "./read-failure.js";
 import { deviceGeneration, forumDeviceProbe, nativeDevicePayload } from "./forum-device.js";
 import type { HostResponse, NativeReadOptions, ReadFailureDiagnostics } from "./types.js";
@@ -22,7 +23,7 @@ export type AccountRequest = { fresh: true; session: string } & (
       body?: never;
       headers?: Readonly<{ "X-Tsdmapp-Device": string }>;
     }
-  | { method: "POST"; effect: true; body: string }
+  | { method: "POST"; effect: true; body: string; headers?: Readonly<Record<string, string>> }
 );
 
 export interface AccountClientOptions {
@@ -103,6 +104,33 @@ export interface AccountBrowserHandoff {
   reason: "login" | "other-check";
   destination: string;
 }
+export interface RegistrationEmailForm {
+  readonly kind: "registration-email-form";
+  readonly label: string;
+}
+export type RegistrationEmailOpenResult = RegistrationEmailForm | AccountBrowserHandoff | AccountFailure;
+export type RegistrationEmailResult = AccountEffectFailure | AccountFailure | {
+  readonly kind: "not-confirmed" | "registration-email-acknowledged";
+};
+export interface RegistrationContinuationForm {
+  readonly kind: "registration-continuation-form";
+  readonly usernameLabel: string;
+  readonly needsVerificationImage: boolean;
+  readonly rules?: string;
+  readonly reviewMessageLabel?: string;
+}
+export interface RegistrationCredentials {
+  readonly username: string;
+  readonly password: string;
+  readonly verificationCode?: string;
+  readonly agreeToRules?: boolean;
+  readonly reviewMessage?: string;
+}
+export type RegistrationContinuationResult = RegistrationContinuationForm | AccountBrowserHandoff | AccountFailure;
+export type RegistrationSubmitResult = AccountFailure | AccountEffectFailure | { readonly kind: "not-confirmed" } | {
+  readonly kind: "registration-created" | "registration-account-reported";
+  readonly identity: { readonly kind: "member"; readonly id: string; readonly name: string };
+};
 export type AccountChange = "password" | "email" | "security-question";
 export interface AccountChangeField {
   readonly name: string;
@@ -226,6 +254,7 @@ export function createAccountClient({
     effect = false,
     body?: URLSearchParams,
     deviceId?: string,
+    referer?: string,
   ): Promise<AccountFailure | { kind: "response"; response: HostResponse }> {
     if (!expected || session() !== expected) return { kind: "session-changed" };
     try {
@@ -245,6 +274,7 @@ export function createAccountClient({
               session: expected,
               effect: true,
               body: body.toString(),
+              ...(referer && { headers: { Referer: referer } }),
             },
       );
       if (session() !== expected) return { kind: "session-changed" };
@@ -469,6 +499,8 @@ export function createAccountClient({
   }
 
   return {
+    ...nativeRegistration(base, session, (url, expected, body, referer) =>
+      request(url, expected, body !== undefined, body, undefined, referer)),
     async openAccountChange(
       memberId: string,
       change: AccountChange,
