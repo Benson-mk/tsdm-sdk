@@ -4,6 +4,7 @@ import { exerciseCleanupOverlap } from "./account-cleanup-races.mjs";
 import { exerciseNativeMemberDeletion } from "./member-clean-sdk-cases.mjs";
 import { exerciseNativeOthersCleanup } from "./member-others-sdk-cases.mjs";
 import { exerciseCombinedOthers } from "./member-others-combined-cases.mjs";
+import { exerciseStockMemberAvatar } from "./member-avatar-live-cases.mjs";
 import { exerciseStockMemberRestrictions } from "./member-restrictions-live-cases.mjs";
 import { exerciseStockMemberGroups } from "./member-groups-live-cases.mjs";
 
@@ -67,10 +68,13 @@ export async function accountCleanupBaseline({ origin, founder, member, observer
   let executeSdkOthers;
   let executeSdkCombined;
   let executeSdkGroups;
+  let executeSdkAvatar;
+  const avatarMode = process.env.TSDM_NATIVE_ACP_SDK_AVATAR;
   let executeSdkRestrictions;
   const restrictionsCase = process.env.TSDM_NATIVE_ACP_SDK_RESTRICTIONS === "1";
   const sdkSessionState = {};
   if (process.env.TSDM_NATIVE_ACP_SDK_SESSION === "1") {
+    if (avatarMode !== undefined) state("seed-native-avatar", avatarMode);
     const sharedCookie = process.env.TSDM_NATIVE_ACP_SHARED_COOKIE === "1";
     if (process.env.TSDM_NATIVE_ACP_IDENTIFIED_AVATAR === "1") state("enable-identified-avatar");
     assert.equal(typeof sdk.createNativeAdminClient, "function", "The installed SDK must export the native ACP session client");
@@ -80,6 +84,7 @@ export async function accountCleanupBaseline({ origin, founder, member, observer
     let deleteAlteration;
     let othersAlteration;
     let restrictionsAlteration;
+    let wrongStaticFrameMember = false;
     const panel = sdk.createNativeAdminClient({ origin: panelOrigin, session: () => ({ memberId, continuity: "disposable-acp" }),
       separateAdminCookieBound(session) {
         const cookie = founder.cookieWithSuffix("_adminauth");
@@ -89,9 +94,14 @@ export async function accountCleanupBaseline({ origin, founder, member, observer
         const address = new URL(destination);
         const action = actionName(address);
         const operation = address.searchParams.get("operation");
-        assert.equal(request.effect, !["/home.php", "/forum.php"].includes(address.pathname));
+        const avatarAsset = avatarMode !== undefined && /^\/data\/avatar\/(?:noavatar\.svg|000\/00\/00\/0[23]_avatar_middle\.jpg)$/.test(address.pathname);
+        assert.equal(request.effect, !avatarAsset && !["/home.php", "/forum.php"].includes(address.pathname));
+        if (avatarAsset) {
+          assert.equal(request.method, "GET");
+          assert.equal(request.headers.Accept, "image/*");
+        }
         assert.equal(address.origin, panelOrigin);
-        assert.ok(address.pathname === "/forum.php" ? groupsCase : ["/admin.php", "/home.php", "/index.php"].includes(address.pathname));
+        assert.ok(avatarAsset || (address.pathname === "/forum.php" ? groupsCase : ["/admin.php", "/home.php", "/index.php"].includes(address.pathname)));
         assert.ok([...address.searchParams.keys()].every(key => !/^(?:tsdmapp|tsdmv|tsdmform|nodoc)$/i.test(key)));
         assert.ok(!address.searchParams.has("app") || address.searchParams.get("app") === "admin");
         if (address.pathname === "/home.php") {
@@ -106,6 +116,7 @@ export async function accountCleanupBaseline({ origin, founder, member, observer
         assert.equal(request.session.memberId, memberId);
         let othersCleanup;
         let restrictionChange;
+        let avatarReset;
         let groupEdit;
         if (request.method === "POST" && operation === "group") {
           assert.ok(groupsCase);
@@ -119,7 +130,10 @@ export async function accountCleanupBaseline({ origin, founder, member, observer
             clear: [...fields].filter(([key]) => key.startsWith("clear")) };
           assert.equal(mutation.uid, "2");
           assert.equal(mutation.username, "labmember");
-          if (restrictionsCase) {
+          if (avatarMode !== undefined) {
+            assert.deepEqual(mutation.clear, [["clear[avatar]", "avatar"]]);
+            avatarReset = mutation;
+          } else if (restrictionsCase) {
             assert.deepEqual(mutation.clear, []);
             restrictionChange = { ...mutation, days: fields.get("banexpirynew") };
           } else {
@@ -169,6 +183,11 @@ export async function accountCleanupBaseline({ origin, founder, member, observer
           assert.ok(!fields.has("deleteall"));
         }
         let body = result.body;
+        if (wrongStaticFrameMember && frame?.info) {
+          const modified = body.replace(/(<div id="frameuinfo"[\s\S]*?<img\b[^>]*data-src="[^"\s]*\/data\/avatar\/000\/00\/00\/)01_avatar_middle\.jpg/, (_, prefix) => `${prefix}02_avatar_middle.jpg`);
+          assert.notEqual(modified, body);
+          body = modified;
+        }
         if (deleteAlteration && action === "members") {
           if (operation === "search") {
             if (deleteAlteration === "different-action") {
@@ -214,7 +233,7 @@ export async function accountCleanupBaseline({ origin, founder, member, observer
         const lostResponse = Boolean((othersCleanup && othersAlteration === "lost-write-response") ||
           (restrictionChange && restrictionsAlteration === "lost-write-response"));
         sdkTrace.push({ method: request.method, effect: request.effect, path: address.pathname, action, operation,
-          status: result.status, frame, memberCleanup, othersCleanup, groupEdit, restrictionChange, ...(lostResponse ? { lostResponse } : {}) });
+          status: result.status, frame, memberCleanup, othersCleanup, groupEdit, restrictionChange, avatarReset, ...(lostResponse ? { lostResponse } : {}) });
         if (lostResponse) throw new Error("Discarded disposable forum response after submission");
         const headers = Object.fromEntries(Object.entries(result.headers).filter(([, value]) => typeof value === "string"));
         return { status: result.status, url: address.href, body, headers,
@@ -243,6 +262,16 @@ export async function accountCleanupBaseline({ origin, founder, member, observer
     assert.deepEqual(sdkSessionState.afterLogin.errorCounts, [-1]);
     assert.equal(Boolean(founder.cookieWithSuffix("_adminauth")), !sharedCookie);
     assert.equal(sdkTrace.filter(row => row.method === "POST").length, 1);
+    if (avatarMode === "1") {
+      wrongStaticFrameMember = true;
+      try {
+        const mismatched = await panel.readNativeAdminAccess(panelOrigin + "/admin.php");
+        assert.equal(mismatched.kind, "invalid-response");
+        assert.equal(sdkTrace.filter(row => row.method === "POST").length, 1);
+      } finally {
+        wrongStaticFrameMember = false;
+      }
+    }
     if (process.env.TSDM_NATIVE_ACP_SDK_OTHERS === "1") {
       executeSdkOthers = () => exerciseNativeOthersCleanup({ panel, access: grant, state, requests: () => sdkTrace,
         alter: shape => { othersAlteration = shape; } });
@@ -251,6 +280,8 @@ export async function accountCleanupBaseline({ origin, founder, member, observer
       executeSdkCombined = () => exerciseCombinedOthers({ panel, access: grant, state, requests: () => sdkTrace,
         alter: shape => { othersAlteration = shape; }, scenario: combinedCase });
     }
+    if (avatarMode !== undefined) executeSdkAvatar = () => exerciseStockMemberAvatar({ panel, access: grant, state, observer,
+      requests: () => sdkTrace, mode: avatarMode });
     if (restrictionsCase) executeSdkRestrictions = () => exerciseStockMemberRestrictions({ panel, access: grant, state,
       requests: () => sdkTrace, alter: value => { restrictionsAlteration = value; } });
     if (groupsCase) executeSdkGroups = () => exerciseStockMemberGroups({ panel, access: grant, state, requests: () => sdkTrace });
@@ -349,6 +380,12 @@ export async function accountCleanupBaseline({ origin, founder, member, observer
     return { trace, ...result };
   }
   state("seed-reply", "unread");
+  if (executeSdkAvatar) {
+    const avatar = await executeSdkAvatar();
+    const inbox = await verifyUnread(observer, 3, state("observe"));
+    await finishAdminSession();
+    return { trace, sdkTrace, sdkSessionState, avatar, inbox };
+  }
   if (executeSdkRestrictions) {
     const restrictions = await executeSdkRestrictions();
     const inbox = await verifyUnread(observer, 3, state("observe"));

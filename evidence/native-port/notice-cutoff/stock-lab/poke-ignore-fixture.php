@@ -53,6 +53,48 @@ if ($arguments[1] === 'enable-pm') {
     table_common_setting::t()->update_setting('avatarmethod', 2);
     updatecache('setting');
     echo '{}';
+} elseif ($arguments[1] === 'seed-native-avatar') {
+    require_once libfile('function/cache');
+    loaducenter();
+    if (!UC_STANDALONE || !in_array($arguments[2], ['0', '1', '2'], true)) throw new RuntimeException('Unexpected avatar fixture storage');
+    foreach ([2, 3] as $uid) {
+        foreach (['big', 'middle', 'small'] as $size) {
+            foreach (['', 'real'] as $type) {
+                $asset = DISCUZ_ROOT.getglobal('setting/avatarpath').uc_avatar_path($uid, $size, $type);
+                if (!is_dir(dirname($asset))) mkdir(dirname($asset), 0777, true);
+                $source = DISCUZ_ROOT.'source/data/seccode/background/background'.$uid.'.jpg';
+                if (!copy($source, $asset) || getimagesize($asset)[2] !== IMAGETYPE_JPEG) throw new RuntimeException('Avatar fixture did not seed a JPEG');
+            }
+        }
+        table_common_member::t()->update($uid, ['avatarstatus' => 1]);
+    }
+    table_common_setting::t()->update_setting('avatarmethod', (int)$arguments[2]);
+    updatecache('setting');
+    echo '{}';
+} elseif ($arguments[1] === 'toggle-native-avatar-middle') {
+    loaducenter();
+    $active = DISCUZ_ROOT.getglobal('setting/avatarpath').uc_avatar_path(2, 'middle');
+    $held = $active.'.held';
+    $success = match ($arguments[2]) {
+        'missing' => rename($active, $held), 'restore' => rename($held, $active), default => false,
+    };
+    if (!$success) throw new RuntimeException('Avatar middle fixture could not be moved');
+    echo '{}';
+} elseif ($arguments[1] === 'observe-native-avatar') {
+    loaducenter();
+    $files = [];
+    foreach ([2, 3] as $uid) {
+        foreach (['big', 'middle', 'small'] as $size) {
+            foreach (['', 'real'] as $type) {
+                $path = uc_avatar_path($uid, $size, $type);
+                $asset = DISCUZ_ROOT.getglobal('setting/avatarpath').$path;
+                $files[$uid][$path] = is_file($asset) ? hash_file('sha256', $asset) : null;
+            }
+        }
+    }
+    $members = rows('SELECT uid, avatarstatus FROM %t WHERE uid IN (2, 3) ORDER BY uid', 'common_member', ['uid', 'avatarstatus']);
+    echo json_encode(['members' => $members, 'mode' => (int)getglobal('setting/avatarmethod'),
+        'standalone' => (bool)UC_STANDALONE, 'files' => $files], JSON_THROW_ON_ERROR);
 } elseif ($arguments[1] === 'seed-native-restriction-comments') {
     foreach ([[2, 0], [2, 83], [3, 83]] as [$uid, $rpid]) {
         DB::insert('forum_postcomment', ['tid' => 80, 'pid' => 82, 'authorid' => $uid, 'rpid' => $rpid]);

@@ -138,6 +138,35 @@ Posting (`post`) and access (`visit`) restrictions require an offered `days` val
 
 The SDK refreshes authorization and both editors before one approved POST. `native-admin-restriction-observed` verifies the status, an additional matching history entry, group, displayed role and visible terms. `expiryDate` is the main calendar-day expiry displayed by the editor. Effective expiry and private records need independent server evidence. A copied or consumed review cannot authorize a write. After `uncertain`, obtain a fresh observation before deciding on another operation.
 
+## Native ACP avatar reset
+
+Read `readNativeAdminMemberAvatar(access, memberId)` under the same ACP access as the restriction review. The SDK qualifies the exact UID and its served middle-size asset. Show the observed avatar and the planned effect before passing the original custom-avatar observation as `avatarReset` in `changeNativeAdminMemberRestriction`.
+
+```ts
+import { createNativeAdminClient, type NativeAdminClientOptions, type NativeAdminMemberAvatar } from "tsdm-sdk";
+
+export async function reviewNativeAvatarReset(
+  options: NativeAdminClientOptions,
+  entry: string,
+  memberId: string,
+  approve: (avatar: NativeAdminMemberAvatar) => Promise<boolean>,
+) {
+  const admin = createNativeAdminClient(options);
+  const access = await admin.readNativeAdminAccess(entry);
+  if (access.kind !== "native-admin-access") return access;
+  const member = await admin.readNativeAdminMemberRestriction(access, memberId);
+  if (member.kind !== "native-admin-member-restriction" || member.ban !== "") return member;
+  const avatar = await admin.readNativeAdminMemberAvatar(access, memberId);
+  if (avatar.kind !== "native-admin-member-avatar" || avatar.state !== "custom") return avatar;
+  const approved = await approve(avatar);
+  return admin.changeNativeAdminMemberRestriction(member, { ban: "", avatarReset: avatar, reason: "Reviewed avatar reset" }, approved);
+}
+```
+
+A reset sends the served avatar cleanup selector through the Ban form. It can record a new Normal Status history item. Any simultaneous restriction follows its own approval rules. The SDK refreshes the member and asset before sending and checks for a reachable default at the same member's displayed size afterward. If the forum only applies part of an approved action, the SDK can report `uncertain`. Inspect the current state before choosing another write.
+
+The host transport must preserve image status and content type as well as manual redirect `Location`. The SDK can qualify local static and lazy rendering and an exact same-origin dynamic redirect. The observation identifies the member and asset route. The stock replay also verifies local UCenter file removal at three sizes and the stored avatar flag. External storage, opaque image responses, and deployed permissions need separate qualification.
+
 ## Native ACP member deletion
 
 Use the native ACP session to prepare deletion for one to 50 distinct members by exact UID. `prepareNativeAdminMemberDeletion(access, memberIds)` requires an eligible operator with access to Members Search and Clean. The preview lists the matching UIDs and usernames and indicates whether the confirmation requires, offers, or omits UCenter deletion. Review those details with the operator before approving the irreversible action.

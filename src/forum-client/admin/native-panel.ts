@@ -76,15 +76,26 @@ function panelViewer(doc: Node, entry: URL, session: NoticeSession): (Omit<Scope
   const ids = new Set([attr(avatar, "data-uid")].filter(Boolean));
   const sources = [attr(avatar, "src"), attr(avatar, "data-src")].filter(Boolean).map(raw => safeURL(raw, entry.href));
   const urls = sources.map(source => source ? new URL(source) : null);
+  let staticIdentity = false;
   for (const url of urls) {
-    if (url?.origin !== entry.origin || !/\/(?:avatar\.php|avatar\/?)$/.test(url.pathname)) continue;
-    const uid = url.searchParams.getAll("uid");
-    if (uid.length !== 1 || !uid[0] || !memberIdPattern.test(uid[0])) return null;
-    ids.add(uid[0]);
+    if (url?.origin !== entry.origin) continue;
+    const staticPath = /^\/data\/avatar\/(\d{3})\/(\d{2})\/(\d{2})\/(\d{2})_avatar_middle\.jpg$/.exec(url.pathname);
+    if (staticPath) {
+      if (url.search || url.hash || urls.length !== 1 || ids.size || !hasClass(avatar, "_avt") ||
+        !attr(avatar, "data-src") || text(name) !== username) return null;
+      const uid = staticPath.slice(1).join("").replace(/^0+/, "");
+      if (!memberIdPattern.test(uid)) return null;
+      ids.add(uid);
+      staticIdentity = true;
+    } else if (/\/(?:avatar\.php|avatar\/?)$/.test(url.pathname)) {
+      const uid = url.searchParams.getAll("uid");
+      if (uid.length !== 1 || !uid[0] || !memberIdPattern.test(uid[0])) return null;
+      ids.add(uid[0]);
+    }
   }
   if (ids.size && (ids.size !== 1 || !ids.has(session.memberId))) return null;
-  const needsForumIdentity = ids.size === 0;
-  if (needsForumIdentity && (text(name) !== username || !urls.length || urls.some(url =>
+  const needsForumIdentity = ids.size === 0 || staticIdentity;
+  if (!ids.size && (text(name) !== username || !urls.length || urls.some(url =>
     !url || url.origin !== entry.origin || url.search || url.hash || !/\/data\/avatar\/noavatar\.svg$/.test(url.pathname)))) return null;
   const logout = one(descendants(menu, (node) => node.tagName === "a" && hasClass(node, "dzlogout") && attr(node, "target") === "_top"));
   const dispatch = logout && panelRoute(attr(logout, "href"), entry);

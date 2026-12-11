@@ -1,0 +1,780 @@
+{
+  "discuzCommit": "e5ccfa4cb134981ed7de1f7c0cd8f455224e213c",
+  "node": "v26.0.0",
+  "package": "tsdm-sdk@0.2.1",
+  "archiveSHA256": "805d5582f3c2cf52ccb1b46d2583d41e4c2c056bff4b36da7e89204af9b8ff1a",
+  "filesSHA256": {
+    "src/forum-client/admin/native-client.ts": "7b7bb06201b3c7186bb4d5ac0d210d5d2450e4183cb37dac76b71862449f700e",
+    "src/forum-client/admin/native-panel.ts": "fd6751b5594ab2070cff53b5ac4670cc4d8f1b3877763acecb8f86c57d0c588a",
+    "src/forum-client/admin/native-restrictions.ts": "00bc8824410186c414b310eda236cbbeb3dc6eb60c2ebeb25067d64888e477ad",
+    "src/forum-client/admin/native-avatars.ts": "137322b516504ee1f33c874c21c04892acd453a2793d6fb278db89fdce95f1c9",
+    "src/forum-client/admin/types.ts": "b95d8a13ddfcf2b1451f402afa4291215eb63b92bc832704662a45647a03b792",
+    "src/index.ts": "1207366bdd15d38080e6a21d8d1ad86d205a261fbecf53195e3887e6c2a26ce9",
+    "docs/admin.md": "cced66cec256ff2fd385a4ff0ea19c72cec0e85aa31cf34fe2d6389d6677cda1",
+    "scripts/check-installed-admin.mjs": "48c011d1678f8832f463111a1ac3f12c78cfabbe94cefc001ae8e3ee30cec33e",
+    "evidence/native-port/notice-cutoff/stock-lab/account-cleanup-stock.mjs": "c452f81d972c1cfbea92d1b2d903059ce4e2eeb16bcaeaa850189ba54292d108",
+    "evidence/native-port/notice-cutoff/stock-lab/member-avatar-live-cases.mjs": "843b81851fc53bb7522a15c35c690a0aa508a2d63a2d443e5bad0024cbf9f45d",
+    "evidence/native-port/notice-cutoff/stock-lab/member-avatar.stock.sha256": "ca680ad250cc4a86ed3a02d59ca1ceef9f9506d9ed1dabbf0ad327c8b51fc912",
+    "evidence/native-port/notice-cutoff/stock-lab/poke-ignore-fixture.php": "bdfe095b0c1ee4ca60f5d805e661ac1f239a19e030f25f7c644519d00641147c",
+    "evidence/native-port/notice-cutoff/stock-lab/replay.sh": "709c21673dffe31183fbe74a11ceee8599b72ea9ea7536be1666ad65dd368fe4"
+  },
+  "installedChecks": {
+    "nativeSession": 59,
+    "legacyAdmin": 40,
+    "sdkInstallSmoke": "passed"
+  },
+  "restrictionRegression": {
+    "appAttempts": 0,
+    "acpAndSessionRequests": 177,
+    "submissions": 13
+  },
+  "cases": {
+    "local": {
+      "cache": "sql-only",
+      "appAttempts": 0,
+      "acpAndSessionRequests": 48,
+      "otherNativeSDKRequests": 1,
+      "submissions": [
+        {
+          "uid": "2",
+          "username": "labmember",
+          "ban": "",
+          "clear": [
+            [
+              "clear[avatar]",
+              "avatar"
+            ]
+          ]
+        }
+      ],
+      "acpSequence": [
+        "GET /admin.php   200",
+        "GET /home.php   200",
+        "GET /admin.php   200",
+        "GET /home.php   200",
+        "POST /admin.php   302",
+        "GET /admin.php   200",
+        "GET /home.php   200",
+        "GET /admin.php members ban 200",
+        "GET /admin.php members group 200",
+        "GET /admin.php members edit 200",
+        "GET /data/avatar/000/00/00/02_avatar_middle.jpg   200",
+        "GET /admin.php members edit 200",
+        "GET /data/avatar/000/00/00/03_avatar_middle.jpg   200",
+        "GET /admin.php   200",
+        "GET /home.php   200",
+        "GET /admin.php members ban 200",
+        "GET /admin.php members group 200",
+        "GET /admin.php members edit 200",
+        "GET /data/avatar/noavatar.svg   200",
+        "GET /admin.php members ban 200",
+        "GET /admin.php members group 200",
+        "GET /admin.php members ban 200",
+        "GET /admin.php members group 200",
+        "GET /admin.php members edit 200",
+        "GET /data/avatar/000/00/00/02_avatar_middle.jpg   200",
+        "GET /admin.php   200",
+        "GET /home.php   200",
+        "GET /admin.php members ban 200",
+        "GET /admin.php members group 200",
+        "GET /admin.php members edit 200",
+        "GET /data/avatar/000/00/00/02_avatar_middle.jpg   200",
+        "POST /admin.php members ban 200",
+        "GET /admin.php   200",
+        "GET /home.php   200",
+        "GET /admin.php members ban 200",
+        "GET /admin.php members group 200",
+        "GET /admin.php members edit 200",
+        "GET /data/avatar/noavatar.svg   200",
+        "GET /admin.php members edit 200",
+        "GET /data/avatar/noavatar.svg   200",
+        "GET /admin.php members ban 200",
+        "GET /admin.php members group 200",
+        "GET /admin.php   200",
+        "GET /home.php   200",
+        "GET /admin.php logout  302",
+        "GET /admin.php   200",
+        "GET /home.php   200",
+        "GET /admin.php   200"
+      ],
+      "before": {
+        "members": [
+          {
+            "uid": 2,
+            "avatarstatus": 1
+          },
+          {
+            "uid": 3,
+            "avatarstatus": 1
+          }
+        ],
+        "mode": 0,
+        "standalone": true,
+        "files": {
+          "2": {
+            "000/00/00/02_avatar_big.jpg": "05d3bfcd562955c3c81b8aada491ad504bf54716ad29a42208e43aee32227c9c",
+            "000/00/00/02_real_avatar_big.jpg": "05d3bfcd562955c3c81b8aada491ad504bf54716ad29a42208e43aee32227c9c",
+            "000/00/00/02_avatar_middle.jpg": "05d3bfcd562955c3c81b8aada491ad504bf54716ad29a42208e43aee32227c9c",
+            "000/00/00/02_real_avatar_middle.jpg": "05d3bfcd562955c3c81b8aada491ad504bf54716ad29a42208e43aee32227c9c",
+            "000/00/00/02_avatar_small.jpg": "05d3bfcd562955c3c81b8aada491ad504bf54716ad29a42208e43aee32227c9c",
+            "000/00/00/02_real_avatar_small.jpg": "05d3bfcd562955c3c81b8aada491ad504bf54716ad29a42208e43aee32227c9c"
+          },
+          "3": {
+            "000/00/00/03_avatar_big.jpg": "d64b22b88779696c4a18b0dfe8bb21bb86dbbccb73f0513b3a2d7dcd0d75165c",
+            "000/00/00/03_real_avatar_big.jpg": "d64b22b88779696c4a18b0dfe8bb21bb86dbbccb73f0513b3a2d7dcd0d75165c",
+            "000/00/00/03_avatar_middle.jpg": "d64b22b88779696c4a18b0dfe8bb21bb86dbbccb73f0513b3a2d7dcd0d75165c",
+            "000/00/00/03_real_avatar_middle.jpg": "d64b22b88779696c4a18b0dfe8bb21bb86dbbccb73f0513b3a2d7dcd0d75165c",
+            "000/00/00/03_avatar_small.jpg": "d64b22b88779696c4a18b0dfe8bb21bb86dbbccb73f0513b3a2d7dcd0d75165c",
+            "000/00/00/03_real_avatar_small.jpg": "d64b22b88779696c4a18b0dfe8bb21bb86dbbccb73f0513b3a2d7dcd0d75165c"
+          }
+        }
+      },
+      "after": {
+        "members": [
+          {
+            "uid": 2,
+            "avatarstatus": 0
+          },
+          {
+            "uid": 3,
+            "avatarstatus": 1
+          }
+        ],
+        "mode": 0,
+        "standalone": true,
+        "files": {
+          "2": {
+            "000/00/00/02_avatar_big.jpg": null,
+            "000/00/00/02_real_avatar_big.jpg": null,
+            "000/00/00/02_avatar_middle.jpg": null,
+            "000/00/00/02_real_avatar_middle.jpg": null,
+            "000/00/00/02_avatar_small.jpg": null,
+            "000/00/00/02_real_avatar_small.jpg": null
+          },
+          "3": {
+            "000/00/00/03_avatar_big.jpg": "d64b22b88779696c4a18b0dfe8bb21bb86dbbccb73f0513b3a2d7dcd0d75165c",
+            "000/00/00/03_real_avatar_big.jpg": "d64b22b88779696c4a18b0dfe8bb21bb86dbbccb73f0513b3a2d7dcd0d75165c",
+            "000/00/00/03_avatar_middle.jpg": "d64b22b88779696c4a18b0dfe8bb21bb86dbbccb73f0513b3a2d7dcd0d75165c",
+            "000/00/00/03_real_avatar_middle.jpg": "d64b22b88779696c4a18b0dfe8bb21bb86dbbccb73f0513b3a2d7dcd0d75165c",
+            "000/00/00/03_avatar_small.jpg": "d64b22b88779696c4a18b0dfe8bb21bb86dbbccb73f0513b3a2d7dcd0d75165c",
+            "000/00/00/03_real_avatar_small.jpg": "d64b22b88779696c4a18b0dfe8bb21bb86dbbccb73f0513b3a2d7dcd0d75165c"
+          }
+        }
+      },
+      "servedBefore": [
+        {
+          "path": "/data/avatar/000/00/00/02_avatar_big.jpg",
+          "status": 200
+        },
+        {
+          "path": "/data/avatar/000/00/00/02_avatar_middle.jpg",
+          "status": 200
+        },
+        {
+          "path": "/data/avatar/000/00/00/02_avatar_small.jpg",
+          "status": 200
+        },
+        {
+          "path": "/data/avatar/000/00/00/02_real_avatar_big.jpg",
+          "status": 200
+        },
+        {
+          "path": "/data/avatar/000/00/00/02_real_avatar_middle.jpg",
+          "status": 200
+        },
+        {
+          "path": "/data/avatar/000/00/00/02_real_avatar_small.jpg",
+          "status": 200
+        },
+        {
+          "path": "/data/avatar/000/00/00/03_avatar_big.jpg",
+          "status": 200
+        },
+        {
+          "path": "/data/avatar/000/00/00/03_avatar_middle.jpg",
+          "status": 200
+        },
+        {
+          "path": "/data/avatar/000/00/00/03_avatar_small.jpg",
+          "status": 200
+        },
+        {
+          "path": "/data/avatar/000/00/00/03_real_avatar_big.jpg",
+          "status": 200
+        },
+        {
+          "path": "/data/avatar/000/00/00/03_real_avatar_middle.jpg",
+          "status": 200
+        },
+        {
+          "path": "/data/avatar/000/00/00/03_real_avatar_small.jpg",
+          "status": 200
+        }
+      ],
+      "servedAfter": [
+        {
+          "path": "/data/avatar/000/00/00/02_avatar_big.jpg",
+          "status": 404
+        },
+        {
+          "path": "/data/avatar/000/00/00/02_avatar_middle.jpg",
+          "status": 404
+        },
+        {
+          "path": "/data/avatar/000/00/00/02_avatar_small.jpg",
+          "status": 404
+        },
+        {
+          "path": "/data/avatar/000/00/00/02_real_avatar_big.jpg",
+          "status": 404
+        },
+        {
+          "path": "/data/avatar/000/00/00/02_real_avatar_middle.jpg",
+          "status": 404
+        },
+        {
+          "path": "/data/avatar/000/00/00/02_real_avatar_small.jpg",
+          "status": 404
+        },
+        {
+          "path": "/data/avatar/000/00/00/03_avatar_big.jpg",
+          "status": 200
+        },
+        {
+          "path": "/data/avatar/000/00/00/03_avatar_middle.jpg",
+          "status": 200
+        },
+        {
+          "path": "/data/avatar/000/00/00/03_avatar_small.jpg",
+          "status": 200
+        },
+        {
+          "path": "/data/avatar/000/00/00/03_real_avatar_big.jpg",
+          "status": 200
+        },
+        {
+          "path": "/data/avatar/000/00/00/03_real_avatar_middle.jpg",
+          "status": 200
+        },
+        {
+          "path": "/data/avatar/000/00/00/03_real_avatar_small.jpg",
+          "status": 200
+        },
+        {
+          "path": "/data/avatar/noavatar.svg",
+          "status": 200
+        }
+      ],
+      "outcome": {
+        "ban": "",
+        "avatar": {
+          "kind": "native-admin-member-avatar",
+          "memberId": "2",
+          "username": "labmember",
+          "state": "default",
+          "url": "https://forum.test/data/avatar/noavatar.svg"
+        }
+      },
+      "staleAndDuplicateDeclined": true
+    },
+    "static": {
+      "cache": "sql-only",
+      "appAttempts": 0,
+      "acpAndSessionRequests": 52,
+      "otherNativeSDKRequests": 1,
+      "submissions": [
+        {
+          "uid": "2",
+          "username": "labmember",
+          "ban": "post",
+          "clear": [
+            [
+              "clear[avatar]",
+              "avatar"
+            ]
+          ]
+        }
+      ],
+      "acpSequence": [
+        "GET /admin.php   200",
+        "GET /home.php   200",
+        "GET /admin.php   200",
+        "GET /home.php   200",
+        "POST /admin.php   302",
+        "GET /admin.php   200",
+        "GET /home.php   200",
+        "GET /admin.php   200",
+        "GET /admin.php members ban 200",
+        "GET /admin.php members group 200",
+        "GET /admin.php members edit 200",
+        "GET /data/avatar/000/00/00/02_avatar_middle.jpg   200",
+        "GET /admin.php members edit 200",
+        "GET /data/avatar/000/00/00/03_avatar_middle.jpg   200",
+        "GET /admin.php   200",
+        "GET /home.php   200",
+        "GET /admin.php members ban 200",
+        "GET /admin.php members group 200",
+        "GET /admin.php members edit 200",
+        "GET /data/avatar/000/00/00/02_avatar_middle.jpg   404",
+        "GET /data/avatar/noavatar.svg   200",
+        "GET /admin.php members ban 200",
+        "GET /admin.php members group 200",
+        "GET /admin.php members ban 200",
+        "GET /admin.php members group 200",
+        "GET /admin.php members edit 200",
+        "GET /data/avatar/000/00/00/02_avatar_middle.jpg   200",
+        "GET /admin.php   200",
+        "GET /home.php   200",
+        "GET /admin.php members ban 200",
+        "GET /admin.php members group 200",
+        "GET /admin.php members edit 200",
+        "GET /data/avatar/000/00/00/02_avatar_middle.jpg   200",
+        "POST /admin.php members ban 200",
+        "GET /admin.php   200",
+        "GET /home.php   200",
+        "GET /admin.php members ban 200",
+        "GET /admin.php members group 200",
+        "GET /admin.php members edit 200",
+        "GET /data/avatar/000/00/00/02_avatar_middle.jpg   404",
+        "GET /data/avatar/noavatar.svg   200",
+        "GET /admin.php members edit 200",
+        "GET /data/avatar/000/00/00/02_avatar_middle.jpg   404",
+        "GET /data/avatar/noavatar.svg   200",
+        "GET /admin.php members ban 200",
+        "GET /admin.php members group 200",
+        "GET /admin.php   200",
+        "GET /home.php   200",
+        "GET /admin.php logout  302",
+        "GET /admin.php   200",
+        "GET /home.php   200",
+        "GET /admin.php   200"
+      ],
+      "wrongStaticFrameMemberRejected": true,
+      "before": {
+        "members": [
+          {
+            "uid": 2,
+            "avatarstatus": 1
+          },
+          {
+            "uid": 3,
+            "avatarstatus": 1
+          }
+        ],
+        "mode": 1,
+        "standalone": true,
+        "files": {
+          "2": {
+            "000/00/00/02_avatar_big.jpg": "05d3bfcd562955c3c81b8aada491ad504bf54716ad29a42208e43aee32227c9c",
+            "000/00/00/02_real_avatar_big.jpg": "05d3bfcd562955c3c81b8aada491ad504bf54716ad29a42208e43aee32227c9c",
+            "000/00/00/02_avatar_middle.jpg": "05d3bfcd562955c3c81b8aada491ad504bf54716ad29a42208e43aee32227c9c",
+            "000/00/00/02_real_avatar_middle.jpg": "05d3bfcd562955c3c81b8aada491ad504bf54716ad29a42208e43aee32227c9c",
+            "000/00/00/02_avatar_small.jpg": "05d3bfcd562955c3c81b8aada491ad504bf54716ad29a42208e43aee32227c9c",
+            "000/00/00/02_real_avatar_small.jpg": "05d3bfcd562955c3c81b8aada491ad504bf54716ad29a42208e43aee32227c9c"
+          },
+          "3": {
+            "000/00/00/03_avatar_big.jpg": "d64b22b88779696c4a18b0dfe8bb21bb86dbbccb73f0513b3a2d7dcd0d75165c",
+            "000/00/00/03_real_avatar_big.jpg": "d64b22b88779696c4a18b0dfe8bb21bb86dbbccb73f0513b3a2d7dcd0d75165c",
+            "000/00/00/03_avatar_middle.jpg": "d64b22b88779696c4a18b0dfe8bb21bb86dbbccb73f0513b3a2d7dcd0d75165c",
+            "000/00/00/03_real_avatar_middle.jpg": "d64b22b88779696c4a18b0dfe8bb21bb86dbbccb73f0513b3a2d7dcd0d75165c",
+            "000/00/00/03_avatar_small.jpg": "d64b22b88779696c4a18b0dfe8bb21bb86dbbccb73f0513b3a2d7dcd0d75165c",
+            "000/00/00/03_real_avatar_small.jpg": "d64b22b88779696c4a18b0dfe8bb21bb86dbbccb73f0513b3a2d7dcd0d75165c"
+          }
+        }
+      },
+      "after": {
+        "members": [
+          {
+            "uid": 2,
+            "avatarstatus": 0
+          },
+          {
+            "uid": 3,
+            "avatarstatus": 1
+          }
+        ],
+        "mode": 1,
+        "standalone": true,
+        "files": {
+          "2": {
+            "000/00/00/02_avatar_big.jpg": null,
+            "000/00/00/02_real_avatar_big.jpg": null,
+            "000/00/00/02_avatar_middle.jpg": null,
+            "000/00/00/02_real_avatar_middle.jpg": null,
+            "000/00/00/02_avatar_small.jpg": null,
+            "000/00/00/02_real_avatar_small.jpg": null
+          },
+          "3": {
+            "000/00/00/03_avatar_big.jpg": "d64b22b88779696c4a18b0dfe8bb21bb86dbbccb73f0513b3a2d7dcd0d75165c",
+            "000/00/00/03_real_avatar_big.jpg": "d64b22b88779696c4a18b0dfe8bb21bb86dbbccb73f0513b3a2d7dcd0d75165c",
+            "000/00/00/03_avatar_middle.jpg": "d64b22b88779696c4a18b0dfe8bb21bb86dbbccb73f0513b3a2d7dcd0d75165c",
+            "000/00/00/03_real_avatar_middle.jpg": "d64b22b88779696c4a18b0dfe8bb21bb86dbbccb73f0513b3a2d7dcd0d75165c",
+            "000/00/00/03_avatar_small.jpg": "d64b22b88779696c4a18b0dfe8bb21bb86dbbccb73f0513b3a2d7dcd0d75165c",
+            "000/00/00/03_real_avatar_small.jpg": "d64b22b88779696c4a18b0dfe8bb21bb86dbbccb73f0513b3a2d7dcd0d75165c"
+          }
+        }
+      },
+      "servedBefore": [
+        {
+          "path": "/data/avatar/000/00/00/02_avatar_big.jpg",
+          "status": 200
+        },
+        {
+          "path": "/data/avatar/000/00/00/02_avatar_middle.jpg",
+          "status": 200
+        },
+        {
+          "path": "/data/avatar/000/00/00/02_avatar_small.jpg",
+          "status": 200
+        },
+        {
+          "path": "/data/avatar/000/00/00/02_real_avatar_big.jpg",
+          "status": 200
+        },
+        {
+          "path": "/data/avatar/000/00/00/02_real_avatar_middle.jpg",
+          "status": 200
+        },
+        {
+          "path": "/data/avatar/000/00/00/02_real_avatar_small.jpg",
+          "status": 200
+        },
+        {
+          "path": "/data/avatar/000/00/00/03_avatar_big.jpg",
+          "status": 200
+        },
+        {
+          "path": "/data/avatar/000/00/00/03_avatar_middle.jpg",
+          "status": 200
+        },
+        {
+          "path": "/data/avatar/000/00/00/03_avatar_small.jpg",
+          "status": 200
+        },
+        {
+          "path": "/data/avatar/000/00/00/03_real_avatar_big.jpg",
+          "status": 200
+        },
+        {
+          "path": "/data/avatar/000/00/00/03_real_avatar_middle.jpg",
+          "status": 200
+        },
+        {
+          "path": "/data/avatar/000/00/00/03_real_avatar_small.jpg",
+          "status": 200
+        }
+      ],
+      "servedAfter": [
+        {
+          "path": "/data/avatar/000/00/00/02_avatar_big.jpg",
+          "status": 404
+        },
+        {
+          "path": "/data/avatar/000/00/00/02_avatar_middle.jpg",
+          "status": 404
+        },
+        {
+          "path": "/data/avatar/000/00/00/02_avatar_small.jpg",
+          "status": 404
+        },
+        {
+          "path": "/data/avatar/000/00/00/02_real_avatar_big.jpg",
+          "status": 404
+        },
+        {
+          "path": "/data/avatar/000/00/00/02_real_avatar_middle.jpg",
+          "status": 404
+        },
+        {
+          "path": "/data/avatar/000/00/00/02_real_avatar_small.jpg",
+          "status": 404
+        },
+        {
+          "path": "/data/avatar/000/00/00/03_avatar_big.jpg",
+          "status": 200
+        },
+        {
+          "path": "/data/avatar/000/00/00/03_avatar_middle.jpg",
+          "status": 200
+        },
+        {
+          "path": "/data/avatar/000/00/00/03_avatar_small.jpg",
+          "status": 200
+        },
+        {
+          "path": "/data/avatar/000/00/00/03_real_avatar_big.jpg",
+          "status": 200
+        },
+        {
+          "path": "/data/avatar/000/00/00/03_real_avatar_middle.jpg",
+          "status": 200
+        },
+        {
+          "path": "/data/avatar/000/00/00/03_real_avatar_small.jpg",
+          "status": 200
+        },
+        {
+          "path": "/data/avatar/noavatar.svg",
+          "status": 200
+        }
+      ],
+      "outcome": {
+        "ban": "post",
+        "avatar": {
+          "kind": "native-admin-member-avatar",
+          "memberId": "2",
+          "username": "labmember",
+          "state": "default",
+          "url": "https://forum.test/data/avatar/noavatar.svg"
+        }
+      },
+      "staleAndDuplicateDeclined": true
+    },
+    "lazy": {
+      "cache": "redis",
+      "appAttempts": 0,
+      "acpAndSessionRequests": 46,
+      "otherNativeSDKRequests": 1,
+      "submissions": [
+        {
+          "uid": "2",
+          "username": "labmember",
+          "ban": "",
+          "clear": [
+            [
+              "clear[avatar]",
+              "avatar"
+            ]
+          ]
+        }
+      ],
+      "acpSequence": [
+        "GET /admin.php   200",
+        "GET /home.php   200",
+        "GET /admin.php   200",
+        "GET /home.php   200",
+        "POST /admin.php   302",
+        "GET /admin.php   200",
+        "GET /admin.php members ban 200",
+        "GET /admin.php members group 200",
+        "GET /admin.php members edit 200",
+        "GET /data/avatar/000/00/00/02_avatar_middle.jpg   200",
+        "GET /admin.php members edit 200",
+        "GET /data/avatar/000/00/00/03_avatar_middle.jpg   200",
+        "GET /admin.php   200",
+        "GET /admin.php members ban 200",
+        "GET /admin.php members group 200",
+        "GET /admin.php members edit 200",
+        "GET /data/avatar/000/00/00/02_avatar_middle.jpg   404",
+        "GET /data/avatar/noavatar.svg   200",
+        "GET /admin.php members ban 200",
+        "GET /admin.php members group 200",
+        "GET /admin.php members ban 200",
+        "GET /admin.php members group 200",
+        "GET /admin.php members edit 200",
+        "GET /data/avatar/000/00/00/02_avatar_middle.jpg   200",
+        "GET /admin.php   200",
+        "GET /admin.php members ban 200",
+        "GET /admin.php members group 200",
+        "GET /admin.php members edit 200",
+        "GET /data/avatar/000/00/00/02_avatar_middle.jpg   200",
+        "POST /admin.php members ban 200",
+        "GET /admin.php   200",
+        "GET /admin.php members ban 200",
+        "GET /admin.php members group 200",
+        "GET /admin.php members edit 200",
+        "GET /data/avatar/000/00/00/02_avatar_middle.jpg   404",
+        "GET /data/avatar/noavatar.svg   200",
+        "GET /admin.php members edit 200",
+        "GET /data/avatar/000/00/00/02_avatar_middle.jpg   404",
+        "GET /data/avatar/noavatar.svg   200",
+        "GET /admin.php members ban 200",
+        "GET /admin.php members group 200",
+        "GET /admin.php   200",
+        "GET /admin.php logout  302",
+        "GET /admin.php   200",
+        "GET /home.php   200",
+        "GET /admin.php   200"
+      ],
+      "before": {
+        "members": [
+          {
+            "uid": 2,
+            "avatarstatus": 1
+          },
+          {
+            "uid": 3,
+            "avatarstatus": 1
+          }
+        ],
+        "mode": 2,
+        "standalone": true,
+        "files": {
+          "2": {
+            "000/00/00/02_avatar_big.jpg": "05d3bfcd562955c3c81b8aada491ad504bf54716ad29a42208e43aee32227c9c",
+            "000/00/00/02_real_avatar_big.jpg": "05d3bfcd562955c3c81b8aada491ad504bf54716ad29a42208e43aee32227c9c",
+            "000/00/00/02_avatar_middle.jpg": "05d3bfcd562955c3c81b8aada491ad504bf54716ad29a42208e43aee32227c9c",
+            "000/00/00/02_real_avatar_middle.jpg": "05d3bfcd562955c3c81b8aada491ad504bf54716ad29a42208e43aee32227c9c",
+            "000/00/00/02_avatar_small.jpg": "05d3bfcd562955c3c81b8aada491ad504bf54716ad29a42208e43aee32227c9c",
+            "000/00/00/02_real_avatar_small.jpg": "05d3bfcd562955c3c81b8aada491ad504bf54716ad29a42208e43aee32227c9c"
+          },
+          "3": {
+            "000/00/00/03_avatar_big.jpg": "d64b22b88779696c4a18b0dfe8bb21bb86dbbccb73f0513b3a2d7dcd0d75165c",
+            "000/00/00/03_real_avatar_big.jpg": "d64b22b88779696c4a18b0dfe8bb21bb86dbbccb73f0513b3a2d7dcd0d75165c",
+            "000/00/00/03_avatar_middle.jpg": "d64b22b88779696c4a18b0dfe8bb21bb86dbbccb73f0513b3a2d7dcd0d75165c",
+            "000/00/00/03_real_avatar_middle.jpg": "d64b22b88779696c4a18b0dfe8bb21bb86dbbccb73f0513b3a2d7dcd0d75165c",
+            "000/00/00/03_avatar_small.jpg": "d64b22b88779696c4a18b0dfe8bb21bb86dbbccb73f0513b3a2d7dcd0d75165c",
+            "000/00/00/03_real_avatar_small.jpg": "d64b22b88779696c4a18b0dfe8bb21bb86dbbccb73f0513b3a2d7dcd0d75165c"
+          }
+        }
+      },
+      "after": {
+        "members": [
+          {
+            "uid": 2,
+            "avatarstatus": 0
+          },
+          {
+            "uid": 3,
+            "avatarstatus": 1
+          }
+        ],
+        "mode": 2,
+        "standalone": true,
+        "files": {
+          "2": {
+            "000/00/00/02_avatar_big.jpg": null,
+            "000/00/00/02_real_avatar_big.jpg": null,
+            "000/00/00/02_avatar_middle.jpg": null,
+            "000/00/00/02_real_avatar_middle.jpg": null,
+            "000/00/00/02_avatar_small.jpg": null,
+            "000/00/00/02_real_avatar_small.jpg": null
+          },
+          "3": {
+            "000/00/00/03_avatar_big.jpg": "d64b22b88779696c4a18b0dfe8bb21bb86dbbccb73f0513b3a2d7dcd0d75165c",
+            "000/00/00/03_real_avatar_big.jpg": "d64b22b88779696c4a18b0dfe8bb21bb86dbbccb73f0513b3a2d7dcd0d75165c",
+            "000/00/00/03_avatar_middle.jpg": "d64b22b88779696c4a18b0dfe8bb21bb86dbbccb73f0513b3a2d7dcd0d75165c",
+            "000/00/00/03_real_avatar_middle.jpg": "d64b22b88779696c4a18b0dfe8bb21bb86dbbccb73f0513b3a2d7dcd0d75165c",
+            "000/00/00/03_avatar_small.jpg": "d64b22b88779696c4a18b0dfe8bb21bb86dbbccb73f0513b3a2d7dcd0d75165c",
+            "000/00/00/03_real_avatar_small.jpg": "d64b22b88779696c4a18b0dfe8bb21bb86dbbccb73f0513b3a2d7dcd0d75165c"
+          }
+        }
+      },
+      "servedBefore": [
+        {
+          "path": "/data/avatar/000/00/00/02_avatar_big.jpg",
+          "status": 200
+        },
+        {
+          "path": "/data/avatar/000/00/00/02_avatar_middle.jpg",
+          "status": 200
+        },
+        {
+          "path": "/data/avatar/000/00/00/02_avatar_small.jpg",
+          "status": 200
+        },
+        {
+          "path": "/data/avatar/000/00/00/02_real_avatar_big.jpg",
+          "status": 200
+        },
+        {
+          "path": "/data/avatar/000/00/00/02_real_avatar_middle.jpg",
+          "status": 200
+        },
+        {
+          "path": "/data/avatar/000/00/00/02_real_avatar_small.jpg",
+          "status": 200
+        },
+        {
+          "path": "/data/avatar/000/00/00/03_avatar_big.jpg",
+          "status": 200
+        },
+        {
+          "path": "/data/avatar/000/00/00/03_avatar_middle.jpg",
+          "status": 200
+        },
+        {
+          "path": "/data/avatar/000/00/00/03_avatar_small.jpg",
+          "status": 200
+        },
+        {
+          "path": "/data/avatar/000/00/00/03_real_avatar_big.jpg",
+          "status": 200
+        },
+        {
+          "path": "/data/avatar/000/00/00/03_real_avatar_middle.jpg",
+          "status": 200
+        },
+        {
+          "path": "/data/avatar/000/00/00/03_real_avatar_small.jpg",
+          "status": 200
+        }
+      ],
+      "servedAfter": [
+        {
+          "path": "/data/avatar/000/00/00/02_avatar_big.jpg",
+          "status": 404
+        },
+        {
+          "path": "/data/avatar/000/00/00/02_avatar_middle.jpg",
+          "status": 404
+        },
+        {
+          "path": "/data/avatar/000/00/00/02_avatar_small.jpg",
+          "status": 404
+        },
+        {
+          "path": "/data/avatar/000/00/00/02_real_avatar_big.jpg",
+          "status": 404
+        },
+        {
+          "path": "/data/avatar/000/00/00/02_real_avatar_middle.jpg",
+          "status": 404
+        },
+        {
+          "path": "/data/avatar/000/00/00/02_real_avatar_small.jpg",
+          "status": 404
+        },
+        {
+          "path": "/data/avatar/000/00/00/03_avatar_big.jpg",
+          "status": 200
+        },
+        {
+          "path": "/data/avatar/000/00/00/03_avatar_middle.jpg",
+          "status": 200
+        },
+        {
+          "path": "/data/avatar/000/00/00/03_avatar_small.jpg",
+          "status": 200
+        },
+        {
+          "path": "/data/avatar/000/00/00/03_real_avatar_big.jpg",
+          "status": 200
+        },
+        {
+          "path": "/data/avatar/000/00/00/03_real_avatar_middle.jpg",
+          "status": 200
+        },
+        {
+          "path": "/data/avatar/000/00/00/03_real_avatar_small.jpg",
+          "status": 200
+        },
+        {
+          "path": "/data/avatar/noavatar.svg",
+          "status": 200
+        }
+      ],
+      "outcome": {
+        "ban": "",
+        "avatar": {
+          "kind": "native-admin-member-avatar",
+          "memberId": "2",
+          "username": "labmember",
+          "state": "default",
+          "url": "https://forum.test/data/avatar/noavatar.svg"
+        }
+      },
+      "staleAndDuplicateDeclined": true
+    }
+  }
+}

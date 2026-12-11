@@ -662,7 +662,7 @@ export type { NativeAdminAccess, NativeAdminClientOptions, NativeAdminClosed, Na
   NativeAdminMemberDeletion, NativeAdminMemberDeletionResult, NativeAdminOthersCleanup, NativeAdminOthersCleanupResult,
   NativeAdminOthersRestrictionCleanup, NativeAdminOthersRestrictionIntent, NativeAdminGroup, NativeAdminGroupChange,
   NativeAdminGroupChangeResult, NativeAdminGroupChoice, NativeAdminGroupExpiry, NativeAdminGroupOption, NativeAdminGroupOptions,
-  NativeAdminGroupState, NativeAdminMemberRestriction, NativeAdminMemberRestrictionChange,
+  NativeAdminGroupState, NativeAdminMemberAvatar, NativeAdminMemberRestriction, NativeAdminMemberRestrictionChange,
   NativeAdminMemberRestrictionResult, NativeAdminMemberRestrictionReview } from "./forum-client/admin/types.js";
 export type {
   AdminAccess, AdminAction, AdminBan, AdminBanAcknowledged, AdminBanChange,

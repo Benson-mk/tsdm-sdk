@@ -1,15 +1,17 @@
+import type { NativeAdminAvatars } from "./native-avatars.js";
 import { matchesRestrictionGroup, qualifyRestrictionGroup, readRestrictionGroup, readRestrictionTarget,
   restrictionGroup, restrictionHistoryEntry, type TargetGroup } from "./native-member-others.js";
 import { changed, invalid, malformed, panelSuccessReceipt, resolveMemberEditor, stale,
   type NativeAdminPanel, type Scope } from "./native-panel.js";
 import { restrictionReceipts, restrictionRefusal, sameRestrictionEditor, whitespace, type RestrictionEditor } from "./native-restriction-form.js";
-import type { AdminFailure, AdminMemberLookup, NativeAdminAccess, NativeAdminMemberRestriction,
+import type { AdminFailure, AdminMemberLookup, NativeAdminAccess, NativeAdminMemberAvatar, NativeAdminMemberRestriction,
   NativeAdminMemberRestrictionChange, NativeAdminMemberRestrictionResult, NativeAdminMemberRestrictionReview } from "./types.js";
 
-const uncertain = { kind: "uncertain", operation: "native-restriction-change" } as const;
+const restrictionUncertain = { kind: "uncertain", operation: "native-restriction-change" } as const;
+const avatarUncertain = { kind: "uncertain", operation: "native-restriction-avatar-reset" } as const;
 
 function planChange(page: NativeAdminMemberRestriction, intent: NativeAdminMemberRestrictionChange) {
-  if (!intent || typeof intent !== "object" || "clear" in intent || "avatarReset" in intent) return null;
+  if (!intent || typeof intent !== "object" || "clear" in intent) return null;
   const reason = intent.reason ?? "";
   if (typeof reason !== "string" || reason.includes("\0") || !page.choices.some(choice => choice.ban === intent.ban)) return null;
   const removesReplyComments = Boolean(restrictionGroup(intent.ban));
@@ -23,7 +25,7 @@ function planChange(page: NativeAdminMemberRestriction, intent: NativeAdminMembe
     acknowledgesRetainedExpiry: "acknowledgeRetainedExpiryTerms" in intent && intent.acknowledgeRetainedExpiryTerms === true };
 }
 
-export function createNativeAdminRestrictions(panel: NativeAdminPanel) {
+export function createNativeAdminRestrictions(panel: NativeAdminPanel, avatars: NativeAdminAvatars) {
   const reviews = new WeakMap<NativeAdminMemberRestriction, { scope: Scope; editor: RestrictionEditor; group: TargetGroup }>();
 
   function review(scope: Scope, editor: RestrictionEditor, group: TargetGroup): NativeAdminMemberRestrictionReview {
@@ -56,9 +58,17 @@ export function createNativeAdminRestrictions(panel: NativeAdminPanel) {
     const transition = evidence && planChange(page, intent);
     if (!evidence || !transition) return invalid;
     const { scope, editor, group } = evidence;
+    const avatar = intent.avatarReset;
+    if (avatar !== undefined) {
+      if (!avatar || !avatars.owns(avatar, scope) || avatar.memberId !== page.memberId || avatar.username !== whitespace(page.username) ||
+        !page.cleanupOffers.some(offer => offer.value === "avatar")) return invalid;
+      if (avatar.state === "default") return { kind: "refused", code: "avatar_already_default" };
+    }
+    const uncertain = avatar ? avatarUncertain : restrictionUncertain;
     if (!panel.current(scope.session)) return changed;
     if (!panel.beginWrite()) return { kind: "in-flight" };
     reviews.delete(page);
+    if (avatar) avatars.consume(avatar);
     try {
       if (!await panel.stillAuthorized(scope)) return panel.current(scope.session) ? stale : changed;
       const fresh = await readRestrictionTarget(panel, scope, page.memberId);
@@ -67,14 +77,20 @@ export function createNativeAdminRestrictions(panel: NativeAdminPanel) {
       const currentGroup = await readRestrictionGroup(panel, scope, fresh);
       if ("kind" in currentGroup) return currentGroup;
       if (JSON.stringify(group) !== JSON.stringify(currentGroup)) return stale;
-      if (!transition.removesReplyComments && page.ban === transition.requested) {
+      if (!avatar && !transition.removesReplyComments && page.ban === transition.requested) {
         return { kind: "native-admin-restriction-observed", changed: false, page: review(scope, fresh, currentGroup),
           expiryDate: currentGroup.mainExpiresOn };
       }
       const expected = qualifyRestrictionGroup(transition, currentGroup, transition.acknowledgesRetainedExpiry);
       if ("kind" in expected) return expected;
+      if (avatar) {
+        const active = await avatars.observe(scope, page.memberId);
+        if (active.kind !== "native-admin-member-avatar") return active;
+        if (!avatars.sameCustom(avatar, active)) return stale;
+      }
       const body = new URLSearchParams({ ...fresh.fields, uid: page.memberId, username: fresh.page.username,
-        bannew: transition.requested, banexpirynew: String(transition.days), reason: transition.reason });
+        bannew: transition.requested, banexpirynew: String(transition.days), reason: transition.reason,
+        ...(avatar && { "clear[avatar]": "avatar" }) });
       const response = await panel.request(fresh.action, scope.session, body.toString());
       if ("kind" in response) return response.kind === "refused" ? response : uncertain;
       const refusal = restrictionRefusal(response.doc, scope, page.memberId);
@@ -87,7 +103,14 @@ export function createNativeAdminRestrictions(panel: NativeAdminPanel) {
       const observed = await readRestrictionGroup(panel, scope, updated);
       if ("kind" in observed || !matchesRestrictionGroup(observed, currentGroup, { ...transition, ...expected }) ||
         JSON.stringify(observed.extendedDates) !== JSON.stringify(currentGroup.extendedDates)) return uncertain;
-      return { kind: "native-admin-restriction-observed", changed: true, page: review(scope, updated, observed), expiryDate: observed.mainExpiresOn };
+      let verifiedAvatar: NativeAdminMemberAvatar | undefined;
+      if (avatar) {
+        const check = await avatars.observe(scope, page.memberId);
+        if (check.kind !== "native-admin-member-avatar" || check.state !== "default" || check.username !== avatar.username) return uncertain;
+        verifiedAvatar = check;
+      }
+      return { kind: "native-admin-restriction-observed", changed: true, page: review(scope, updated, observed), expiryDate: observed.mainExpiresOn,
+        ...(verifiedAvatar && { avatar: verifiedAvatar }) };
     } finally {
       panel.endWrite();
     }

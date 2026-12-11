@@ -57,6 +57,9 @@ try {
   const restrictionExample = /## Native ACP member restrictions[\s\S]*?^```ts\n([\s\S]+?)^```$/m.exec(guide.toString());
   assert.ok(restrictionExample);
   writeFileSync(join(cwd, "native-restriction-example.mts"), restrictionExample[1]);
+  const avatarExample = /## Native ACP avatar reset[\s\S]*?^```ts\n([\s\S]+?)^```$/m.exec(guide.toString());
+  assert.ok(avatarExample);
+  writeFileSync(join(cwd, "native-avatar-example.mts"), avatarExample[1]);
   writeFileSync(join(cwd, "empty-types.d.ts"), "");
   run(process.execPath, [
     resolve("node_modules/typescript/bin/tsc"),
@@ -73,6 +76,7 @@ try {
     "native-session-example.mts",
     "native-cleanup-example.mts",
     "native-restriction-example.mts",
+    "native-avatar-example.mts",
   ]);
   writeFileSync(join(cwd, "admin.mjs"), consumer);
   const results = JSON.parse(run(process.execPath, ["admin.mjs"]));

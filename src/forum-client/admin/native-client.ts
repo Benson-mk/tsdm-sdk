@@ -1,3 +1,4 @@
+import { createNativeAdminAvatars } from "./native-avatars.js";
 import { createNativeAdminMemberDeletion } from "./native-member-deletion.js";
 import { createNativeAdminGroups } from "./native-groups.js";
 import { createNativeAdminOthers } from "./native-member-others.js";
@@ -8,7 +9,7 @@ import type { AdminCredentials, AdminFailure, NativeAdminAccess, NativeAdminClie
   NativeAdminMemberDeletion, NativeAdminMemberDeletionResult, NativeAdminOthersCleanup, NativeAdminOthersCleanupResult,
   AdminMemberLookup, NativeAdminGroup, NativeAdminGroupChange, NativeAdminGroupChangeResult, NativeAdminGroupOptions,
   NativeAdminOthersRestrictionCleanup, NativeAdminOthersRestrictionIntent, NativeAdminMemberRestriction,
-  NativeAdminMemberRestrictionChange, NativeAdminMemberRestrictionResult, NativeAdminMemberRestrictionReview } from "./types.js";
+  NativeAdminMemberAvatar, NativeAdminMemberRestrictionChange, NativeAdminMemberRestrictionResult, NativeAdminMemberRestrictionReview } from "./types.js";
 
 export function createNativeAdminClient(options: NativeAdminClientOptions): {
   readNativeAdminAccess(url: string): Promise<NativeAdminAccess | AdminFailure>;
@@ -26,6 +27,7 @@ export function createNativeAdminClient(options: NativeAdminClientOptions): {
     approved: boolean): Promise<NativeAdminOthersCleanupResult>;
   readNativeAdminGroup(access: NativeAdminAccess, target: string | AdminMemberLookup, options?: NativeAdminGroupOptions):
     Promise<NativeAdminGroup | AdminFailure>;
+  readNativeAdminMemberAvatar(access: NativeAdminAccess, memberId: string): Promise<NativeAdminMemberAvatar | AdminFailure>;
   readNativeAdminMemberRestriction(access: NativeAdminAccess, target: string | AdminMemberLookup):
     Promise<NativeAdminMemberRestrictionReview | AdminFailure>;
   changeNativeAdminMemberRestriction(page: NativeAdminMemberRestriction, intent: NativeAdminMemberRestrictionChange,
@@ -33,7 +35,8 @@ export function createNativeAdminClient(options: NativeAdminClientOptions): {
   changeNativeAdminGroup(page: NativeAdminGroup, intent: NativeAdminGroupChange, approved: boolean): Promise<NativeAdminGroupChangeResult>;
 } {
   const panel = createNativeAdminPanel(options);
+  const avatars = createNativeAdminAvatars(panel);
   return { readNativeAdminAccess: panel.readNativeAdminAccess, ...createNativeAdminSessions(panel),
     ...createNativeAdminMemberDeletion(panel), ...createNativeAdminOthers(panel), ...createNativeAdminGroups(panel),
-    ...createNativeAdminRestrictions(panel) };
+    ...createNativeAdminRestrictions(panel, avatars), readNativeAdminMemberAvatar: avatars.readNativeAdminMemberAvatar };
 }
