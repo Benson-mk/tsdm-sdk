@@ -276,6 +276,14 @@ if ($arguments[1] === 'enable-pm') {
     $notices = rows("SELECT id, uid FROM %t WHERE uid IN (1, 2, 3) AND from_idtype = 'changecredits' ORDER BY id",
         'home_notification', ['uid']);
     echo json_encode(['balances' => $balances, 'notices' => $notices], JSON_THROW_ON_ERROR);
+} elseif ($arguments[1] === 'observe-native-credit-notice') {
+    $balances = rows('SELECT uid, extcredits1, extcredits2, extcredits3 FROM %t WHERE uid IN (1, 2, 3) ORDER BY uid',
+        'common_member_count', ['uid', 'extcredits1', 'extcredits2', 'extcredits3']);
+    $notices = rows("SELECT id, uid, `new`, type, authorid, from_idtype, from_num, note FROM %t ORDER BY id",
+        'home_notification', ['uid', 'new', 'authorid', 'from_num']);
+    $prompts = rows('SELECT uid, newprompt, newpm FROM %t WHERE uid IN (1, 2, 3) ORDER BY uid',
+        'common_member', ['uid', 'newprompt', 'newpm']);
+    echo json_encode(['balances' => $balances, 'notices' => $notices, 'prompts' => $prompts], JSON_THROW_ON_ERROR);
 } elseif ($arguments[1] === 'seed-native-group-edit') {
     foreach ([[71, 0, 'Fixture discretionary'], [72, 3, 'Fixture fixed moderation'], [73, 0, 'Fixture extended']] as [$id, $role, $title]) {
         DB::insert('common_usergroup', ['groupid' => $id, 'radminid' => $role, 'type' => 'special', 'grouptitle' => $title, 'allowvisit' => 1]);

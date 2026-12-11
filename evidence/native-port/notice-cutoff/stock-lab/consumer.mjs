@@ -153,9 +153,9 @@ async function post(session, path, input) {
   return session.request(target.href, { method: "POST", body: fields.toString(), referer: new URL(path, forum.origin).href });
 }
 
-async function checkHeader(session, count, categories = null) {
+async function checkHeader(session, count, categories = null, pmCount = null) {
   const page = await session.request("/forum.php?mod=index");
-  checkPromptControls(page.body, count);
+  checkPromptControls(page.body, count, pmCount);
   if (categories !== null) {
     const menu = page.body.match(/<ul\b[^>]*id="myprompt_menu"[^>]*>[\s\S]*?<\/ul>/i)?.[0];
     assert.ok(menu, "The observer must see the stock prompt menu");
@@ -164,13 +164,13 @@ async function checkHeader(session, count, categories = null) {
   }
 }
 
-function checkPromptControls(body, count) {
+function checkPromptControls(body, count, pmCount = null) {
   const notice = body.match(/<a\b[^>]*id="myprompt"[^>]*>[^<]*<\/a>/i)?.[0];
   const pm = body.match(/<a\b[^>]*id="pm_ntc"[^>]*>[\s\S]*?<\/a>/i)?.[0];
   assert.ok(notice && pm, "The observer must see both stock prompt controls");
   assert.equal(/class="[^"]*\bnew\b/.test(notice), count > 0, `Fresh header unread badge for ${count} expected notices`);
   if (count) assert.ok(notice.includes(`(${count})`));
-  assert.match(pm, /class="(?:new|prompt_news)"/);
+  assert.match(pm, pmCount === 0 ? /class="prompt_news_0"/ : /class="(?:new|prompt_news)"/);
 
 }
 

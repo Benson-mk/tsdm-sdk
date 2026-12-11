@@ -1,0 +1,843 @@
+{
+  "base": "bf76f8c287f8671a53cefc89bdbd477cdf4ba6f9",
+  "discuzCommit": "e5ccfa4cb134981ed7de1f7c0cd8f455224e213c",
+  "node": "v26.0.0",
+  "archiveSHA256": "edb3c15b9dd2679366b7fffd572e311eb426c5de23cd5d618e10015ef8d1bea1",
+  "filesSHA256": {
+    "evidence/admin/native-credit-notice-stock.md": "bb63ccbe21e3776f462e10952d2d1c3dbdb5af62d018bec7501c2b28d9909615",
+    "evidence/native-port/notice-cutoff/stock-lab/account-cleanup-stock.mjs": "6c7b65f829193994034db87593860c0ecc27d356d0c7207b5c52e9bed9825a21",
+    "evidence/native-port/notice-cutoff/stock-lab/consumer.mjs": "a123171281078cac4c111e6adf92bdc60bdbc112ca62693e0373d34dc2c16b64",
+    "evidence/native-port/notice-cutoff/stock-lab/member-credit-notice.stock.sha256": "b8fa149d7f2fe91d6dc0bd57e1d48c61cacef099425adae38e2c9613e8e4b38c",
+    "evidence/native-port/notice-cutoff/stock-lab/member-credit-set-cases.mjs": "552c5389401e35bce70f64545d37b414d79fdd7f6633f65055c48f66fd307958",
+    "evidence/native-port/notice-cutoff/stock-lab/poke-ignore-fixture.php": "8c3ef5e936c4d2b615661d06abd0783fdf041ec1357c57cb7ec2802ba6b97b62",
+    "evidence/native-port/notice-cutoff/stock-lab/replay.sh": "ed8c684b073f7a2f167c3f4005debc9a73afade9ed4d2d788251e6407cd2a246"
+  },
+  "stock": {
+    "sql": {
+      "cache": "sql-only",
+      "appAttempts": 0,
+      "requests": 28,
+      "acpTrace": [
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": null,
+          "operation": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": false,
+          "path": "/home.php",
+          "action": null,
+          "operation": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": null,
+          "operation": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": false,
+          "path": "/home.php",
+          "action": null,
+          "operation": null,
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "effect": true,
+          "path": "/admin.php",
+          "action": null,
+          "operation": null,
+          "status": 302
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": null,
+          "operation": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": false,
+          "path": "/home.php",
+          "action": null,
+          "operation": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": "members",
+          "operation": "credit",
+          "status": 200,
+          "creditTarget": {
+            "uid": "2"
+          }
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": null,
+          "operation": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": false,
+          "path": "/home.php",
+          "action": null,
+          "operation": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": "members",
+          "operation": "credit",
+          "status": 200,
+          "creditTarget": {
+            "uid": "2"
+          }
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": null,
+          "operation": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": false,
+          "path": "/home.php",
+          "action": null,
+          "operation": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": "members",
+          "operation": "credit",
+          "status": 200,
+          "creditTarget": {
+            "uid": "2"
+          }
+        },
+        {
+          "method": "POST",
+          "effect": true,
+          "path": "/admin.php",
+          "action": "members",
+          "operation": "credit",
+          "status": 200,
+          "creditTarget": {
+            "uid": "2"
+          },
+          "creditSet": {
+            "uid": "2",
+            "fields": [
+              "anchor",
+              "creditsubmit",
+              "extcreditsnew[1]",
+              "formhash",
+              "reason",
+              "reasonnotify",
+              "scrolltop"
+            ],
+            "changed": [
+              [
+                "extcreditsnew[1]",
+                "52"
+              ]
+            ],
+            "notify": "1",
+            "reason": "Fixture reviewed credit adjustment"
+          }
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": null,
+          "operation": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": false,
+          "path": "/home.php",
+          "action": null,
+          "operation": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": "members",
+          "operation": "credit",
+          "status": 200,
+          "creditTarget": {
+            "uid": "2"
+          }
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": null,
+          "operation": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": false,
+          "path": "/home.php",
+          "action": null,
+          "operation": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": "logout",
+          "operation": null,
+          "status": 302
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": null,
+          "operation": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": false,
+          "path": "/home.php",
+          "action": null,
+          "operation": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": null,
+          "operation": null,
+          "status": 200
+        }
+      ],
+      "recipientTrace": [
+        {
+          "method": "GET",
+          "path": "/plugin.php?id=forum_notice%3Aunread&since=0&limit=200",
+          "status": 200,
+          "continuation": false,
+          "acknowledgement": false,
+          "nativePage": false,
+          "authority": {
+            "present": true,
+            "exactTime": true,
+            "hashValid": true
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/plugin.php?id=forum_notice%3Aunread&since=0&limit=200",
+          "status": 200,
+          "continuation": false,
+          "acknowledgement": false,
+          "nativePage": false,
+          "authority": {
+            "present": true,
+            "exactTime": true,
+            "hashValid": true
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/plugin.php?id=forum_notice%3Aunread&since=0&limit=200",
+          "status": 200,
+          "continuation": false,
+          "acknowledgement": false,
+          "nativePage": false,
+          "authority": {
+            "present": true,
+            "exactTime": true,
+            "hashValid": true
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/plugin.php?id=forum_notice%3Aunread&since=0&limit=200",
+          "status": 200,
+          "continuation": false,
+          "acknowledgement": false,
+          "nativePage": false,
+          "authority": {
+            "present": true,
+            "exactTime": true,
+            "hashValid": true
+          }
+        }
+      ],
+      "effect": {
+        "before": {
+          "balances": [
+            {
+              "uid": 1,
+              "extcredits1": 0,
+              "extcredits2": 2,
+              "extcredits3": 0
+            },
+            {
+              "uid": 2,
+              "extcredits1": 46,
+              "extcredits2": -5,
+              "extcredits3": 23
+            },
+            {
+              "uid": 3,
+              "extcredits1": 61,
+              "extcredits2": 8,
+              "extcredits3": 31
+            }
+          ],
+          "notices": [],
+          "prompts": [
+            {
+              "uid": 1,
+              "newprompt": 0,
+              "newpm": 0
+            },
+            {
+              "uid": 2,
+              "newprompt": 0,
+              "newpm": 0
+            },
+            {
+              "uid": 3,
+              "newprompt": 0,
+              "newpm": 0
+            }
+          ]
+        },
+        "after": {
+          "balances": [
+            {
+              "uid": 1,
+              "extcredits1": 0,
+              "extcredits2": 2,
+              "extcredits3": 0
+            },
+            {
+              "uid": 2,
+              "extcredits1": 52,
+              "extcredits2": -5,
+              "extcredits3": 23
+            },
+            {
+              "uid": 3,
+              "extcredits1": 61,
+              "extcredits2": 8,
+              "extcredits3": 31
+            }
+          ],
+          "notices": [
+            {
+              "id": "1",
+              "uid": 2,
+              "new": 1,
+              "type": "system",
+              "authorid": 0,
+              "from_idtype": "changeusergroup",
+              "from_num": 1,
+              "note": "Your user group has been upgraded to <a href=\"home.php?mod=spacecp&ac=credit&op=usergroup\">Registered Member</a> &nbsp; <a href=\"home.php?mod=spacecp&ac=usergroup\" target=\"_blank\" class=\"lit\">See what I can do &rsaquo;</a>"
+            },
+            {
+              "id": "2",
+              "uid": 2,
+              "new": 1,
+              "type": "system",
+              "authorid": 0,
+              "from_idtype": "changecredits",
+              "from_num": 1,
+              "note": "Your credits have been adjusted by <a href=\"home.php?mod=space&uid=1\">labfounder</a>, credit types and adjustment values: Fixture Coins => 52. As requested by the operator, you are informed of the changes, operation reason: Fixture reviewed credit adjustment"
+            }
+          ],
+          "prompts": [
+            {
+              "uid": 1,
+              "newprompt": 0,
+              "newpm": 0
+            },
+            {
+              "uid": 2,
+              "newprompt": 2,
+              "newpm": 0
+            },
+            {
+              "uid": 3,
+              "newprompt": 0,
+              "newpm": 0
+            }
+          ]
+        },
+        "visible": [
+          {
+            "uid": 2,
+            "noticeIds": [
+              "1",
+              "2"
+            ],
+            "headerUnread": 2,
+            "headerUnreadPM": 0
+          },
+          {
+            "uid": 3,
+            "noticeIds": [],
+            "headerUnread": 0,
+            "headerUnreadPM": 0
+          }
+        ],
+        "approved": "native-credits-verified",
+        "creditPosts": 1,
+        "appAttempts": 0
+      }
+    },
+    "redis": {
+      "cache": "redis",
+      "appAttempts": 0,
+      "requests": 28,
+      "acpTrace": [
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": null,
+          "operation": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": false,
+          "path": "/home.php",
+          "action": null,
+          "operation": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": null,
+          "operation": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": false,
+          "path": "/home.php",
+          "action": null,
+          "operation": null,
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "effect": true,
+          "path": "/admin.php",
+          "action": null,
+          "operation": null,
+          "status": 302
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": null,
+          "operation": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": false,
+          "path": "/home.php",
+          "action": null,
+          "operation": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": "members",
+          "operation": "credit",
+          "status": 200,
+          "creditTarget": {
+            "uid": "2"
+          }
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": null,
+          "operation": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": false,
+          "path": "/home.php",
+          "action": null,
+          "operation": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": "members",
+          "operation": "credit",
+          "status": 200,
+          "creditTarget": {
+            "uid": "2"
+          }
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": null,
+          "operation": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": false,
+          "path": "/home.php",
+          "action": null,
+          "operation": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": "members",
+          "operation": "credit",
+          "status": 200,
+          "creditTarget": {
+            "uid": "2"
+          }
+        },
+        {
+          "method": "POST",
+          "effect": true,
+          "path": "/admin.php",
+          "action": "members",
+          "operation": "credit",
+          "status": 200,
+          "creditTarget": {
+            "uid": "2"
+          },
+          "creditSet": {
+            "uid": "2",
+            "fields": [
+              "anchor",
+              "creditsubmit",
+              "extcreditsnew[1]",
+              "formhash",
+              "reason",
+              "reasonnotify",
+              "scrolltop"
+            ],
+            "changed": [
+              [
+                "extcreditsnew[1]",
+                "52"
+              ]
+            ],
+            "notify": "1",
+            "reason": "Fixture reviewed credit adjustment"
+          }
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": null,
+          "operation": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": false,
+          "path": "/home.php",
+          "action": null,
+          "operation": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": "members",
+          "operation": "credit",
+          "status": 200,
+          "creditTarget": {
+            "uid": "2"
+          }
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": null,
+          "operation": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": false,
+          "path": "/home.php",
+          "action": null,
+          "operation": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": "logout",
+          "operation": null,
+          "status": 302
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": null,
+          "operation": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": false,
+          "path": "/home.php",
+          "action": null,
+          "operation": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": null,
+          "operation": null,
+          "status": 200
+        }
+      ],
+      "recipientTrace": [
+        {
+          "method": "GET",
+          "path": "/plugin.php?id=forum_notice%3Aunread&since=0&limit=200",
+          "status": 200,
+          "continuation": false,
+          "acknowledgement": false,
+          "nativePage": false,
+          "authority": {
+            "present": true,
+            "exactTime": true,
+            "hashValid": true
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/plugin.php?id=forum_notice%3Aunread&since=0&limit=200",
+          "status": 200,
+          "continuation": false,
+          "acknowledgement": false,
+          "nativePage": false,
+          "authority": {
+            "present": true,
+            "exactTime": true,
+            "hashValid": true
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/plugin.php?id=forum_notice%3Aunread&since=0&limit=200",
+          "status": 200,
+          "continuation": false,
+          "acknowledgement": false,
+          "nativePage": false,
+          "authority": {
+            "present": true,
+            "exactTime": true,
+            "hashValid": true
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/plugin.php?id=forum_notice%3Aunread&since=0&limit=200",
+          "status": 200,
+          "continuation": false,
+          "acknowledgement": false,
+          "nativePage": false,
+          "authority": {
+            "present": true,
+            "exactTime": true,
+            "hashValid": true
+          }
+        }
+      ],
+      "effect": {
+        "before": {
+          "balances": [
+            {
+              "uid": 1,
+              "extcredits1": 0,
+              "extcredits2": 2,
+              "extcredits3": 0
+            },
+            {
+              "uid": 2,
+              "extcredits1": 46,
+              "extcredits2": -5,
+              "extcredits3": 23
+            },
+            {
+              "uid": 3,
+              "extcredits1": 61,
+              "extcredits2": 8,
+              "extcredits3": 31
+            }
+          ],
+          "notices": [],
+          "prompts": [
+            {
+              "uid": 1,
+              "newprompt": 0,
+              "newpm": 0
+            },
+            {
+              "uid": 2,
+              "newprompt": 0,
+              "newpm": 0
+            },
+            {
+              "uid": 3,
+              "newprompt": 0,
+              "newpm": 0
+            }
+          ]
+        },
+        "after": {
+          "balances": [
+            {
+              "uid": 1,
+              "extcredits1": 0,
+              "extcredits2": 2,
+              "extcredits3": 0
+            },
+            {
+              "uid": 2,
+              "extcredits1": 52,
+              "extcredits2": -5,
+              "extcredits3": 23
+            },
+            {
+              "uid": 3,
+              "extcredits1": 61,
+              "extcredits2": 8,
+              "extcredits3": 31
+            }
+          ],
+          "notices": [
+            {
+              "id": "1",
+              "uid": 2,
+              "new": 1,
+              "type": "system",
+              "authorid": 0,
+              "from_idtype": "changeusergroup",
+              "from_num": 1,
+              "note": "Your user group has been upgraded to <a href=\"home.php?mod=spacecp&ac=credit&op=usergroup\">Registered Member</a> &nbsp; <a href=\"home.php?mod=spacecp&ac=usergroup\" target=\"_blank\" class=\"lit\">See what I can do &rsaquo;</a>"
+            },
+            {
+              "id": "2",
+              "uid": 2,
+              "new": 1,
+              "type": "system",
+              "authorid": 0,
+              "from_idtype": "changecredits",
+              "from_num": 1,
+              "note": "Your credits have been adjusted by <a href=\"home.php?mod=space&uid=1\">labfounder</a>, credit types and adjustment values: Fixture Coins => 52. As requested by the operator, you are informed of the changes, operation reason: Fixture reviewed credit adjustment"
+            }
+          ],
+          "prompts": [
+            {
+              "uid": 1,
+              "newprompt": 0,
+              "newpm": 0
+            },
+            {
+              "uid": 2,
+              "newprompt": 2,
+              "newpm": 0
+            },
+            {
+              "uid": 3,
+              "newprompt": 0,
+              "newpm": 0
+            }
+          ]
+        },
+        "visible": [
+          {
+            "uid": 2,
+            "noticeIds": [
+              "1",
+              "2"
+            ],
+            "headerUnread": 2,
+            "headerUnreadPM": 0
+          },
+          {
+            "uid": 3,
+            "noticeIds": [],
+            "headerUnread": 0,
+            "headerUnreadPM": 0
+          }
+        ],
+        "approved": "native-credits-verified",
+        "creditPosts": 1,
+        "appAttempts": 0
+      }
+    }
+  },
+  "noNoticeRegression": {
+    "requests": 35,
+    "appAttempts": 0
+  }
+}

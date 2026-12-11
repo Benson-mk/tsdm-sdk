@@ -88,3 +88,92 @@ export async function exerciseStockMemberCreditSet({ panel, access, state, reque
     afterDrift, approved: approved.kind, afterApproved, lost: lost.kind, repeated: repeated.kind, afterLost,
     creditPosts: creditPosts().length };
 }
+
+export async function exerciseStockMemberCreditNotice({ panel, access, state, requests, watchers }) {
+  state("seed-native-credit-set");
+  const before = state("observe-native-credit-notice");
+  assert.deepEqual(before.notices, []);
+  const priorPolls = await Promise.all(watchers.map(watcher => watcher.poll()));
+  const uid = "2";
+  const amount = 52;
+  const reason = "Fixture reviewed credit adjustment";
+  const intent = { balances: { 1: amount }, notify: true, reason };
+  const page = await panel.readNativeAdminCredits(access, uid);
+  assert.equal(page.kind, "native-admin-credits");
+  assert.equal(page.memberId, uid);
+  assert.deepEqual(page.balances, { 1: 46, 2: -5 });
+
+  const initialRequests = requests().length;
+  assert.equal((await panel.setNativeAdminCredits(page, intent, false)).kind, "not-confirmed");
+  assert.equal(requests().length, initialRequests);
+  const unchanged = await panel.setNativeAdminCredits(page, { ...intent, balances: { 1: 46 } }, true);
+  assert.equal(unchanged.kind, "native-credits-verified");
+  assert.deepEqual(unchanged.changed, []);
+  const posts = () => requests().filter(row => row.creditSet);
+  assert.deepEqual(posts(), []);
+  assert.deepEqual(state("observe-native-credit-notice"), before);
+
+  const approvedStart = requests().length;
+  const result = await panel.setNativeAdminCredits(unchanged.page, intent, true);
+  assert.equal(result.kind, "native-credits-verified", JSON.stringify({ result, routes: requests().slice(approvedStart) }));
+  assert.equal(result.page.memberId, uid);
+  assert.deepEqual(result.page.balances, { 1: amount, 2: -5 });
+  assert.deepEqual(result.changed, ["1"]);
+  assert.deepEqual(requests().slice(approvedStart).filter(row => row.creditTarget).map(row => row.method), ["GET", "POST", "GET"]);
+  assert.equal(posts().length, 1);
+  assert.equal(posts()[0].status, 200);
+  assert.deepEqual(posts()[0].creditSet, {
+    uid, fields: ["anchor", "creditsubmit", "extcreditsnew[1]", "formhash", "reason", "reasonnotify", "scrolltop"],
+    changed: [["extcreditsnew[1]", String(amount)]], notify: "1", reason,
+  });
+  const attemptedRequests = requests().length;
+  assert.equal((await panel.setNativeAdminCredits(unchanged.page, intent, true)).kind, "invalid-input");
+  assert.equal(requests().length, attemptedRequests);
+
+  const after = state("observe-native-credit-notice");
+  assert.deepEqual(after.balances, before.balances.map(row => row.uid === 2 ? { ...row, extcredits1: amount } : row));
+  assert.deepEqual(after.prompts, before.prompts.map(row => row.uid === 2 ? { ...row, newprompt: row.newprompt + 2 } : row));
+  assert.deepEqual(after.notices.map(row => row.from_idtype).sort(), ["changecredits", "changeusergroup"]);
+  const noticeIds = after.notices.map(row => String(row.id));
+  assert.equal(new Set(noticeIds).size, 2);
+  for (const { id, note, from_idtype, ...meta } of after.notices) {
+    assert.match(String(id), /^[1-9]\d*$/);
+    assert.deepEqual(meta, { uid: 2, new: 1, type: "system", authorid: 0, from_num: 1 });
+    if (from_idtype === "changecredits") {
+      assert.ok(note.includes(`Fixture Coins => ${amount}`));
+      assert.ok(note.includes(reason));
+    } else {
+      assert.match(note, /Your user group has been upgraded/);
+    }
+  }
+  const subsequentPolls = await Promise.all(watchers.map(watcher => watcher.poll()));
+  const visible = [];
+  for (const [index, watcher] of watchers.entries()) {
+    const prior = priorPolls[index];
+    const subsequent = subsequentPolls[index];
+    assert.equal(prior.accountCoverage, "exhausted");
+    assert.equal(subsequent.accountCoverage, "exhausted");
+    const expectedIds = prior.rows.map(row => row.id);
+    if (index === 0) expectedIds.push(...noticeIds);
+    assert.deepEqual(subsequent.rows.map(row => row.id).sort(), expectedIds.sort());
+    assert.equal(subsequent.forumUnreadCount, expectedIds.length);
+    if (index === 0) {
+      for (const stored of after.notices) {
+        const notice = subsequent.rows.find(row => row.id === String(stored.id));
+        assert.equal(notice.type, "system");
+        const content = JSON.stringify(notice.body);
+        if (stored.from_idtype === "changecredits") {
+          assert.ok(content.includes(`Fixture Coins => ${amount}`));
+          assert.ok(content.includes(reason));
+        } else {
+          assert.match(content, /Your user group has been upgraded/);
+        }
+      }
+    }
+    const prompt = after.prompts.find(row => row.uid === index + 2);
+    await watcher.checkHeader(prompt.newprompt, prompt.newpm);
+    visible.push({ uid: prompt.uid, noticeIds: expectedIds, headerUnread: prompt.newprompt, headerUnreadPM: prompt.newpm });
+  }
+  assert.deepEqual(state("observe-native-credit-notice"), after);
+  return { before, after, visible, approved: result.kind, creditPosts: posts().length };
+}

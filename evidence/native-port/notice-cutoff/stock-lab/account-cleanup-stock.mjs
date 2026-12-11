@@ -10,7 +10,7 @@ import { exerciseStockPostComments } from "./member-postcomments-live-cases.mjs"
 import { exerciseStockMemberAvatar } from "./member-avatar-live-cases.mjs";
 import { exerciseStockMemberRestrictions } from "./member-restrictions-live-cases.mjs";
 import { exerciseStockMemberGroups } from "./member-groups-live-cases.mjs";
-import { exerciseStockMemberCreditSet } from "./member-credit-set-cases.mjs";
+import { exerciseStockMemberCreditNotice, exerciseStockMemberCreditSet } from "./member-credit-set-cases.mjs";
 
 const passwordField = "admin_" + "pass" + "word";
 const attribute = (fragment, name) => fragment.match(new RegExp(`(?:^|\\s)${name}="([^"]*)"`, "i"))?.[1];
@@ -68,6 +68,7 @@ export async function accountCleanupBaseline({ origin, founder, member, observer
   const combinedCase = process.env.TSDM_NATIVE_ACP_SDK_COMBINED;
   const groupsCase = process.env.TSDM_NATIVE_ACP_SDK_GROUPS === "1";
   const creditSetCase = process.env.TSDM_NATIVE_ACP_SDK_CREDIT_SET === "1";
+  const creditNoticeCase = process.env.TSDM_NATIVE_ACP_SDK_CREDIT_SET_NOTICE === "1";
   let creditAppAttempts = 0;
   let finishAdminSession;
   let executeSdkDeletion;
@@ -192,6 +193,7 @@ export async function accountCleanupBaseline({ origin, founder, member, observer
             assert.match(fields.get("formhash"), /^[a-f0-9]{8}$/);
             creditSet = { uid, fields: [...fields.keys()].sort(),
               changed: [...fields].filter(([key]) => key.startsWith("extcreditsnew[")), notify: fields.get("reasonnotify") };
+            if (creditNoticeCase) creditSet.reason = fields.get("reason");
           }
         }
         if (request.method === "POST" && operation === "group") {
@@ -366,8 +368,20 @@ export async function accountCleanupBaseline({ origin, founder, member, observer
       requests: () => sdkTrace, alter: value => { restrictionsAlteration = value; } });
     if (reportCase) executeSdkReports = () => exerciseStockAdminReports({ panel, access: grant, state, requests: () => sdkTrace });
     if (rewardCase) executeSdkReward = () => exerciseStockMemberCreditReward({ panel, access: grant, state, requests: () => sdkTrace });
-    if (creditSetCase) executeSdkCreditSet = () => exerciseStockMemberCreditSet({ panel, access: grant, state,
-      requests: () => sdkTrace, dropNextResponse: () => { dropCreditResponse = true; } });
+    if (creditSetCase) {
+      const requestLog = () => sdkTrace;
+      executeSdkCreditSet = creditNoticeCase ?
+        () => exerciseStockMemberCreditNotice({ panel, access: grant, state, requests: requestLog,
+          watchers: [member, observer].map((jar, index) => {
+            const noticeClient = client(jar, String(index + 2));
+            return {
+              poll: () => noticeClient.pollUnreadNotices({ since: 0, coverage: "account", policy: "native-quiet-required" }),
+              checkHeader: (count, pmCount) => checkHeader(jar, count, null, pmCount),
+            };
+          }) }) :
+        () => exerciseStockMemberCreditSet({ panel, access: grant, state,
+          requests: requestLog, dropNextResponse: () => { dropCreditResponse = true; } });
+    }
     if (groupsCase) executeSdkGroups = () => exerciseStockMemberGroups({ panel, access: grant, state, requests: () => sdkTrace });
     if (process.env.TSDM_NATIVE_ACP_SDK_DELETE === "1") {
       executeSdkDeletion = subjects => exerciseNativeMemberDeletion({ client: panel, access: grant, subjects, state, requests: () => sdkTrace,
