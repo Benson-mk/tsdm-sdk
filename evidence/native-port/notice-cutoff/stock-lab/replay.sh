@@ -79,6 +79,10 @@ if [ "${TSDM_NATIVE_STOCK_ACCOUNT_CLEANUP:-0}" = 1 ]; then
         test "${TSDM_NATIVE_ACP_SDK_SESSION:-0}" = 1
         (cd "$TSDM_DISCUZ_UPSTREAM" && shasum -a 256 -c "$lab/member-avatar.stock.sha256") >&2
     fi
+    if [ "${TSDM_NATIVE_ACP_SDK_POSTCOMMENTS:-0}" = 1 ]; then
+        test "${TSDM_NATIVE_ACP_SDK_SESSION:-0}" = 1
+        (cd "$TSDM_DISCUZ_UPSTREAM" && shasum -a 256 -c "$lab/member-postcomments.stock.sha256") >&2
+    fi
     if [ "${TSDM_NATIVE_ACP_SDK_GROUPS:-0}" = 1 ]; then
         test "${TSDM_NATIVE_ACP_SDK_SESSION:-0}" = 1
         (cd "$TSDM_DISCUZ_UPSTREAM" && shasum -a 256 -c "$lab/member-groups.stock.sha256") >&2
@@ -94,7 +98,7 @@ cd "$consumer"
 printf '%s\n' '{"private":true,"type":"module"}' > package.json
 cp "$lab/consumer.mjs" "$lab/races.mjs" "$lab/notice-page-cases.mjs" "$lab/follow-cleanup-cases.mjs" "$lab/delnotice-cases.mjs" "$lab/delnotice-races.mjs" "$lab/call-notice-cases.mjs" "$lab/visit-comment-cases.mjs" "$lab/poke-ignore-cases.mjs" "$lab/poke-reply-cases.mjs" "$lab/poke-notice-sdk-cases.mjs" "$lab/expiry-cases.mjs" "$lab/account-cleanup-stock.mjs" "$lab/account-cleanup-races.mjs" "$base/https.mjs" .
 cp "$lab/member-clean-sdk-cases.mjs" "$lab/member-others-sdk-cases.mjs" "$lab/member-others-combined-cases.mjs" .
-cp "$lab/member-groups-live-cases.mjs" "$lab/member-restrictions-live-cases.mjs" "$lab/member-avatar-live-cases.mjs" .
+cp "$lab/member-groups-live-cases.mjs" "$lab/member-restrictions-live-cases.mjs" "$lab/member-avatar-live-cases.mjs" "$lab/member-postcomments-live-cases.mjs" .
 npm install --offline --ignore-scripts --engine-strict --no-audit --no-fund --cache "$consumer/npm-cache" "$archive" >&2
 docker compose "$@" -p "$project" up --build --wait -d >&2
 backend=$(docker compose "$@" -p "$project" port forum 8080)

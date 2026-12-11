@@ -167,6 +167,32 @@ A reset sends the served avatar cleanup selector through the Ban form. It can re
 
 The host transport must preserve image status and content type as well as manual redirect `Location`. The SDK can qualify local static and lazy rendering and an exact same-origin dynamic redirect. The observation identifies the member and asset route. The stock replay also verifies local UCenter file removal at three sizes and the stored avatar flag. External storage, opaque image responses, and deployed permissions need separate qualification.
 
+## Native ACP post-comment cleanup
+
+Use `readNativeAdminPostComments(access, memberId)` to search the ACP’s post-comment table by exact author UID. The stock page calls these rows ratings or 點評. The SDK qualifies an all-age search, with 20 results per page. A scope refusal means the administrator’s active scope cannot support that search. Use `openNextNativeAdminPostComments(page)` to continue when another page is offered.
+
+```ts
+import { createNativeAdminClient, type NativeAdminClientOptions, type NativeAdminPostComments } from "tsdm-sdk";
+
+export async function reviewNativePostCommentCleanup(
+  options: NativeAdminClientOptions,
+  entry: string,
+  memberId: string,
+  review: (page: NativeAdminPostComments) => Promise<readonly string[] | null>,
+) {
+  const admin = createNativeAdminClient(options);
+  const access = await admin.readNativeAdminAccess(entry);
+  if (access.kind !== "native-admin-access") return access;
+  const page = await admin.readNativeAdminPostComments(access, memberId);
+  if (page.kind !== "native-admin-post-comments" || page.total === 0) return page;
+  const ids = await review(page);
+  if (!ids?.length) return { kind: "not-confirmed" } as const;
+  return admin.deleteNativeAdminPostComments(page, ids, true);
+}
+```
+
+Each approved selection sends one deletion POST containing only the selected IDs from the reviewed page. The SDK refreshes the ACP viewer and exact search page before dispatch. It checks the iframe receipt as text and independently searches the current result pages for the expected remaining count and absence of the selected IDs. Success returns a fresh first page. Review it for another batch or restart the author search after an ambiguous response. This separate ACP operation covers the post-comment table. Authored posts, home comments, profile fields and avatars have separate cleanup contracts.
+
 ## Native ACP member deletion
 
 Use the native ACP session to prepare deletion for one to 50 distinct members by exact UID. `prepareNativeAdminMemberDeletion(access, memberIds)` requires an eligible operator with access to Members Search and Clean. The preview lists the matching UIDs and usernames and indicates whether the confirmation requires, offers, or omits UCenter deletion. Review those details with the operator before approving the irreversible action.

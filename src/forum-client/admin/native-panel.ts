@@ -309,6 +309,11 @@ export function createNativeAdminPanel(options: NativeAdminClientOptions) {
     return htmlResponse(url, spec, allowLogin);
   }
 
+  function readForm(url: URL, session: NoticeSession, body: string) {
+    return htmlResponse(url, { method: "POST", fresh: true, session, effect: false, body,
+      headers: { "Content-Type": "application/x-www-form-urlencoded" } }, false);
+  }
+
   async function scopeFrom(doc: Node, entry: URL, session: NoticeSession): Promise<Scope | null> {
     const viewer = panelViewer(doc, entry, session);
     if (!viewer) return null;
@@ -371,7 +376,7 @@ export function createNativeAdminPanel(options: NativeAdminClientOptions) {
     const scope = access.get(grant);
     return scope && sessionEpochs.get(scope.session) === epoch ? scope : undefined;
   }
-  return { readNativeAdminAccess, request, exchange, entryURL, owner, scopeFrom, verifyForumIdentity, grant, renewAuthorization, separateCookieBound,
+  return { readNativeAdminAccess, request, readForm, exchange, entryURL, owner, scopeFrom, verifyForumIdentity, grant, renewAuthorization, separateCookieBound,
     stillAuthorized, current, beginWrite, endWrite, scopeFor };
 }
 

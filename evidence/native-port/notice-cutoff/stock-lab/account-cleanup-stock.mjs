@@ -4,6 +4,7 @@ import { exerciseCleanupOverlap } from "./account-cleanup-races.mjs";
 import { exerciseNativeMemberDeletion } from "./member-clean-sdk-cases.mjs";
 import { exerciseNativeOthersCleanup } from "./member-others-sdk-cases.mjs";
 import { exerciseCombinedOthers } from "./member-others-combined-cases.mjs";
+import { exerciseStockPostComments } from "./member-postcomments-live-cases.mjs";
 import { exerciseStockMemberAvatar } from "./member-avatar-live-cases.mjs";
 import { exerciseStockMemberRestrictions } from "./member-restrictions-live-cases.mjs";
 import { exerciseStockMemberGroups } from "./member-groups-live-cases.mjs";
@@ -68,6 +69,8 @@ export async function accountCleanupBaseline({ origin, founder, member, observer
   let executeSdkOthers;
   let executeSdkCombined;
   let executeSdkGroups;
+  let executeSdkPostComments;
+  const postCommentsCase = process.env.TSDM_NATIVE_ACP_SDK_POSTCOMMENTS === "1";
   let executeSdkAvatar;
   const avatarMode = process.env.TSDM_NATIVE_ACP_SDK_AVATAR;
   let executeSdkRestrictions;
@@ -84,6 +87,7 @@ export async function accountCleanupBaseline({ origin, founder, member, observer
     let deleteAlteration;
     let othersAlteration;
     let restrictionsAlteration;
+    let postCommentsAlteration;
     let wrongStaticFrameMember = false;
     const panel = sdk.createNativeAdminClient({ origin: panelOrigin, session: () => ({ memberId, continuity: "disposable-acp" }),
       separateAdminCookieBound(session) {
@@ -95,7 +99,23 @@ export async function accountCleanupBaseline({ origin, founder, member, observer
         const action = actionName(address);
         const operation = address.searchParams.get("operation");
         const avatarAsset = avatarMode !== undefined && /^\/data\/avatar\/(?:noavatar\.svg|000\/00\/00\/0[23]_avatar_middle\.jpg)$/.test(address.pathname);
-        assert.equal(request.effect, !avatarAsset && !["/home.php", "/forum.php"].includes(address.pathname));
+        let postCommentSearch;
+        let postCommentDelete;
+        if (action === "postcomment" && request.method === "POST") {
+          assert.ok(postCommentsCase);
+          const fields = new URLSearchParams(request.body);
+          if (fields.has("searchsubmit")) {
+            postCommentSearch = { uid: fields.get("authorid"), page: fields.get("page"), pageSize: fields.get("perpage"),
+              detail: fields.get("detail"), since: fields.get("starttime"), until: fields.get("endtime") };
+            assert.deepEqual({ ...postCommentSearch, page: undefined }, { uid: "2", page: undefined, pageSize: "20", detail: "1", since: "0", until: "0" });
+            assert.ok(!fields.has("postcommentsubmit"));
+          } else {
+            assert.ok(fields.has("postcommentsubmit"));
+            postCommentDelete = { ids: fields.getAll("delete[]"), cids: fields.get("cids") };
+            assert.equal(postCommentDelete.cids, "");
+          }
+        }
+        assert.equal(request.effect, !postCommentSearch && !avatarAsset && !["/home.php", "/forum.php"].includes(address.pathname));
         if (avatarAsset) {
           assert.equal(request.method, "GET");
           assert.equal(request.headers.Accept, "image/*");
@@ -231,9 +251,10 @@ export async function accountCleanupBaseline({ origin, founder, member, observer
           body = modified;
         }
         const lostResponse = Boolean((othersCleanup && othersAlteration === "lost-write-response") ||
-          (restrictionChange && restrictionsAlteration === "lost-write-response"));
+          (restrictionChange && restrictionsAlteration === "lost-write-response") ||
+          (postCommentDelete && postCommentsAlteration === "lost-delete-response"));
         sdkTrace.push({ method: request.method, effect: request.effect, path: address.pathname, action, operation,
-          status: result.status, frame, memberCleanup, othersCleanup, groupEdit, restrictionChange, avatarReset, ...(lostResponse ? { lostResponse } : {}) });
+          status: result.status, frame, memberCleanup, othersCleanup, groupEdit, restrictionChange, avatarReset, postCommentSearch, postCommentDelete, ...(lostResponse ? { lostResponse } : {}) });
         if (lostResponse) throw new Error("Discarded disposable forum response after submission");
         const headers = Object.fromEntries(Object.entries(result.headers).filter(([, value]) => typeof value === "string"));
         return { status: result.status, url: address.href, body, headers,
@@ -280,6 +301,8 @@ export async function accountCleanupBaseline({ origin, founder, member, observer
       executeSdkCombined = () => exerciseCombinedOthers({ panel, access: grant, state, requests: () => sdkTrace,
         alter: shape => { othersAlteration = shape; }, scenario: combinedCase });
     }
+    if (postCommentsCase) executeSdkPostComments = () => exerciseStockPostComments({ panel, access: grant, state,
+      requests: () => sdkTrace, alter: value => { postCommentsAlteration = value; } });
     if (avatarMode !== undefined) executeSdkAvatar = () => exerciseStockMemberAvatar({ panel, access: grant, state, observer,
       requests: () => sdkTrace, mode: avatarMode });
     if (restrictionsCase) executeSdkRestrictions = () => exerciseStockMemberRestrictions({ panel, access: grant, state,
@@ -380,6 +403,13 @@ export async function accountCleanupBaseline({ origin, founder, member, observer
     return { trace, ...result };
   }
   state("seed-reply", "unread");
+  if (executeSdkPostComments) {
+    state("seed-native-postcomments");
+    const postComments = await executeSdkPostComments();
+    const inbox = await verifyUnread(observer, 3, state("observe"));
+    await finishAdminSession();
+    return { trace, sdkTrace, sdkSessionState, postComments, inbox };
+  }
   if (executeSdkAvatar) {
     const avatar = await executeSdkAvatar();
     const inbox = await verifyUnread(observer, 3, state("observe"));

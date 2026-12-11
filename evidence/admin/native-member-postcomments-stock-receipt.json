@@ -1,0 +1,533 @@
+{
+  "discuzCommit": "e5ccfa4cb134981ed7de1f7c0cd8f455224e213c",
+  "node": "v26.0.0",
+  "package": "tsdm-sdk@0.2.1",
+  "archiveSHA256": "a56367338eb5d6d1d0f1fe5038175c6d2ed200173149522099469f3e83880c93",
+  "filesSHA256": {
+    "src/forum-client/admin/native-client.ts": "fa76acd71b91b9c87b15af2e32ed47f3d334bda7be8ad672042879ed2872a6c0",
+    "src/forum-client/admin/native-panel.ts": "f485389c0ee17f52bb9fe499c00c0b5a820035ceae71d48722458a010d16e1a9",
+    "src/forum-client/admin/native-post-comments.ts": "23a46898d0e6871f5b7e78f9a7a417cf77ad476606f569e59fbecb807417a433",
+    "src/forum-client/admin/types.ts": "d5577e3a440ceda7eaec7968e6e7de4225cc911e1f3eb8c2a5b298ca909ea46b",
+    "src/index.ts": "c4b6eba161006cc8d2cbd30ca8b0cd62812ea3c25abdbc864b0c7377f2ff099e",
+    "docs/admin.md": "1325003c25506e79f4d38d9092597d118b31f00f1b339b3bc3f286a14e0e7110",
+    "scripts/check-installed-admin.mjs": "6a0f749871c14cc87e8b46af5d3c839936e262874609835424c385771f0c12a7",
+    "evidence/native-port/notice-cutoff/stock-lab/account-cleanup-stock.mjs": "926131673f5b7f567a9faf2c21ff4d984fc3b79fe0fb1d3098da44e07c54f3c0",
+    "evidence/native-port/notice-cutoff/stock-lab/member-postcomments-live-cases.mjs": "0b2e00beaf7d4e3e2a58456795e24d64d4683954c4e29a5e20fb7b3937b3caa8",
+    "evidence/native-port/notice-cutoff/stock-lab/member-postcomments.stock.sha256": "1a4cea732897601ab6ad325ac88a4499aa7d41d9c1fc274136bf423fe2ea682c",
+    "evidence/native-port/notice-cutoff/stock-lab/poke-ignore-fixture.php": "3eefe53b6adb340ac550bf68eb31332dbe756e3df41d27f6074309e3916f6044",
+    "evidence/native-port/notice-cutoff/stock-lab/replay.sh": "7281e1f58eeabba1e2d79e4c7cd871c933c426e487d290a1a3fc47fdbe5108a0"
+  },
+  "installedChecks": {
+    "nativeSession": 59,
+    "legacyAdmin": 40,
+    "sdkInstallSmoke": "passed"
+  },
+  "cases": {
+    "sql": {
+      "cache": "sql-only",
+      "appAttempts": 0,
+      "acpAndSessionRequests": 50,
+      "otherNativeSDKRequests": 1,
+      "submissions": [
+        {
+          "ids": [
+            "20",
+            "21",
+            "22",
+            "23",
+            "24",
+            "25",
+            "26",
+            "27",
+            "28",
+            "29",
+            "30",
+            "31",
+            "32",
+            "33",
+            "34",
+            "35",
+            "36",
+            "37",
+            "38"
+          ],
+          "cids": ""
+        },
+        {
+          "ids": [
+            "46",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10",
+            "11",
+            "12",
+            "13",
+            "14",
+            "15",
+            "16",
+            "17",
+            "18",
+            "19"
+          ],
+          "cids": ""
+        },
+        {
+          "ids": [
+            "39",
+            "40",
+            "41",
+            "42",
+            "43"
+          ],
+          "cids": ""
+        }
+      ],
+      "acpSequence": [
+        "GET   200",
+        "GET   200",
+        "GET   200",
+        "GET   200",
+        "POST   302",
+        "GET   200",
+        "GET   200",
+        "GET postcomment  200",
+        "POST postcomment  200 author:2 page:1",
+        "POST postcomment  200 author:2 page:2",
+        "POST postcomment  200 author:2 page:3",
+        "GET   200",
+        "GET   200",
+        "GET postcomment  200",
+        "POST postcomment  200 author:2 page:2",
+        "GET postcomment  200",
+        "POST postcomment  200 author:2 page:1",
+        "POST postcomment  200 author:2 page:2",
+        "GET   200",
+        "GET   200",
+        "GET postcomment  200",
+        "POST postcomment  200 author:2 page:2",
+        "POST postcomment  200",
+        "GET   200",
+        "GET   200",
+        "GET postcomment  200",
+        "POST postcomment  200 author:2 page:1",
+        "POST postcomment  200 author:2 page:2",
+        "GET   200",
+        "GET   200",
+        "GET postcomment  200",
+        "POST postcomment  200 author:2 page:1",
+        "POST postcomment  200",
+        "GET   200",
+        "GET   200",
+        "GET postcomment  200",
+        "POST postcomment  200 author:2 page:1",
+        "GET   200",
+        "GET   200",
+        "GET postcomment  200",
+        "POST postcomment  200 author:2 page:1",
+        "POST postcomment  200 response-lost",
+        "GET postcomment  200",
+        "POST postcomment  200 author:2 page:1",
+        "GET   200",
+        "GET   200",
+        "GET logout  302",
+        "GET   200",
+        "GET   200",
+        "GET   200"
+      ],
+      "operations": [
+        {
+          "requestedPage": 2,
+          "ids": [
+            "20",
+            "21",
+            "22",
+            "23",
+            "24",
+            "25",
+            "26",
+            "27",
+            "28",
+            "29",
+            "30",
+            "31",
+            "32",
+            "33",
+            "34",
+            "35",
+            "36",
+            "37",
+            "38"
+          ],
+          "outcome": "native-admin-post-comment-delete-observed",
+          "beforeCount": 46,
+          "afterCount": 27,
+          "beforeCache": [
+            {
+              "pid": 82
+            },
+            {
+              "pid": 84
+            }
+          ],
+          "afterCache": [
+            {
+              "pid": 84
+            }
+          ]
+        },
+        {
+          "requestedPage": 1,
+          "ids": [
+            "46",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10",
+            "11",
+            "12",
+            "13",
+            "14",
+            "15",
+            "16",
+            "17",
+            "18",
+            "19"
+          ],
+          "outcome": "native-admin-post-comment-delete-observed",
+          "beforeCount": 27,
+          "afterCount": 7,
+          "beforeCache": [
+            {
+              "pid": 84
+            }
+          ],
+          "afterCache": [
+            {
+              "pid": 84
+            }
+          ]
+        },
+        {
+          "requestedPage": 1,
+          "ids": [
+            "39",
+            "40",
+            "41",
+            "42",
+            "43"
+          ],
+          "outcome": "uncertain",
+          "beforeCount": 7,
+          "afterCount": 2,
+          "beforeCache": [
+            {
+              "pid": 84
+            }
+          ],
+          "afterCache": [
+            {
+              "pid": 84
+            }
+          ]
+        }
+      ],
+      "empty": {
+        "kind": "native-admin-post-comments",
+        "memberId": "2",
+        "page": 1,
+        "pages": 1,
+        "total": 0,
+        "comments": []
+      },
+      "survivors": {
+        "rows": [
+          {
+            "id": "44",
+            "pid": 82,
+            "authorid": 3,
+            "rpid": 0,
+            "comment": "Disposable survivor 82"
+          },
+          {
+            "id": "45",
+            "pid": 84,
+            "authorid": 3,
+            "rpid": 0,
+            "comment": "Disposable survivor 84"
+          }
+        ],
+        "cache": [
+          {
+            "pid": 84
+          }
+        ]
+      }
+    },
+    "redis": {
+      "cache": "redis",
+      "appAttempts": 0,
+      "acpAndSessionRequests": 50,
+      "otherNativeSDKRequests": 1,
+      "submissions": [
+        {
+          "ids": [
+            "20",
+            "21",
+            "22",
+            "23",
+            "24",
+            "25",
+            "26",
+            "27",
+            "28",
+            "29",
+            "30",
+            "31",
+            "32",
+            "33",
+            "34",
+            "35",
+            "36",
+            "37",
+            "38"
+          ],
+          "cids": ""
+        },
+        {
+          "ids": [
+            "46",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10",
+            "11",
+            "12",
+            "13",
+            "14",
+            "15",
+            "16",
+            "17",
+            "18",
+            "19"
+          ],
+          "cids": ""
+        },
+        {
+          "ids": [
+            "39",
+            "40",
+            "41",
+            "42",
+            "43"
+          ],
+          "cids": ""
+        }
+      ],
+      "acpSequence": [
+        "GET   200",
+        "GET   200",
+        "GET   200",
+        "GET   200",
+        "POST   302",
+        "GET   200",
+        "GET   200",
+        "GET postcomment  200",
+        "POST postcomment  200 author:2 page:1",
+        "POST postcomment  200 author:2 page:2",
+        "POST postcomment  200 author:2 page:3",
+        "GET   200",
+        "GET   200",
+        "GET postcomment  200",
+        "POST postcomment  200 author:2 page:2",
+        "GET postcomment  200",
+        "POST postcomment  200 author:2 page:1",
+        "POST postcomment  200 author:2 page:2",
+        "GET   200",
+        "GET   200",
+        "GET postcomment  200",
+        "POST postcomment  200 author:2 page:2",
+        "POST postcomment  200",
+        "GET   200",
+        "GET   200",
+        "GET postcomment  200",
+        "POST postcomment  200 author:2 page:1",
+        "POST postcomment  200 author:2 page:2",
+        "GET   200",
+        "GET   200",
+        "GET postcomment  200",
+        "POST postcomment  200 author:2 page:1",
+        "POST postcomment  200",
+        "GET   200",
+        "GET   200",
+        "GET postcomment  200",
+        "POST postcomment  200 author:2 page:1",
+        "GET   200",
+        "GET   200",
+        "GET postcomment  200",
+        "POST postcomment  200 author:2 page:1",
+        "POST postcomment  200 response-lost",
+        "GET postcomment  200",
+        "POST postcomment  200 author:2 page:1",
+        "GET   200",
+        "GET   200",
+        "GET logout  302",
+        "GET   200",
+        "GET   200",
+        "GET   200"
+      ],
+      "operations": [
+        {
+          "requestedPage": 2,
+          "ids": [
+            "20",
+            "21",
+            "22",
+            "23",
+            "24",
+            "25",
+            "26",
+            "27",
+            "28",
+            "29",
+            "30",
+            "31",
+            "32",
+            "33",
+            "34",
+            "35",
+            "36",
+            "37",
+            "38"
+          ],
+          "outcome": "native-admin-post-comment-delete-observed",
+          "beforeCount": 46,
+          "afterCount": 27,
+          "beforeCache": [
+            {
+              "pid": 82
+            },
+            {
+              "pid": 84
+            }
+          ],
+          "afterCache": [
+            {
+              "pid": 84
+            }
+          ]
+        },
+        {
+          "requestedPage": 1,
+          "ids": [
+            "46",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10",
+            "11",
+            "12",
+            "13",
+            "14",
+            "15",
+            "16",
+            "17",
+            "18",
+            "19"
+          ],
+          "outcome": "native-admin-post-comment-delete-observed",
+          "beforeCount": 27,
+          "afterCount": 7,
+          "beforeCache": [
+            {
+              "pid": 84
+            }
+          ],
+          "afterCache": [
+            {
+              "pid": 84
+            }
+          ]
+        },
+        {
+          "requestedPage": 1,
+          "ids": [
+            "39",
+            "40",
+            "41",
+            "42",
+            "43"
+          ],
+          "outcome": "uncertain",
+          "beforeCount": 7,
+          "afterCount": 2,
+          "beforeCache": [
+            {
+              "pid": 84
+            }
+          ],
+          "afterCache": [
+            {
+              "pid": 84
+            }
+          ]
+        }
+      ],
+      "empty": {
+        "kind": "native-admin-post-comments",
+        "memberId": "2",
+        "page": 1,
+        "pages": 1,
+        "total": 0,
+        "comments": []
+      },
+      "survivors": {
+        "rows": [
+          {
+            "id": "44",
+            "pid": 82,
+            "authorid": 3,
+            "rpid": 0,
+            "comment": "Disposable survivor 82"
+          },
+          {
+            "id": "45",
+            "pid": 84,
+            "authorid": 3,
+            "rpid": 0,
+            "comment": "Disposable survivor 84"
+          }
+        ],
+        "cache": [
+          {
+            "pid": 84
+          }
+        ]
+      }
+    }
+  }
+}

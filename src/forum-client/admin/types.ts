@@ -386,6 +386,28 @@ export type NativeAdminMemberRestrictionResult = AdminFailure | { readonly kind:
   readonly expiryDate: string | null;
 };
 
+export interface NativeAdminPostComment {
+  readonly id: string;
+  readonly username: string;
+  readonly threadId: string;
+  readonly postId: string;
+  readonly text: string;
+  readonly displayedAt: string;
+}
+export interface NativeAdminPostComments {
+  readonly kind: "native-admin-post-comments";
+  readonly memberId: string;
+  readonly page: number;
+  readonly pages: number;
+  readonly total: number;
+  readonly comments: readonly NativeAdminPostComment[];
+}
+export type NativeAdminPostCommentDeleteResult = AdminFailure | { readonly kind: "stale" } | {
+  readonly kind: "native-admin-post-comment-delete-observed";
+  readonly removed: readonly string[];
+  readonly page: NativeAdminPostComments;
+};
+
 export interface NativeAdminOthersCleanup {
   readonly kind: "native-admin-others-cleanup";
   readonly memberId: string;

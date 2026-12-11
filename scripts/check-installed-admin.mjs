@@ -60,6 +60,9 @@ try {
   const avatarExample = /## Native ACP avatar reset[\s\S]*?^```ts\n([\s\S]+?)^```$/m.exec(guide.toString());
   assert.ok(avatarExample);
   writeFileSync(join(cwd, "native-avatar-example.mts"), avatarExample[1]);
+  const commentsExample = /## Native ACP post-comment cleanup[\s\S]*?^```ts\n([\s\S]+?)^```$/m.exec(guide.toString());
+  assert.ok(commentsExample);
+  writeFileSync(join(cwd, "native-post-comment-example.mts"), commentsExample[1]);
   writeFileSync(join(cwd, "empty-types.d.ts"), "");
   run(process.execPath, [
     resolve("node_modules/typescript/bin/tsc"),
@@ -77,6 +80,7 @@ try {
     "native-cleanup-example.mts",
     "native-restriction-example.mts",
     "native-avatar-example.mts",
+    "native-post-comment-example.mts",
   ]);
   writeFileSync(join(cwd, "admin.mjs"), consumer);
   const results = JSON.parse(run(process.execPath, ["admin.mjs"]));

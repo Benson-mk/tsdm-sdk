@@ -53,6 +53,24 @@ if ($arguments[1] === 'enable-pm') {
     table_common_setting::t()->update_setting('avatarmethod', 2);
     updatecache('setting');
     echo '{}';
+} elseif (in_array($arguments[1], ['seed-native-postcomments', 'drift-native-postcomments'], true)) {
+    $seed = $arguments[1] === 'seed-native-postcomments';
+    for ($index = 0; $index < ($seed ? 43 : 1); $index++) {
+        DB::insert('forum_postcomment', ['tid' => 80, 'pid' => 82, 'authorid' => 2, 'author' => 'labmember',
+            'comment' => 'Disposable target comment '.$index, 'dateline' => TIMESTAMP - ($index + 60), 'rpid' => $index % 2 ? 83 : 0]);
+    }
+    if ($seed) {
+        foreach ([82, 84] as $pid) {
+            DB::insert('forum_postcomment', ['tid' => 80, 'pid' => $pid, 'authorid' => 3, 'author' => 'labthird',
+                'comment' => 'Disposable survivor '.$pid, 'dateline' => TIMESTAMP - 60]);
+            DB::insert('forum_postcache', ['pid' => $pid, 'comment' => 'fixture', 'rate' => '', 'dateline' => TIMESTAMP]);
+        }
+    }
+    echo '{}';
+} elseif ($arguments[1] === 'observe-native-postcomments') {
+    $comments = rows('SELECT id, pid, authorid, rpid, comment FROM %t WHERE tid = 80 ORDER BY id', 'forum_postcomment', ['pid', 'authorid', 'rpid']);
+    $cache = rows('SELECT pid FROM %t WHERE pid IN (82, 84) ORDER BY pid', 'forum_postcache', ['pid']);
+    echo json_encode(['rows' => $comments, 'cache' => $cache], JSON_THROW_ON_ERROR);
 } elseif ($arguments[1] === 'seed-native-avatar') {
     require_once libfile('function/cache');
     loaducenter();
