@@ -159,7 +159,7 @@ export function editorTarget(doc: Node, scope: Scope, memberId: string, operatio
   return target ? { username: identity.username, ...target } : null;
 }
 
-export async function resolveMemberEditor(panel: NativeAdminPanel, scope: Scope, operation: "credit" | "group",
+export async function resolveMemberEditor(panel: NativeAdminPanel, scope: Scope, operation: "credit" | "group" | "ban",
   target: string | AdminMemberLookup): Promise<{ memberId: string; username?: string } | AdminFailure> {
   if (typeof target === "string")
     return memberIdPattern.test(target) ? { memberId: target } : invalid;
@@ -175,7 +175,7 @@ export async function resolveMemberEditor(panel: NativeAdminPanel, scope: Scope,
   if (!identity || identity.username.toLowerCase() !== username.toLowerCase()) return malformed;
   // The stock credit lookup renders the request's empty uid in its form.
   const uid = operation === "credit" ? "" : identity.memberId;
-  return memberEditorForm(view.doc, scope, { action: "members", operation, uid }) ? identity : malformed;
+  return memberEditorForm(view.doc, scope, { action: "members", operation, ...(operation !== "ban" && { uid }) }) ? identity : malformed;
 }
 
 export function hiddenPanelFields(form: Element): { fields: Record<string, string>; known: Set<Element> } | null {

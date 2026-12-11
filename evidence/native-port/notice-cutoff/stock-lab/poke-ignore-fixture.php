@@ -53,6 +53,43 @@ if ($arguments[1] === 'enable-pm') {
     table_common_setting::t()->update_setting('avatarmethod', 2);
     updatecache('setting');
     echo '{}';
+} elseif ($arguments[1] === 'seed-native-restriction-comments') {
+    foreach ([[2, 0], [2, 83], [3, 83]] as [$uid, $rpid]) {
+        DB::insert('forum_postcomment', ['tid' => 80, 'pid' => 82, 'authorid' => $uid, 'rpid' => $rpid]);
+    }
+    echo '{}';
+} elseif ($arguments[1] === 'seed-native-restriction-terms') {
+    $scenario = $arguments[2];
+    $expiry = $scenario === 'clear' ? 0 : TIMESTAMP + 86400;
+    $group = in_array($scenario, ['clear', 'extended'], true) ? 10 : 4;
+    $main = match ($scenario) {
+        'lift' => ['time' => $expiry, 'adminid' => 2, 'groupid' => 2],
+        'lift-zero' => ['time' => $expiry, 'adminid' => 0, 'groupid' => 0],
+        'lift-unknown' => ['time' => $expiry],
+        'switch' => ['time' => $expiry, 'adminid' => 0, 'groupid' => 10],
+        default => [],
+    };
+    $terms = match ($scenario) {
+        'clear' => [],
+        'extended' => ['ext' => [3 => $expiry]],
+        default => ['main' => $main, 'ext' => [4 => $expiry]],
+    };
+    DB::update('common_member', ['status' => 0, 'groupid' => $group, 'adminid' => $group === 4 ? -1 : 0,
+        'groupexpiry' => $expiry, 'extgroupids' => $scenario === 'extended' ? '3' : ''], ['uid' => 2]);
+    table_common_member_field_forum::t()->update(2, ['groupterms' => $terms ? serialize($terms) : '']);
+    table_common_member::t()->clear_cache(2);
+    echo '{}';
+} elseif ($arguments[1] === 'observe-native-restriction') {
+    $memberFields = ['uid', 'status', 'adminid', 'groupid', 'groupexpiry'];
+    $member = rows('SELECT uid, status, adminid, groupid, groupexpiry FROM %t WHERE uid = 2', 'common_member', $memberFields)[0];
+    $unrelated = rows('SELECT uid, status, adminid, groupid, groupexpiry FROM %t WHERE uid IN (1, 3) ORDER BY uid', 'common_member', $memberFields);
+    $terms = dunserialize(DB::result_first('SELECT groupterms FROM %t WHERE uid = 2', ['common_member_field_forum']));
+    $history = rows('SELECT operatorid, action, reason FROM %t WHERE uid = 2 ORDER BY cid', 'common_member_crime', ['operatorid', 'action']);
+    $comments = rows('SELECT authorid, rpid FROM %t WHERE tid = 80 ORDER BY id', 'forum_postcomment', ['authorid', 'rpid']);
+    $historyTime = (int)DB::result_first('SELECT dateline FROM %t WHERE uid = 2 ORDER BY cid DESC LIMIT 1', ['common_member_crime']);
+    echo json_encode(['member' => $member, 'unrelated' => $unrelated, 'termExpiry' => $terms['main']['time'] ?? null,
+        'restoreGroup' => $terms['main']['groupid'] ?? null, 'extExpiry' => $terms['ext'] ?? [], 'history' => $history,
+        'historyTime' => $historyTime, 'comments' => $comments], JSON_THROW_ON_ERROR);
 } elseif ($arguments[1] === 'seed-native-group-edit') {
     foreach ([[71, 0, 'Fixture discretionary'], [72, 3, 'Fixture fixed moderation'], [73, 0, 'Fixture extended']] as [$id, $role, $title]) {
         DB::insert('common_usergroup', ['groupid' => $id, 'radminid' => $role, 'type' => 'special', 'grouptitle' => $title, 'allowvisit' => 1]);

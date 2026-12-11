@@ -16,10 +16,10 @@ import type {
 const uncertain = { kind: "uncertain", operation: "native-member-others-cleanup" } as const;
 const unavailable = { kind: "refused", code: "others_cleanup_unavailable" } as const;
 const conflictingExpiry = { kind: "refused", code: "conflicting_expiry" } as const;
-const restrictionGroup = (ban: AdminBan) => ban === "post" ? "4" : ban === "visit" ? "5" : null;
+export const restrictionGroup = (ban: AdminBan) => ban === "post" ? "4" : ban === "visit" ? "5" : null;
 type NativePreview = NativeAdminOthersCleanup | NativeAdminOthersRestrictionCleanup;
 type PreparationFailure = AdminFailure | { readonly kind: "stale" };
-interface TargetGroup {
+export interface TargetGroup {
   groupId: string;
   role: string | null;
   mainExpiresOn: string | null;
@@ -43,7 +43,7 @@ async function actorFailure(panel: NativeAdminPanel, scope: Scope): Promise<Admi
   return selected === "1" ? null : { kind: "refused", code: "others_cleanup_admin_level" };
 }
 
-async function readTarget(panel: NativeAdminPanel, scope: Scope, memberId: string) {
+export async function readRestrictionTarget(panel: NativeAdminPanel, scope: Scope, memberId: string) {
   const url = memberEditorRoute(scope.dispatch, "ban", memberId);
   const response = await panel.request(url, scope.session);
   if ("kind" in response) return response;
@@ -67,7 +67,7 @@ function expiryDates(form: Element) {
   return dates;
 }
 
-async function readTargetGroup(panel: NativeAdminPanel, scope: Scope, editor: RestrictionEditor): Promise<TargetGroup | PreparationFailure> {
+export async function readRestrictionGroup(panel: NativeAdminPanel, scope: Scope, editor: RestrictionEditor): Promise<TargetGroup | PreparationFailure> {
   const { memberId, username, ban } = editor.page;
   const url = memberEditorRoute(scope.dispatch, "group", memberId);
   const response = await panel.request(url, scope.session);
@@ -113,27 +113,46 @@ function planRestriction(editor: RestrictionEditor, intent: NativeAdminOthersRes
     removesReplyComments, reassignsGroup, discardsRestrictionNotice };
 }
 
-function qualifyRestriction(intent: NativeAdminOthersRestrictionIntent, plan: NonNullable<ReturnType<typeof planRestriction>>, group: TargetGroup):
-  NativeAdminOthersRestrictionCleanup["restriction"] | AdminFailure {
-  const { mainExpiresOn, restorationGroup, eligibleCreditGroups, extendedDates } = group;
-  const retainMain = plan.reassignsGroup && restorationGroup === "0" && mainExpiresOn !== null;
-  const retainedTimedTerms = plan.removesReplyComments && (mainExpiresOn !== null || Object.keys(extendedDates).length > 0);
-  if (retainedTimedTerms && (plan.days === 0 || !("acknowledgeRetainedExpiryTerms" in intent) ||
-    intent.acknowledgeRetainedExpiryTerms !== true)) return conflictingExpiry;
-  let creditGroupId;
-  if (plan.reassignsGroup) {
-    if (mainExpiresOn !== null && restorationGroup === null) return { kind: "refused", code: "unverified_restoration_group" };
-    if (eligibleCreditGroups.length !== 1) return unavailable;
-    creditGroupId = eligibleCreditGroups[0]!;
-  }
-  const reviewedMain = plan.removesReplyComments || (plan.reassignsGroup && !retainMain) ? plan.mainExpiresOn : mainExpiresOn;
-  const retainsExpiryTerms = retainMain || retainedTimedTerms || Object.keys(extendedDates).length > 0 ||
-    (!plan.reassignsGroup && !plan.removesReplyComments && mainExpiresOn !== null);
-  return Object.freeze({ ...plan, mainExpiresOn: reviewedMain,
-    retainsExpiryTerms, ...(creditGroupId ? { creditGroupId } : {}) });
+interface GroupTransition {
+  readonly requested: AdminBan;
+  readonly days: number;
+  readonly mainExpiresOn: string | null;
+  readonly removesReplyComments: boolean;
+  readonly reassignsGroup: boolean;
 }
 
-function historyEntry(previous: RestrictionEditor, updated: RestrictionEditor, ban: AdminBan, reason: string, scope: Scope) {
+interface QualifiedGroup {
+  readonly mainExpiresOn: string | null;
+  readonly retainsExpiryTerms: boolean;
+  readonly creditGroupId?: string;
+}
+
+export function qualifyRestrictionGroup(plan: GroupTransition, group: TargetGroup, acknowledgesRetainedExpiry: boolean):
+  QualifiedGroup | Extract<AdminFailure, { kind: "refused" }> {
+  const { mainExpiresOn, restorationGroup, eligibleCreditGroups, extendedDates } = group;
+  const retainsMain = plan.reassignsGroup && restorationGroup === "0" && mainExpiresOn !== null;
+  const retainedTimedTerms = plan.removesReplyComments && (mainExpiresOn !== null || Object.keys(extendedDates).length > 0);
+  if (retainedTimedTerms && (plan.days === 0 || !acknowledgesRetainedExpiry)) return conflictingExpiry;
+  let creditGroupId;
+  if (plan.reassignsGroup) {
+    if (mainExpiresOn !== null && restorationGroup === null)
+      return { kind: "refused", code: "unverified_restoration_group" } as const;
+    if (eligibleCreditGroups.length !== 1) return { kind: "refused", code: "unverified_credit_group" } as const;
+    creditGroupId = eligibleCreditGroups[0]!;
+  }
+  const reviewedMain = plan.removesReplyComments || (plan.reassignsGroup && !retainsMain) ? plan.mainExpiresOn : mainExpiresOn;
+  const retainsExpiryTerms = retainsMain || retainedTimedTerms || Object.keys(extendedDates).length > 0 ||
+    (!plan.reassignsGroup && !plan.removesReplyComments && mainExpiresOn !== null);
+  return { mainExpiresOn: reviewedMain, retainsExpiryTerms, ...(creditGroupId ? { creditGroupId } : {}) };
+}
+
+export function matchesRestrictionGroup(observed: TargetGroup, original: TargetGroup, plan: GroupTransition & QualifiedGroup) {
+  const expectedGroup = restrictionGroup(plan.requested) ?? plan.creditGroupId ?? original.groupId;
+  const expectedRole = plan.removesReplyComments ? null : plan.reassignsGroup ? "0" : original.role;
+  return observed.groupId === expectedGroup && observed.role === expectedRole && observed.mainExpiresOn === plan.mainExpiresOn;
+}
+
+export function restrictionHistoryEntry(previous: RestrictionEditor, updated: RestrictionEditor, ban: AdminBan, reason: string, scope: Scope) {
   const action = previous.page.choices.find(choice => choice.ban === ban)?.label;
   const matching = (item: RestrictionEditor["page"]["history"][number]) =>
     item.action === action && item.reason === whitespace(reason) && item.operatorId === scope.session.memberId && item.operator === scope.username;
@@ -167,7 +186,7 @@ export function createNativeAdminOthers(panel: NativeAdminPanel) {
     if (!await panel.stillAuthorized(scope)) return panel.current(scope.session) ? stale : changed;
     const refusal = await actorFailure(panel, scope);
     if (refusal) return refusal;
-    const editor = await readTarget(panel, scope, memberId);
+    const editor = await readRestrictionTarget(panel, scope, memberId);
     if ("kind" in editor) return editor;
     const cleanup = editor.page.cleanupOffers.find(offer => offer.value === "others");
     if (!cleanup) return unavailable;
@@ -181,10 +200,12 @@ export function createNativeAdminOthers(panel: NativeAdminPanel) {
     }
     const plan = planRestriction(editor, intent);
     if (!plan) return invalid;
-    const group = await readTargetGroup(panel, scope, editor);
+    const group = await readRestrictionGroup(panel, scope, editor);
     if ("kind" in group) return group;
-    const restriction = qualifyRestriction(intent, plan, group);
-    if ("kind" in restriction) return restriction;
+    const qualified = qualifyRestrictionGroup(plan, group,
+      "acknowledgeRetainedExpiryTerms" in intent && intent.acknowledgeRetainedExpiryTerms === true);
+    if ("kind" in qualified) return qualified.code === "unverified_credit_group" ? unavailable : qualified;
+    const restriction = Object.freeze({ ...plan, ...qualified });
     const preview = Object.freeze({ ...details, recordsNormalStatus: restriction.requested === "", restriction });
     previews.set(preview, { scope, editor, group });
     return preview;
@@ -200,14 +221,14 @@ export function createNativeAdminOthers(panel: NativeAdminPanel) {
     previews.delete(preview);
     try {
       if (!await panel.stillAuthorized(scope)) return panel.current(scope.session) ? stale : changed;
-      const current = await readTarget(panel, scope, preview.memberId);
+      const current = await readRestrictionTarget(panel, scope, preview.memberId);
       if ("kind" in current) return current.kind === "session-changed" ? current : stale;
       const restriction = "restriction" in preview ? preview.restriction : undefined;
       const ban = restriction?.requested ?? "";
       const days = restriction?.days ?? 0;
       if (!sameRestrictionEditor(editor, current, days)) return stale;
       if (restriction) {
-        const group = await readTargetGroup(panel, scope, current);
+        const group = await readRestrictionGroup(panel, scope, current);
         if ("kind" in group) return group.kind === "session-changed" ? group : stale;
         if (JSON.stringify(group) !== JSON.stringify(prepared.group)) return stale;
       }
@@ -219,17 +240,14 @@ export function createNativeAdminOthers(panel: NativeAdminPanel) {
       const request = { action: "members", operation: "ban", uid: preview.memberId };
       if ("kind" in response || !panelSuccessReceipt(response.doc, scope, request, restrictionReceipts) ||
         !await panel.stillAuthorized(scope)) return uncertain;
-      const updated = await readTarget(panel, scope, preview.memberId);
+      const updated = await readRestrictionTarget(panel, scope, preview.memberId);
       if ("kind" in updated || updated.page.username !== preview.username || updated.page.ban !== ban) return uncertain;
-      const history = historyEntry(current, updated, ban, preview.reason, scope);
+      const history = restrictionHistoryEntry(current, updated, ban, preview.reason, scope);
       if (!history) return uncertain;
       const result = { kind: "native-admin-others-submitted" as const, memberId: preview.memberId, historyEntry: history };
       if (!restriction) return result;
-      const group = await readTargetGroup(panel, scope, updated);
-      if ("kind" in group) return uncertain;
-      const expectedGroup = restrictionGroup(ban) ?? restriction.creditGroupId ?? prepared.group?.groupId;
-      const expectedRole = restriction.removesReplyComments ? null : restriction.reassignsGroup ? "0" : prepared.group?.role;
-      if (group.groupId !== expectedGroup || group.role !== expectedRole || group.mainExpiresOn !== restriction.mainExpiresOn) return uncertain;
+      const group = await readRestrictionGroup(panel, scope, updated);
+      if ("kind" in group || !prepared.group || !matchesRestrictionGroup(group, prepared.group, restriction)) return uncertain;
       return { ...result, restriction: { ban, mainExpiresOn: group.mainExpiresOn } };
     } finally {
       panel.endWrite();

@@ -353,6 +353,30 @@ export interface NativeAdminMemberRestriction {
   }[];
 }
 
+export interface NativeAdminMemberRestrictionReview extends NativeAdminMemberRestriction {
+  readonly groupTerms: {
+    readonly groupId: string;
+    readonly mainExpiresOn: string | null;
+    readonly restorationGroupId: string | null;
+    readonly creditGroupIds: readonly string[];
+    readonly extendedDates: Readonly<Record<string, string>>;
+  };
+}
+
+export type NativeAdminMemberRestrictionChange = { readonly reason?: string } & (
+  | { readonly ban: "post" | "visit"; readonly days: number; readonly acknowledgeReplyCommentDeletion: true;
+      readonly acknowledgeRetainedExpiryTerms?: true }
+  | { readonly ban: "" | "status"; readonly acknowledgeGroupReassignment?: true }
+);
+
+export type NativeAdminMemberRestrictionResult = AdminFailure | { readonly kind: "stale" } | {
+  readonly kind: "native-admin-restriction-observed";
+  readonly changed: boolean;
+  readonly page: NativeAdminMemberRestrictionReview;
+  /** Main expiry visible in the group editor, at its calendar-day precision. */
+  readonly expiryDate: string | null;
+};
+
 export interface NativeAdminOthersCleanup {
   readonly kind: "native-admin-others-cleanup";
   readonly memberId: string;

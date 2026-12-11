@@ -1,0 +1,1099 @@
+{
+  "discuzCommit": "e5ccfa4cb134981ed7de1f7c0cd8f455224e213c",
+  "node": "v26.0.0",
+  "package": "tsdm-sdk@0.2.1",
+  "archiveSHA256": "857ca784e30d957c35b1296b5762ed20c265e1f526edf084e1648f5bc825eff6",
+  "filesSHA256": {
+    "src/forum-client/admin/native-client.ts": "d5085ea4d2790bb7340cdf34abe9faa307a067d226d61baa7bc4563f371db01e",
+    "src/forum-client/admin/native-member-others.ts": "dd432f32e922c3a462221b34f97a996d7b56e12157890b2394e82156965ae68a",
+    "src/forum-client/admin/native-panel.ts": "93edde10590a480fd28dce8b39d9443b818cf2d0bdeb7746ac8e58a039b35478",
+    "src/forum-client/admin/native-restrictions.ts": "6b6d960d2a0f637e53a347983eaafb86353f43c84418f56ffe98714c18dfa58e",
+    "src/forum-client/admin/types.ts": "098215a2bb9150a3b0c4c19557430ee6b9cf2eb4e53a9bca5a3b3375a9c1c123",
+    "src/index.ts": "3c1f51d9664df520a97a88a1855ad53ae49695ad798f611e1822b02166496d25",
+    "docs/admin.md": "506ddc34a489ccfeaff5176d57d7f9a52d10cd5f792cb9f4a256c03c6245f97e",
+    "scripts/check-installed-admin.mjs": "94d8cd1ae56dd03a470497e218af3379df1453077727388dc6105c0917b3ed07",
+    "evidence/native-port/notice-cutoff/stock-lab/account-cleanup-stock.mjs": "1b5ce2bb5ead587b928c7f2a1fac3f46a1be12b99297d148cd6e1ff09f47376e",
+    "evidence/native-port/notice-cutoff/stock-lab/member-restrictions-live-cases.mjs": "9d2bd81598693763f4a47411c06aef41c901cef998fd18974bc87372ddd4a033",
+    "evidence/native-port/notice-cutoff/stock-lab/poke-ignore-fixture.php": "1c123fce7fb877863aab5d446e98875c5e8e5ff7d5ca472c3e054664b544c3fa",
+    "evidence/native-port/notice-cutoff/stock-lab/replay.sh": "e913dadcaa90c0ab570a8765b5bd2b0e837872416a5943f802fde14f507060f7"
+  },
+  "installedChecks": {
+    "nativeSession": 59,
+    "legacyAdmin": 40,
+    "sdkInstallSmoke": "passed"
+  },
+  "combinedRegression": {
+    "case": "switch",
+    "appAttempts": 0,
+    "acpAndSessionRequests": 68,
+    "outcome": "native-admin-others-submitted"
+  },
+  "cases": {
+    "sql": {
+      "cache": "sql-only",
+      "appAttempts": 0,
+      "acpAndSessionRequests": 177,
+      "otherNativeSDKRequests": 1,
+      "submissions": [
+        {
+          "uid": "2",
+          "username": "labmember",
+          "ban": "status",
+          "clear": [],
+          "days": "0"
+        },
+        {
+          "uid": "2",
+          "username": "labmember",
+          "ban": "",
+          "clear": [],
+          "days": "0"
+        },
+        {
+          "uid": "2",
+          "username": "labmember",
+          "ban": "post",
+          "clear": [],
+          "days": "1"
+        },
+        {
+          "uid": "2",
+          "username": "labmember",
+          "ban": "",
+          "clear": [],
+          "days": "0"
+        },
+        {
+          "uid": "2",
+          "username": "labmember",
+          "ban": "visit",
+          "clear": [],
+          "days": "1"
+        },
+        {
+          "uid": "2",
+          "username": "labmember",
+          "ban": "",
+          "clear": [],
+          "days": "0"
+        },
+        {
+          "uid": "2",
+          "username": "labmember",
+          "ban": "post",
+          "clear": [],
+          "days": "0"
+        },
+        {
+          "uid": "2",
+          "username": "labmember",
+          "ban": "",
+          "clear": [],
+          "days": "0"
+        },
+        {
+          "uid": "2",
+          "username": "labmember",
+          "ban": "visit",
+          "clear": [],
+          "days": "7"
+        },
+        {
+          "uid": "2",
+          "username": "labmember",
+          "ban": "post",
+          "clear": [],
+          "days": "7"
+        },
+        {
+          "uid": "2",
+          "username": "labmember",
+          "ban": "",
+          "clear": [],
+          "days": "0"
+        },
+        {
+          "uid": "2",
+          "username": "labmember",
+          "ban": "",
+          "clear": [],
+          "days": "0"
+        },
+        {
+          "uid": "2",
+          "username": "labmember",
+          "ban": "status",
+          "clear": [],
+          "days": "0"
+        }
+      ],
+      "acpSequence": [
+        "GET   200",
+        "GET   200",
+        "GET   200",
+        "GET   200",
+        "POST   302",
+        "GET   200",
+        "GET   200",
+        "GET members ban 200",
+        "GET members ban 200",
+        "GET members group 200",
+        "GET   200",
+        "GET   200",
+        "GET members ban 200",
+        "GET members group 200",
+        "GET members ban 200",
+        "GET members group 200",
+        "GET   200",
+        "GET   200",
+        "GET members ban 200",
+        "GET members group 200",
+        "POST members ban 200",
+        "GET   200",
+        "GET   200",
+        "GET members ban 200",
+        "GET members group 200",
+        "GET   200",
+        "GET   200",
+        "GET members ban 200",
+        "GET members group 200",
+        "POST members ban 200",
+        "GET   200",
+        "GET   200",
+        "GET members ban 200",
+        "GET members group 200",
+        "GET   200",
+        "GET   200",
+        "GET members ban 200",
+        "GET members group 200",
+        "POST members ban 200",
+        "GET   200",
+        "GET   200",
+        "GET members ban 200",
+        "GET members group 200",
+        "GET   200",
+        "GET   200",
+        "GET members ban 200",
+        "GET members group 200",
+        "POST members ban 200",
+        "GET   200",
+        "GET   200",
+        "GET members ban 200",
+        "GET members group 200",
+        "GET   200",
+        "GET   200",
+        "GET members ban 200",
+        "GET members group 200",
+        "POST members ban 200",
+        "GET   200",
+        "GET   200",
+        "GET members ban 200",
+        "GET members group 200",
+        "GET   200",
+        "GET   200",
+        "GET members ban 200",
+        "GET members group 200",
+        "POST members ban 200",
+        "GET   200",
+        "GET   200",
+        "GET members ban 200",
+        "GET members group 200",
+        "GET   200",
+        "GET   200",
+        "GET members ban 200",
+        "GET members group 200",
+        "POST members ban 200",
+        "GET   200",
+        "GET   200",
+        "GET members ban 200",
+        "GET members group 200",
+        "GET   200",
+        "GET   200",
+        "GET members ban 200",
+        "GET members group 200",
+        "POST members ban 200",
+        "GET   200",
+        "GET   200",
+        "GET members ban 200",
+        "GET members group 200",
+        "GET members ban 200",
+        "GET members group 200",
+        "GET   200",
+        "GET   200",
+        "GET members ban 200",
+        "GET members group 200",
+        "GET members ban 200",
+        "GET members group 200",
+        "GET   200",
+        "GET   200",
+        "GET members ban 200",
+        "GET members group 200",
+        "GET members ban 200",
+        "GET members group 200",
+        "GET   200",
+        "GET   200",
+        "GET members ban 200",
+        "GET members group 200",
+        "GET members ban 200",
+        "GET members group 200",
+        "GET   200",
+        "GET   200",
+        "GET members ban 200",
+        "GET members group 200",
+        "POST members ban 200",
+        "GET   200",
+        "GET   200",
+        "GET members ban 200",
+        "GET members group 200",
+        "GET members ban 200",
+        "GET members group 200",
+        "GET   200",
+        "GET   200",
+        "GET members ban 200",
+        "GET members group 200",
+        "GET members ban 200",
+        "GET members group 200",
+        "GET   200",
+        "GET   200",
+        "GET members ban 200",
+        "GET members group 200",
+        "POST members ban 200",
+        "GET   200",
+        "GET   200",
+        "GET members ban 200",
+        "GET members group 200",
+        "GET members ban 200",
+        "GET members group 200",
+        "GET   200",
+        "GET   200",
+        "GET members ban 200",
+        "GET members group 200",
+        "POST members ban 200",
+        "GET   200",
+        "GET   200",
+        "GET members ban 200",
+        "GET members group 200",
+        "GET members ban 200",
+        "GET members group 200",
+        "GET   200",
+        "GET   200",
+        "GET members ban 200",
+        "GET members group 200",
+        "POST members ban 200",
+        "GET   200",
+        "GET   200",
+        "GET members ban 200",
+        "GET members group 200",
+        "GET members ban 200",
+        "GET members group 200",
+        "GET   200",
+        "GET   200",
+        "GET members ban 200",
+        "GET members group 200",
+        "GET members ban 200",
+        "GET members group 200",
+        "GET   200",
+        "GET   200",
+        "GET members ban 200",
+        "GET members group 200",
+        "POST members ban 200 response-lost",
+        "GET members ban 200",
+        "GET members group 200",
+        "GET   200",
+        "GET   200",
+        "GET logout  302",
+        "GET   200",
+        "GET   200",
+        "GET   200"
+      ],
+      "verified": [
+        {
+          "outcome": "native-admin-restriction-observed",
+          "member": {
+            "uid": 2,
+            "status": -1,
+            "adminid": 0,
+            "groupid": 10,
+            "groupexpiry": 0
+          },
+          "mainTime": null,
+          "extendedExpiry": [],
+          "latestHistory": {
+            "operatorid": 1,
+            "action": 6,
+            "reason": "Disposable native lock"
+          },
+          "remainingCommentRows": 0
+        },
+        {
+          "outcome": "native-admin-restriction-observed",
+          "member": {
+            "uid": 2,
+            "status": 0,
+            "adminid": 0,
+            "groupid": 10,
+            "groupexpiry": 0
+          },
+          "mainTime": null,
+          "extendedExpiry": [],
+          "latestHistory": {
+            "operatorid": 1,
+            "action": 10,
+            "reason": "Disposable native unlock"
+          },
+          "remainingCommentRows": 0
+        },
+        {
+          "outcome": "native-admin-restriction-observed",
+          "member": {
+            "uid": 2,
+            "status": 0,
+            "adminid": -1,
+            "groupid": 4,
+            "groupexpiry": 1797112263
+          },
+          "mainTime": 1797112263,
+          "extendedExpiry": {
+            "4": 1797112263
+          },
+          "latestHistory": {
+            "operatorid": 1,
+            "action": 4,
+            "reason": "Disposable timed posting"
+          },
+          "remainingCommentRows": 2
+        },
+        {
+          "outcome": "native-admin-restriction-observed",
+          "member": {
+            "uid": 2,
+            "status": 0,
+            "adminid": 0,
+            "groupid": 10,
+            "groupexpiry": 0
+          },
+          "mainTime": null,
+          "extendedExpiry": [],
+          "latestHistory": {
+            "operatorid": 1,
+            "action": 10,
+            "reason": "Disposable native unlock"
+          },
+          "remainingCommentRows": 2
+        },
+        {
+          "outcome": "native-admin-restriction-observed",
+          "member": {
+            "uid": 2,
+            "status": 0,
+            "adminid": -1,
+            "groupid": 5,
+            "groupexpiry": 1797112264
+          },
+          "mainTime": 1797112264,
+          "extendedExpiry": {
+            "5": 1797112264
+          },
+          "latestHistory": {
+            "operatorid": 1,
+            "action": 5,
+            "reason": "Disposable timed access"
+          },
+          "remainingCommentRows": 4
+        },
+        {
+          "outcome": "native-admin-restriction-observed",
+          "member": {
+            "uid": 2,
+            "status": 0,
+            "adminid": 0,
+            "groupid": 10,
+            "groupexpiry": 0
+          },
+          "mainTime": null,
+          "extendedExpiry": [],
+          "latestHistory": {
+            "operatorid": 1,
+            "action": 10,
+            "reason": "Disposable native unlock"
+          },
+          "remainingCommentRows": 4
+        },
+        {
+          "outcome": "native-admin-restriction-observed",
+          "member": {
+            "uid": 2,
+            "status": 0,
+            "adminid": -1,
+            "groupid": 4,
+            "groupexpiry": 0
+          },
+          "mainTime": null,
+          "extendedExpiry": [],
+          "latestHistory": {
+            "operatorid": 1,
+            "action": 4,
+            "reason": "Disposable indefinite posting"
+          },
+          "remainingCommentRows": 4
+        },
+        {
+          "outcome": "native-admin-restriction-observed",
+          "member": {
+            "uid": 2,
+            "status": 0,
+            "adminid": 0,
+            "groupid": 10,
+            "groupexpiry": 0
+          },
+          "mainTime": null,
+          "extendedExpiry": [],
+          "latestHistory": {
+            "operatorid": 1,
+            "action": 10,
+            "reason": "Disposable native unlock"
+          },
+          "remainingCommentRows": 4
+        },
+        {
+          "outcome": "native-admin-restriction-observed",
+          "member": {
+            "uid": 2,
+            "status": 0,
+            "adminid": -1,
+            "groupid": 5,
+            "groupexpiry": 1797112264
+          },
+          "mainTime": 1797630665,
+          "extendedExpiry": {
+            "4": 1797112264,
+            "5": 1797630665
+          },
+          "latestHistory": {
+            "operatorid": 1,
+            "action": 5,
+            "reason": "Disposable timed access"
+          },
+          "remainingCommentRows": 4
+        },
+        {
+          "outcome": "native-admin-restriction-observed",
+          "member": {
+            "uid": 2,
+            "status": 0,
+            "adminid": -1,
+            "groupid": 4,
+            "groupexpiry": 1797112265
+          },
+          "mainTime": 1797630666,
+          "extendedExpiry": {
+            "3": 1797112265,
+            "4": 1797630666
+          },
+          "latestHistory": {
+            "operatorid": 1,
+            "action": 4,
+            "reason": "Disposable timed posting"
+          },
+          "remainingCommentRows": 4
+        },
+        {
+          "outcome": "native-admin-restriction-observed",
+          "member": {
+            "uid": 2,
+            "status": 0,
+            "adminid": 0,
+            "groupid": 10,
+            "groupexpiry": 0
+          },
+          "mainTime": null,
+          "extendedExpiry": [],
+          "latestHistory": {
+            "operatorid": 1,
+            "action": 10,
+            "reason": "Disposable native unlock"
+          },
+          "remainingCommentRows": 4
+        },
+        {
+          "outcome": "native-admin-restriction-observed",
+          "member": {
+            "uid": 2,
+            "status": 0,
+            "adminid": 0,
+            "groupid": 10,
+            "groupexpiry": 1797112266
+          },
+          "mainTime": 1797112266,
+          "extendedExpiry": {
+            "4": 1797112266
+          },
+          "latestHistory": {
+            "operatorid": 1,
+            "action": 10,
+            "reason": "Disposable native unlock"
+          },
+          "remainingCommentRows": 4
+        },
+        {
+          "outcome": "uncertain",
+          "member": {
+            "uid": 2,
+            "status": -1,
+            "adminid": 0,
+            "groupid": 10,
+            "groupexpiry": 0
+          },
+          "mainTime": null,
+          "extendedExpiry": [],
+          "latestHistory": {
+            "operatorid": 1,
+            "action": 6,
+            "reason": "Disposable native lock"
+          },
+          "remainingCommentRows": 4
+        }
+      ],
+      "refusedUnsafeTransitions": true,
+      "retryAfterLostResponseRejected": true,
+      "independentInbox": {
+        "uid": 3,
+        "sdkUnread": 1,
+        "aggregate": 1
+      }
+    },
+    "redis": {
+      "cache": "redis",
+      "appAttempts": 0,
+      "acpAndSessionRequests": 177,
+      "otherNativeSDKRequests": 1,
+      "submissions": [
+        {
+          "uid": "2",
+          "username": "labmember",
+          "ban": "status",
+          "clear": [],
+          "days": "0"
+        },
+        {
+          "uid": "2",
+          "username": "labmember",
+          "ban": "",
+          "clear": [],
+          "days": "0"
+        },
+        {
+          "uid": "2",
+          "username": "labmember",
+          "ban": "post",
+          "clear": [],
+          "days": "1"
+        },
+        {
+          "uid": "2",
+          "username": "labmember",
+          "ban": "",
+          "clear": [],
+          "days": "0"
+        },
+        {
+          "uid": "2",
+          "username": "labmember",
+          "ban": "visit",
+          "clear": [],
+          "days": "1"
+        },
+        {
+          "uid": "2",
+          "username": "labmember",
+          "ban": "",
+          "clear": [],
+          "days": "0"
+        },
+        {
+          "uid": "2",
+          "username": "labmember",
+          "ban": "post",
+          "clear": [],
+          "days": "0"
+        },
+        {
+          "uid": "2",
+          "username": "labmember",
+          "ban": "",
+          "clear": [],
+          "days": "0"
+        },
+        {
+          "uid": "2",
+          "username": "labmember",
+          "ban": "visit",
+          "clear": [],
+          "days": "7"
+        },
+        {
+          "uid": "2",
+          "username": "labmember",
+          "ban": "post",
+          "clear": [],
+          "days": "7"
+        },
+        {
+          "uid": "2",
+          "username": "labmember",
+          "ban": "",
+          "clear": [],
+          "days": "0"
+        },
+        {
+          "uid": "2",
+          "username": "labmember",
+          "ban": "",
+          "clear": [],
+          "days": "0"
+        },
+        {
+          "uid": "2",
+          "username": "labmember",
+          "ban": "status",
+          "clear": [],
+          "days": "0"
+        }
+      ],
+      "acpSequence": [
+        "GET   200",
+        "GET   200",
+        "GET   200",
+        "GET   200",
+        "POST   302",
+        "GET   200",
+        "GET   200",
+        "GET members ban 200",
+        "GET members ban 200",
+        "GET members group 200",
+        "GET   200",
+        "GET   200",
+        "GET members ban 200",
+        "GET members group 200",
+        "GET members ban 200",
+        "GET members group 200",
+        "GET   200",
+        "GET   200",
+        "GET members ban 200",
+        "GET members group 200",
+        "POST members ban 200",
+        "GET   200",
+        "GET   200",
+        "GET members ban 200",
+        "GET members group 200",
+        "GET   200",
+        "GET   200",
+        "GET members ban 200",
+        "GET members group 200",
+        "POST members ban 200",
+        "GET   200",
+        "GET   200",
+        "GET members ban 200",
+        "GET members group 200",
+        "GET   200",
+        "GET   200",
+        "GET members ban 200",
+        "GET members group 200",
+        "POST members ban 200",
+        "GET   200",
+        "GET   200",
+        "GET members ban 200",
+        "GET members group 200",
+        "GET   200",
+        "GET   200",
+        "GET members ban 200",
+        "GET members group 200",
+        "POST members ban 200",
+        "GET   200",
+        "GET   200",
+        "GET members ban 200",
+        "GET members group 200",
+        "GET   200",
+        "GET   200",
+        "GET members ban 200",
+        "GET members group 200",
+        "POST members ban 200",
+        "GET   200",
+        "GET   200",
+        "GET members ban 200",
+        "GET members group 200",
+        "GET   200",
+        "GET   200",
+        "GET members ban 200",
+        "GET members group 200",
+        "POST members ban 200",
+        "GET   200",
+        "GET   200",
+        "GET members ban 200",
+        "GET members group 200",
+        "GET   200",
+        "GET   200",
+        "GET members ban 200",
+        "GET members group 200",
+        "POST members ban 200",
+        "GET   200",
+        "GET   200",
+        "GET members ban 200",
+        "GET members group 200",
+        "GET   200",
+        "GET   200",
+        "GET members ban 200",
+        "GET members group 200",
+        "POST members ban 200",
+        "GET   200",
+        "GET   200",
+        "GET members ban 200",
+        "GET members group 200",
+        "GET members ban 200",
+        "GET members group 200",
+        "GET   200",
+        "GET   200",
+        "GET members ban 200",
+        "GET members group 200",
+        "GET members ban 200",
+        "GET members group 200",
+        "GET   200",
+        "GET   200",
+        "GET members ban 200",
+        "GET members group 200",
+        "GET members ban 200",
+        "GET members group 200",
+        "GET   200",
+        "GET   200",
+        "GET members ban 200",
+        "GET members group 200",
+        "GET members ban 200",
+        "GET members group 200",
+        "GET   200",
+        "GET   200",
+        "GET members ban 200",
+        "GET members group 200",
+        "POST members ban 200",
+        "GET   200",
+        "GET   200",
+        "GET members ban 200",
+        "GET members group 200",
+        "GET members ban 200",
+        "GET members group 200",
+        "GET   200",
+        "GET   200",
+        "GET members ban 200",
+        "GET members group 200",
+        "GET members ban 200",
+        "GET members group 200",
+        "GET   200",
+        "GET   200",
+        "GET members ban 200",
+        "GET members group 200",
+        "POST members ban 200",
+        "GET   200",
+        "GET   200",
+        "GET members ban 200",
+        "GET members group 200",
+        "GET members ban 200",
+        "GET members group 200",
+        "GET   200",
+        "GET   200",
+        "GET members ban 200",
+        "GET members group 200",
+        "POST members ban 200",
+        "GET   200",
+        "GET   200",
+        "GET members ban 200",
+        "GET members group 200",
+        "GET members ban 200",
+        "GET members group 200",
+        "GET   200",
+        "GET   200",
+        "GET members ban 200",
+        "GET members group 200",
+        "POST members ban 200",
+        "GET   200",
+        "GET   200",
+        "GET members ban 200",
+        "GET members group 200",
+        "GET members ban 200",
+        "GET members group 200",
+        "GET   200",
+        "GET   200",
+        "GET members ban 200",
+        "GET members group 200",
+        "GET members ban 200",
+        "GET members group 200",
+        "GET   200",
+        "GET   200",
+        "GET members ban 200",
+        "GET members group 200",
+        "POST members ban 200 response-lost",
+        "GET members ban 200",
+        "GET members group 200",
+        "GET   200",
+        "GET   200",
+        "GET logout  302",
+        "GET   200",
+        "GET   200",
+        "GET   200"
+      ],
+      "verified": [
+        {
+          "outcome": "native-admin-restriction-observed",
+          "member": {
+            "uid": 2,
+            "status": -1,
+            "adminid": 0,
+            "groupid": 10,
+            "groupexpiry": 0
+          },
+          "mainTime": null,
+          "extendedExpiry": [],
+          "latestHistory": {
+            "operatorid": 1,
+            "action": 6,
+            "reason": "Disposable native lock"
+          },
+          "remainingCommentRows": 0
+        },
+        {
+          "outcome": "native-admin-restriction-observed",
+          "member": {
+            "uid": 2,
+            "status": 0,
+            "adminid": 0,
+            "groupid": 10,
+            "groupexpiry": 0
+          },
+          "mainTime": null,
+          "extendedExpiry": [],
+          "latestHistory": {
+            "operatorid": 1,
+            "action": 10,
+            "reason": "Disposable native unlock"
+          },
+          "remainingCommentRows": 0
+        },
+        {
+          "outcome": "native-admin-restriction-observed",
+          "member": {
+            "uid": 2,
+            "status": 0,
+            "adminid": -1,
+            "groupid": 4,
+            "groupexpiry": 1797112263
+          },
+          "mainTime": 1797112263,
+          "extendedExpiry": {
+            "4": 1797112263
+          },
+          "latestHistory": {
+            "operatorid": 1,
+            "action": 4,
+            "reason": "Disposable timed posting"
+          },
+          "remainingCommentRows": 2
+        },
+        {
+          "outcome": "native-admin-restriction-observed",
+          "member": {
+            "uid": 2,
+            "status": 0,
+            "adminid": 0,
+            "groupid": 10,
+            "groupexpiry": 0
+          },
+          "mainTime": null,
+          "extendedExpiry": [],
+          "latestHistory": {
+            "operatorid": 1,
+            "action": 10,
+            "reason": "Disposable native unlock"
+          },
+          "remainingCommentRows": 2
+        },
+        {
+          "outcome": "native-admin-restriction-observed",
+          "member": {
+            "uid": 2,
+            "status": 0,
+            "adminid": -1,
+            "groupid": 5,
+            "groupexpiry": 1797112264
+          },
+          "mainTime": 1797112264,
+          "extendedExpiry": {
+            "5": 1797112264
+          },
+          "latestHistory": {
+            "operatorid": 1,
+            "action": 5,
+            "reason": "Disposable timed access"
+          },
+          "remainingCommentRows": 4
+        },
+        {
+          "outcome": "native-admin-restriction-observed",
+          "member": {
+            "uid": 2,
+            "status": 0,
+            "adminid": 0,
+            "groupid": 10,
+            "groupexpiry": 0
+          },
+          "mainTime": null,
+          "extendedExpiry": [],
+          "latestHistory": {
+            "operatorid": 1,
+            "action": 10,
+            "reason": "Disposable native unlock"
+          },
+          "remainingCommentRows": 4
+        },
+        {
+          "outcome": "native-admin-restriction-observed",
+          "member": {
+            "uid": 2,
+            "status": 0,
+            "adminid": -1,
+            "groupid": 4,
+            "groupexpiry": 0
+          },
+          "mainTime": null,
+          "extendedExpiry": [],
+          "latestHistory": {
+            "operatorid": 1,
+            "action": 4,
+            "reason": "Disposable indefinite posting"
+          },
+          "remainingCommentRows": 4
+        },
+        {
+          "outcome": "native-admin-restriction-observed",
+          "member": {
+            "uid": 2,
+            "status": 0,
+            "adminid": 0,
+            "groupid": 10,
+            "groupexpiry": 0
+          },
+          "mainTime": null,
+          "extendedExpiry": [],
+          "latestHistory": {
+            "operatorid": 1,
+            "action": 10,
+            "reason": "Disposable native unlock"
+          },
+          "remainingCommentRows": 4
+        },
+        {
+          "outcome": "native-admin-restriction-observed",
+          "member": {
+            "uid": 2,
+            "status": 0,
+            "adminid": -1,
+            "groupid": 5,
+            "groupexpiry": 1797112264
+          },
+          "mainTime": 1797630665,
+          "extendedExpiry": {
+            "4": 1797112264,
+            "5": 1797630665
+          },
+          "latestHistory": {
+            "operatorid": 1,
+            "action": 5,
+            "reason": "Disposable timed access"
+          },
+          "remainingCommentRows": 4
+        },
+        {
+          "outcome": "native-admin-restriction-observed",
+          "member": {
+            "uid": 2,
+            "status": 0,
+            "adminid": -1,
+            "groupid": 4,
+            "groupexpiry": 1797112265
+          },
+          "mainTime": 1797630666,
+          "extendedExpiry": {
+            "3": 1797112265,
+            "4": 1797630666
+          },
+          "latestHistory": {
+            "operatorid": 1,
+            "action": 4,
+            "reason": "Disposable timed posting"
+          },
+          "remainingCommentRows": 4
+        },
+        {
+          "outcome": "native-admin-restriction-observed",
+          "member": {
+            "uid": 2,
+            "status": 0,
+            "adminid": 0,
+            "groupid": 10,
+            "groupexpiry": 0
+          },
+          "mainTime": null,
+          "extendedExpiry": [],
+          "latestHistory": {
+            "operatorid": 1,
+            "action": 10,
+            "reason": "Disposable native unlock"
+          },
+          "remainingCommentRows": 4
+        },
+        {
+          "outcome": "native-admin-restriction-observed",
+          "member": {
+            "uid": 2,
+            "status": 0,
+            "adminid": 0,
+            "groupid": 10,
+            "groupexpiry": 1797112266
+          },
+          "mainTime": 1797112266,
+          "extendedExpiry": {
+            "4": 1797112266
+          },
+          "latestHistory": {
+            "operatorid": 1,
+            "action": 10,
+            "reason": "Disposable native unlock"
+          },
+          "remainingCommentRows": 4
+        },
+        {
+          "outcome": "uncertain",
+          "member": {
+            "uid": 2,
+            "status": -1,
+            "adminid": 0,
+            "groupid": 10,
+            "groupexpiry": 0
+          },
+          "mainTime": null,
+          "extendedExpiry": [],
+          "latestHistory": {
+            "operatorid": 1,
+            "action": 6,
+            "reason": "Disposable native lock"
+          },
+          "remainingCommentRows": 4
+        }
+      ],
+      "refusedUnsafeTransitions": true,
+      "retryAfterLostResponseRejected": true,
+      "independentInbox": {
+        "uid": 3,
+        "sdkUnread": 1,
+        "aggregate": 1
+      }
+    }
+  }
+}

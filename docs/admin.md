@@ -109,6 +109,35 @@ Show the offer’s member and question choices before approving login. A require
 
 Approve `closeNativeAdminSession(access, true)` against the current ACP grant. It refreshes the frame, opens the exact logout link, and checks for a native login prompt at the ACP entry and the same ordinary forum member. The readback can initialize a fresh pending ACP session. An attempted login or logout consumes prior local ACP grants and prepared effects. If the result is `uncertain`, inspect the current native ACP session before choosing another effect.
 
+## Native ACP member restrictions
+
+`readNativeAdminMemberRestriction` accepts a UID, `{ memberId }`, or `{ username }`. It reads the exact member’s Ban form and group editor. Review the current restriction, visible moderation history, offered status and duration, and `groupTerms` before approving a change. The group editor shows the main expiry, saved restoration group when visible, candidate credits-derived groups, and dates for visible extended memberships.
+
+```ts
+import { createNativeAdminClient, type AdminMemberLookup, type NativeAdminClientOptions,
+  type NativeAdminMemberRestrictionChange, type NativeAdminMemberRestrictionReview } from "tsdm-sdk";
+
+export async function reviewNativeMemberRestriction(
+  options: NativeAdminClientOptions,
+  entry: string,
+  target: string | AdminMemberLookup,
+  review: (page: NativeAdminMemberRestrictionReview) => Promise<NativeAdminMemberRestrictionChange | null>,
+) {
+  const admin = createNativeAdminClient(options);
+  const access = await admin.readNativeAdminAccess(entry);
+  if (access.kind !== "native-admin-access") return access;
+  const page = await admin.readNativeAdminMemberRestriction(access, target);
+  if (page.kind !== "native-admin-member-restriction") return page;
+  const intent = await review(page);
+  if (!intent) return { kind: "not-confirmed" } as const;
+  return admin.changeNativeAdminMemberRestriction(page, intent, true);
+}
+```
+
+Posting (`post`) and access (`visit`) restrictions require an offered `days` value and `acknowledgeReplyCommentDeletion: true`. `0` requests an indefinite restriction. Visible timed terms require `acknowledgeRetainedExpiryTerms: true` for a timed change and prevent indefinite submission. Retained terms may expire earlier than the offered main date. A transition from posting or access restriction to locked (`status`) or normal (`""`) requires `acknowledgeGroupReassignment: true`. Stock Discuz assigns the current credits-derived group with role `0`. The SDK requires one qualified credits-derived group and a visible restoration choice when a main term exists.
+
+The SDK refreshes authorization and both editors before one approved POST. `native-admin-restriction-observed` verifies the status, an additional matching history entry, group, displayed role and visible terms. `expiryDate` is the main calendar-day expiry displayed by the editor. Effective expiry and private records need independent server evidence. A copied or consumed review cannot authorize a write. After `uncertain`, obtain a fresh observation before deciding on another operation.
+
 ## Native ACP member deletion
 
 Use the native ACP session to prepare deletion for one to 50 distinct members by exact UID. `prepareNativeAdminMemberDeletion(access, memberIds)` requires an eligible operator with access to Members Search and Clean. The preview lists the matching UIDs and usernames and indicates whether the confirmation requires, offers, or omits UCenter deletion. Review those details with the operator before approving the irreversible action.

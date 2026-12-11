@@ -4,6 +4,7 @@ import { exerciseCleanupOverlap } from "./account-cleanup-races.mjs";
 import { exerciseNativeMemberDeletion } from "./member-clean-sdk-cases.mjs";
 import { exerciseNativeOthersCleanup } from "./member-others-sdk-cases.mjs";
 import { exerciseCombinedOthers } from "./member-others-combined-cases.mjs";
+import { exerciseStockMemberRestrictions } from "./member-restrictions-live-cases.mjs";
 import { exerciseStockMemberGroups } from "./member-groups-live-cases.mjs";
 
 const passwordField = "admin_" + "pass" + "word";
@@ -66,6 +67,8 @@ export async function accountCleanupBaseline({ origin, founder, member, observer
   let executeSdkOthers;
   let executeSdkCombined;
   let executeSdkGroups;
+  let executeSdkRestrictions;
+  const restrictionsCase = process.env.TSDM_NATIVE_ACP_SDK_RESTRICTIONS === "1";
   const sdkSessionState = {};
   if (process.env.TSDM_NATIVE_ACP_SDK_SESSION === "1") {
     const sharedCookie = process.env.TSDM_NATIVE_ACP_SHARED_COOKIE === "1";
@@ -76,6 +79,7 @@ export async function accountCleanupBaseline({ origin, founder, member, observer
     let issuedForFounder;
     let deleteAlteration;
     let othersAlteration;
+    let restrictionsAlteration;
     const panel = sdk.createNativeAdminClient({ origin: panelOrigin, session: () => ({ memberId, continuity: "disposable-acp" }),
       separateAdminCookieBound(session) {
         const cookie = founder.cookieWithSuffix("_adminauth");
@@ -101,6 +105,7 @@ export async function accountCleanupBaseline({ origin, founder, member, observer
         assert.equal(request.fresh, true);
         assert.equal(request.session.memberId, memberId);
         let othersCleanup;
+        let restrictionChange;
         let groupEdit;
         if (request.method === "POST" && operation === "group") {
           assert.ok(groupsCase);
@@ -110,14 +115,20 @@ export async function accountCleanupBaseline({ origin, founder, member, observer
         }
         if (request.method === "POST" && action === "members" && operation === "ban") {
           const fields = new URLSearchParams(request.body);
-          othersCleanup = { uid: fields.get("uid"), username: fields.get("username"), ban: fields.get("bannew"),
+          const mutation = { uid: fields.get("uid"), username: fields.get("username"), ban: fields.get("bannew"),
             clear: [...fields].filter(([key]) => key.startsWith("clear")) };
-          assert.equal(othersCleanup.uid, "2");
-          assert.equal(othersCleanup.username, "labmember");
-          assert.deepEqual(othersCleanup.clear, [["clear[others]", "others"]]);
-          if (combinedCase) othersCleanup.days = fields.get("banexpirynew");
-          else assert.equal(othersCleanup.ban, "");
-          assert.equal(sdkTrace.filter(row => row.othersCleanup).length, 0);
+          assert.equal(mutation.uid, "2");
+          assert.equal(mutation.username, "labmember");
+          if (restrictionsCase) {
+            assert.deepEqual(mutation.clear, []);
+            restrictionChange = { ...mutation, days: fields.get("banexpirynew") };
+          } else {
+            othersCleanup = mutation;
+            assert.deepEqual(othersCleanup.clear, [["clear[others]", "others"]]);
+            if (combinedCase) othersCleanup.days = fields.get("banexpirynew");
+            else assert.equal(othersCleanup.ban, "");
+            assert.equal(sdkTrace.filter(row => row.othersCleanup).length, 0);
+          }
         }
         let result;
         try {
@@ -194,9 +205,16 @@ export async function accountCleanupBaseline({ origin, founder, member, observer
             body = substitute;
           }
         }
-        const lostResponse = Boolean(othersCleanup && othersAlteration === "lost-write-response");
+        if (restrictionsAlteration === "expired-group-view" && operation === "group" && address.searchParams.get("uid") === "2") {
+          const modified = body.replace(/<input\b[^>]*name="expirydatenew"[^>]*>/, control =>
+            control.replace(/\bvalue="[^"]*"/, 'value="2099-1-2"'));
+          assert.notEqual(modified, body);
+          body = modified;
+        }
+        const lostResponse = Boolean((othersCleanup && othersAlteration === "lost-write-response") ||
+          (restrictionChange && restrictionsAlteration === "lost-write-response"));
         sdkTrace.push({ method: request.method, effect: request.effect, path: address.pathname, action, operation,
-          status: result.status, frame, memberCleanup, othersCleanup, groupEdit, ...(lostResponse ? { lostResponse } : {}) });
+          status: result.status, frame, memberCleanup, othersCleanup, groupEdit, restrictionChange, ...(lostResponse ? { lostResponse } : {}) });
         if (lostResponse) throw new Error("Discarded disposable forum response after submission");
         const headers = Object.fromEntries(Object.entries(result.headers).filter(([, value]) => typeof value === "string"));
         return { status: result.status, url: address.href, body, headers,
@@ -233,6 +251,8 @@ export async function accountCleanupBaseline({ origin, founder, member, observer
       executeSdkCombined = () => exerciseCombinedOthers({ panel, access: grant, state, requests: () => sdkTrace,
         alter: shape => { othersAlteration = shape; }, scenario: combinedCase });
     }
+    if (restrictionsCase) executeSdkRestrictions = () => exerciseStockMemberRestrictions({ panel, access: grant, state,
+      requests: () => sdkTrace, alter: value => { restrictionsAlteration = value; } });
     if (groupsCase) executeSdkGroups = () => exerciseStockMemberGroups({ panel, access: grant, state, requests: () => sdkTrace });
     if (process.env.TSDM_NATIVE_ACP_SDK_DELETE === "1") {
       executeSdkDeletion = subjects => exerciseNativeMemberDeletion({ client: panel, access: grant, subjects, state, requests: () => sdkTrace,
@@ -329,6 +349,12 @@ export async function accountCleanupBaseline({ origin, founder, member, observer
     return { trace, ...result };
   }
   state("seed-reply", "unread");
+  if (executeSdkRestrictions) {
+    const restrictions = await executeSdkRestrictions();
+    const inbox = await verifyUnread(observer, 3, state("observe"));
+    await finishAdminSession();
+    return { trace, sdkTrace, sdkSessionState, restrictions, inbox };
+  }
   if (executeSdkGroups) {
     const groups = await executeSdkGroups();
     const inbox = await verifyUnread(member, 2, state("observe"));
