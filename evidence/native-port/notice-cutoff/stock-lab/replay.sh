@@ -1,0 +1,41 @@
+#!/bin/sh
+set -eu
+archive=$(cd "$(dirname "$1")" && pwd)/$(basename "$1")
+lab=$(cd "$(dirname "$0")" && pwd)
+base=$(cd "$lab/../../space-stock-lab" && pwd)
+(cd "$TSDM_DISCUZ_UPSTREAM" && shasum -a 256 -c "$base/stock.sha256" && shasum -a 256 -c "$lab/stock.sha256") >&2
+compose=$lab/compose.yaml
+project=tsdm-native-quiet-$(openssl rand -hex 5)
+consumer=$(mktemp -d "${TMPDIR:-/tmp}/tsdm-native-quiet.XXXXXXXX")
+TSDM_STOCK_DB_KEY=$(openssl rand -hex 16)
+TSDM_NOTICE_FIXTURE_ROOT_KEY=$(openssl rand -hex 32)
+TSDM_NOTICE_FIXTURE=$lab
+TSDM_NOTICE_PLUGIN=$(cd "$lab/../forum_notice" && pwd)
+export TSDM_STOCK_DB_KEY TSDM_NOTICE_FIXTURE TSDM_NOTICE_PLUGIN TSDM_NOTICE_FIXTURE_ROOT_KEY
+set -- -f "$base/compose.yaml" -f "$compose"
+if [ "${TSDM_NATIVE_FOLLOW_CLEANUP:-0}" = 1 ] || [ "${TSDM_NATIVE_NOTICE_DELETE:-0}" = 1 ]; then
+    export TSDM_NATIVE_NOTICE_ACK="${TSDM_NATIVE_NOTICE_ACK:-1}"
+fi
+if [ "${TSDM_NATIVE_NOTICE_DELETE:-0}" = 1 ]; then
+    export TSDM_NATIVE_NOTICE_DELETE_PATCH="${TSDM_NATIVE_NOTICE_DELETE_PATCH:-1}"
+fi
+if [ "${TSDM_NATIVE_NOTICE_PAGE:-0}" = 1 ]; then
+    export TSDM_NATIVE_NOTICE_ACK=1
+fi
+if [ "${TSDM_NATIVE_NOTICE_REDIS:-0}" = 1 ]; then
+    export TSDM_NATIVE_NOTICE_ACK=1
+    set -- "$@" -f "$lab/redis-compose.yaml"
+fi
+cleanup() {
+    docker compose "$@" -p "$project" down >&2 || true
+    cd /
+    rm -rf -- "$consumer"
+}
+trap 'cleanup "$@"' EXIT
+cd "$consumer"
+printf '%s\n' '{"private":true,"type":"module"}' > package.json
+cp "$lab/consumer.mjs" "$lab/races.mjs" "$lab/notice-page-cases.mjs" "$lab/follow-cleanup-cases.mjs" "$lab/delnotice-cases.mjs" "$lab/delnotice-races.mjs" "$base/https.mjs" .
+npm install --offline --ignore-scripts --engine-strict --no-audit --no-fund --cache "$consumer/npm-cache" "$archive" >&2
+docker compose "$@" -p "$project" up --build --wait -d >&2
+backend=$(docker compose "$@" -p "$project" port forum 8080)
+node consumer.mjs "$archive" "$backend" "$base/compose.yaml" "$compose" "$project"

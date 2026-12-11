@@ -1,0 +1,21 @@
+{
+  "Title": "Discuz! Plugin",
+  "Data": {
+    "version": "X5.0",
+    "plugin": {
+      "available": "0",
+      "adminid": "1",
+      "name": "Forum Notice Research Bench",
+      "identifier": "forum_notice",
+      "description": "Quiet member-scoped unread notice polling",
+      "datatables": "",
+      "directory": "forum_notice/",
+      "copyright": "TSDM SDK contributors",
+      "version": "0.1.0",
+      "__modules": [
+        { "name": "unread", "menu": "", "url": "", "type": "11", "adminid": "0", "displayorder": "0" },
+        { "name": "seen", "menu": "", "url": "", "type": "11", "adminid": "0", "displayorder": "0" }
+      ]
+    }
+  }
+}

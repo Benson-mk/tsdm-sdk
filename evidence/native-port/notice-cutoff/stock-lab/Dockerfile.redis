@@ -1,0 +1,11 @@
+FROM php:8.4-cli@sha256:150f2510d8d74a01a9dffa2fcaf1ec59050b9b8d6cf5c29ffa32b668f4fa0f01
+RUN docker-php-ext-install mysqli
+ADD --checksum=sha256:0d5141f634bd1db6c1ddcda053d25ecf2c4fc1c395430d534fd3f8d51dd7f0b5 https://pecl.php.net/get/redis-6.3.0.tgz /tmp/notice-redis.tgz
+RUN tar -xzf /tmp/notice-redis.tgz -C /tmp \
+    && cd /tmp/redis-6.3.0 \
+    && phpize \
+    && ./configure \
+    && make -j2 \
+    && make install \
+    && docker-php-ext-enable redis \
+    && rm -rf /tmp/redis-6.3.0 /tmp/notice-redis.tgz

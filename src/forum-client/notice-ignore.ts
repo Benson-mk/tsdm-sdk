@@ -1,4 +1,5 @@
-import type { HostResponse } from "./types.js";
+import type { HostResponse, NativeReadOptions } from "./types.js";
+import { nativeIgnoreReceipt, nativeIgnoreWindow, nativePrivacyView } from "./native-notice-ignore.js";
 import { selectV4, unsupportedV4, v4StatusURL } from "./v4-selection.js";
 import {
   noticeJSON,
@@ -38,13 +39,13 @@ export type NoticeIgnoreChange =
   | { kind: "unknown-effect" }
   | { kind: "not-dispatched" };
 
-type PrivacyForm = {
+export type PrivacyForm = {
   rules: NoticeIgnoreRule[];
   checkedFields: { name: string; value: string }[];
   submit: { url: string; fields: { name: string; value: string }[] };
 };
 
-type IgnoreForm = {
+export type IgnoreForm = {
   target: NoticeIgnoreTarget;
   scopes: NoticeIgnoreScope[];
   submit: { url: string; fields: { name: string; value: string }[] };
@@ -287,6 +288,7 @@ function ignoreResponse(response: HostResponse, session: NoticeSession) {
 
 export function noticeIgnore(host: NoticeHost) {
   let changing = false;
+  const base = new URL(host.origin);
 
   async function deliberateChange(change: () => Promise<NoticeIgnoreChange>): Promise<NoticeIgnoreChange> {
     if (changing) return { kind: "not-dispatched" };
@@ -298,12 +300,14 @@ export function noticeIgnore(host: NoticeHost) {
     }
   }
 
-  async function loadPrivacy(expected: NoticeSession): Promise<
+  async function loadPrivacy(expected: NoticeSession, native = false): Promise<
     | { kind: "privacy"; form: PrivacyForm }
     | { kind: NoticeFailure }
   > {
-    const loaded = await host.request(privacyURL(host.origin).href, expected);
+    const url = native ? new URL(privacyPath, base) : privacyURL(host.origin);
+    const loaded = await host.request(url.href, expected);
     if (loaded.kind !== "response") return loaded;
+    if (native) return nativePrivacyView(loaded.response, base, expected.memberId);
     const decoded = noticeJSON(loaded.response);
     if (decoded.kind !== "json") return decoded;
     if (numericId(decoded.data.uid) !== expected.memberId) return { kind: "session-changed" };
@@ -311,10 +315,12 @@ export function noticeIgnore(host: NoticeHost) {
     return form ? { kind: "privacy", form } : { kind: "invalid-response" };
   }
 
-  async function loadNoticeIgnoreRules(): Promise<NoticeIgnoreRulesResult> {
+  async function loadNoticeIgnoreRules(
+    { representation }: NativeReadOptions = {},
+  ): Promise<NoticeIgnoreRulesResult> {
     const session = host.session();
     if (!session) return { kind: "not-dispatched", reason: "refused" };
-    const loaded = await loadPrivacy(session);
+    const loaded = await loadPrivacy(session, representation === "native");
     return loaded.kind === "privacy"
       ? { kind: "rules", rules: loaded.form.rules }
       : { kind: "not-dispatched", reason: loaded.kind };
@@ -322,6 +328,7 @@ export function noticeIgnore(host: NoticeHost) {
 
   async function loadNoticeIgnoreForm(
     target: NoticeIgnoreTarget,
+    { representation }: NativeReadOptions = {},
   ): Promise<NoticeIgnoreFormResult> {
     const session = host.session();
     if (
@@ -330,6 +337,15 @@ export function noticeIgnore(host: NoticeHost) {
       !/^(0|[1-9]\d*)$/.test(target.authorId)
     )
       return { kind: "not-dispatched", reason: "refused" };
+    if (representation === "native") {
+      const privacy = await loadPrivacy(session, true);
+      if (privacy.kind !== "privacy")
+        return { kind: "not-dispatched", reason: privacy.kind };
+      const loaded = await loadNativeIgnore(session, target, privacy.form);
+      return loaded.kind === "native"
+        ? { kind: "form", target, scopes: loaded.form.scopes }
+        : { kind: "not-dispatched", reason: loaded.kind };
+    }
     const loaded = await loadIgnore(session, target);
     return loaded.kind === "structured"
       ? { kind: "form", target, scopes: loaded.form.scopes }
@@ -385,9 +401,37 @@ export function noticeIgnore(host: NoticeHost) {
       : ({ kind: "invalid-response" } as const);
   }
 
+  async function loadNativeIgnore(
+    session: NoticeSession,
+    target: NoticeIgnoreTarget,
+    privacy: PrivacyForm,
+  ) {
+    const loaded = await host.request(ignoreFormURL(host.origin, target, true).href, session);
+    if (loaded.kind !== "response") return loaded;
+    const formhash = privacy.submit.fields.find(({ name }) => name === "formhash")?.value ?? "";
+    return nativeIgnoreWindow(loaded.response, base, session.memberId, target, formhash);
+  }
+
+  async function settleNativeChange(
+    response: HostResponse,
+    session: NoticeSession,
+    observed: (current: PrivacyForm) => boolean,
+  ): Promise<NoticeIgnoreChange> {
+    if (response.status !== 200) return { kind: "unknown-effect" };
+    const receipt = nativeIgnoreReceipt(response, base, session.memberId);
+    const final = await loadPrivacy(session, true);
+    const matches = final.kind === "privacy" && observed(final.form);
+    if (matches && receipt === "success" && final.kind === "privacy")
+      return { kind: "applied", rules: final.form.rules };
+    return receipt === "refused" && !matches
+      ? { kind: "refused" }
+      : { kind: "unknown-effect" };
+  }
+
   async function addNoticeIgnoreRule(
     target: NoticeIgnoreTarget,
     scope: NoticeIgnoreScope,
+    native: boolean,
   ): Promise<NoticeIgnoreChange> {
     if (!ignoreTarget(target.type, target.authorId) ||
         !["author", "everybody"].includes(scope) ||
@@ -395,7 +439,7 @@ export function noticeIgnore(host: NoticeHost) {
       return { kind: "not-dispatched" };
     const session = host.session();
     if (!session) return { kind: "not-dispatched" };
-    const initial = await loadPrivacy(session);
+    const initial = await loadPrivacy(session, native);
     if (initial.kind !== "privacy") return { kind: "not-dispatched" };
     const desiredAuthor = scope === "everybody" ? "0" : target.authorId;
     const existing = initial.form.rules.find(
@@ -403,22 +447,27 @@ export function noticeIgnore(host: NoticeHost) {
     );
     if (existing)
       return { kind: "already-applied", rules: initial.form.rules };
-    const formLoaded = await loadIgnore(session, target);
+    const formLoaded = native
+      ? await loadNativeIgnore(session, target, initial.form)
+      : await loadIgnore(session, target);
     if (
-      formLoaded.kind !== "structured" ||
+      (formLoaded.kind !== "structured" && formLoaded.kind !== "native") ||
       !formLoaded.form.scopes.includes(scope)
     )
       return { kind: "not-dispatched" };
     const { form } = formLoaded;
     const url = postURL(form.submit.url, host.origin);
     if (!url) return { kind: "not-dispatched" };
-    url.search += `&inajax=1&${secret}&${version}`;
+    if (!native) url.search += `&inajax=1&${secret}&${version}`;
     const fields = form.submit.fields.filter(
       ({ name }) => name !== "authorid",
     );
     fields.push({ name: "authorid", value: desiredAuthor });
     const sent = await host.request(url.href, session, body(fields));
     if (sent.kind !== "response") return { kind: "unknown-effect" };
+    if (native) return settleNativeChange(sent.response, session, (current) =>
+      Boolean(desiredRule(target, scope, current.rules)),
+    );
     const result = noticeJSON(sent.response);
     if (result.kind !== "json" || numericId(result.data.uid) !== session.memberId) {
       return { kind: "unknown-effect" };
@@ -440,21 +489,29 @@ export function noticeIgnore(host: NoticeHost) {
 
   async function removeNoticeIgnoreRule(
     target: NoticeIgnoreTarget,
+    native: boolean,
   ): Promise<NoticeIgnoreChange> {
     const session = host.session();
     if (!session) return { kind: "not-dispatched" };
-    const initial = await loadPrivacy(session);
+    const initial = await loadPrivacy(session, native);
     if (initial.kind !== "privacy") return { kind: "not-dispatched" };
     if (!initial.form.rules.some((rule) => ruleMatches(rule, target)))
       return { kind: "not-dispatched" };
     const url = postURL(initial.form.submit.url, host.origin);
     if (!url) return { kind: "not-dispatched" };
-    url.search += `&${secret}&${version}`;
-    const removed = `privacy[filter_note][${target.type}|${target.authorId}]`;
-    const retained = initial.form.checkedFields.filter(({ name }) => name !== removed);
+    if (!native) url.search += `&${secret}&${version}`;
+    const key = `${target.type}|${target.authorId}`;
+    const retained = initial.form.checkedFields.filter(({ name }) =>
+      name !== `privacy[filter_note][${key}]` &&
+      (!native || name !== `filter_note[${key}]`),
+    );
     const fields = [...initial.form.submit.fields, ...retained];
     const sent = await host.request(url.href, session, body(fields));
     if (sent.kind !== "response") return { kind: "unknown-effect" };
+    if (native) return settleNativeChange(sent.response, session, (current) =>
+      !current.rules.some((rule) => ruleMatches(rule, target)) &&
+      sameFields(current.checkedFields, retained),
+    );
     const result = noticeJSON(sent.response);
     if (result.kind !== "json" || numericId(result.data.uid) !== session.memberId) {
       return { kind: "unknown-effect" };
@@ -491,10 +548,15 @@ export function noticeIgnore(host: NoticeHost) {
   return {
     loadNoticeIgnoreRules,
     loadNoticeIgnoreForm,
-    addNoticeIgnoreRule: (target: NoticeIgnoreTarget, scope: NoticeIgnoreScope) =>
-      deliberateChange(() => addNoticeIgnoreRule(target, scope)),
-    removeNoticeIgnoreRule: (target: NoticeIgnoreTarget) =>
-      deliberateChange(() => removeNoticeIgnoreRule(target)),
+    addNoticeIgnoreRule: (
+      target: NoticeIgnoreTarget,
+      scope: NoticeIgnoreScope,
+      { representation }: NativeReadOptions = {},
+    ) => deliberateChange(() => addNoticeIgnoreRule(target, scope, representation === "native")),
+    removeNoticeIgnoreRule: (
+      target: NoticeIgnoreTarget,
+      { representation }: NativeReadOptions = {},
+    ) => deliberateChange(() => removeNoticeIgnoreRule(target, representation === "native")),
     prepareNativeNoticeIgnoreForm,
     prepareNativeNoticeIgnoreRules,
   };

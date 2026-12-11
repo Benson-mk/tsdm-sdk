@@ -1,0 +1,88 @@
+--- a/source/class/helper/helper_notification.php
++++ b/source/class/helper/helper_notification.php
+@@ -12,7 +12,9 @@
+ 
+ class helper_notification {
+ 
++	public const FORUM_NOTICE_ATOMIC = true;
+ 
++
+ 	public static function notification_add($touid, $type, $note, $notevars = [], $system = 0, $category = -1) {
+ 		global $_G;
+ 
+@@ -89,11 +91,6 @@
+ 			$notestring = lang('notification', $note, $notevars);
+ 		}
+ 
+-		$oldnote = [];
+-		if($notevars['from_id'] && $notevars['from_idtype']) {
+-			$oldnote = table_home_notification::t()->fetch_by_fromid_uid($notevars['from_id'], $notevars['from_idtype'], $touid);
+-		}
+-		if(empty($oldnote['from_num'])) $oldnote['from_num'] = 0;
+ 		$notevars['from_num'] = $notevars['from_num'] ? $notevars['from_num'] : 1;
+ 		$setarr = [
+ 			'uid' => $touid,
+@@ -105,37 +102,42 @@
+ 			'dateline' => $_G['timestamp'],
+ 			'from_id' => $notevars['from_id'] ?? 0,
+ 			'from_idtype' => $notevars['from_idtype'] ?? '',
+-			'from_num' => ($oldnote['from_num'] + $notevars['from_num']),
++			'from_num' => $notevars['from_num'],
+ 			'category' => $category
+ 		];
+ 		if($system) {
+ 			$setarr['authorid'] = 0;
+ 			$setarr['author'] = '';
+ 		}
+-		$pkId = 0;
+-		if($oldnote['id']) {
+-			table_home_notification::t()->update($oldnote['id'], $setarr);
+-			$pkId = $oldnote['id'];
++		if (preg_match('/\A[a-f0-9]{64}\z/', (string)getglobal('config/forum_notice/atomic_ack_key'))) {
++			require_once DISCUZ_PLUGIN('forum_notice').'/storage.php';
++			$newUnread = \ForumNotice\publishNotice((int)$touid, $setarr, $categoryname, (int)$notevars['from_num']);
+ 		} else {
+-			$oldnote['new'] = 0;
+-			$pkId = table_home_notification::t()->insert($setarr, true);
+-		}
+-		$banType = ['task'];
+-
+-		if(empty($oldnote['new'])) {
+-			table_common_member::t()->increase($touid, ['newprompt' => 1]);
+-			$newprompt = table_common_member_newprompt::t()->fetch($touid);
+-			if($newprompt) {
+-				$newprompt['data'] = dunserialize($newprompt['data']);
+-				if(!empty($newprompt['data'][$categoryname])) {
+-					$newprompt['data'][$categoryname] = intval($newprompt['data'][$categoryname]) + 1;
++			$oldnote = [];
++			if ($notevars['from_id'] && $notevars['from_idtype']) {
++				$oldnote = table_home_notification::t()->fetch_by_fromid_uid($notevars['from_id'], $notevars['from_idtype'], $touid);
++			}
++			$setarr['from_num'] += $oldnote['from_num'] ?? 0;
++			if (!empty($oldnote['id'])) {
++				table_home_notification::t()->update($oldnote['id'], $setarr);
++			} else {
++				table_home_notification::t()->insert($setarr, true);
++			}
++			$newUnread = empty($oldnote['new']);
++			if ($newUnread) {
++				table_common_member::t()->increase($touid, ['newprompt' => 1]);
++				$newprompt = table_common_member_newprompt::t()->fetch($touid);
++				if ($newprompt) {
++					$newprompt['data'] = dunserialize($newprompt['data']);
++					$newprompt['data'][$categoryname] = intval($newprompt['data'][$categoryname] ?? 0) + 1;
++					table_common_member_newprompt::t()->update($touid, ['data' => serialize($newprompt['data'])]);
+ 				} else {
+-					$newprompt['data'][$categoryname] = 1;
++					table_common_member_newprompt::t()->insert_newprompt($touid, [$categoryname => 1]);
+ 				}
+-				table_common_member_newprompt::t()->update($touid, ['data' => serialize($newprompt['data'])]);
+-			} else {
+-				table_common_member_newprompt::t()->insert_newprompt($touid, [$categoryname => 1]);
+ 			}
++		}
++
++		if ($newUnread) {
+ 			require_once libfile('function/mail');
+ 			$mail_subject = lang('notification', 'mail_to_user');
+ 			sendmail_touser($touid, $mail_subject, $notestring, $type);

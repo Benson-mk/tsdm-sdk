@@ -1,0 +1,25 @@
+--- a/source/app/home/child/misc/ajax.php
++++ b/source/app/home/child/misc/ajax.php
+@@ -166,7 +166,21 @@
+ 	}
+ 	$id = intval($_GET['id']);
+ 	if($id) {
+-		table_home_notification::t()->delete_by_id_uid($id, $_G['uid']);
++		$key = getglobal('config/forum_notice/atomic_ack_key');
++		if(is_string($key) && preg_match('/\A[a-f0-9]{64}\z/', $key)
++			&& class_exists('helper_notification') && defined('helper_notification::FORUM_NOTICE_ATOMIC')) {
++			try {
++				require_once DISCUZ_PLUGIN('forum_notice').'/storage.php';
++				$uid = (int)$_G['uid'];
++				\ForumNotice\withMemberLock($uid, static function ($db, $members, $notices) use ($id, $uid) {
++					\ForumNotice\statement($db, "DELETE FROM `$notices` WHERE id = CAST(? AS SIGNED) AND uid = ?", [$id, $uid]);
++				});
++			} catch (\Throwable) {
++				system_error('error_unknow');
++			}
++		} else {
++			table_home_notification::t()->delete_by_id_uid($id, $_G['uid']);
++		}
+ 	}
+ 	showmessage('do_success');
+ 

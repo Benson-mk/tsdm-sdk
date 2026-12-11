@@ -25,7 +25,7 @@ export function nativeNotices(host: NoticeHost, beginNoticeEffect: () => (() => 
     const handoff: NativeNoticeHandoff = {
       kind: "handoff",
       destination: route.url.href,
-      warning: "Opening this native page may mark notices read, even if the response fails to load or decode.",
+      warning: "Opening this native page may mark notices read, including entries outside the displayed page. This can happen even if the response fails to load or decode.",
     };
     handoffs.set(handoff, { url: route.url, session });
     return handoff;
@@ -38,7 +38,7 @@ export function nativeNotices(host: NoticeHost, beginNoticeEffect: () => (() => 
     if (!finish) return { kind: "not-dispatched" };
     handoffs.delete(handoff as NativeNoticeHandoff);
     try {
-      const loaded = await host.request(prepared.url.href, prepared.session);
+      const loaded = await host.request(prepared.url.href, prepared.session, undefined, true);
       if (loaded.kind !== "response") return { kind: "unavailable", reason: loaded.kind, readEffect: "unknown" };
       const decoded = decodeNativeNotices(loaded.response, prepared.url.href);
       if (decoded.account.kind === "member" && decoded.account.id !== prepared.session.memberId) {

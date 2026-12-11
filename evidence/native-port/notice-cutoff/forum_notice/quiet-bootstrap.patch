@@ -1,0 +1,148 @@
+--- a/source/app/plugin/plugin.php
++++ b/source/app/plugin/plugin.php
+@@ -8,6 +8,19 @@
+ 
+ if(!defined('MITFRAME_APP')) {
+ 	exit('Access Denied');
++}
++
++if(($_GET['id'] ?? null) === 'forum_notice:unread') {
++	if($_SERVER['REQUEST_METHOD'] !== 'GET') {
++		header('Allow: GET');
++		http_response_code(405);
++		exit;
++	}
++	if(MITFRAME_APP !== 'plugin' || parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH) !== '/plugin.php'
++		|| array_diff(array_keys($_GET), ['app', 'id', 'limit', 'since', 'before'])) {
++		http_response_code(400);
++		exit;
++	}
+ }
+ 
+ if(!empty($_GET['redirect'])) {
+@@ -37,6 +50,7 @@
+ $cachelist = ['plugin', 'diytemplatename'];
+ 
+ $discuz->cachelist = $cachelist;
++$discuz->quiet_notice_read = ($_GET['id'] ?? null) === 'forum_notice:unread';
+ $discuz->init();
+ 
+ if(!empty($_GET['id'])) {
+--- a/source/class/discuz/discuz_application.php
++++ b/source/class/discuz/discuz_application.php
+@@ -32,6 +32,7 @@
+ 	var $init_mobile = true;
+ 
+ 	var $initated = false;
++	public $quiet_notice_read = false;
+ 
+ 	var $superglobal = [
+ 		'GLOBALS' => 1,
+@@ -67,7 +68,9 @@
+ 			$this->_init_user();
+ 			$this->_init_session();
+ 			$this->_init_mobile();
+-			$this->_init_cron();
++			if(!$this->quiet_notice_read) {
++				$this->_init_cron();
++			}
+ 			$this->_init_misc();
+ 			$this->_init_platform();
+ 		}
+@@ -529,7 +532,7 @@
+ 			$this->var['sid'] = $this->session->sid;
+ 			$this->var['session'] = $this->session->var;
+ 
+-			if(isset($this->var['sid']) && $this->var['sid'] !== $this->var['cookie']['sid']) {
++			if(!$this->quiet_notice_read && isset($this->var['sid']) && $this->var['sid'] !== $this->var['cookie']['sid']) {
+ 				dsetcookie('sid', $this->var['sid'], 86400);
+ 			}
+ 
+@@ -546,7 +549,7 @@
+ 				}
+ 			}
+ 
+-			if($this->var['uid'] && !$sessionclose && ($this->session->isnew || ($this->session->get('lastactivity') + 600) < TIMESTAMP)) {
++			if(!$this->quiet_notice_read && $this->var['uid'] && !$sessionclose && ($this->session->isnew || ($this->session->get('lastactivity') + 600) < TIMESTAMP)) {
+ 				$this->session->set('lastactivity', TIMESTAMP);
+ 				if($this->session->isnew) {
+ 					if($this->var['member']['lastip'] && $this->var['member']['lastvisit']) {
+@@ -633,7 +636,9 @@
+ 			unset($this->var['inajax']);
+ 		}
+ 
+-		if(empty($this->var['cookie']['lastvisit'])) {
++		if($this->quiet_notice_read) {
++			$this->var['member']['lastvisit'] = $this->var['cookie']['lastvisit'] ?? 0;
++		} elseif(empty($this->var['cookie']['lastvisit'])) {
+ 			$this->var['member']['lastvisit'] = TIMESTAMP - 3600;
+ 			dsetcookie('lastvisit', TIMESTAMP - 3600, 86400 * 30);
+ 		} else {
+@@ -765,6 +770,10 @@
+ 			periodscheck('visitbanperiods');
+ 		}
+ 
++		if($this->quiet_notice_read) {
++			return;
++		}
++
+ 		if(defined('IN_MOBILE')) {
+ 			$this->var['tpp'] = $this->var['setting']['mobile']['forum']['topicperpage'] ? intval($this->var['setting']['mobile']['forum']['topicperpage']) : ($this->var['setting']['topicperpage'] ? intval($this->var['setting']['topicperpage']) : 20);
+ 			$this->var['ppp'] = $this->var['setting']['mobile']['forum']['postperpage'] ? intval($this->var['setting']['mobile']['forum']['postperpage']) : ($this->var['setting']['postperpage'] ? intval($this->var['setting']['postperpage']) : 10);
+--- a/source/function/function_core.php
++++ b/source/function/function_core.php
+@@ -25,6 +25,9 @@
+ }
+ 
+ function updatesession() {
++	if(C::app()->quiet_notice_read) {
++		return false;
++	}
+ 	return C::app()->session->updatesession();
+ }
+ 
+--- a/source/class/discuz/discuz_session.php
++++ b/source/class/discuz/discuz_session.php
+@@ -88,6 +88,9 @@
+ 	}
+ 
+ 	public function update() {
++		if(C::app()->quiet_notice_read) {
++			return false;
++		}
+ 		if($this->sid !== null) {
+ 
+ 			if($this->isnew) {
+@@ -165,6 +168,9 @@
+ 	}
+ 
+ 	public static function updatesession() {
++		if(C::app()->quiet_notice_read) {
++			return false;
++		}
+ 		static $updated = false;
+ 		if(!$updated) {
+ 			global $_G;
+--- a/source/class/discuz/discuz_session_close.php
++++ b/source/class/discuz/discuz_session_close.php
+@@ -65,7 +65,9 @@
+ 			if(!$lastactivity) {
+ 				$lastactivity = getuserprofile('lastactivity');
+ 				$invisible = getuserprofile('invisible');
+-				dsetcookie('ulastactivity', $lastactivity.'|'.$invisible, 31536000);
++				if(!C::app()->quiet_notice_read) {
++					dsetcookie('ulastactivity', $lastactivity.'|'.$invisible, 31536000);
++				}
+ 			}
+ 			if($this->oltimestamp >= $lastactivity) {
+ 				$this->isnew = true;
+@@ -159,6 +161,9 @@
+ 	}
+ 
+ 	public function updatesession() {
++		if(C::app()->quiet_notice_read) {
++			return false;
++		}
+ 		static $updated = false;
+ 		if(!$updated && $this->isnew) {
+ 			global $_G;

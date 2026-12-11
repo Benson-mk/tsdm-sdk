@@ -1,0 +1,40 @@
+--- a/source/app/home/child/follow/feed.php
++++ b/source/app/home/child/follow/feed.php
+@@ -62,7 +62,16 @@
+ 	$lastviewtime = getuserprofile('lastactivity');
+ }
+ dsetcookie('lastviewtime', $_G['uid'].'|'.TIMESTAMP, 31536000);
+-if($_G['member']['newprompt_num']['follow']) {
++$followCleanupKey = getglobal('config/forum_notice/atomic_ack_key');
++if (is_string($followCleanupKey) && preg_match('/\A[a-f0-9]{64}\z/', $followCleanupKey)
++	&& class_exists('helper_notification') && defined('helper_notification::FORUM_NOTICE_ATOMIC')) {
++	require_once DISCUZ_PLUGIN('forum_notice').'/follow-cleanup.php';
++	try {
++		\ForumNotice\clearFollowNotices((int)$_G['uid'], 'follow');
++	} catch (\Throwable) {
++		system_error('error_unknow');
++	}
++} elseif ($_G['member']['newprompt_num']['follow']) {
+ 	table_home_notification::t()->delete_by_type('follow', $_G['uid']);
+ 	helper_notification::update_newprompt($_G['uid'], 'follow');
+ }
+--- a/source/app/home/child/follow/follower.php
++++ b/source/app/home/child/follow/follower.php
+@@ -11,7 +11,16 @@
+ }
+ 
+ $count = table_home_follow::t()->count_follow_user($uid, 1);
+-if($viewself && !empty($_G['member']['newprompt_num']['follower'])) {
++$followCleanupKey = getglobal('config/forum_notice/atomic_ack_key');
++if ($viewself && is_string($followCleanupKey) && preg_match('/\A[a-f0-9]{64}\z/', $followCleanupKey)
++	&& class_exists('helper_notification') && defined('helper_notification::FORUM_NOTICE_ATOMIC')) {
++	require_once DISCUZ_PLUGIN('forum_notice').'/follow-cleanup.php';
++	try {
++		$newfollower_list = \ForumNotice\clearFollowNotices((int)$_G['uid'], 'follower');
++	} catch (\Throwable) {
++		system_error('error_unknow');
++	}
++} elseif ($viewself && !empty($_G['member']['newprompt_num']['follower'])) {
+ 	$newfollower = table_home_notification::t()->fetch_all_by_uid($uid, -1, 'follower', 0, $_G['member']['newprompt_num']['follower']);
+ 	$newfollower_list = [];
+ 	foreach($newfollower as $val) {

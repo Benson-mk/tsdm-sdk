@@ -296,6 +296,16 @@ export function decodeNativeNotices(
     const href = safeURL(attr(node, "href"), response.url);
     return href ? routeFor(href) : null;
   });
+  let paginationCategory = actual.url;
+  const view = actual.url.searchParams.get("view");
+  if ((view === "mypost" || view === "interactive") && !actual.url.searchParams.get("type") &&
+      pageRoutes.some((route) => route?.url.searchParams.get("type"))) {
+    // Discuz can choose a subtype for an untyped URL and name it in every page link.
+    const selected = categories.filter((link) => link.current).map((link) => new URL(link.url))
+      .filter((url) => url.searchParams.get("view") === view && url.searchParams.get("type") &&
+        !url.searchParams.has("page") && !url.searchParams.has("isread"));
+    if (selected.length === 1) paginationCategory = selected[0]!;
+  }
   const readFilter =
     actual.url.searchParams.get("isread") ??
     pageRoutes[0]?.url.searchParams.get("isread") ??
@@ -306,7 +316,7 @@ export function decodeNativeNotices(
         !route ||
         route.kind !== "notices" ||
         route.url.origin !== request.url.origin ||
-        !sameCategory(route.url, actual.url) ||
+        !sameCategory(route.url, paginationCategory) ||
         route.url.searchParams.get("isread") !== readFilter
       );
     })

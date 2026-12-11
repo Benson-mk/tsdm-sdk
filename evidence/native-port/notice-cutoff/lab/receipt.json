@@ -1,0 +1,68 @@
+{
+  "date": "2026-12-12",
+  "discuzCommit": "e5ccfa4cb134981ed7de1f7c0cd8f455224e213c",
+  "engine": "11.4.14-MariaDB-ubu2404",
+  "conditionalClear": {
+    "olderOnly": "cleared",
+    "atCutoff": "newer-unread",
+    "afterCutoff": "newer-unread",
+    "reflaggedId": "newer-unread"
+  },
+  "rangeLockWaits": [
+    "newInsert",
+    "readToUnread",
+    "refreshUnread",
+    "emptyRangeInsert"
+  ],
+  "readCommitted": "incorrectly-cleared-cutoff-insert",
+  "staleReflag": {
+    "notice": 0,
+    "pm": 7,
+    "categories": [],
+    "unreadRows": 1
+  },
+  "lateProjection": {
+    "notice": 1,
+    "pm": 7,
+    "categories": {
+      "system": 1
+    },
+    "unreadRows": 0
+  },
+  "staleCategoryMap": {
+    "notice": 1,
+    "pm": 7,
+    "categories": {
+      "system": 2
+    },
+    "unreadRows": 1
+  },
+  "rollback": {
+    "InnoDB": "restored",
+    "MyISAM": "partially-applied"
+  },
+  "sharedMemberLock": {
+    "writerWaits": true,
+    "laterReflag": {
+      "notice": 1,
+      "pm": 7,
+      "categories": {
+        "system": 1
+      }
+    },
+    "earlyCutoffInsert": {
+      "notice": 2,
+      "pm": 7,
+      "categories": {
+        "system": 2
+      }
+    }
+  },
+  "inputs": {
+    "compose.yaml": "5a1257905bf529566f16773afe83aac27767d97f57e846edfeebf8423bb024b3",
+    "replay.sh": "593669413f926ed88f8bc1f41f9ca2356db3c8c38a37f23a0157033edc762b38",
+    "stock.sha256": "c605b043adbf44afbed162e8a75a583a1ad383c0a5bb6410b7ba22cff864c4bb",
+    "storage.php": "c52be5fdf44c4949219edb263019339eefd7e60d6229250dd6479ed8ad89dfa5",
+    "../../space-stock-lab/Dockerfile": "4a5a618f1728ca87958995cfcf103e777d4bda04f1cd76361e713018f35238f6"
+  }
+}

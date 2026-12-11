@@ -1,0 +1,30 @@
+services:
+  database:
+    environment:
+      MARIADB_RANDOM_ROOT_PASSWORD: ""
+      MARIADB_ROOT_HOST: localhost
+      MARIADB_ROOT_PASSWORD: ${TSDM_NOTICE_FIXTURE_ROOT_KEY:?Set the local lock observer key}
+  forum:
+    environment:
+      TSDM_NATIVE_NOTICE_DELETE_PATCH: ${TSDM_NATIVE_NOTICE_DELETE_PATCH:-1}
+      TSDM_NATIVE_FOLLOW_CLEANUP_PATCH: ${TSDM_NATIVE_FOLLOW_CLEANUP_PATCH:-1}
+      TSDM_NATIVE_NOTICE_ACK: ${TSDM_NATIVE_NOTICE_ACK:-0}
+    volumes:
+      - ${TSDM_NOTICE_FIXTURE:?Set the quiet notice fixture path}:/notice-fixture:ro
+      - ${TSDM_NOTICE_PLUGIN:?Set the quiet notice plugin path}:/notice-plugin:ro
+    command:
+      - sh
+      - -eu
+      - -c
+      - |
+        cp -R /stock/. /forum/
+        cp -R /notice-plugin /forum/source/plugin/forum_notice
+        patch --batch --forward -p1 < /notice-plugin/quiet-bootstrap.patch
+        patch --batch --forward -p1 < /notice-plugin/atomic-writer.patch
+        patch --batch --forward -p1 < /notice-plugin/primary-prompt.patch
+        patch --batch --forward -p1 < /notice-plugin/notice-page.patch
+        if [ "$$TSDM_NATIVE_FOLLOW_CLEANUP_PATCH" = 1 ]; then patch --batch --forward -p1 < /notice-plugin/follow-cleanup.patch; fi
+        if [ "$TSDM_NATIVE_NOTICE_DELETE_PATCH" = 1 ]; then patch --batch --forward -p1 < /notice-plugin/delnotice.patch; fi
+        if [ "$TSDM_NATIVE_NOTICE_ACK" = 1 ]; then php /notice-fixture/state.php configure-ack-template; fi
+        mkdir -p data/log data/plugindata data/download data/addonmd5 data/attachment
+        exec php -d display_errors=0 -S 0.0.0.0:8080 -t /forum

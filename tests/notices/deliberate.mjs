@@ -31,7 +31,7 @@ const nativePage = (id, current, pager = '', view = 'system') => `${header}<div 
 
 export async function checkNative() {
   const host = controlled([
-    { html: nativePage(51, 1) }, { html: nativePage(52, 1) },
+    { html: nativePage(51, 1), effect: true }, { html: nativePage(52, 1), effect: true },
     { html: nativePage(49, 1, page2) }, { html: nativePage(47, 2) }, { html: '<p>broken</p>' },
   ]);
   const first = host.client.prepareNativeNoticePage();
@@ -72,6 +72,31 @@ export async function checkNative() {
     categoryHost.done();
   }
 
+  const implicitView = `${inbox}&view=mypost`;
+  const rateView = `${implicitView}&type=rate`;
+  const selectedTab = (type) => `<li class="a"><a href="${implicitView}&type=${type}">${type}</a></li>`;
+  const typedPage = (tabs, pager = `${rateView}&isread=1&page=2`) =>
+    nativePage(51, 1, pager, 'mypost').replace('</ul>', `${tabs}</ul>`);
+  const implicitCases = [
+    ['selected subtype binds implicit pager', selectedTab('rate'), undefined, 'notices'],
+    ['implicit pager with no selected subtype', '', undefined, 'unavailable'],
+    ['implicit pager disagrees with selected subtype', selectedTab('post'), undefined, 'unavailable'],
+    ['implicit pager has two selected subtypes', selectedTab('post') + selectedTab('rate'), undefined, 'unavailable'],
+    ['implicit pager mixes subtype links', selectedTab('rate'), `${rateView}&isread=1&page=2`, 'unavailable'],
+  ];
+  for (const [name, tabs, pager, expected] of implicitCases) {
+    let html = typedPage(tabs, pager);
+    if (name === 'implicit pager mixes subtype links') {
+      html = html.replace('>Next</a>', `>Next</a><a href="${implicitView}&type=post&isread=1&page=3">3</a>`);
+    }
+    const portal = controlled([{ html, effect: true }]);
+    const result = await portal.client.openNativeNoticePage(portal.client.prepareNativeNoticePage(origin + implicitView));
+    record(name, { kind: expected, next: expected === 'notices' ? origin + rateView + '&isread=1&page=2' : null, trace: [`GET ${implicitView}`] }, {
+      kind: result.kind, next: result.kind === 'notices' ? result.pages.links[0].url : null, trace: portal.trace,
+    });
+    portal.done();
+  }
+
   const lost = controlled([{ lost: true }]);
   const lostPage = await lost.client.openNativeNoticePage(lost.client.prepareNativeNoticePage(origin + `${inbox}&isread=1`));
   record('lost native history response', { kind: 'unavailable', reason: 'network', readEffect: 'unknown', trace: [`GET ${inbox}&isread=1`] }, { ...lostPage, trace: lost.trace });
@@ -108,7 +133,71 @@ const refusal = { ...success, message_key: 'submit_invalid' };
 const addRequest = (authorId = '9') => `POST ${formPost} formhash=fixture-ignore&ignoresubmit=true&handlekey=noticeignore&feedignoresubmit=true&authorid=${authorId}`;
 const removeRequest = `POST ${privacyPost} formhash=fixture-privacy&privacy2submit=true&hook_extra=kept&privacy%5Bfilter_gid%5D%5B1%5D=1&privacy%5Bfilter_icon%5D%5Bdoing%7C6%5D=doing%7C6&privacy%5Bfilter_note%5D%5Bsystem%7C0%5D=system%7C0`;
 
+const native = { representation: 'native' };
+const nativeGet = `${ignoreLink}&infloat=yes&inajax=1`;
+const nativeFormPost = `${formRoute}&type=post&id=0&inajax=1`;
+const nativeReply = { html: '<div id="messagetext" class="alert_right"><p>操作成功</p></div>' };
+const nativeBox = (kind, key, title, checked = true, value = key) =>
+  `<label><input type="checkbox" name="privacy[filter_${kind}][${key}]" value="${value}"${checked ? ' checked' : ''}>${title}</label>`;
+const save = '<button type="submit" name="privacy2submit" value="true">Save</button>';
+const servedPrivacy = (notes, extra = '', actor = header) => ({ html: `<html><head><title>Privacy</title></head><body>${actor}<div id="ct">
+  <form method="post" action="${privacyRoute}"><input type="hidden" name="formhash" value="a1b2c3d4">
+    ${nativeBox('gid', '1', 'Keep group')}${nativeBox('gid', '2', 'Unchecked', false)}${save}
+    ${nativeBox('icon', '1003', 'Keep feed', true, '1')}${notes}${extra}${save}
+  </form></div></body></html>` });
+const nativeWindow = (hash = 'a1b2c3d4', destination = `${formRoute}&type=post&id=0`) => ({ html: `<root><![CDATA[
+  <h3><em id="return_noticeignore">Ignore notification</em></h3>
+  <form method="post" action="${destination}">
+  <input type="hidden" name="ignoresubmit" value="true"><input type="hidden" name="formhash" value="${hash}">
+  <input type="hidden" name="handlekey" value="noticeignore"><input type="hidden" name="referer" value="home.php?mod=space&amp;do=notice">
+  <label><input type="radio" name="authorid" value="9" checked>Author</label>
+  <label><input type="radio" name="authorid" value="0">Everybody</label>
+  <button type="submit" name="feedignoresubmit" value="true">Ignore</button></form>]]></root>` });
+const nativeRule = nativeBox('note', 'post|9', rule.label, true, '1');
+const nativeRetained = nativeBox('note', 'system|0', retained.label, true, '1');
+
+async function checkNativeIgnore() {
+  const browse = controlled([servedPrivacy(''), servedPrivacy(nativeRetained), nativeWindow()]);
+  record('native privacy filter qualifies empty rules',
+    { kind: 'rules', rules: [], trace: [`GET ${privacyRoute}`] },
+    { ...await browse.client.loadNoticeIgnoreRules(native), trace: [...browse.trace] });
+  record('native ignore form requires matching privacy and window tokens',
+    { kind: 'form', target, scopes: ['author', 'everybody'], trace: [`GET ${privacyRoute}`, `GET ${nativeGet}`] },
+    { ...await browse.client.loadNoticeIgnoreForm(target, native), trace: browse.trace.slice(1) });
+  browse.done();
+  const add = controlled([servedPrivacy(nativeRetained), nativeWindow(), nativeReply, servedPrivacy(nativeRetained + nativeRule)]);
+  const added = await add.client.addNoticeIgnoreRule(target, 'author', native);
+  record('native ignore submits one author and verifies the new rule',
+    { kind: 'applied', rules: [retained, rule], trace: [`GET ${privacyRoute}`, `GET ${nativeGet}`, `POST ${nativeFormPost} ignoresubmit=true&formhash=a1b2c3d4&handlekey=noticeignore&referer=home.php%3Fmod%3Dspace%26do%3Dnotice&feedignoresubmit=true&authorid=9`, `GET ${privacyRoute}`] },
+    { ...added, trace: add.trace });
+  add.done();
+  const remove = controlled([servedPrivacy(nativeRetained + nativeRule), nativeReply, servedPrivacy(nativeRetained)]);
+  const removed = await remove.client.removeNoticeIgnoreRule(target, native);
+  record('native removal preserves checked groups, feeds, and other notice rules',
+    { kind: 'applied', rules: [retained], trace: [`GET ${privacyRoute}`, `POST ${privacyRoute} formhash=a1b2c3d4&privacy2submit=true&privacy%5Bfilter_gid%5D%5B1%5D=1&privacy%5Bfilter_icon%5D%5B1003%5D=1&privacy%5Bfilter_note%5D%5Bsystem%7C0%5D=1`, `GET ${privacyRoute}`] },
+    { ...removed, trace: remove.trace });
+  remove.done();
+  for (const [name, responses, expectedPaths] of [
+    ['different form token', [servedPrivacy(''), nativeWindow('0a0b0c0d')], [privacyRoute, nativeGet]],
+    ['projection action', [servedPrivacy(''), nativeWindow('a1b2c3d4', `${formRoute}&type=post&tsdmapp=json`)], [privacyRoute, nativeGet]],
+    ['wrong privacy viewer', [servedPrivacy('', '', header.replace('uid=34', 'uid=35'))], [privacyRoute]],
+    ['unknown privacy control', [servedPrivacy('', '<select name="extra"><option value="1">Unknown</option></select>')], [privacyRoute]],
+  ]) {
+    const fixture = controlled(responses);
+    const outcome = await fixture.client.addNoticeIgnoreRule(target, 'author', native);
+    record(`native ignore stops before write for ${name}`,
+      { kind: 'not-dispatched', trace: expectedPaths.map(path => `GET ${path}`) },
+      { kind: outcome.kind, trace: fixture.trace });
+    fixture.done();
+  }
+  const unknown = controlled([servedPrivacy(''), nativeWindow(), { html: '<p>Unknown reply</p>' }, servedPrivacy(nativeRule)]);
+  record('native ignore needs explicit success even with a matching readback', 'unknown-effect',
+    (await unknown.client.addNoticeIgnoreRule(target, 'author', native)).kind);
+  unknown.done();
+}
+
 export async function checkIgnore() {
+  await checkNativeIgnore();
   const destination = origin + `${ignoreLink}&infloat=yes&inajax=1`;
   for (const [name, status, expected] of [
     ['unadvertised notice-ignore form gives the native destination', { ...advertised, forms: [] }, { kind: 'handoff', destination }],

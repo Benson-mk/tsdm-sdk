@@ -53,6 +53,7 @@ export function controlled(responses) {
         const planned = responses.shift();
         assert.ok(planned, `unexpected dispatch: ${trace.at(-1)}`);
         const entry = typeof planned === 'function' ? await planned() : planned;
+        if ('effect' in entry) assert.equal(options.effect, entry.effect);
         if (entry.session) session = entry.session;
         if (entry.lost) throw new Error('response dropped after controlled dispatch');
         return {

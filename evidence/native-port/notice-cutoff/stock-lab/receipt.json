@@ -1,0 +1,3136 @@
+{
+  "date": "2026-12-12",
+  "node": "v26.0.0",
+  "discuzCommit": "e5ccfa4cb134981ed7de1f7c0cd8f455224e213c",
+  "fixture": "stock setup and native logins over loopback HTTPS; optional shared Redis",
+  "archiveSHA256": "3f9f6d23cb0bafb3ee117ebc8c6460dc41d74d0ef03c08e223e0b424013952d7",
+  "nativeSDKRequests": 6,
+  "nativeContinuationRequests": 2,
+  "appRequests": 0,
+  "unread": 203,
+  "sharedSecondCursor": true,
+  "largeAdjacentIds": true,
+  "emptyContinuationRetainsCount": true,
+  "sessionBanRefused": true,
+  "ipBanRefused": true,
+  "presenceUnchanged": true,
+  "sessionClosePresenceUnchanged": true,
+  "sessionCloseIpBanRefused": true,
+  "sessionCloseControlChangedPresence": true,
+  "regularControlChangedPresence": true,
+  "noticeAndPmStateUnchanged": true,
+  "producer": {
+    "archiveSHA256": "3f9f6d23cb0bafb3ee117ebc8c6460dc41d74d0ef03c08e223e0b424013952d7",
+    "nativePostRequests": 3,
+    "nativeSDKRequests": 2,
+    "appRequests": 0,
+    "groupedSameIdRefreshed": true,
+    "promptCountStable": true,
+    "pmPromptUnchanged": true
+  },
+  "acknowledgement": {
+    "archiveSHA256": "3f9f6d23cb0bafb3ee117ebc8c6460dc41d74d0ef03c08e223e0b424013952d7",
+    "nativeSDKRequests": 14,
+    "nativeAcknowledgementPosts": 6,
+    "appRequests": 0,
+    "laterRefreshDeferred": true,
+    "exactCutoffDeferred": true,
+    "olderBacklogCleared": true,
+    "storageFailureRolledBack": true,
+    "writerAfterClearRestoredPrompt": true,
+    "otherMemberAndPmUnchanged": true,
+    "separateHeaderReadback": true,
+    "unauthorizedProofsRefused": true,
+    "overlap": {
+      "writerFirst": {
+        "waits": [
+          "grouped-notice-row",
+          "recipient-member-row"
+        ],
+        "acknowledgement": "newer-unread",
+        "unread": 2,
+        "groupedCount": 2
+      },
+      "acknowledgementFirst": {
+        "waits": [
+          "grouped-notice-row",
+          "recipient-member-row"
+        ],
+        "acknowledgement": "cleared",
+        "unread": 1,
+        "groupedCount": 1
+      }
+    }
+  },
+  "redisAcknowledgement": {
+    "archiveSHA256": "3f9f6d23cb0bafb3ee117ebc8c6460dc41d74d0ef03c08e223e0b424013952d7",
+    "nativeSDKRequests": 14,
+    "nativeAcknowledgementPosts": 6,
+    "appRequests": 0,
+    "laterRefreshDeferred": true,
+    "exactCutoffDeferred": true,
+    "olderBacklogCleared": true,
+    "storageFailureRolledBack": true,
+    "writerAfterClearRestoredPrompt": true,
+    "otherMemberAndPmUnchanged": true,
+    "separateHeaderReadback": true,
+    "unauthorizedProofsRefused": true,
+    "redis": {
+      "primedBothKeys": true,
+      "evictedBothKeys": true,
+      "lateRefillObserved": true,
+      "freshHeaderStayedCurrent": true,
+      "freshCategoryMenuStayedCurrent": true,
+      "cachedZeroDidNotHideNewBadge": true,
+      "userstatusAndOtherMemberVerified": true
+    },
+    "overlap": {
+      "writerFirst": {
+        "waits": [
+          "grouped-notice-row",
+          "recipient-member-row"
+        ],
+        "acknowledgement": "newer-unread",
+        "unread": 2,
+        "groupedCount": 2
+      },
+      "acknowledgementFirst": {
+        "waits": [
+          "grouped-notice-row",
+          "recipient-member-row"
+        ],
+        "acknowledgement": "cleared",
+        "unread": 1,
+        "groupedCount": 1
+      }
+    }
+  },
+  "noticePage": {
+    "archiveSHA256": "3f9f6d23cb0bafb3ee117ebc8c6460dc41d74d0ef03c08e223e0b424013952d7",
+    "appRequests": 0,
+    "nativeSDKRequests": 14,
+    "nativePageRequests": 10,
+    "nativeAcknowledgementPosts": 2,
+    "nativeBrowserIgnoreRequests": 2,
+    "cases": [
+      "page-two-clears-off-page",
+      "implicit-badged-subtype",
+      "explicit-ignore-all",
+      "implicit-subtype-pagination",
+      "read-only-visible-page-removes-bucket",
+      "category-row-scope-and-bucket",
+      "ignore-with-category-retains-other-buckets",
+      "follow-only-total-fallback",
+      "category-commits-before-cutoff",
+      "cutoff-defers-before-category",
+      "notice-page-storage-failure-rolls-back"
+    ]
+  },
+  "redisNoticePage": {
+    "archiveSHA256": "3f9f6d23cb0bafb3ee117ebc8c6460dc41d74d0ef03c08e223e0b424013952d7",
+    "appRequests": 0,
+    "nativeSDKRequests": 14,
+    "nativePageRequests": 10,
+    "nativeAcknowledgementPosts": 2,
+    "nativeBrowserIgnoreRequests": 2,
+    "cases": [
+      "page-two-clears-off-page",
+      "implicit-badged-subtype",
+      "explicit-ignore-all",
+      "implicit-subtype-pagination",
+      "read-only-visible-page-removes-bucket",
+      "category-row-scope-and-bucket",
+      "ignore-with-category-retains-other-buckets",
+      "follow-only-total-fallback",
+      "category-commits-before-cutoff",
+      "cutoff-defers-before-category",
+      "notice-page-storage-failure-rolls-back"
+    ]
+  },
+  "followCleanup": {
+    "sqlOnly": {
+      "archiveSHA256": "3f9f6d23cb0bafb3ee117ebc8c6460dc41d74d0ef03c08e223e0b424013952d7",
+      "cache": "sql-only",
+      "acknowledgementEnabled": true,
+      "appRequests": 0,
+      "nativeSDKRequests": 12,
+      "cases": [
+        {
+          "name": "native-follow-produced-both-follower-notices"
+        },
+        {
+          "name": "remote-followers-preserve-both-members",
+          "status": 200
+        },
+        {
+          "name": "feed-deletes-read-and-unread-follow-only",
+          "status": 200
+        },
+        {
+          "name": "own-followers-highlight-from-history-and-delete-only-follower",
+          "status": 200
+        },
+        {
+          "name": "follower-badge-count-limits-highlight-selection"
+        },
+        {
+          "name": "no-key-preserves-read-and-unread-history"
+        },
+        {
+          "name": "hidden-map-preserves-read-and-unread-history"
+        },
+        {
+          "name": "follow-last-key-removes-map-and-zeroes-total"
+        },
+        {
+          "name": "follow-projection-failure-rolls-back",
+          "status": 503
+        },
+        {
+          "name": "follow-cleanup-first-exact-cutoff",
+          "status": 200,
+          "waits": [
+            "grouped-notice-row",
+            "recipient-member-row"
+          ],
+          "acknowledgement": "cleared"
+        },
+        {
+          "name": "follow-cutoff-first-exact-cutoff",
+          "status": 200,
+          "waits": [
+            "grouped-notice-row",
+            "recipient-member-row"
+          ],
+          "acknowledgement": "newer-unread"
+        },
+        {
+          "name": "follow-cutoff-first-older-only",
+          "status": 200,
+          "waits": [
+            "grouped-notice-row",
+            "recipient-member-row"
+          ],
+          "acknowledgement": "cleared"
+        },
+        {
+          "name": "follower-last-key-removes-map-and-zeroes-total"
+        },
+        {
+          "name": "follower-projection-failure-rolls-back",
+          "status": 503
+        },
+        {
+          "name": "follower-cleanup-first-exact-cutoff",
+          "status": 200,
+          "waits": [
+            "grouped-notice-row",
+            "recipient-member-row"
+          ],
+          "acknowledgement": "cleared"
+        },
+        {
+          "name": "follower-cutoff-first-exact-cutoff",
+          "status": 200,
+          "waits": [
+            "grouped-notice-row",
+            "recipient-member-row"
+          ],
+          "acknowledgement": "newer-unread"
+        },
+        {
+          "name": "follower-cutoff-first-older-only",
+          "status": 200,
+          "waits": [
+            "grouped-notice-row",
+            "recipient-member-row"
+          ],
+          "acknowledgement": "cleared"
+        }
+      ],
+      "failures": []
+    },
+    "redis": {
+      "archiveSHA256": "3f9f6d23cb0bafb3ee117ebc8c6460dc41d74d0ef03c08e223e0b424013952d7",
+      "cache": "redis",
+      "acknowledgementEnabled": true,
+      "appRequests": 0,
+      "nativeSDKRequests": 12,
+      "cases": [
+        {
+          "name": "native-follow-produced-both-follower-notices"
+        },
+        {
+          "name": "remote-followers-preserve-both-members",
+          "status": 200
+        },
+        {
+          "name": "feed-deletes-read-and-unread-follow-only",
+          "status": 200
+        },
+        {
+          "name": "own-followers-highlight-from-history-and-delete-only-follower",
+          "status": 200
+        },
+        {
+          "name": "follower-badge-count-limits-highlight-selection"
+        },
+        {
+          "name": "no-key-preserves-read-and-unread-history"
+        },
+        {
+          "name": "hidden-map-preserves-read-and-unread-history"
+        },
+        {
+          "name": "follow-last-key-removes-map-and-zeroes-total"
+        },
+        {
+          "name": "follow-projection-failure-rolls-back",
+          "status": 503
+        },
+        {
+          "name": "follow-cleanup-first-exact-cutoff",
+          "status": 200,
+          "waits": [
+            "grouped-notice-row",
+            "recipient-member-row"
+          ],
+          "acknowledgement": "cleared"
+        },
+        {
+          "name": "follow-cutoff-first-exact-cutoff",
+          "status": 200,
+          "waits": [
+            "grouped-notice-row",
+            "recipient-member-row"
+          ],
+          "acknowledgement": "newer-unread"
+        },
+        {
+          "name": "follow-cutoff-first-older-only",
+          "status": 200,
+          "waits": [
+            "grouped-notice-row",
+            "recipient-member-row"
+          ],
+          "acknowledgement": "cleared"
+        },
+        {
+          "name": "follower-last-key-removes-map-and-zeroes-total"
+        },
+        {
+          "name": "follower-projection-failure-rolls-back",
+          "status": 503
+        },
+        {
+          "name": "follower-cleanup-first-exact-cutoff",
+          "status": 200,
+          "waits": [
+            "grouped-notice-row",
+            "recipient-member-row"
+          ],
+          "acknowledgement": "cleared"
+        },
+        {
+          "name": "follower-cutoff-first-exact-cutoff",
+          "status": 200,
+          "waits": [
+            "grouped-notice-row",
+            "recipient-member-row"
+          ],
+          "acknowledgement": "newer-unread"
+        },
+        {
+          "name": "follower-cutoff-first-older-only",
+          "status": 200,
+          "waits": [
+            "grouped-notice-row",
+            "recipient-member-row"
+          ],
+          "acknowledgement": "cleared"
+        }
+      ],
+      "failures": []
+    },
+    "operatorKeyOff": {
+      "archiveSHA256": "3f9f6d23cb0bafb3ee117ebc8c6460dc41d74d0ef03c08e223e0b424013952d7",
+      "cache": "sql-only",
+      "acknowledgementEnabled": false,
+      "appRequests": 0,
+      "nativeSDKRequests": 0,
+      "cases": [
+        {
+          "name": "native-follow-produced-both-follower-notices"
+        },
+        {
+          "name": "remote-followers-preserve-both-members",
+          "status": 200
+        },
+        {
+          "name": "feed-deletes-read-and-unread-follow-only",
+          "status": 200
+        },
+        {
+          "name": "own-followers-highlight-from-history-and-delete-only-follower",
+          "status": 200
+        },
+        {
+          "name": "follower-badge-count-limits-highlight-selection"
+        },
+        {
+          "name": "no-key-preserves-read-and-unread-history"
+        },
+        {
+          "name": "hidden-map-preserves-read-and-unread-history"
+        },
+        {
+          "name": "follow-last-key-removes-map-and-zeroes-total"
+        },
+        {
+          "name": "follower-last-key-removes-map-and-zeroes-total"
+        }
+      ],
+      "failures": []
+    },
+    "patchOff": {
+      "archiveSHA256": "3f9f6d23cb0bafb3ee117ebc8c6460dc41d74d0ef03c08e223e0b424013952d7",
+      "cache": "sql-only",
+      "acknowledgementEnabled": true,
+      "appRequests": 0,
+      "nativeSDKRequests": 12,
+      "cases": [
+        {
+          "name": "native-follow-produced-both-follower-notices"
+        },
+        {
+          "name": "remote-followers-preserve-both-members",
+          "status": 200
+        },
+        {
+          "name": "feed-deletes-read-and-unread-follow-only",
+          "status": 200
+        },
+        {
+          "name": "own-followers-highlight-from-history-and-delete-only-follower",
+          "status": 200
+        },
+        {
+          "name": "follower-badge-count-limits-highlight-selection"
+        },
+        {
+          "name": "no-key-preserves-read-and-unread-history"
+        },
+        {
+          "name": "hidden-map-preserves-read-and-unread-history"
+        },
+        {
+          "name": "follow-last-key-removes-map-and-zeroes-total"
+        },
+        {
+          "name": "follower-last-key-removes-map-and-zeroes-total"
+        }
+      ],
+      "failures": [
+        {
+          "name": "follow-projection-failure-rolls-back",
+          "error": "A prompt-store failure must roll back deleted history\n+ actual - expected\n... Skipped lines\n\n  {\n    category: {\n      follow: 1\n    },\n    other: [\n...\n        authorid: '0',\n-       category: '5',\n-       dateline: '1797014653',\n-       from_id: '2',\n-       from_idtype: '',\n-       from_num: 3,\n-       id: '38',\n-       new: 0,\n-       type: 'follow'\n-     },\n-     {\n-       authorid: '0',\n-       category: '5',\n-       dateline: '1797014654',\n-       from_id: '2',\n-       from_idtype: '',\n-       from_num: 4,\n-       id: '39',\n-       new: 1,\n-       type: 'follow'\n-     },\n-     {\n-       authorid: '0',\n        category: '6',\n        dateline: '1797014655',\n        from_id: '3',\n        from_idtype: '',\n        from_num: 5,\n"
+        },
+        {
+          "name": "follow-cleanup-first-exact-cutoff",
+          "error": "Missing InnoDB wait for pre_common_member behind connection 77"
+        },
+        {
+          "name": "follow-cutoff-first-exact-cutoff",
+          "error": "Missing InnoDB wait for pre_common_member behind connection 146"
+        },
+        {
+          "name": "follow-cutoff-first-older-only",
+          "error": "Missing InnoDB wait for pre_common_member behind connection 209"
+        },
+        {
+          "name": "follower-projection-failure-rolls-back",
+          "error": "A prompt-store failure must roll back deleted history\n+ actual - expected\n... Skipped lines\n\n  {\n    category: {\n      follower: 1\n    },\n    other: [\n...\n        authorid: '0',\n-       category: '6',\n-       dateline: '1797014688',\n-       from_id: '3',\n-       from_idtype: '',\n-       from_num: 5,\n-       id: '75',\n-       new: 1,\n-       type: 'follower'\n-     },\n-     {\n-       authorid: '0',\n-       category: '6',\n-       dateline: '1797014689',\n-       from_id: '2',\n-       from_idtype: '',\n-       from_num: 0,\n-       id: '76',\n-       new: 0,\n-       type: 'follower'\n-     },\n-     {\n-       authorid: '0',\n        category: '3',\n        dateline: '1797014690',\n        from_id: '0',\n        from_idtype: '',\n        from_num: 9,\n"
+        },
+        {
+          "name": "follower-cleanup-first-exact-cutoff",
+          "error": "Missing InnoDB wait for pre_common_member behind connection 288"
+        },
+        {
+          "name": "follower-cutoff-first-exact-cutoff",
+          "error": "Missing InnoDB wait for pre_common_member behind connection 357"
+        },
+        {
+          "name": "follower-cutoff-first-older-only",
+          "error": "Missing InnoDB wait for pre_common_member behind connection 428"
+        }
+      ]
+    }
+  },
+  "individualDelete": {
+    "sqlOnly": {
+      "discuzCommit": "e5ccfa4cb134981ed7de1f7c0cd8f455224e213c",
+      "archiveSHA256": "3f9f6d23cb0bafb3ee117ebc8c6460dc41d74d0ef03c08e223e0b424013952d7",
+      "node": "v26.0.0",
+      "configuration": {
+        "keyConfigured": true,
+        "writerInstalled": true,
+        "driver": "db_driver_mysqli"
+      },
+      "candidateApplied": true,
+      "nativeSDKRequests": 4,
+      "nativeAcknowledgmentPosts": 2,
+      "appRequests": 0,
+      "parity": [
+        "foreign-A-to-B",
+        "foreign-B-to-A",
+        "missing-ID",
+        "zero-ID",
+        "negative-ID",
+        "guest",
+        "owned-read-history",
+        "owned-unread",
+        "repeated-ID",
+        "exact-adjacent-bigint-ID"
+      ],
+      "requests": [
+        {
+          "actor": "A",
+          "method": "GET",
+          "path": "/home.php?mod=misc&ac=ajax&op=delnotice&inajax=1&id=3",
+          "status": 200,
+          "outcome": "do_success"
+        },
+        {
+          "actor": "B",
+          "method": "GET",
+          "path": "/home.php?mod=misc&ac=ajax&op=delnotice&inajax=1&id=2",
+          "status": 200,
+          "outcome": "do_success"
+        },
+        {
+          "actor": "A",
+          "method": "GET",
+          "path": "/home.php?mod=misc&ac=ajax&op=delnotice&inajax=1&id=1004",
+          "status": 200,
+          "outcome": "do_success"
+        },
+        {
+          "actor": "A",
+          "method": "GET",
+          "path": "/home.php?mod=misc&ac=ajax&op=delnotice&inajax=1&id=0",
+          "status": 200,
+          "outcome": "do_success"
+        },
+        {
+          "actor": "A",
+          "method": "GET",
+          "path": "/home.php?mod=misc&ac=ajax&op=delnotice&inajax=1&id=-1",
+          "status": 200,
+          "outcome": "do_success"
+        },
+        {
+          "actor": "guest",
+          "method": "GET",
+          "path": "/home.php?mod=misc&ac=ajax&op=delnotice&inajax=1&id=2",
+          "status": 200,
+          "outcome": "guest-refused"
+        },
+        {
+          "actor": "A",
+          "method": "GET",
+          "path": "/home.php?mod=misc&ac=ajax&op=delnotice&inajax=1&id=4",
+          "status": 200,
+          "outcome": "do_success"
+        },
+        {
+          "actor": "A",
+          "method": "GET",
+          "path": "/home.php?mod=misc&ac=ajax&op=delnotice&inajax=1&id=2",
+          "status": 200,
+          "outcome": "do_success"
+        },
+        {
+          "actor": "A",
+          "method": "GET",
+          "path": "/home.php?mod=misc&ac=ajax&op=delnotice&inajax=1&id=2",
+          "status": 200,
+          "outcome": "do_success"
+        },
+        {
+          "actor": "A",
+          "method": "GET",
+          "path": "/home.php?mod=misc&ac=ajax&op=delnotice&inajax=1&id=6",
+          "status": 200,
+          "outcome": "do_success"
+        },
+        {
+          "actor": "A",
+          "method": "GET",
+          "path": "/home.php?mod=misc&ac=ajax&op=delnotice&inajax=1&id=8",
+          "status": 200,
+          "outcome": "do_success"
+        },
+        {
+          "actor": "A",
+          "method": "GET",
+          "path": "/home.php?mod=misc&ac=ajax&op=delnotice&inajax=1&id=9007199254740993",
+          "status": 200,
+          "outcome": "do_success"
+        }
+      ],
+      "paritySnapshots": {
+        "original": {
+          "owner": {
+            "rows": [
+              {
+                "id": "1",
+                "uid": 1,
+                "type": "post",
+                "new": 1,
+                "authorid": 0,
+                "author": "",
+                "note": "Native notice page fixture post 1",
+                "dateline": 1797014594,
+                "from_id": 0,
+                "from_idtype": "",
+                "from_num": 2,
+                "category": 1
+              },
+              {
+                "id": "2",
+                "uid": 1,
+                "type": "system",
+                "new": 1,
+                "authorid": 0,
+                "author": "",
+                "note": "Native notice page fixture system 1",
+                "dateline": 1797014595,
+                "from_id": 0,
+                "from_idtype": "",
+                "from_num": 2,
+                "category": 3
+              },
+              {
+                "id": "4",
+                "uid": 1,
+                "type": "magic",
+                "new": 0,
+                "authorid": 2,
+                "author": "labmember",
+                "note": "Disposable read notice",
+                "dateline": 1797014534,
+                "from_id": 41,
+                "from_idtype": "fixture",
+                "from_num": 4,
+                "category": 3
+              }
+            ],
+            "prompts": {
+              "newprompt": 2,
+              "newpm": 7
+            },
+            "rawMap": "a:2:{s:4:\"post\";i:1;s:6:\"system\";i:1;}"
+          },
+          "other": {
+            "rows": [
+              {
+                "id": "3",
+                "uid": 2,
+                "type": "system",
+                "new": 1,
+                "authorid": 0,
+                "author": "",
+                "note": "Independent member notice",
+                "dateline": 1797014653,
+                "from_id": 0,
+                "from_idtype": "",
+                "from_num": 1,
+                "category": 3
+              }
+            ],
+            "prompts": {
+              "newprompt": 1,
+              "newpm": 3
+            },
+            "rawMap": "a:1:{s:6:\"system\";i:1;}"
+          }
+        },
+        "afterRead": {
+          "owner": {
+            "rows": [
+              {
+                "id": "1",
+                "uid": 1,
+                "type": "post",
+                "new": 1,
+                "authorid": 0,
+                "author": "",
+                "note": "Native notice page fixture post 1",
+                "dateline": 1797014594,
+                "from_id": 0,
+                "from_idtype": "",
+                "from_num": 2,
+                "category": 1
+              },
+              {
+                "id": "2",
+                "uid": 1,
+                "type": "system",
+                "new": 1,
+                "authorid": 0,
+                "author": "",
+                "note": "Native notice page fixture system 1",
+                "dateline": 1797014595,
+                "from_id": 0,
+                "from_idtype": "",
+                "from_num": 2,
+                "category": 3
+              }
+            ],
+            "prompts": {
+              "newprompt": 2,
+              "newpm": 7
+            },
+            "rawMap": "a:2:{s:4:\"post\";i:1;s:6:\"system\";i:1;}"
+          },
+          "other": {
+            "rows": [
+              {
+                "id": "3",
+                "uid": 2,
+                "type": "system",
+                "new": 1,
+                "authorid": 0,
+                "author": "",
+                "note": "Independent member notice",
+                "dateline": 1797014653,
+                "from_id": 0,
+                "from_idtype": "",
+                "from_num": 1,
+                "category": 3
+              }
+            ],
+            "prompts": {
+              "newprompt": 1,
+              "newpm": 3
+            },
+            "rawMap": "a:1:{s:6:\"system\";i:1;}"
+          }
+        },
+        "afterUnread": {
+          "owner": {
+            "rows": [
+              {
+                "id": "1",
+                "uid": 1,
+                "type": "post",
+                "new": 1,
+                "authorid": 0,
+                "author": "",
+                "note": "Native notice page fixture post 1",
+                "dateline": 1797014594,
+                "from_id": 0,
+                "from_idtype": "",
+                "from_num": 2,
+                "category": 1
+              }
+            ],
+            "prompts": {
+              "newprompt": 2,
+              "newpm": 7
+            },
+            "rawMap": "a:2:{s:4:\"post\";i:1;s:6:\"system\";i:1;}"
+          },
+          "other": {
+            "rows": [
+              {
+                "id": "3",
+                "uid": 2,
+                "type": "system",
+                "new": 1,
+                "authorid": 0,
+                "author": "",
+                "note": "Independent member notice",
+                "dateline": 1797014653,
+                "from_id": 0,
+                "from_idtype": "",
+                "from_num": 1,
+                "category": 3
+              }
+            ],
+            "prompts": {
+              "newprompt": 1,
+              "newpm": 3
+            },
+            "rawMap": "a:1:{s:6:\"system\";i:1;}"
+          }
+        },
+        "beforeBigint": {
+          "owner": {
+            "rows": [
+              {
+                "id": "7",
+                "uid": 1,
+                "type": "post",
+                "new": 1,
+                "authorid": 0,
+                "author": "",
+                "note": "Native notice page fixture post 1",
+                "dateline": 1797014596,
+                "from_id": 0,
+                "from_idtype": "",
+                "from_num": 2,
+                "category": 1
+              },
+              {
+                "id": "9007199254740992",
+                "uid": 1,
+                "type": "magic",
+                "new": 0,
+                "authorid": 0,
+                "author": "",
+                "note": "Disposable adjacent ID control",
+                "dateline": 1797014536,
+                "from_id": 0,
+                "from_idtype": "",
+                "from_num": 0,
+                "category": 3
+              },
+              {
+                "id": "9007199254740993",
+                "uid": 1,
+                "type": "magic",
+                "new": 0,
+                "authorid": 0,
+                "author": "",
+                "note": "Disposable adjacent ID control",
+                "dateline": 1797014536,
+                "from_id": 0,
+                "from_idtype": "",
+                "from_num": 0,
+                "category": 3
+              }
+            ],
+            "prompts": {
+              "newprompt": 2,
+              "newpm": 7
+            },
+            "rawMap": "a:2:{s:4:\"post\";i:1;s:6:\"system\";i:1;}"
+          },
+          "other": {
+            "rows": [
+              {
+                "id": "3",
+                "uid": 2,
+                "type": "system",
+                "new": 1,
+                "authorid": 0,
+                "author": "",
+                "note": "Independent member notice",
+                "dateline": 1797014653,
+                "from_id": 0,
+                "from_idtype": "",
+                "from_num": 1,
+                "category": 3
+              }
+            ],
+            "prompts": {
+              "newprompt": 1,
+              "newpm": 3
+            },
+            "rawMap": "a:1:{s:6:\"system\";i:1;}"
+          }
+        },
+        "afterBigint": {
+          "owner": {
+            "rows": [
+              {
+                "id": "7",
+                "uid": 1,
+                "type": "post",
+                "new": 1,
+                "authorid": 0,
+                "author": "",
+                "note": "Native notice page fixture post 1",
+                "dateline": 1797014596,
+                "from_id": 0,
+                "from_idtype": "",
+                "from_num": 2,
+                "category": 1
+              },
+              {
+                "id": "9007199254740992",
+                "uid": 1,
+                "type": "magic",
+                "new": 0,
+                "authorid": 0,
+                "author": "",
+                "note": "Disposable adjacent ID control",
+                "dateline": 1797014536,
+                "from_id": 0,
+                "from_idtype": "",
+                "from_num": 0,
+                "category": 3
+              }
+            ],
+            "prompts": {
+              "newprompt": 2,
+              "newpm": 7
+            },
+            "rawMap": "a:2:{s:4:\"post\";i:1;s:6:\"system\";i:1;}"
+          },
+          "other": {
+            "rows": [
+              {
+                "id": "3",
+                "uid": 2,
+                "type": "system",
+                "new": 1,
+                "authorid": 0,
+                "author": "",
+                "note": "Independent member notice",
+                "dateline": 1797014653,
+                "from_id": 0,
+                "from_idtype": "",
+                "from_num": 1,
+                "category": 3
+              }
+            ],
+            "prompts": {
+              "newprompt": 1,
+              "newpm": 3
+            },
+            "rawMap": "a:1:{s:6:\"system\";i:1;}"
+          }
+        }
+      },
+      "races": [
+        {
+          "order": "delete-first",
+          "cutoff": 1797014714,
+          "target": "6",
+          "before": {
+            "owner": {
+              "rows": [
+                {
+                  "id": "5",
+                  "uid": 1,
+                  "type": "post",
+                  "new": 1,
+                  "authorid": 0,
+                  "author": "",
+                  "note": "Native notice page fixture post 1",
+                  "dateline": 1797014595,
+                  "from_id": 0,
+                  "from_idtype": "",
+                  "from_num": 2,
+                  "category": 1
+                },
+                {
+                  "id": "6",
+                  "uid": 1,
+                  "type": "system",
+                  "new": 1,
+                  "authorid": 0,
+                  "author": "",
+                  "note": "Native notice page fixture system 1",
+                  "dateline": 1797014714,
+                  "from_id": 0,
+                  "from_idtype": "",
+                  "from_num": 2,
+                  "category": 3
+                }
+              ],
+              "prompts": {
+                "newprompt": 2,
+                "newpm": 7
+              },
+              "rawMap": "a:2:{s:4:\"post\";i:1;s:6:\"system\";i:1;}"
+            },
+            "other": {
+              "rows": [
+                {
+                  "id": "3",
+                  "uid": 2,
+                  "type": "system",
+                  "new": 1,
+                  "authorid": 0,
+                  "author": "",
+                  "note": "Independent member notice",
+                  "dateline": 1797014653,
+                  "from_id": 0,
+                  "from_idtype": "",
+                  "from_num": 1,
+                  "category": 3
+                }
+              ],
+              "prompts": {
+                "newprompt": 1,
+                "newpm": 3
+              },
+              "rawMap": "a:1:{s:6:\"system\";i:1;}"
+            }
+          },
+          "after": {
+            "owner": {
+              "rows": [
+                {
+                  "id": "5",
+                  "uid": 1,
+                  "type": "post",
+                  "new": 0,
+                  "authorid": 0,
+                  "author": "",
+                  "note": "Native notice page fixture post 1",
+                  "dateline": 1797014595,
+                  "from_id": 0,
+                  "from_idtype": "",
+                  "from_num": 0,
+                  "category": 1
+                }
+              ],
+              "prompts": {
+                "newprompt": 0,
+                "newpm": 7
+              },
+              "rawMap": null
+            },
+            "other": {
+              "rows": [
+                {
+                  "id": "3",
+                  "uid": 2,
+                  "type": "system",
+                  "new": 1,
+                  "authorid": 0,
+                  "author": "",
+                  "note": "Independent member notice",
+                  "dateline": 1797014653,
+                  "from_id": 0,
+                  "from_idtype": "",
+                  "from_num": 1,
+                  "category": 3
+                }
+              ],
+              "prompts": {
+                "newprompt": 1,
+                "newpm": 3
+              },
+              "rawMap": "a:1:{s:6:\"system\";i:1;}"
+            }
+          },
+          "edges": [
+            {
+              "requester": "55",
+              "blocker": "54",
+              "table": "pre_home_notification",
+              "index": "PRIMARY",
+              "record": "6"
+            },
+            {
+              "requester": "57",
+              "blocker": "55",
+              "table": "pre_common_member",
+              "index": "PRIMARY",
+              "record": "1"
+            }
+          ],
+          "deadlocks": 0,
+          "deleteResponse": {
+            "actor": "A",
+            "method": "GET",
+            "path": "/home.php?mod=misc&ac=ajax&op=delnotice&inajax=1&id=6",
+            "status": 200,
+            "outcome": "do_success"
+          },
+          "acknowledgment": "cleared"
+        },
+        {
+          "order": "acknowledgment-first",
+          "cutoff": 1797014715,
+          "target": "8",
+          "before": {
+            "owner": {
+              "rows": [
+                {
+                  "id": "7",
+                  "uid": 1,
+                  "type": "post",
+                  "new": 1,
+                  "authorid": 0,
+                  "author": "",
+                  "note": "Native notice page fixture post 1",
+                  "dateline": 1797014596,
+                  "from_id": 0,
+                  "from_idtype": "",
+                  "from_num": 2,
+                  "category": 1
+                },
+                {
+                  "id": "8",
+                  "uid": 1,
+                  "type": "system",
+                  "new": 1,
+                  "authorid": 0,
+                  "author": "",
+                  "note": "Native notice page fixture system 1",
+                  "dateline": 1797014715,
+                  "from_id": 0,
+                  "from_idtype": "",
+                  "from_num": 2,
+                  "category": 3
+                }
+              ],
+              "prompts": {
+                "newprompt": 2,
+                "newpm": 7
+              },
+              "rawMap": "a:2:{s:4:\"post\";i:1;s:6:\"system\";i:1;}"
+            },
+            "other": {
+              "rows": [
+                {
+                  "id": "3",
+                  "uid": 2,
+                  "type": "system",
+                  "new": 1,
+                  "authorid": 0,
+                  "author": "",
+                  "note": "Independent member notice",
+                  "dateline": 1797014653,
+                  "from_id": 0,
+                  "from_idtype": "",
+                  "from_num": 1,
+                  "category": 3
+                }
+              ],
+              "prompts": {
+                "newprompt": 1,
+                "newpm": 3
+              },
+              "rawMap": "a:1:{s:6:\"system\";i:1;}"
+            }
+          },
+          "after": {
+            "owner": {
+              "rows": [
+                {
+                  "id": "7",
+                  "uid": 1,
+                  "type": "post",
+                  "new": 1,
+                  "authorid": 0,
+                  "author": "",
+                  "note": "Native notice page fixture post 1",
+                  "dateline": 1797014596,
+                  "from_id": 0,
+                  "from_idtype": "",
+                  "from_num": 2,
+                  "category": 1
+                }
+              ],
+              "prompts": {
+                "newprompt": 2,
+                "newpm": 7
+              },
+              "rawMap": "a:2:{s:4:\"post\";i:1;s:6:\"system\";i:1;}"
+            },
+            "other": {
+              "rows": [
+                {
+                  "id": "3",
+                  "uid": 2,
+                  "type": "system",
+                  "new": 1,
+                  "authorid": 0,
+                  "author": "",
+                  "note": "Independent member notice",
+                  "dateline": 1797014653,
+                  "from_id": 0,
+                  "from_idtype": "",
+                  "from_num": 1,
+                  "category": 3
+                }
+              ],
+              "prompts": {
+                "newprompt": 1,
+                "newpm": 3
+              },
+              "rawMap": "a:1:{s:6:\"system\";i:1;}"
+            }
+          },
+          "edges": [
+            {
+              "requester": "68",
+              "blocker": "67",
+              "table": "pre_home_notification",
+              "index": "PRIMARY",
+              "record": "8"
+            },
+            {
+              "requester": "70",
+              "blocker": "68",
+              "table": "pre_common_member",
+              "index": "PRIMARY",
+              "record": "1"
+            }
+          ],
+          "deadlocks": 0,
+          "deleteResponse": {
+            "actor": "A",
+            "method": "GET",
+            "path": "/home.php?mod=misc&ac=ajax&op=delnotice&inajax=1&id=8",
+            "status": 200,
+            "outcome": "do_success"
+          },
+          "acknowledgment": "newer-unread"
+        }
+      ],
+      "failures": []
+    },
+    "redis": {
+      "discuzCommit": "e5ccfa4cb134981ed7de1f7c0cd8f455224e213c",
+      "archiveSHA256": "3f9f6d23cb0bafb3ee117ebc8c6460dc41d74d0ef03c08e223e0b424013952d7",
+      "node": "v26.0.0",
+      "configuration": {
+        "keyConfigured": true,
+        "writerInstalled": true,
+        "driver": "db_driver_mysqli"
+      },
+      "candidateApplied": true,
+      "nativeSDKRequests": 4,
+      "nativeAcknowledgmentPosts": 2,
+      "appRequests": 0,
+      "parity": [
+        "foreign-A-to-B",
+        "foreign-B-to-A",
+        "missing-ID",
+        "zero-ID",
+        "negative-ID",
+        "guest",
+        "owned-read-history",
+        "owned-unread",
+        "repeated-ID",
+        "exact-adjacent-bigint-ID"
+      ],
+      "requests": [
+        {
+          "actor": "A",
+          "method": "GET",
+          "path": "/home.php?mod=misc&ac=ajax&op=delnotice&inajax=1&id=3",
+          "status": 200,
+          "outcome": "do_success"
+        },
+        {
+          "actor": "B",
+          "method": "GET",
+          "path": "/home.php?mod=misc&ac=ajax&op=delnotice&inajax=1&id=2",
+          "status": 200,
+          "outcome": "do_success"
+        },
+        {
+          "actor": "A",
+          "method": "GET",
+          "path": "/home.php?mod=misc&ac=ajax&op=delnotice&inajax=1&id=1004",
+          "status": 200,
+          "outcome": "do_success"
+        },
+        {
+          "actor": "A",
+          "method": "GET",
+          "path": "/home.php?mod=misc&ac=ajax&op=delnotice&inajax=1&id=0",
+          "status": 200,
+          "outcome": "do_success"
+        },
+        {
+          "actor": "A",
+          "method": "GET",
+          "path": "/home.php?mod=misc&ac=ajax&op=delnotice&inajax=1&id=-1",
+          "status": 200,
+          "outcome": "do_success"
+        },
+        {
+          "actor": "guest",
+          "method": "GET",
+          "path": "/home.php?mod=misc&ac=ajax&op=delnotice&inajax=1&id=2",
+          "status": 200,
+          "outcome": "guest-refused"
+        },
+        {
+          "actor": "A",
+          "method": "GET",
+          "path": "/home.php?mod=misc&ac=ajax&op=delnotice&inajax=1&id=4",
+          "status": 200,
+          "outcome": "do_success"
+        },
+        {
+          "actor": "A",
+          "method": "GET",
+          "path": "/home.php?mod=misc&ac=ajax&op=delnotice&inajax=1&id=2",
+          "status": 200,
+          "outcome": "do_success"
+        },
+        {
+          "actor": "A",
+          "method": "GET",
+          "path": "/home.php?mod=misc&ac=ajax&op=delnotice&inajax=1&id=2",
+          "status": 200,
+          "outcome": "do_success"
+        },
+        {
+          "actor": "A",
+          "method": "GET",
+          "path": "/home.php?mod=misc&ac=ajax&op=delnotice&inajax=1&id=6",
+          "status": 200,
+          "outcome": "do_success"
+        },
+        {
+          "actor": "A",
+          "method": "GET",
+          "path": "/home.php?mod=misc&ac=ajax&op=delnotice&inajax=1&id=8",
+          "status": 200,
+          "outcome": "do_success"
+        },
+        {
+          "actor": "A",
+          "method": "GET",
+          "path": "/home.php?mod=misc&ac=ajax&op=delnotice&inajax=1&id=9007199254740993",
+          "status": 200,
+          "outcome": "do_success"
+        }
+      ],
+      "paritySnapshots": {
+        "original": {
+          "owner": {
+            "rows": [
+              {
+                "id": "1",
+                "uid": 1,
+                "type": "post",
+                "new": 1,
+                "authorid": 0,
+                "author": "",
+                "note": "Native notice page fixture post 1",
+                "dateline": 1797014598,
+                "from_id": 0,
+                "from_idtype": "",
+                "from_num": 2,
+                "category": 1
+              },
+              {
+                "id": "2",
+                "uid": 1,
+                "type": "system",
+                "new": 1,
+                "authorid": 0,
+                "author": "",
+                "note": "Native notice page fixture system 1",
+                "dateline": 1797014599,
+                "from_id": 0,
+                "from_idtype": "",
+                "from_num": 2,
+                "category": 3
+              },
+              {
+                "id": "4",
+                "uid": 1,
+                "type": "magic",
+                "new": 0,
+                "authorid": 2,
+                "author": "labmember",
+                "note": "Disposable read notice",
+                "dateline": 1797014537,
+                "from_id": 41,
+                "from_idtype": "fixture",
+                "from_num": 4,
+                "category": 3
+              }
+            ],
+            "prompts": {
+              "newprompt": 2,
+              "newpm": 7
+            },
+            "rawMap": "a:2:{s:4:\"post\";i:1;s:6:\"system\";i:1;}"
+          },
+          "other": {
+            "rows": [
+              {
+                "id": "3",
+                "uid": 2,
+                "type": "system",
+                "new": 1,
+                "authorid": 0,
+                "author": "",
+                "note": "Independent member notice",
+                "dateline": 1797014657,
+                "from_id": 0,
+                "from_idtype": "",
+                "from_num": 1,
+                "category": 3
+              }
+            ],
+            "prompts": {
+              "newprompt": 1,
+              "newpm": 3
+            },
+            "rawMap": "a:1:{s:6:\"system\";i:1;}"
+          }
+        },
+        "afterRead": {
+          "owner": {
+            "rows": [
+              {
+                "id": "1",
+                "uid": 1,
+                "type": "post",
+                "new": 1,
+                "authorid": 0,
+                "author": "",
+                "note": "Native notice page fixture post 1",
+                "dateline": 1797014598,
+                "from_id": 0,
+                "from_idtype": "",
+                "from_num": 2,
+                "category": 1
+              },
+              {
+                "id": "2",
+                "uid": 1,
+                "type": "system",
+                "new": 1,
+                "authorid": 0,
+                "author": "",
+                "note": "Native notice page fixture system 1",
+                "dateline": 1797014599,
+                "from_id": 0,
+                "from_idtype": "",
+                "from_num": 2,
+                "category": 3
+              }
+            ],
+            "prompts": {
+              "newprompt": 2,
+              "newpm": 7
+            },
+            "rawMap": "a:2:{s:4:\"post\";i:1;s:6:\"system\";i:1;}"
+          },
+          "other": {
+            "rows": [
+              {
+                "id": "3",
+                "uid": 2,
+                "type": "system",
+                "new": 1,
+                "authorid": 0,
+                "author": "",
+                "note": "Independent member notice",
+                "dateline": 1797014657,
+                "from_id": 0,
+                "from_idtype": "",
+                "from_num": 1,
+                "category": 3
+              }
+            ],
+            "prompts": {
+              "newprompt": 1,
+              "newpm": 3
+            },
+            "rawMap": "a:1:{s:6:\"system\";i:1;}"
+          }
+        },
+        "afterUnread": {
+          "owner": {
+            "rows": [
+              {
+                "id": "1",
+                "uid": 1,
+                "type": "post",
+                "new": 1,
+                "authorid": 0,
+                "author": "",
+                "note": "Native notice page fixture post 1",
+                "dateline": 1797014598,
+                "from_id": 0,
+                "from_idtype": "",
+                "from_num": 2,
+                "category": 1
+              }
+            ],
+            "prompts": {
+              "newprompt": 2,
+              "newpm": 7
+            },
+            "rawMap": "a:2:{s:4:\"post\";i:1;s:6:\"system\";i:1;}"
+          },
+          "other": {
+            "rows": [
+              {
+                "id": "3",
+                "uid": 2,
+                "type": "system",
+                "new": 1,
+                "authorid": 0,
+                "author": "",
+                "note": "Independent member notice",
+                "dateline": 1797014657,
+                "from_id": 0,
+                "from_idtype": "",
+                "from_num": 1,
+                "category": 3
+              }
+            ],
+            "prompts": {
+              "newprompt": 1,
+              "newpm": 3
+            },
+            "rawMap": "a:1:{s:6:\"system\";i:1;}"
+          }
+        },
+        "beforeBigint": {
+          "owner": {
+            "rows": [
+              {
+                "id": "7",
+                "uid": 1,
+                "type": "post",
+                "new": 1,
+                "authorid": 0,
+                "author": "",
+                "note": "Native notice page fixture post 1",
+                "dateline": 1797014599,
+                "from_id": 0,
+                "from_idtype": "",
+                "from_num": 2,
+                "category": 1
+              },
+              {
+                "id": "9007199254740992",
+                "uid": 1,
+                "type": "magic",
+                "new": 0,
+                "authorid": 0,
+                "author": "",
+                "note": "Disposable adjacent ID control",
+                "dateline": 1797014539,
+                "from_id": 0,
+                "from_idtype": "",
+                "from_num": 0,
+                "category": 3
+              },
+              {
+                "id": "9007199254740993",
+                "uid": 1,
+                "type": "magic",
+                "new": 0,
+                "authorid": 0,
+                "author": "",
+                "note": "Disposable adjacent ID control",
+                "dateline": 1797014539,
+                "from_id": 0,
+                "from_idtype": "",
+                "from_num": 0,
+                "category": 3
+              }
+            ],
+            "prompts": {
+              "newprompt": 2,
+              "newpm": 7
+            },
+            "rawMap": "a:2:{s:4:\"post\";i:1;s:6:\"system\";i:1;}"
+          },
+          "other": {
+            "rows": [
+              {
+                "id": "3",
+                "uid": 2,
+                "type": "system",
+                "new": 1,
+                "authorid": 0,
+                "author": "",
+                "note": "Independent member notice",
+                "dateline": 1797014657,
+                "from_id": 0,
+                "from_idtype": "",
+                "from_num": 1,
+                "category": 3
+              }
+            ],
+            "prompts": {
+              "newprompt": 1,
+              "newpm": 3
+            },
+            "rawMap": "a:1:{s:6:\"system\";i:1;}"
+          }
+        },
+        "afterBigint": {
+          "owner": {
+            "rows": [
+              {
+                "id": "7",
+                "uid": 1,
+                "type": "post",
+                "new": 1,
+                "authorid": 0,
+                "author": "",
+                "note": "Native notice page fixture post 1",
+                "dateline": 1797014599,
+                "from_id": 0,
+                "from_idtype": "",
+                "from_num": 2,
+                "category": 1
+              },
+              {
+                "id": "9007199254740992",
+                "uid": 1,
+                "type": "magic",
+                "new": 0,
+                "authorid": 0,
+                "author": "",
+                "note": "Disposable adjacent ID control",
+                "dateline": 1797014539,
+                "from_id": 0,
+                "from_idtype": "",
+                "from_num": 0,
+                "category": 3
+              }
+            ],
+            "prompts": {
+              "newprompt": 2,
+              "newpm": 7
+            },
+            "rawMap": "a:2:{s:4:\"post\";i:1;s:6:\"system\";i:1;}"
+          },
+          "other": {
+            "rows": [
+              {
+                "id": "3",
+                "uid": 2,
+                "type": "system",
+                "new": 1,
+                "authorid": 0,
+                "author": "",
+                "note": "Independent member notice",
+                "dateline": 1797014657,
+                "from_id": 0,
+                "from_idtype": "",
+                "from_num": 1,
+                "category": 3
+              }
+            ],
+            "prompts": {
+              "newprompt": 1,
+              "newpm": 3
+            },
+            "rawMap": "a:1:{s:6:\"system\";i:1;}"
+          }
+        }
+      },
+      "races": [
+        {
+          "order": "delete-first",
+          "cutoff": 1797014717,
+          "target": "6",
+          "before": {
+            "owner": {
+              "rows": [
+                {
+                  "id": "5",
+                  "uid": 1,
+                  "type": "post",
+                  "new": 1,
+                  "authorid": 0,
+                  "author": "",
+                  "note": "Native notice page fixture post 1",
+                  "dateline": 1797014598,
+                  "from_id": 0,
+                  "from_idtype": "",
+                  "from_num": 2,
+                  "category": 1
+                },
+                {
+                  "id": "6",
+                  "uid": 1,
+                  "type": "system",
+                  "new": 1,
+                  "authorid": 0,
+                  "author": "",
+                  "note": "Native notice page fixture system 1",
+                  "dateline": 1797014717,
+                  "from_id": 0,
+                  "from_idtype": "",
+                  "from_num": 2,
+                  "category": 3
+                }
+              ],
+              "prompts": {
+                "newprompt": 2,
+                "newpm": 7
+              },
+              "rawMap": "a:2:{s:4:\"post\";i:1;s:6:\"system\";i:1;}"
+            },
+            "other": {
+              "rows": [
+                {
+                  "id": "3",
+                  "uid": 2,
+                  "type": "system",
+                  "new": 1,
+                  "authorid": 0,
+                  "author": "",
+                  "note": "Independent member notice",
+                  "dateline": 1797014657,
+                  "from_id": 0,
+                  "from_idtype": "",
+                  "from_num": 1,
+                  "category": 3
+                }
+              ],
+              "prompts": {
+                "newprompt": 1,
+                "newpm": 3
+              },
+              "rawMap": "a:1:{s:6:\"system\";i:1;}"
+            }
+          },
+          "after": {
+            "owner": {
+              "rows": [
+                {
+                  "id": "5",
+                  "uid": 1,
+                  "type": "post",
+                  "new": 0,
+                  "authorid": 0,
+                  "author": "",
+                  "note": "Native notice page fixture post 1",
+                  "dateline": 1797014598,
+                  "from_id": 0,
+                  "from_idtype": "",
+                  "from_num": 0,
+                  "category": 1
+                }
+              ],
+              "prompts": {
+                "newprompt": 0,
+                "newpm": 7
+              },
+              "rawMap": null
+            },
+            "other": {
+              "rows": [
+                {
+                  "id": "3",
+                  "uid": 2,
+                  "type": "system",
+                  "new": 1,
+                  "authorid": 0,
+                  "author": "",
+                  "note": "Independent member notice",
+                  "dateline": 1797014657,
+                  "from_id": 0,
+                  "from_idtype": "",
+                  "from_num": 1,
+                  "category": 3
+                }
+              ],
+              "prompts": {
+                "newprompt": 1,
+                "newpm": 3
+              },
+              "rawMap": "a:1:{s:6:\"system\";i:1;}"
+            }
+          },
+          "edges": [
+            {
+              "requester": "55",
+              "blocker": "54",
+              "table": "pre_home_notification",
+              "index": "PRIMARY",
+              "record": "6"
+            },
+            {
+              "requester": "57",
+              "blocker": "55",
+              "table": "pre_common_member",
+              "index": "PRIMARY",
+              "record": "1"
+            }
+          ],
+          "deadlocks": 0,
+          "deleteResponse": {
+            "actor": "A",
+            "method": "GET",
+            "path": "/home.php?mod=misc&ac=ajax&op=delnotice&inajax=1&id=6",
+            "status": 200,
+            "outcome": "do_success"
+          },
+          "acknowledgment": "cleared"
+        },
+        {
+          "order": "acknowledgment-first",
+          "cutoff": 1797014718,
+          "target": "8",
+          "before": {
+            "owner": {
+              "rows": [
+                {
+                  "id": "7",
+                  "uid": 1,
+                  "type": "post",
+                  "new": 1,
+                  "authorid": 0,
+                  "author": "",
+                  "note": "Native notice page fixture post 1",
+                  "dateline": 1797014599,
+                  "from_id": 0,
+                  "from_idtype": "",
+                  "from_num": 2,
+                  "category": 1
+                },
+                {
+                  "id": "8",
+                  "uid": 1,
+                  "type": "system",
+                  "new": 1,
+                  "authorid": 0,
+                  "author": "",
+                  "note": "Native notice page fixture system 1",
+                  "dateline": 1797014718,
+                  "from_id": 0,
+                  "from_idtype": "",
+                  "from_num": 2,
+                  "category": 3
+                }
+              ],
+              "prompts": {
+                "newprompt": 2,
+                "newpm": 7
+              },
+              "rawMap": "a:2:{s:4:\"post\";i:1;s:6:\"system\";i:1;}"
+            },
+            "other": {
+              "rows": [
+                {
+                  "id": "3",
+                  "uid": 2,
+                  "type": "system",
+                  "new": 1,
+                  "authorid": 0,
+                  "author": "",
+                  "note": "Independent member notice",
+                  "dateline": 1797014657,
+                  "from_id": 0,
+                  "from_idtype": "",
+                  "from_num": 1,
+                  "category": 3
+                }
+              ],
+              "prompts": {
+                "newprompt": 1,
+                "newpm": 3
+              },
+              "rawMap": "a:1:{s:6:\"system\";i:1;}"
+            }
+          },
+          "after": {
+            "owner": {
+              "rows": [
+                {
+                  "id": "7",
+                  "uid": 1,
+                  "type": "post",
+                  "new": 1,
+                  "authorid": 0,
+                  "author": "",
+                  "note": "Native notice page fixture post 1",
+                  "dateline": 1797014599,
+                  "from_id": 0,
+                  "from_idtype": "",
+                  "from_num": 2,
+                  "category": 1
+                }
+              ],
+              "prompts": {
+                "newprompt": 2,
+                "newpm": 7
+              },
+              "rawMap": "a:2:{s:4:\"post\";i:1;s:6:\"system\";i:1;}"
+            },
+            "other": {
+              "rows": [
+                {
+                  "id": "3",
+                  "uid": 2,
+                  "type": "system",
+                  "new": 1,
+                  "authorid": 0,
+                  "author": "",
+                  "note": "Independent member notice",
+                  "dateline": 1797014657,
+                  "from_id": 0,
+                  "from_idtype": "",
+                  "from_num": 1,
+                  "category": 3
+                }
+              ],
+              "prompts": {
+                "newprompt": 1,
+                "newpm": 3
+              },
+              "rawMap": "a:1:{s:6:\"system\";i:1;}"
+            }
+          },
+          "edges": [
+            {
+              "requester": "68",
+              "blocker": "67",
+              "table": "pre_home_notification",
+              "index": "PRIMARY",
+              "record": "8"
+            },
+            {
+              "requester": "70",
+              "blocker": "68",
+              "table": "pre_common_member",
+              "index": "PRIMARY",
+              "record": "1"
+            }
+          ],
+          "deadlocks": 0,
+          "deleteResponse": {
+            "actor": "A",
+            "method": "GET",
+            "path": "/home.php?mod=misc&ac=ajax&op=delnotice&inajax=1&id=8",
+            "status": 200,
+            "outcome": "do_success"
+          },
+          "acknowledgment": "newer-unread"
+        }
+      ],
+      "failures": []
+    },
+    "operatorKeyOff": {
+      "discuzCommit": "e5ccfa4cb134981ed7de1f7c0cd8f455224e213c",
+      "archiveSHA256": "3f9f6d23cb0bafb3ee117ebc8c6460dc41d74d0ef03c08e223e0b424013952d7",
+      "node": "v26.0.0",
+      "configuration": {
+        "keyConfigured": false,
+        "writerInstalled": true,
+        "driver": "db_driver_mysqli"
+      },
+      "candidateApplied": true,
+      "nativeSDKRequests": 0,
+      "nativeAcknowledgmentPosts": 0,
+      "appRequests": 0,
+      "parity": [
+        "foreign-A-to-B",
+        "foreign-B-to-A",
+        "missing-ID",
+        "zero-ID",
+        "negative-ID",
+        "guest",
+        "owned-read-history",
+        "owned-unread",
+        "repeated-ID",
+        "disabled-gate-deletes-while-member-row-is-held",
+        "exact-adjacent-bigint-ID"
+      ],
+      "requests": [
+        {
+          "actor": "A",
+          "method": "GET",
+          "path": "/home.php?mod=misc&ac=ajax&op=delnotice&inajax=1&id=3",
+          "status": 200,
+          "outcome": "do_success"
+        },
+        {
+          "actor": "B",
+          "method": "GET",
+          "path": "/home.php?mod=misc&ac=ajax&op=delnotice&inajax=1&id=2",
+          "status": 200,
+          "outcome": "do_success"
+        },
+        {
+          "actor": "A",
+          "method": "GET",
+          "path": "/home.php?mod=misc&ac=ajax&op=delnotice&inajax=1&id=1004",
+          "status": 200,
+          "outcome": "do_success"
+        },
+        {
+          "actor": "A",
+          "method": "GET",
+          "path": "/home.php?mod=misc&ac=ajax&op=delnotice&inajax=1&id=0",
+          "status": 200,
+          "outcome": "do_success"
+        },
+        {
+          "actor": "A",
+          "method": "GET",
+          "path": "/home.php?mod=misc&ac=ajax&op=delnotice&inajax=1&id=-1",
+          "status": 200,
+          "outcome": "do_success"
+        },
+        {
+          "actor": "guest",
+          "method": "GET",
+          "path": "/home.php?mod=misc&ac=ajax&op=delnotice&inajax=1&id=2",
+          "status": 200,
+          "outcome": "guest-refused"
+        },
+        {
+          "actor": "A",
+          "method": "GET",
+          "path": "/home.php?mod=misc&ac=ajax&op=delnotice&inajax=1&id=4",
+          "status": 200,
+          "outcome": "do_success"
+        },
+        {
+          "actor": "A",
+          "method": "GET",
+          "path": "/home.php?mod=misc&ac=ajax&op=delnotice&inajax=1&id=2",
+          "status": 200,
+          "outcome": "do_success"
+        },
+        {
+          "actor": "A",
+          "method": "GET",
+          "path": "/home.php?mod=misc&ac=ajax&op=delnotice&inajax=1&id=2",
+          "status": 200,
+          "outcome": "do_success"
+        },
+        {
+          "actor": "A",
+          "method": "GET",
+          "path": "/home.php?mod=misc&ac=ajax&op=delnotice&inajax=1&id=6",
+          "status": 200,
+          "outcome": "do_success"
+        },
+        {
+          "actor": "A",
+          "method": "GET",
+          "path": "/home.php?mod=misc&ac=ajax&op=delnotice&inajax=1&id=9007199254740993",
+          "status": 200,
+          "outcome": "do_success"
+        }
+      ],
+      "paritySnapshots": {
+        "original": {
+          "owner": {
+            "rows": [
+              {
+                "id": "1",
+                "uid": 1,
+                "type": "post",
+                "new": 1,
+                "authorid": 0,
+                "author": "",
+                "note": "Native notice page fixture post 1",
+                "dateline": 1797014622,
+                "from_id": 0,
+                "from_idtype": "",
+                "from_num": 2,
+                "category": 1
+              },
+              {
+                "id": "2",
+                "uid": 1,
+                "type": "system",
+                "new": 1,
+                "authorid": 0,
+                "author": "",
+                "note": "Native notice page fixture system 1",
+                "dateline": 1797014623,
+                "from_id": 0,
+                "from_idtype": "",
+                "from_num": 2,
+                "category": 3
+              },
+              {
+                "id": "4",
+                "uid": 1,
+                "type": "magic",
+                "new": 0,
+                "authorid": 2,
+                "author": "labmember",
+                "note": "Disposable read notice",
+                "dateline": 1797014561,
+                "from_id": 41,
+                "from_idtype": "fixture",
+                "from_num": 4,
+                "category": 3
+              }
+            ],
+            "prompts": {
+              "newprompt": 2,
+              "newpm": 7
+            },
+            "rawMap": "a:2:{s:4:\"post\";i:1;s:6:\"system\";i:1;}"
+          },
+          "other": {
+            "rows": [
+              {
+                "id": "3",
+                "uid": 2,
+                "type": "system",
+                "new": 1,
+                "authorid": 0,
+                "author": "",
+                "note": "Independent member notice",
+                "dateline": 1797014681,
+                "from_id": 0,
+                "from_idtype": "",
+                "from_num": 1,
+                "category": 3
+              }
+            ],
+            "prompts": {
+              "newprompt": 1,
+              "newpm": 3
+            },
+            "rawMap": "a:1:{s:6:\"system\";i:1;}"
+          }
+        },
+        "afterRead": {
+          "owner": {
+            "rows": [
+              {
+                "id": "1",
+                "uid": 1,
+                "type": "post",
+                "new": 1,
+                "authorid": 0,
+                "author": "",
+                "note": "Native notice page fixture post 1",
+                "dateline": 1797014622,
+                "from_id": 0,
+                "from_idtype": "",
+                "from_num": 2,
+                "category": 1
+              },
+              {
+                "id": "2",
+                "uid": 1,
+                "type": "system",
+                "new": 1,
+                "authorid": 0,
+                "author": "",
+                "note": "Native notice page fixture system 1",
+                "dateline": 1797014623,
+                "from_id": 0,
+                "from_idtype": "",
+                "from_num": 2,
+                "category": 3
+              }
+            ],
+            "prompts": {
+              "newprompt": 2,
+              "newpm": 7
+            },
+            "rawMap": "a:2:{s:4:\"post\";i:1;s:6:\"system\";i:1;}"
+          },
+          "other": {
+            "rows": [
+              {
+                "id": "3",
+                "uid": 2,
+                "type": "system",
+                "new": 1,
+                "authorid": 0,
+                "author": "",
+                "note": "Independent member notice",
+                "dateline": 1797014681,
+                "from_id": 0,
+                "from_idtype": "",
+                "from_num": 1,
+                "category": 3
+              }
+            ],
+            "prompts": {
+              "newprompt": 1,
+              "newpm": 3
+            },
+            "rawMap": "a:1:{s:6:\"system\";i:1;}"
+          }
+        },
+        "afterUnread": {
+          "owner": {
+            "rows": [
+              {
+                "id": "1",
+                "uid": 1,
+                "type": "post",
+                "new": 1,
+                "authorid": 0,
+                "author": "",
+                "note": "Native notice page fixture post 1",
+                "dateline": 1797014622,
+                "from_id": 0,
+                "from_idtype": "",
+                "from_num": 2,
+                "category": 1
+              }
+            ],
+            "prompts": {
+              "newprompt": 2,
+              "newpm": 7
+            },
+            "rawMap": "a:2:{s:4:\"post\";i:1;s:6:\"system\";i:1;}"
+          },
+          "other": {
+            "rows": [
+              {
+                "id": "3",
+                "uid": 2,
+                "type": "system",
+                "new": 1,
+                "authorid": 0,
+                "author": "",
+                "note": "Independent member notice",
+                "dateline": 1797014681,
+                "from_id": 0,
+                "from_idtype": "",
+                "from_num": 1,
+                "category": 3
+              }
+            ],
+            "prompts": {
+              "newprompt": 1,
+              "newpm": 3
+            },
+            "rawMap": "a:1:{s:6:\"system\";i:1;}"
+          }
+        },
+        "beforeBigint": {
+          "owner": {
+            "rows": [
+              {
+                "id": "5",
+                "uid": 1,
+                "type": "post",
+                "new": 1,
+                "authorid": 0,
+                "author": "",
+                "note": "Native notice page fixture post 1",
+                "dateline": 1797014623,
+                "from_id": 0,
+                "from_idtype": "",
+                "from_num": 2,
+                "category": 1
+              },
+              {
+                "id": "9007199254740992",
+                "uid": 1,
+                "type": "magic",
+                "new": 0,
+                "authorid": 0,
+                "author": "",
+                "note": "Disposable adjacent ID control",
+                "dateline": 1797014562,
+                "from_id": 0,
+                "from_idtype": "",
+                "from_num": 0,
+                "category": 3
+              },
+              {
+                "id": "9007199254740993",
+                "uid": 1,
+                "type": "magic",
+                "new": 0,
+                "authorid": 0,
+                "author": "",
+                "note": "Disposable adjacent ID control",
+                "dateline": 1797014562,
+                "from_id": 0,
+                "from_idtype": "",
+                "from_num": 0,
+                "category": 3
+              }
+            ],
+            "prompts": {
+              "newprompt": 2,
+              "newpm": 7
+            },
+            "rawMap": "a:2:{s:4:\"post\";i:1;s:6:\"system\";i:1;}"
+          },
+          "other": {
+            "rows": [
+              {
+                "id": "3",
+                "uid": 2,
+                "type": "system",
+                "new": 1,
+                "authorid": 0,
+                "author": "",
+                "note": "Independent member notice",
+                "dateline": 1797014681,
+                "from_id": 0,
+                "from_idtype": "",
+                "from_num": 1,
+                "category": 3
+              }
+            ],
+            "prompts": {
+              "newprompt": 1,
+              "newpm": 3
+            },
+            "rawMap": "a:1:{s:6:\"system\";i:1;}"
+          }
+        },
+        "afterBigint": {
+          "owner": {
+            "rows": [
+              {
+                "id": "5",
+                "uid": 1,
+                "type": "post",
+                "new": 1,
+                "authorid": 0,
+                "author": "",
+                "note": "Native notice page fixture post 1",
+                "dateline": 1797014623,
+                "from_id": 0,
+                "from_idtype": "",
+                "from_num": 2,
+                "category": 1
+              },
+              {
+                "id": "9007199254740992",
+                "uid": 1,
+                "type": "magic",
+                "new": 0,
+                "authorid": 0,
+                "author": "",
+                "note": "Disposable adjacent ID control",
+                "dateline": 1797014562,
+                "from_id": 0,
+                "from_idtype": "",
+                "from_num": 0,
+                "category": 3
+              }
+            ],
+            "prompts": {
+              "newprompt": 2,
+              "newpm": 7
+            },
+            "rawMap": "a:2:{s:4:\"post\";i:1;s:6:\"system\";i:1;}"
+          },
+          "other": {
+            "rows": [
+              {
+                "id": "3",
+                "uid": 2,
+                "type": "system",
+                "new": 1,
+                "authorid": 0,
+                "author": "",
+                "note": "Independent member notice",
+                "dateline": 1797014681,
+                "from_id": 0,
+                "from_idtype": "",
+                "from_num": 1,
+                "category": 3
+              }
+            ],
+            "prompts": {
+              "newprompt": 1,
+              "newpm": 3
+            },
+            "rawMap": "a:1:{s:6:\"system\";i:1;}"
+          }
+        }
+      },
+      "races": [],
+      "failures": []
+    },
+    "patchOff": {
+      "discuzCommit": "e5ccfa4cb134981ed7de1f7c0cd8f455224e213c",
+      "archiveSHA256": "3f9f6d23cb0bafb3ee117ebc8c6460dc41d74d0ef03c08e223e0b424013952d7",
+      "node": "v26.0.0",
+      "configuration": {
+        "keyConfigured": true,
+        "writerInstalled": true,
+        "driver": "db_driver_mysqli"
+      },
+      "candidateApplied": false,
+      "nativeSDKRequests": 4,
+      "nativeAcknowledgmentPosts": 2,
+      "appRequests": 0,
+      "parity": [
+        "foreign-A-to-B",
+        "foreign-B-to-A",
+        "missing-ID",
+        "zero-ID",
+        "negative-ID",
+        "guest",
+        "owned-read-history",
+        "owned-unread",
+        "repeated-ID",
+        "exact-adjacent-bigint-ID"
+      ],
+      "requests": [
+        {
+          "actor": "A",
+          "method": "GET",
+          "path": "/home.php?mod=misc&ac=ajax&op=delnotice&inajax=1&id=3",
+          "status": 200,
+          "outcome": "do_success"
+        },
+        {
+          "actor": "B",
+          "method": "GET",
+          "path": "/home.php?mod=misc&ac=ajax&op=delnotice&inajax=1&id=2",
+          "status": 200,
+          "outcome": "do_success"
+        },
+        {
+          "actor": "A",
+          "method": "GET",
+          "path": "/home.php?mod=misc&ac=ajax&op=delnotice&inajax=1&id=1004",
+          "status": 200,
+          "outcome": "do_success"
+        },
+        {
+          "actor": "A",
+          "method": "GET",
+          "path": "/home.php?mod=misc&ac=ajax&op=delnotice&inajax=1&id=0",
+          "status": 200,
+          "outcome": "do_success"
+        },
+        {
+          "actor": "A",
+          "method": "GET",
+          "path": "/home.php?mod=misc&ac=ajax&op=delnotice&inajax=1&id=-1",
+          "status": 200,
+          "outcome": "do_success"
+        },
+        {
+          "actor": "guest",
+          "method": "GET",
+          "path": "/home.php?mod=misc&ac=ajax&op=delnotice&inajax=1&id=2",
+          "status": 200,
+          "outcome": "guest-refused"
+        },
+        {
+          "actor": "A",
+          "method": "GET",
+          "path": "/home.php?mod=misc&ac=ajax&op=delnotice&inajax=1&id=4",
+          "status": 200,
+          "outcome": "do_success"
+        },
+        {
+          "actor": "A",
+          "method": "GET",
+          "path": "/home.php?mod=misc&ac=ajax&op=delnotice&inajax=1&id=2",
+          "status": 200,
+          "outcome": "do_success"
+        },
+        {
+          "actor": "A",
+          "method": "GET",
+          "path": "/home.php?mod=misc&ac=ajax&op=delnotice&inajax=1&id=2",
+          "status": 200,
+          "outcome": "do_success"
+        },
+        {
+          "actor": "A",
+          "method": "GET",
+          "path": "/home.php?mod=misc&ac=ajax&op=delnotice&inajax=1&id=6",
+          "status": 503,
+          "outcome": "unexpected"
+        },
+        {
+          "actor": "A",
+          "method": "GET",
+          "path": "/home.php?mod=misc&ac=ajax&op=delnotice&inajax=1&id=8",
+          "status": 200,
+          "outcome": "do_success"
+        },
+        {
+          "actor": "A",
+          "method": "GET",
+          "path": "/home.php?mod=misc&ac=ajax&op=delnotice&inajax=1&id=9007199254740993",
+          "status": 200,
+          "outcome": "do_success"
+        }
+      ],
+      "paritySnapshots": {
+        "original": {
+          "owner": {
+            "rows": [
+              {
+                "id": "1",
+                "uid": 1,
+                "type": "post",
+                "new": 1,
+                "authorid": 0,
+                "author": "",
+                "note": "Native notice page fixture post 1",
+                "dateline": 1797014626,
+                "from_id": 0,
+                "from_idtype": "",
+                "from_num": 2,
+                "category": 1
+              },
+              {
+                "id": "2",
+                "uid": 1,
+                "type": "system",
+                "new": 1,
+                "authorid": 0,
+                "author": "",
+                "note": "Native notice page fixture system 1",
+                "dateline": 1797014627,
+                "from_id": 0,
+                "from_idtype": "",
+                "from_num": 2,
+                "category": 3
+              },
+              {
+                "id": "4",
+                "uid": 1,
+                "type": "magic",
+                "new": 0,
+                "authorid": 2,
+                "author": "labmember",
+                "note": "Disposable read notice",
+                "dateline": 1797014565,
+                "from_id": 41,
+                "from_idtype": "fixture",
+                "from_num": 4,
+                "category": 3
+              }
+            ],
+            "prompts": {
+              "newprompt": 2,
+              "newpm": 7
+            },
+            "rawMap": "a:2:{s:4:\"post\";i:1;s:6:\"system\";i:1;}"
+          },
+          "other": {
+            "rows": [
+              {
+                "id": "3",
+                "uid": 2,
+                "type": "system",
+                "new": 1,
+                "authorid": 0,
+                "author": "",
+                "note": "Independent member notice",
+                "dateline": 1797014685,
+                "from_id": 0,
+                "from_idtype": "",
+                "from_num": 1,
+                "category": 3
+              }
+            ],
+            "prompts": {
+              "newprompt": 1,
+              "newpm": 3
+            },
+            "rawMap": "a:1:{s:6:\"system\";i:1;}"
+          }
+        },
+        "afterRead": {
+          "owner": {
+            "rows": [
+              {
+                "id": "1",
+                "uid": 1,
+                "type": "post",
+                "new": 1,
+                "authorid": 0,
+                "author": "",
+                "note": "Native notice page fixture post 1",
+                "dateline": 1797014626,
+                "from_id": 0,
+                "from_idtype": "",
+                "from_num": 2,
+                "category": 1
+              },
+              {
+                "id": "2",
+                "uid": 1,
+                "type": "system",
+                "new": 1,
+                "authorid": 0,
+                "author": "",
+                "note": "Native notice page fixture system 1",
+                "dateline": 1797014627,
+                "from_id": 0,
+                "from_idtype": "",
+                "from_num": 2,
+                "category": 3
+              }
+            ],
+            "prompts": {
+              "newprompt": 2,
+              "newpm": 7
+            },
+            "rawMap": "a:2:{s:4:\"post\";i:1;s:6:\"system\";i:1;}"
+          },
+          "other": {
+            "rows": [
+              {
+                "id": "3",
+                "uid": 2,
+                "type": "system",
+                "new": 1,
+                "authorid": 0,
+                "author": "",
+                "note": "Independent member notice",
+                "dateline": 1797014685,
+                "from_id": 0,
+                "from_idtype": "",
+                "from_num": 1,
+                "category": 3
+              }
+            ],
+            "prompts": {
+              "newprompt": 1,
+              "newpm": 3
+            },
+            "rawMap": "a:1:{s:6:\"system\";i:1;}"
+          }
+        },
+        "afterUnread": {
+          "owner": {
+            "rows": [
+              {
+                "id": "1",
+                "uid": 1,
+                "type": "post",
+                "new": 1,
+                "authorid": 0,
+                "author": "",
+                "note": "Native notice page fixture post 1",
+                "dateline": 1797014626,
+                "from_id": 0,
+                "from_idtype": "",
+                "from_num": 2,
+                "category": 1
+              }
+            ],
+            "prompts": {
+              "newprompt": 2,
+              "newpm": 7
+            },
+            "rawMap": "a:2:{s:4:\"post\";i:1;s:6:\"system\";i:1;}"
+          },
+          "other": {
+            "rows": [
+              {
+                "id": "3",
+                "uid": 2,
+                "type": "system",
+                "new": 1,
+                "authorid": 0,
+                "author": "",
+                "note": "Independent member notice",
+                "dateline": 1797014685,
+                "from_id": 0,
+                "from_idtype": "",
+                "from_num": 1,
+                "category": 3
+              }
+            ],
+            "prompts": {
+              "newprompt": 1,
+              "newpm": 3
+            },
+            "rawMap": "a:1:{s:6:\"system\";i:1;}"
+          }
+        },
+        "beforeBigint": {
+          "owner": {
+            "rows": [
+              {
+                "id": "7",
+                "uid": 1,
+                "type": "post",
+                "new": 1,
+                "authorid": 0,
+                "author": "",
+                "note": "Native notice page fixture post 1",
+                "dateline": 1797014628,
+                "from_id": 0,
+                "from_idtype": "",
+                "from_num": 2,
+                "category": 1
+              },
+              {
+                "id": "9007199254740992",
+                "uid": 1,
+                "type": "magic",
+                "new": 0,
+                "authorid": 0,
+                "author": "",
+                "note": "Disposable adjacent ID control",
+                "dateline": 1797014568,
+                "from_id": 0,
+                "from_idtype": "",
+                "from_num": 0,
+                "category": 3
+              },
+              {
+                "id": "9007199254740993",
+                "uid": 1,
+                "type": "magic",
+                "new": 0,
+                "authorid": 0,
+                "author": "",
+                "note": "Disposable adjacent ID control",
+                "dateline": 1797014568,
+                "from_id": 0,
+                "from_idtype": "",
+                "from_num": 0,
+                "category": 3
+              }
+            ],
+            "prompts": {
+              "newprompt": 2,
+              "newpm": 7
+            },
+            "rawMap": "a:2:{s:4:\"post\";i:1;s:6:\"system\";i:1;}"
+          },
+          "other": {
+            "rows": [
+              {
+                "id": "3",
+                "uid": 2,
+                "type": "system",
+                "new": 1,
+                "authorid": 0,
+                "author": "",
+                "note": "Independent member notice",
+                "dateline": 1797014685,
+                "from_id": 0,
+                "from_idtype": "",
+                "from_num": 1,
+                "category": 3
+              }
+            ],
+            "prompts": {
+              "newprompt": 1,
+              "newpm": 3
+            },
+            "rawMap": "a:1:{s:6:\"system\";i:1;}"
+          }
+        },
+        "afterBigint": {
+          "owner": {
+            "rows": [
+              {
+                "id": "7",
+                "uid": 1,
+                "type": "post",
+                "new": 1,
+                "authorid": 0,
+                "author": "",
+                "note": "Native notice page fixture post 1",
+                "dateline": 1797014628,
+                "from_id": 0,
+                "from_idtype": "",
+                "from_num": 2,
+                "category": 1
+              },
+              {
+                "id": "9007199254740992",
+                "uid": 1,
+                "type": "magic",
+                "new": 0,
+                "authorid": 0,
+                "author": "",
+                "note": "Disposable adjacent ID control",
+                "dateline": 1797014568,
+                "from_id": 0,
+                "from_idtype": "",
+                "from_num": 0,
+                "category": 3
+              }
+            ],
+            "prompts": {
+              "newprompt": 2,
+              "newpm": 7
+            },
+            "rawMap": "a:2:{s:4:\"post\";i:1;s:6:\"system\";i:1;}"
+          },
+          "other": {
+            "rows": [
+              {
+                "id": "3",
+                "uid": 2,
+                "type": "system",
+                "new": 1,
+                "authorid": 0,
+                "author": "",
+                "note": "Independent member notice",
+                "dateline": 1797014685,
+                "from_id": 0,
+                "from_idtype": "",
+                "from_num": 1,
+                "category": 3
+              }
+            ],
+            "prompts": {
+              "newprompt": 1,
+              "newpm": 3
+            },
+            "rawMap": "a:1:{s:6:\"system\";i:1;}"
+          }
+        }
+      },
+      "races": [
+        {
+          "order": "delete-first",
+          "cutoff": 1797014746,
+          "target": "6",
+          "before": {
+            "owner": {
+              "rows": [
+                {
+                  "id": "5",
+                  "uid": 1,
+                  "type": "post",
+                  "new": 1,
+                  "authorid": 0,
+                  "author": "",
+                  "note": "Native notice page fixture post 1",
+                  "dateline": 1797014627,
+                  "from_id": 0,
+                  "from_idtype": "",
+                  "from_num": 2,
+                  "category": 1
+                },
+                {
+                  "id": "6",
+                  "uid": 1,
+                  "type": "system",
+                  "new": 1,
+                  "authorid": 0,
+                  "author": "",
+                  "note": "Native notice page fixture system 1",
+                  "dateline": 1797014746,
+                  "from_id": 0,
+                  "from_idtype": "",
+                  "from_num": 2,
+                  "category": 3
+                }
+              ],
+              "prompts": {
+                "newprompt": 2,
+                "newpm": 7
+              },
+              "rawMap": "a:2:{s:4:\"post\";i:1;s:6:\"system\";i:1;}"
+            },
+            "other": {
+              "rows": [
+                {
+                  "id": "3",
+                  "uid": 2,
+                  "type": "system",
+                  "new": 1,
+                  "authorid": 0,
+                  "author": "",
+                  "note": "Independent member notice",
+                  "dateline": 1797014685,
+                  "from_id": 0,
+                  "from_idtype": "",
+                  "from_num": 1,
+                  "category": 3
+                }
+              ],
+              "prompts": {
+                "newprompt": 1,
+                "newpm": 3
+              },
+              "rawMap": "a:1:{s:6:\"system\";i:1;}"
+            }
+          },
+          "after": {
+            "owner": {
+              "rows": [
+                {
+                  "id": "5",
+                  "uid": 1,
+                  "type": "post",
+                  "new": 1,
+                  "authorid": 0,
+                  "author": "",
+                  "note": "Native notice page fixture post 1",
+                  "dateline": 1797014627,
+                  "from_id": 0,
+                  "from_idtype": "",
+                  "from_num": 2,
+                  "category": 1
+                },
+                {
+                  "id": "6",
+                  "uid": 1,
+                  "type": "system",
+                  "new": 1,
+                  "authorid": 0,
+                  "author": "",
+                  "note": "Native notice page fixture system 1",
+                  "dateline": 1797014746,
+                  "from_id": 0,
+                  "from_idtype": "",
+                  "from_num": 2,
+                  "category": 3
+                }
+              ],
+              "prompts": {
+                "newprompt": 2,
+                "newpm": 7
+              },
+              "rawMap": "a:2:{s:4:\"post\";i:1;s:6:\"system\";i:1;}"
+            },
+            "other": {
+              "rows": [
+                {
+                  "id": "3",
+                  "uid": 2,
+                  "type": "system",
+                  "new": 1,
+                  "authorid": 0,
+                  "author": "",
+                  "note": "Independent member notice",
+                  "dateline": 1797014685,
+                  "from_id": 0,
+                  "from_idtype": "",
+                  "from_num": 1,
+                  "category": 3
+                }
+              ],
+              "prompts": {
+                "newprompt": 1,
+                "newpm": 3
+              },
+              "rawMap": "a:1:{s:6:\"system\";i:1;}"
+            }
+          },
+          "edges": [
+            {
+              "requester": "55",
+              "blocker": "54",
+              "table": "pre_home_notification",
+              "index": "PRIMARY",
+              "record": "6"
+            },
+            {
+              "requester": "57",
+              "blocker": "55",
+              "table": "pre_home_notification",
+              "index": "PRIMARY",
+              "record": "6"
+            }
+          ],
+          "deadlocks": 1,
+          "deleteResponse": {
+            "actor": "A",
+            "method": "GET",
+            "path": "/home.php?mod=misc&ac=ajax&op=delnotice&inajax=1&id=6",
+            "status": 503,
+            "outcome": "unexpected"
+          },
+          "acknowledgment": "newer-unread"
+        },
+        {
+          "order": "acknowledgment-first",
+          "cutoff": 1797014747,
+          "target": "8",
+          "before": {
+            "owner": {
+              "rows": [
+                {
+                  "id": "7",
+                  "uid": 1,
+                  "type": "post",
+                  "new": 1,
+                  "authorid": 0,
+                  "author": "",
+                  "note": "Native notice page fixture post 1",
+                  "dateline": 1797014628,
+                  "from_id": 0,
+                  "from_idtype": "",
+                  "from_num": 2,
+                  "category": 1
+                },
+                {
+                  "id": "8",
+                  "uid": 1,
+                  "type": "system",
+                  "new": 1,
+                  "authorid": 0,
+                  "author": "",
+                  "note": "Native notice page fixture system 1",
+                  "dateline": 1797014747,
+                  "from_id": 0,
+                  "from_idtype": "",
+                  "from_num": 2,
+                  "category": 3
+                }
+              ],
+              "prompts": {
+                "newprompt": 2,
+                "newpm": 7
+              },
+              "rawMap": "a:2:{s:4:\"post\";i:1;s:6:\"system\";i:1;}"
+            },
+            "other": {
+              "rows": [
+                {
+                  "id": "3",
+                  "uid": 2,
+                  "type": "system",
+                  "new": 1,
+                  "authorid": 0,
+                  "author": "",
+                  "note": "Independent member notice",
+                  "dateline": 1797014685,
+                  "from_id": 0,
+                  "from_idtype": "",
+                  "from_num": 1,
+                  "category": 3
+                }
+              ],
+              "prompts": {
+                "newprompt": 1,
+                "newpm": 3
+              },
+              "rawMap": "a:1:{s:6:\"system\";i:1;}"
+            }
+          },
+          "after": {
+            "owner": {
+              "rows": [
+                {
+                  "id": "7",
+                  "uid": 1,
+                  "type": "post",
+                  "new": 1,
+                  "authorid": 0,
+                  "author": "",
+                  "note": "Native notice page fixture post 1",
+                  "dateline": 1797014628,
+                  "from_id": 0,
+                  "from_idtype": "",
+                  "from_num": 2,
+                  "category": 1
+                }
+              ],
+              "prompts": {
+                "newprompt": 2,
+                "newpm": 7
+              },
+              "rawMap": "a:2:{s:4:\"post\";i:1;s:6:\"system\";i:1;}"
+            },
+            "other": {
+              "rows": [
+                {
+                  "id": "3",
+                  "uid": 2,
+                  "type": "system",
+                  "new": 1,
+                  "authorid": 0,
+                  "author": "",
+                  "note": "Independent member notice",
+                  "dateline": 1797014685,
+                  "from_id": 0,
+                  "from_idtype": "",
+                  "from_num": 1,
+                  "category": 3
+                }
+              ],
+              "prompts": {
+                "newprompt": 1,
+                "newpm": 3
+              },
+              "rawMap": "a:1:{s:6:\"system\";i:1;}"
+            }
+          },
+          "edges": [
+            {
+              "requester": "68",
+              "blocker": "67",
+              "table": "pre_home_notification",
+              "index": "PRIMARY",
+              "record": "8"
+            },
+            {
+              "requester": "70",
+              "blocker": "68",
+              "table": "pre_home_notification",
+              "index": "PRIMARY",
+              "record": "8"
+            }
+          ],
+          "deadlocks": 0,
+          "deleteResponse": {
+            "actor": "A",
+            "method": "GET",
+            "path": "/home.php?mod=misc&ac=ajax&op=delnotice&inajax=1&id=8",
+            "status": 200,
+            "outcome": "do_success"
+          },
+          "acknowledgment": "newer-unread"
+        }
+      ],
+      "failures": [
+        "delete-first: Expected values to be strictly equal:\n\n503 !== 200\n",
+        "delete-first: second request waited on pre_home_notification.PRIMARY record 6 behind 55, expected pre_common_member.PRIMARY record 1 behind 55",
+        "delete-first: Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   kind: 'newer-unread'\n-   kind: 'cleared'\n  }\n",
+        "acknowledgment-first: second request waited on pre_home_notification.PRIMARY record 8 behind 68, expected pre_common_member.PRIMARY record 1 behind 68"
+      ]
+    }
+  },
+  "inputs": {
+    "evidence/native-port/notice-cutoff/forum_notice/atomic-writer.patch": "728e30e6254191c87f2102a3ce401bb61bedf3eb69cf05f4fbe1f3a621921554",
+    "evidence/native-port/notice-cutoff/forum_notice/authority.php": "54f875f3327e951f46dc1040f7f96d3e9e5dafd5ca297252c9b2237d1b615e14",
+    "evidence/native-port/notice-cutoff/forum_notice/delnotice.patch": "996bee6d1e0ba0b2c0b5d6e7239e1da92d56f4d0f006754214512d229f90fd0f",
+    "evidence/native-port/notice-cutoff/forum_notice/discuz_plugin_forum_notice.json": "8654d36018e9fefbc5957cb90cd6421bb52b7a8d51ecdddad97ee7d87eddfda7",
+    "evidence/native-port/notice-cutoff/forum_notice/follow-cleanup.patch": "7143bd0243ed9922da547af8a83eda3de72a462ff9ab308bfd655f29fe842928",
+    "evidence/native-port/notice-cutoff/forum_notice/follow-cleanup.php": "57b63c322e2a7f64d66545abe039e8848ade49568561691f8f2d9d7cf5c9c9c7",
+    "evidence/native-port/notice-cutoff/forum_notice/notice-page.patch": "9be66cfd9aad2c2a093cdbb3b80ce479dfe3eefdae744fb8d9ccae9e11b09d51",
+    "evidence/native-port/notice-cutoff/forum_notice/notice-page.php": "185bcc8b2fb667bdb33abd278cce847f0a6d6b86a9b765349a90fe9534cd1caa",
+    "evidence/native-port/notice-cutoff/forum_notice/primary-prompt.patch": "f36088bfc5deb6954b2b98485caa1d13ba7a9f2f84ebebd6e750c45fb4aec542",
+    "evidence/native-port/notice-cutoff/forum_notice/quiet-bootstrap.patch": "a1b59631c08a3f77e6715ad107b70b91d004b813bd314d7acd7b9e46b1d03ee3",
+    "evidence/native-port/notice-cutoff/forum_notice/seen.inc.php": "6de5048eb744e5b40fe405e42c1d8537f50965a558c60d75caf8592748da53d4",
+    "evidence/native-port/notice-cutoff/forum_notice/storage.php": "d98f677f050a6909dd7740c9b1b77254f832486a116ade87545e0248fe480b21",
+    "evidence/native-port/notice-cutoff/forum_notice/unread.inc.php": "ef6a73889680ddc545a67e2b492851db4f4ef0a0e25e0b786da5f0a12e519240",
+    "evidence/native-port/notice-cutoff/stock-lab/Dockerfile.redis": "050859e4ada7b1643154961daa5327175212ccca4360c5b89741e53206fd8575",
+    "evidence/native-port/notice-cutoff/stock-lab/compose.yaml": "bb6d7117cbc393b44ee75a3db968e08db90d48c8af6a9141239905083d04462e",
+    "evidence/native-port/notice-cutoff/stock-lab/consumer.mjs": "0d86f092536b865dcb982d46c935bbec9ea35427c5666989f92625581afe732e",
+    "evidence/native-port/notice-cutoff/stock-lab/delnotice-cases.mjs": "39fd84ec3a80f4d6231d9537a2d89f9fd149e80d466287df7eb27aca795767f4",
+    "evidence/native-port/notice-cutoff/stock-lab/delnotice-races.mjs": "1da33eac46de3e03ada3be3512561cbec7c08ff1b38e2cb30c8faf759d776610",
+    "evidence/native-port/notice-cutoff/stock-lab/follow-cleanup-cases.mjs": "83daf5a2d503879de7f6d1a17e5e33ccc54e38b1dd5ecc408e7a5b2e4b117e91",
+    "evidence/native-port/notice-cutoff/stock-lab/notice-page-cases.mjs": "8c48891d2eaf8b4af36ea4bdf3f07ae2d817e2780ad30e6b1540d688b8eaa975",
+    "evidence/native-port/notice-cutoff/stock-lab/races.mjs": "2666353ead62db43178fe41bd5ccd711eeada61e9b81425022d4364877e4193c",
+    "evidence/native-port/notice-cutoff/stock-lab/redis-compose.yaml": "e16bf938a1b4773ab4331ad03c72b1c445a3005600374f2f65d79b898389c10b",
+    "evidence/native-port/notice-cutoff/stock-lab/replay.sh": "5da53b389dcfe3d37d71c1af0c97c924ea2dfed0618fa7e464c8ad8c8bac4de8",
+    "evidence/native-port/notice-cutoff/stock-lab/state.php": "595ffa1f299df58c3192baf635a720f41b7986cba6072c39fe4c2530bd99b78c",
+    "evidence/native-port/notice-cutoff/stock-lab/stock.sha256": "7d7b12b2dba66d04b209b147dba401ec1101ee45add6ad68253add84fdbff9cd",
+    "evidence/native-port/space-stock-lab/Dockerfile": "4a5a618f1728ca87958995cfcf103e777d4bda04f1cd76361e713018f35238f6",
+    "evidence/native-port/space-stock-lab/compose.yaml": "0284389c4f84528738c4d36febd10f0088fc0fe4846a04e14d98ddfc14b0e43b",
+    "evidence/native-port/space-stock-lab/configure.php": "06b73fd88e75750130a29f884194f9b5a075e852cd0f0ae0daa941fdf1406503",
+    "evidence/native-port/space-stock-lab/https.mjs": "3f7f088f197c18b9a18728d8414fbb24f4033e4f780ccb3a675d97bcc390c6c5",
+    "evidence/native-port/space-stock-lab/stock.sha256": "ac5fade24354c7987f3767d04d34ce2ab6ff398e5a75da8424d13cf475088fe0",
+    "docs/notices.md": "13b6e1bcb1f26530788567a7e9b38d94dc6a27ccc199d2156bb421006cd5b62a",
+    "tests/notices/consume.mjs": "c4f78f2114b0bce771fa2d96218795d62616ffd66dcb38652502603ff961d925",
+    "tests/notices/deliberate.mjs": "862ddec4209db8be9f52549bdc8ba95f48c0c66c0368b348eb8408b84b43059f",
+    "src/forum-client/native-notices.ts": "5dcdb846e8c319e787348e4830f265f791431c594452c56ff6d6f34be94fc6e8",
+    "src/forum-client/notice-ignore.ts": "c14760349ed752f5fd1dabc9803b97f250b4d44446a06d3dbd6d36ecc57057ea",
+    "src/forum-client/native-notice-ignore.ts": "e78bd4f91bfd39fe14dbfc7eedef17abd2e36f32e09bacb34731742aea33473f",
+    "src/forum-client/notice-poll.ts": "11223d7de29b001d9b7fe6223b7b78d4989237e493d713b05d3093642ef67344",
+    "src/forum-client/notices.ts": "f72f45557daf34b365641cedc890ca31325286a3a02adae4f4eed4c81c2da353"
+  },
+  "installedChecks": {
+    "noticeObservations": 99,
+    "quietDiagnosticsObservations": 44,
+    "guideOutput": {
+      "pollOnly": "[ '26771' ] complete exhausted",
+      "acknowledge": "[ '26771' ] complete exhausted\ncleared",
+      "quietAcknowledge": "[ '26771' ] complete exhausted\nroute=quiet\ncleared"
+    }
+  }
+}

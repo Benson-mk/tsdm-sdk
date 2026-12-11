@@ -18,8 +18,8 @@ export interface UnreadNotice {
   readonly ignoreTarget: NoticeIgnoreTarget | null;
 }
 
-export type NoticePollPolicy = "regular" | "quiet-required" | "quiet-with-fallback";
-export type NoticePollRoute = "none" | "regular" | "quiet" | "regular-fallback";
+export type NoticePollPolicy = "regular" | "quiet-required" | "quiet-with-fallback" | "native-quiet-required";
+export type NoticePollRoute = "none" | "regular" | "quiet" | "regular-fallback" | "native-quiet";
 
 export interface PollUnreadNoticesOptions {
   since: number;
@@ -45,7 +45,13 @@ export type NoticeAcknowledgement = {
   kind: "cleared" | "newer-unread" | "unknown-effect" | "not-dispatched";
 };
 
-type PollProof = { session: NoticeSession; time: number; formhash: string; revision: number };
+type PollProof = {
+  session: NoticeSession;
+  time: number;
+  formhash: string;
+  revision: number;
+  ticket: string | undefined;
+};
 const maxDefaultPages = 10;
 const pageSize = 200;
 
@@ -128,6 +134,7 @@ export function noticePolling(host: NoticeHost) {
     since, coverage = "window", maxPages = maxDefaultPages, policy = "regular",
   }: PollUnreadNoticesOptions): Promise<UnreadNoticePoll> {
     const started = revision;
+    const native = policy === "native-quiet-required";
     const canAcknowledge = !effectInFlight;
     const session = host.session();
     const rows = new Map<string, UnreadNotice>();
@@ -135,6 +142,7 @@ export function noticePolling(host: NoticeHost) {
     let count: number | null = null;
     let time: number | null = null;
     let formhash: string | null = null;
+    let ticket: string | undefined;
     let accepted = 0;
     let oldest = Infinity;
     let boundary = false;
@@ -159,36 +167,44 @@ export function noticePolling(host: NoticeHost) {
         nextSince: (exhausted || stop === "window-boundary") && time !== null
           ? Math.max(time, since) : since,
       };
-      if (exhausted && session && time !== null && formhash && canAcknowledge && started === revision) {
-        proofs.set(result, { session, time, formhash, revision: started });
+      if (exhausted && session && time !== null && formhash && (!native || ticket) && canAcknowledge && started === revision) {
+        proofs.set(result, { session, time, formhash, revision: started, ticket });
       }
       return result;
     }
 
     if (!integer(since, 0) || !integer(maxPages, 1) || !["window", "account"].includes(coverage) ||
-      !["regular", "quiet-required", "quiet-with-fallback"].includes(policy)) {
+      !["regular", "quiet-required", "quiet-with-fallback", "native-quiet-required"].includes(policy)) {
       return finish("invalid-input");
     }
     if (!session) return finish("session-required");
 
-    let quiet = policy !== "regular";
+    let quiet = policy === "quiet-required" || policy === "quiet-with-fallback";
     while (accepted < maxPages) {
-      const url = actionURL(host.origin, "notify", quiet);
+      const url = native
+        ? new URL("/plugin.php?id=forum_notice%3Aunread", host.origin)
+        : actionURL(host.origin, "notify", quiet);
       if (before === null) url.searchParams.set("since", String(since));
       url.searchParams.set("limit", String(pageSize));
       if (before !== null) url.searchParams.set("before", before);
       const response = await host.request(url.href, session);
       if (!("dispatched" in response)) {
-        route = quiet ? "quiet" : policy === "regular" ? "regular" : "regular-fallback";
+        route = native ? "native-quiet" : quiet ? "quiet" : policy === "regular" ? "regular" : "regular-fallback";
       }
       if (response.kind !== "response") return finish(response.kind);
-      const decoded = pollPage(response.response, session.memberId, quiet && accepted === 0);
+      const decoded = pollPage(response.response, session.memberId, (native || quiet) && accepted === 0);
       if (decoded.kind === "quiet-unavailable" && policy === "quiet-with-fallback") {
         quiet = false;
         continue;
       }
       if (decoded.kind !== "json") return finish(decoded.kind, decoded.diagnostics);
       const { data } = decoded;
+      if (native && (
+        !/^application\/json(?:\s*;|$)/i.test(response.response.contentType) ||
+        data.type !== "forum-notice-unread" || data.schema !== 1 ||
+        !integer(data.time, 1) || !integer(object(data.counts)?.notice, 0) ||
+        (data.has_more !== 0 && data.has_more !== 1)
+      )) return finish("invalid-response");
       const returnedId = numericId(data.uid);
       if (returnedId !== session.memberId) return finish(returnedId === null ? "invalid-response" : "session-changed");
       const page = unreadRows(data.notices, host.origin);
@@ -204,7 +220,17 @@ export function noticePolling(host: NoticeHost) {
         const total = object(data.counts)?.notice;
         count = integer(total, 0) ? total : null;
         time = integer(data.time, 1) ? data.time : null;
-        formhash = typeof data.formhash === "string" && data.formhash.trim() ? data.formhash : null;
+        if (native) {
+          const authority = object(data.ack);
+          if (typeof authority?.formhash === "string" && /^[a-f0-9]{8}$/.test(authority.formhash) &&
+              typeof authority.ticket === "string" &&
+              authority.ticket.startsWith(`${time}.`) && /^[1-9]\d{0,15}\.[a-f0-9]{64}$/.test(authority.ticket)) {
+            formhash = authority.formhash;
+            ticket = authority.ticket;
+          }
+        } else {
+          formhash = typeof data.formhash === "string" && data.formhash.trim() ? data.formhash : null;
+        }
       }
       accepted++;
       const previousSize = unreadIds.size;
@@ -245,11 +271,25 @@ export function noticePolling(host: NoticeHost) {
     const finish = beginNoticeEffect();
     if (!finish) return { kind: "not-dispatched" };
     try {
-      const body = new URLSearchParams({ formhash: proof.formhash, notice: String(proof.time) });
-      const response = await host.request(actionURL(host.origin, "seen").href, proof.session, body.toString());
+      const body = new URLSearchParams({ formhash: proof.formhash });
+      const url = proof.ticket
+        ? new URL("/plugin.php?id=forum_notice%3Aseen", host.origin)
+        : actionURL(host.origin, "seen");
+      if (proof.ticket) body.set("ticket", proof.ticket);
+      else body.set("notice", String(proof.time));
+      const response = await host.request(url.href, proof.session, body.toString());
       if (response.kind === "response") {
         const decoded = noticeJSON(response.response);
         if (decoded.kind === "json" && numericId(decoded.data.uid) === proof.session.memberId) {
+          if (proof.ticket) {
+            const { type, schema, cutoff, result } = decoded.data;
+            if (/^application\/json(?:\s*;|$)/i.test(response.response.contentType) &&
+                type === "forum-notice-seen" && schema === 1 && cutoff === proof.time &&
+                (result === "cleared" || result === "newer-unread")) {
+              return { kind: result };
+            }
+            return { kind: "unknown-effect" };
+          }
           const { notice, newer } = decoded.data;
           if (newer === 1) return { kind: "newer-unread" };
           if (notice === 1 && (newer === 0 || newer === undefined)) return { kind: "cleared" };

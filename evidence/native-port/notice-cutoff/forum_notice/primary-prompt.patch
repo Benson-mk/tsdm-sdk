@@ -1,0 +1,23 @@
+--- a/source/class/discuz/discuz_application.php
++++ b/source/class/discuz/discuz_application.php
+@@ -644,7 +644,19 @@
+ 		setglobal('username', getglobal('username', 'member'));
+ 		setglobal('adminid', getglobal('adminid', 'member'));
+ 		setglobal('groupid', getglobal('groupid', 'member'));
+-		if(!empty($this->var['member']['newprompt'])) {
++		// Guarded notice writes can race a delayed refill of either cached prompt.
++		$projection = null;
++		$key = getglobal('config/forum_notice/atomic_ack_key');
++		if (!$this->quiet_notice_read && $this->var['uid'] && is_string($key)
++			&& preg_match('/\A[a-f0-9]{64}\z/', $key) && C::memory()->enable
++			&& class_exists('helper_notification') && defined('helper_notification::FORUM_NOTICE_ATOMIC')) {
++			require_once DISCUZ_PLUGIN('forum_notice').'/storage.php';
++			$projection = \ForumNotice\readPromptProjection((int)$this->var['uid']);
++		}
++		if ($projection !== null) {
++			[$this->var['member']['newprompt'], $this->var['member']['newprompt_num']] = $projection;
++			$this->var['member']['category_num'] = helper_notification::get_categorynum($this->var['member']['newprompt_num']);
++		} elseif(!empty($this->var['member']['newprompt'])) {
+ 			$this->var['member']['newprompt_num'] = table_common_member_newprompt::t()->fetch($this->var['member']['uid']);
+ 			$this->var['member']['newprompt_num'] = dunserialize($this->var['member']['newprompt_num']['data']);
+ 			$this->var['member']['category_num'] = helper_notification::get_categorynum($this->var['member']['newprompt_num']);

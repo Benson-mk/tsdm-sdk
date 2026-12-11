@@ -1,0 +1,18 @@
+services:
+  forum:
+    build:
+      context: ${TSDM_NOTICE_FIXTURE:?Set the local notice fixture path}
+      dockerfile: Dockerfile.redis
+    environment:
+      TSDM_NATIVE_NOTICE_REDIS: "1"
+    depends_on:
+      redis:
+        condition: service_healthy
+  redis:
+    image: redis:7.4.12-alpine3.22@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe
+    command: [redis-server, --save, "", --appendonly, "no"]
+    tmpfs: [/data]
+    healthcheck:
+      test: [CMD, redis-cli, ping]
+      interval: 2s
+      retries: 20
