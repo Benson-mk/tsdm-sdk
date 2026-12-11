@@ -261,11 +261,25 @@ function formFields(
   return { action: float(action), hidden, fields };
 }
 
+function signedFormMatchesRequest(action: URL, continuation: URL, allowRotation: boolean) {
+  const fields = action.searchParams;
+  const prior = continuation.searchParams;
+  if (fields.get("formhash") !== prior.get("formhash")) return false;
+  const id = fields.get("idstring") ?? "";
+  const signature = fields.get("sign") ?? "";
+  const sameId = id === prior.get("idstring");
+  const sameSignature = signature === prior.get("sign");
+  // Stock consumes the continuation and the editor issues a fresh signed pair.
+  return (sameId && sameSignature) || (allowRotation && !sameId && !sameSignature &&
+    /^[a-z\d]{6}$/i.test(id) && /^[a-f\d]{16}$/.test(signature));
+}
+
 export function accountStep(
   body: string,
   base: URL,
   method: Method,
   signedFrom?: URL,
+  allowSignedRotation = false,
 ): AccountStep {
   const doc = fragmentFrom(unwrap(body));
   const code = scripts(body);
@@ -300,10 +314,7 @@ export function accountStep(
       signed(url) &&
       !params.has("security_submit") &&
       !params.has("verify") &&
-      (!signedFrom ||
-        ["idstring", "sign", "formhash"].every(
-          (key) => params.get(key) === signedFrom.searchParams.get(key),
-        ))
+      (!signedFrom || signedFormMatchesRequest(url, signedFrom, allowSignedRotation))
     ) {
       const parsed = formFields(form, url, "submit", visible[method]);
       return parsed ? { kind: "change", form: parsed } : { kind: "invalid" };
@@ -335,7 +346,7 @@ export function nativeChangeResult(
   const doc = fragmentFrom(unwrap(body));
   const message = label(doc);
   const code = scripts(body);
-  if (message === "修改成功" && /\blocation\.reload\(\)/.test(code))
+  if (["修改成功", "Modification successful"].includes(message) && /\blocation\.reload\(\)/.test(code))
     return "changed";
   if (
     message === "Email 地址无效" ||

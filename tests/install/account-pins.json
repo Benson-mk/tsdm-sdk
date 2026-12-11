@@ -14,6 +14,7 @@
     "account/form_question_x5.xml": "5e29fe5015dc4570df9b2b9273994d3a33d67db4dd21a8aef05e8a5f53527445",
     "account/result_password_done_v13.json": "a45577acb7386b2e81c424ed870e70d49331796cdec8597d54459647eb6a3370",
     "account/result_password_mismatch_v13.json": "b7391df2f34110524b7bffd6b2d4bea76e29a066ab256d5974c4c1351bd395a3",
+    "account/result_email_invalid_x5.xml": "fed82bd398180e6806ef5baff58bb32fce739145e14eeb0b5eff3afb26cc3dc4",
     "account/result_email_invalid_v13.json": "81abafc5c942a4941559165d1b532e0643076fa1edd0d0e2ae99d4ae410f2caa",
     "account/result_question_done_x5.xml": "9c938a7db38df6849164922ac7d06ba4a5cdca01f1c7214a3c472fac3d55a899"
   }

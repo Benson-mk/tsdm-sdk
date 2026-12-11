@@ -419,6 +419,47 @@ function changeStep(method, values, response) {
   };
 }
 const passwordValues = { newpassword: "fake-next", renewpassword: "fake-next" };
+const nativeAccountChange = { representation: "native" };
+for (const [change, method, values, receipt, outcome] of [
+  ["password", "chgpassword", passwordValues, ajax("修改成功<script>location.reload()</script>"), "changed"],
+  ["email", "chgemail", { email: "fictional-invalid-address" }, accountFixture("result_email_invalid_x5.xml"), "refused"],
+  ["security-question", "chgquestion", { questionidnew: "2", answernew: "fixture-answer" }, accountFixture("result_question_done_x5.xml"), "changed"],
+  ["security-question", "chgquestion", { questionidnew: "2", answernew: "fixture-answer" }, accountFixture("result_password_done_v13.json"), "unverified"],
+]) {
+  const { client, done } = scenario([
+    ...openChange(method),
+    verifyStep(method, { body: accountFixture("verify_ok_x5.xml", method) }),
+    { ...signedStep(method), effect: true },
+    {
+      ...changeStep(method, values, { body: receipt }),
+      path: fixtureAction(`form_${formFixture[method]}_x5.xml`, method),
+    },
+  ]);
+  const verification = await client.openAccountChange("31", change, nativeAccountChange);
+  assert.equal(verification.kind, "verify-password");
+  const form = await client.verifyAccountChange(verification, "fake-current");
+  assert.equal(form.kind, "account-change-form");
+  record(`native ${change} exact verification and submission: ${outcome}`,
+    outcome, (await client.submitAccountChange(form, values)).kind);
+  assert.equal((await client.submitAccountChange(form, values)).kind, "invalid");
+  done();
+}
+{
+  const method = "chgpassword";
+  const { client, done } = scenario([
+    ...openChange(method),
+    verifyStep(method, {
+      body: accountFixture("verify_ok_x5.xml", method).replace(
+        "idstring=AbCd12",
+        "tsdmapp=json&idstring=AbCd12",
+      ),
+    }),
+  ]);
+  const verification = await client.openAccountChange("31", "password", nativeAccountChange);
+  record("native account verification stops at an App projection continuation", "uncertain",
+    (await client.verifyAccountChange(verification, "fake-current")).kind);
+  done();
+}
 {
   const method = "chgpassword";
   const { client, done } = scenario([
@@ -806,10 +847,11 @@ for (const [change, method, values, refused, succeeded] of [
     { path: settingsPath, body: settings },
     ...openChange("chgpassword"),
     verifyStep("chgpassword", { body: accountFixture("verify_ok_x5.xml") }),
-    signedStep("chgpassword"),
-    changeStep("chgpassword", passwordValues, {
-      body: accountFixture("result_password_done_v13.json"),
-    }),
+    { ...signedStep("chgpassword"), effect: true },
+    {
+      ...changeStep("chgpassword", passwordValues, { body: ajax("Modification successful<script>location.reload()</script>") }),
+      path: fixtureAction("form_password_x5.xml", "chgpassword"),
+    },
     { path: settingsPath, body: settings },
     { path: logoutPath, effect: true, body: "<p>已退出</p>" },
     { path: settingsPath, body: '<form id="lsform"></form>' },

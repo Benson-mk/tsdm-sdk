@@ -450,23 +450,33 @@ export function createAccountClient({
     session: string;
     memberId: string;
     change: AccountChange;
+    native: boolean;
     form: Extract<AccountStep, { form: unknown }>["form"];
   };
   const verifications = new WeakMap<AccountVerificationForm, Pending>();
   const changes = new WeakMap<AccountChangeForm, Pending>();
 
+  function requestsAppProjection(url: URL) {
+    return [...url.searchParams.keys()].some((key) =>
+      /^(?:tsdmapp|tsdmform|tsdmv|nodoc)$/i.test(key),
+    );
+  }
+
   async function loadStep(
     url: URL,
     expected: string,
     change: AccountChange,
+    native: boolean,
     signedFrom?: URL,
   ) {
-    const loaded = await request(url, expected);
+    if (native && requestsAppProjection(url))
+      return { kind: "invalid" } as const;
+    const loaded = await request(url, expected, native && signedFrom !== undefined);
     if (loaded.kind !== "response") return loaded;
     if (loaded.response.status === 429)
       return { kind: "rate-limited" } as const;
     if (loaded.response.status !== 200) return { kind: "unavailable" } as const;
-    return accountStep(loaded.response.body, base, methods[change], signedFrom);
+    return accountStep(loaded.response.body, base, methods[change], signedFrom, native);
   }
 
   function expose(
@@ -474,8 +484,11 @@ export function createAccountClient({
     expected: string,
     memberId: string,
     change: AccountChange,
+    native: boolean,
   ): AccountChangeOpenResult {
     if (session() !== expected) return { kind: "session-changed" };
+    if (native && "form" in step && requestsAppProjection(step.form.action))
+      return { kind: "invalid" };
     if (step.kind === "browser")
       return {
         kind: "browser",
@@ -491,6 +504,7 @@ export function createAccountClient({
         session: expected,
         memberId,
         change,
+        native,
         form: step.form,
       });
       return view;
@@ -517,6 +531,7 @@ export function createAccountClient({
         session: expected,
         memberId,
         change,
+        native,
         form: step.form,
       });
       return view;
@@ -532,6 +547,7 @@ export function createAccountClient({
     async openAccountChange(
       memberId: string,
       change: AccountChange,
+      { representation }: NativeReadOptions = {},
     ): Promise<AccountChangeOpenResult> {
       const expected = session();
       if (
@@ -552,12 +568,13 @@ export function createAccountClient({
         memberId,
       );
       if (!target) return { kind: "invalid" };
-      let step = await loadStep(target, expected, change);
+      const native = representation === "native";
+      let step = await loadStep(target, expected, change, native);
       if (step.kind === "password-choice")
-        step = await loadStep(step.url, expected, change);
+        step = await loadStep(step.url, expected, change, native);
       if (step.kind === "signed")
-        step = await loadStep(step.url, expected, change, step.url);
-      return expose(step, expected, memberId, change);
+        step = await loadStep(step.url, expected, change, native, step.url);
+      return expose(step, expected, memberId, change, native);
     },
     async verifyAccountChange(
       form: AccountVerificationForm,
@@ -587,6 +604,7 @@ export function createAccountClient({
           step.url,
           pending.session,
           pending.change,
+          pending.native,
           step.url,
         );
         if (loaded.kind === "change")
@@ -595,6 +613,7 @@ export function createAccountClient({
             pending.session,
             pending.memberId,
             pending.change,
+            pending.native,
           );
         return { kind: "uncertain" };
       }
@@ -603,7 +622,7 @@ export function createAccountClient({
         step.kind === "browser" ||
         step.kind === "change"
       )
-        return expose(step, pending.session, pending.memberId, pending.change);
+        return expose(step, pending.session, pending.memberId, pending.change, pending.native);
       return { kind: "uncertain" };
     },
     async submitAccountChange(
@@ -628,7 +647,7 @@ export function createAccountClient({
       }
       changes.delete(form);
       const action = new URL(pending.form.action);
-      action.searchParams.set("tsdmapp", "json");
+      if (!pending.native) action.searchParams.set("tsdmapp", "json");
       const result = await request(action, pending.session, true, data);
       if (
         result.kind !== "response" ||
@@ -637,6 +656,7 @@ export function createAccountClient({
       )
         return { kind: "uncertain" };
       const { body } = result.response;
+      if (pending.native) return { kind: nativeChangeResult(body) };
       const payload = json(body);
       if (
         payload.type === "result" &&

@@ -64,7 +64,7 @@ export async function changeSetting(
     form: AccountChangeForm,
   ) => Promise<Record<string, string> | undefined>,
 ) {
-  let form = await client.openAccountChange(memberId, change);
+  let form = await client.openAccountChange(memberId, change, { representation: "native" });
   if (form.kind === "verify-password") {
     const password = await approveVerification();
     if (password === undefined) return { kind: "cancelled" } as const;
@@ -112,6 +112,8 @@ Forward the response headers from the original request, including `CF-Mitigated`
 | `readIdentity({ stage: "final-identity" })` after possible dispatch | `final-identity` | `possible` |
 
 `challenge.diagnostics` can describe the first qualified challenge in the operation. The host supplies the identity check’s role because it owns the attempt and its cookie jar. Select `final-identity` when confirming after a credential POST, including after an `uncertain` submission result. `possible` leaves the submission’s effect unresolved. For other outcomes after dispatch, retain that uncertainty separately from the result of the identity read. The SDK consumes the submitted form and issues no duplicate POST.
+
+For native security settings, call `openAccountChange(memberId, change, { representation: "native" })`. The verification form and signed follow-up carry that choice to `verifyAccountChange` and `submitAccountChange`. The stock signed GET consumes the verification token and serves the replacement form. The transport must treat that GET as effectful. These calls use the forum's ordinary account screens and signed form, with the same approval steps. `changed` means the forum supplied the recognized native acknowledgement. `unverified` leaves the effect open when the reply is ambiguous. For a changed credential, verify the expected UID using a separate provisional sign-in before adopting that jar.
 
 ### Request a registration email
 

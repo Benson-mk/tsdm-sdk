@@ -3,7 +3,7 @@ set -eu
 archive=$(cd "$(dirname "$1")" && pwd)/$(basename "$1")
 scenario=$2
 case "$scenario" in
-    follow|greeting|wall|status|blog|album|registration|identity) ;;
+    follow|greeting|wall|status|blog|album|registration|identity|credential) ;;
     *) printf 'Unknown Space replay %s\n' "$scenario" >&2; exit 2 ;;
 esac
 lab=$(cd "$(dirname "$0")" && pwd)
@@ -15,6 +15,9 @@ if [ "$scenario" = registration ]; then
 fi
 if [ "$scenario" = identity ]; then
     (cd "$TSDM_DISCUZ_UPSTREAM" && shasum -a 256 -c "$lab/identity.stock.sha256") >&2
+fi
+if [ "$scenario" = credential ]; then
+    (cd "$TSDM_DISCUZ_UPSTREAM" && shasum -a 256 -c "$lab/credential.stock.sha256") >&2
 fi
 export TSDM_STOCK_DB_KEY=$(openssl rand -hex 16)
 project=tsdm-native-space-$(openssl rand -hex 5)
