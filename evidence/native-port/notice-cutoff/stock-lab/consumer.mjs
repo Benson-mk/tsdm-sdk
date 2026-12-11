@@ -7,12 +7,13 @@ import { localHttps } from "./https.mjs";
 import { noticeRaces, refillPromptAfter } from "./races.mjs";
 import { exerciseNoticePages } from "./notice-page-cases.mjs";
 import { exerciseFollowCleanup } from "./follow-cleanup-cases.mjs";
+import { exerciseCallNotice } from "./call-notice-cases.mjs";
 import { exerciseDelete } from "./delnotice-cases.mjs";
 import { deleteRaceLab } from "./delnotice-races.mjs";
 
 // Failures: App fallback, wrong caller, count or cursor drift, implicit ack,
 // SID/lastactivity writes, ordinary auth refusal bypass, and plugin bypass.
-const [archive, backend, base, compose, project] = process.argv.slice(2);
+const [archive, backend, base, compose, project, ...composeFiles] = process.argv.slice(2);
 const route = "/plugin.php?id=forum_notice%3Aunread";
 const policy = "native-quiet-required";
 const ackRoute = "/plugin.php?id=forum_notice%3Aseen";
@@ -40,8 +41,8 @@ const trace = [];
 let appAttempts = 0;
 
 function fixture(file, command, ...args) {
-  return JSON.parse(execFileSync("docker", ["compose", "-f", base, "-f", compose, "-p", project, "exec", "-T", "-e", "TSDM_STOCK_MEMBER_KEY", "forum", "php", file, ...(command ? [command, ...args] : [])], {
-    env: { ...process.env, TSDM_STOCK_MEMBER_KEY: member.key }, encoding: "utf8", timeout: 30000,
+  return JSON.parse(execFileSync("docker", ["compose", ...composeFiles, "-p", project, "exec", "-T", "-e", "TSDM_STOCK_MEMBER_KEY", "-e", "TSDM_CALL_MEMBER_KEY", "forum", "php", file, ...(command ? [command, ...args] : [])], {
+    env: { ...process.env, TSDM_STOCK_MEMBER_KEY: member.key, TSDM_CALL_MEMBER_KEY: member.key }, encoding: "utf8", timeout: 30000,
   }));
 }
 
@@ -81,9 +82,10 @@ function client(session, memberId) {
       const target = new URL(url);
       const acknowledgement = runAck && target.searchParams.get("id") === "forum_notice:seen";
       const nativePage = runNoticePage && target.pathname === "/home.php" && target.searchParams.get("mod") === "space" &&
-        target.searchParams.get("do") === "notice" && !target.searchParams.has("tsdmapp");
+        target.searchParams.get("do") === "notice";
       const nativeModule = target.pathname === "/plugin.php" && (target.searchParams.get("id") === "forum_notice:unread" || acknowledgement);
-      if (target.origin !== forum.origin || (!nativePage && !nativeModule)) {
+      const appRepresentation = [...target.searchParams.keys()].some(key => /^(?:tsdmapp|tsdmv|tsdmform|nodoc)$/i.test(key));
+      if (target.origin !== forum.origin || appRepresentation || (!nativePage && !nativeModule)) {
         appAttempts++;
         throw Error("Unexpected route in the App-free replay");
       }
@@ -100,7 +102,8 @@ function client(session, memberId) {
           hashValid: /^[a-f0-9]{8}$/.test(decoded.ack?.formhash ?? ""),
         };
       }
-      trace.push({ status: response.status, continuation: target.searchParams.has("before"), acknowledgement, nativePage, authority });
+      trace.push({ method: options.method, path: target.pathname + target.search, status: response.status,
+        continuation: target.searchParams.has("before"), acknowledgement, nativePage, authority });
       if (!acknowledgement && !nativePage) assertNoPresenceCookie(response);
       return { status: response.status, url, body: response.body, contentType: response.headers["content-type"] ?? "", redirect: response.headers.location ? "opaque" : "none" };
     },
@@ -477,7 +480,27 @@ async function exerciseQuietPolling() {
 
 try {
   await install();
-  if (process.env.TSDM_NATIVE_NOTICE_DELETE === "1") {
+  if (process.env.TSDM_NATIVE_CALL_NOTICE === "1") {
+    const configuration = fixture("/notice-fixture/state.php", "verify-ack-config");
+    assert.deepEqual(configuration, { keyConfigured: runAck, writerInstalled: true, driver: "db_driver_mysqli" });
+    const seeds = fixture("/call-fixture.php", "setup");
+    const [alice, bob] = seeds.friends;
+    const loginCallMember = ({ username }) => login({ name: username, key: member.key });
+    const author = await loginCallMember(seeds.actor);
+    const recipient = await loginCallMember(alice);
+    const secondRecipient = await loginCallMember(bob);
+    const state = (operation, ...args) => fixture("/notice-fixture/call-notice-fixture.php", operation, ...args);
+    state("enable-pm");
+    const result = await exerciseCallNotice({ origin: forum.origin, author, recipient, secondRecipient, seeds,
+      noticeClient: client(recipient, String(alice.uid)), secondNoticeClient: client(secondRecipient, String(bob.uid)), checkHeader, state,
+      observe: () => fixture("/call-fixture.php", "observe"), lab: deleteRaceLab(base, compose, project), guardEnabled: runAck });
+    assert.equal(appAttempts + result.appAttempts, 0);
+    console.log(JSON.stringify({ discuzCommit: "e5ccfa4cb134981ed7de1f7c0cd8f455224e213c",
+      archiveSHA256: createHash("sha256").update(readFileSync(archive)).digest("hex"),
+      node: process.version, configuration, candidateApplied: process.env.TSDM_NATIVE_CALL_NOTICE_PATCH === "1",
+      cache: useRedis ? "redis" : "sql-only", noticeRequests: trace, ...result }, null, 2));
+    assert.deepEqual(result.failures, [], "The native Call recipient batch must coordinate with cutoff acknowledgment");
+  } else if (process.env.TSDM_NATIVE_NOTICE_DELETE === "1") {
     const localFixture = (operation, ...args) => fixture("/notice-fixture/state.php", operation, ...args);
     const configuration = localFixture("verify-ack-config");
     assert.deepEqual(configuration, { keyConfigured: runAck, writerInstalled: true, driver: "db_driver_mysqli" });

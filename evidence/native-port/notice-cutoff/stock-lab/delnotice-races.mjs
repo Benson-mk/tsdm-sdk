@@ -70,6 +70,8 @@ export function deleteRaceLab(base, compose, project) {
   }
 
   return {
+    withHeldRecord,
+    waitForEdge,
     async deadlocks() {
       const { stdout } = await exec("docker", [...database, "-e", "SHOW GLOBAL STATUS LIKE 'Innodb_deadlocks'"], { timeout: 5000 });
       const match = stdout.trim().match(/^Innodb_deadlocks\t(\d+)$/i);

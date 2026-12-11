@@ -1,0 +1,1247 @@
+{
+  "date": "2026-12-12",
+  "discuzCommit": "e5ccfa4cb134981ed7de1f7c0cd8f455224e213c",
+  "fixture": "Desktop stock Discuz with disposable accounts, MariaDB and loopback HTTPS",
+  "node": "v26.0.0",
+  "archiveSHA256": "7026a01ed52a392e0f0a4063cab5b1c4ea7f49688246022127422da3b8a73e79",
+  "inputs": {
+    "evidence/native-port/blog-call-lab/call.stock.sha256": "cf489e5d0c546f9475a4c111ecffb8ee45feee9e653df8f3e3167d6660eee2ff",
+    "evidence/native-port/blog-call-lab/compose.yaml": "d6ba8d19912814a41d45c31ed93e9bb280d98a6568ab752aa640e488242c8fc6",
+    "evidence/native-port/blog-call-lab/fixture.php": "a6ef88329b11af969758d5da9fa472bb94ac68b38ed237b3ee9dba2fdf9f9d47",
+    "evidence/native-port/notice-cutoff/forum_notice/atomic-writer.patch": "728e30e6254191c87f2102a3ce401bb61bedf3eb69cf05f4fbe1f3a621921554",
+    "evidence/native-port/notice-cutoff/forum_notice/authority.php": "54f875f3327e951f46dc1040f7f96d3e9e5dafd5ca297252c9b2237d1b615e14",
+    "evidence/native-port/notice-cutoff/forum_notice/call-notice.patch": "3f3dc1b64f39debd655a83b8be7816e439ef72e3db73767faa2bc694dfb0658e",
+    "evidence/native-port/notice-cutoff/forum_notice/delnotice.patch": "996bee6d1e0ba0b2c0b5d6e7239e1da92d56f4d0f006754214512d229f90fd0f",
+    "evidence/native-port/notice-cutoff/forum_notice/discuz_plugin_forum_notice.json": "8654d36018e9fefbc5957cb90cd6421bb52b7a8d51ecdddad97ee7d87eddfda7",
+    "evidence/native-port/notice-cutoff/forum_notice/follow-cleanup.patch": "7143bd0243ed9922da547af8a83eda3de72a462ff9ab308bfd655f29fe842928",
+    "evidence/native-port/notice-cutoff/forum_notice/follow-cleanup.php": "57b63c322e2a7f64d66545abe039e8848ade49568561691f8f2d9d7cf5c9c9c7",
+    "evidence/native-port/notice-cutoff/forum_notice/notice-page.patch": "9be66cfd9aad2c2a093cdbb3b80ce479dfe3eefdae744fb8d9ccae9e11b09d51",
+    "evidence/native-port/notice-cutoff/forum_notice/notice-page.php": "185bcc8b2fb667bdb33abd278cce847f0a6d6b86a9b765349a90fe9534cd1caa",
+    "evidence/native-port/notice-cutoff/forum_notice/primary-prompt.patch": "f36088bfc5deb6954b2b98485caa1d13ba7a9f2f84ebebd6e750c45fb4aec542",
+    "evidence/native-port/notice-cutoff/forum_notice/quiet-bootstrap.patch": "a1b59631c08a3f77e6715ad107b70b91d004b813bd314d7acd7b9e46b1d03ee3",
+    "evidence/native-port/notice-cutoff/forum_notice/seen.inc.php": "6de5048eb744e5b40fe405e42c1d8537f50965a558c60d75caf8592748da53d4",
+    "evidence/native-port/notice-cutoff/forum_notice/storage.php": "679bf076d6299f2d17ead49d7ea0a14b7e0fbb474c179e805634ed0839169e33",
+    "evidence/native-port/notice-cutoff/forum_notice/unread.inc.php": "ef6a73889680ddc545a67e2b492851db4f4ef0a0e25e0b786da5f0a12e519240",
+    "evidence/native-port/notice-cutoff/stock-lab/Dockerfile.redis": "050859e4ada7b1643154961daa5327175212ccca4360c5b89741e53206fd8575",
+    "evidence/native-port/notice-cutoff/stock-lab/call-notice-cases.mjs": "a549be4d6aacc3588978eb5db04f442dec2627ba70e1630331d7f69254110394",
+    "evidence/native-port/notice-cutoff/stock-lab/call-notice-fixture.php": "852dbc91eeded7ded2ac452e4f701b75fb599efc2637bbe79bfaeedbff7b78cc",
+    "evidence/native-port/notice-cutoff/stock-lab/compose.yaml": "e3fbb093e8e3c63d45085c0931599f5953894a6b8693bee5e262eb1e8403bd8e",
+    "evidence/native-port/notice-cutoff/stock-lab/consumer.mjs": "c114f10b338b36d2ba80ff8a380385ed9000d45bc03d5ecb0e14436dc8a0fe7e",
+    "evidence/native-port/notice-cutoff/stock-lab/delnotice-cases.mjs": "39fd84ec3a80f4d6231d9537a2d89f9fd149e80d466287df7eb27aca795767f4",
+    "evidence/native-port/notice-cutoff/stock-lab/delnotice-races.mjs": "034a326a6792eed59569cd604ccb40f5afc2cdd243b12a0a31e9ffbf5cb66f17",
+    "evidence/native-port/notice-cutoff/stock-lab/follow-cleanup-cases.mjs": "83daf5a2d503879de7f6d1a17e5e33ccc54e38b1dd5ecc408e7a5b2e4b117e91",
+    "evidence/native-port/notice-cutoff/stock-lab/notice-page-cases.mjs": "8c48891d2eaf8b4af36ea4bdf3f07ae2d817e2780ad30e6b1540d688b8eaa975",
+    "evidence/native-port/notice-cutoff/stock-lab/races.mjs": "2666353ead62db43178fe41bd5ccd711eeada61e9b81425022d4364877e4193c",
+    "evidence/native-port/notice-cutoff/stock-lab/redis-compose.yaml": "e16bf938a1b4773ab4331ad03c72b1c445a3005600374f2f65d79b898389c10b",
+    "evidence/native-port/notice-cutoff/stock-lab/replay.sh": "2ec486e03a49032ddfd175a2a6ebe7274a6b5b8b16e20b9a6dade1182211ec4e",
+    "evidence/native-port/notice-cutoff/stock-lab/state.php": "595ffa1f299df58c3192baf635a720f41b7986cba6072c39fe4c2530bd99b78c",
+    "evidence/native-port/notice-cutoff/stock-lab/stock.sha256": "7d7b12b2dba66d04b209b147dba401ec1101ee45add6ad68253add84fdbff9cd",
+    "evidence/native-port/space-stock-lab/Dockerfile": "4a5a618f1728ca87958995cfcf103e777d4bda04f1cd76361e713018f35238f6",
+    "evidence/native-port/space-stock-lab/compose.yaml": "0284389c4f84528738c4d36febd10f0088fc0fe4846a04e14d98ddfc14b0e43b",
+    "evidence/native-port/space-stock-lab/configure.php": "06b73fd88e75750130a29f884194f9b5a075e852cd0f0ae0daa941fdf1406503",
+    "evidence/native-port/space-stock-lab/https.mjs": "3f7f088f197c18b9a18728d8414fbb24f4033e4f780ccb3a675d97bcc390c6c5",
+    "evidence/native-port/space-stock-lab/stock.sha256": "ac5fade24354c7987f3767d04d34ce2ab6ff398e5a75da8424d13cf475088fe0"
+  },
+  "runs": {
+    "sql": {
+      "acknowledgmentConfigured": true,
+      "patchApplied": true,
+      "cache": "sql-only",
+      "exitCode": 0,
+      "appAttempts": 0,
+      "sdkRequests": 23,
+      "checks": [
+        "Call first",
+        "Acknowledgment first",
+        "Second-recipient counter failure rolls back the notice batch before stock accounting"
+      ],
+      "failures": [],
+      "races": [
+        {
+          "order": "Call first",
+          "cutoff": 1797016433,
+          "directDates": [
+            1797016433,
+            1797016433
+          ],
+          "edges": [
+            {
+              "table": "pre_common_member",
+              "index": "PRIMARY",
+              "record": "5",
+              "waitsBehind": "fixture"
+            },
+            {
+              "table": "pre_common_member",
+              "index": "PRIMARY",
+              "record": "4",
+              "waitsBehind": "first-request"
+            }
+          ],
+          "deadlocks": 0,
+          "acknowledgment": "newer-unread",
+          "noticeRowsVisibleBeforeCommit": 0,
+          "oldNoticeStateAfter": [
+            [
+              4,
+              1,
+              3
+            ],
+            [
+              5,
+              1,
+              3
+            ],
+            [
+              6,
+              1,
+              3
+            ]
+          ],
+          "newNoticeIdsByRecipient": [
+            [
+              4,
+              4
+            ],
+            [
+              5,
+              5
+            ]
+          ],
+          "memberTotalsAfter": [
+            [
+              4,
+              2
+            ],
+            [
+              5,
+              2
+            ],
+            [
+              6,
+              1
+            ]
+          ],
+          "categoryMapsAfter": [
+            {
+              "uid": 4,
+              "data": "a:1:{s:6:\"system\";i:1;}"
+            },
+            {
+              "uid": 5,
+              "data": "a:1:{s:6:\"system\";i:1;}"
+            },
+            {
+              "uid": 6,
+              "data": "a:1:{s:6:\"system\";i:1;}"
+            }
+          ],
+          "stockAfter": 2,
+          "exactTargetLogAfter": {
+            "uid": 3,
+            "magicid": 1,
+            "action": 2,
+            "dateline": 1797016433,
+            "amount": 1,
+            "credit": 0,
+            "price": 0,
+            "targetid": 1,
+            "idtype": "blogid",
+            "targetuid": 0
+          }
+        },
+        {
+          "order": "Acknowledgment first",
+          "cutoff": 1797016435,
+          "directDates": [
+            1797016435,
+            1797016435
+          ],
+          "edges": [
+            {
+              "table": "pre_home_notification",
+              "index": "PRIMARY",
+              "record": "6",
+              "waitsBehind": "fixture"
+            },
+            {
+              "table": "pre_common_member",
+              "index": "PRIMARY",
+              "record": "4",
+              "waitsBehind": "first-request"
+            }
+          ],
+          "deadlocks": 0,
+          "acknowledgment": "cleared",
+          "noticeRowsVisibleBeforeCommit": 0,
+          "oldNoticeStateAfter": [
+            [
+              4,
+              0,
+              0
+            ],
+            [
+              5,
+              1,
+              3
+            ],
+            [
+              6,
+              1,
+              3
+            ]
+          ],
+          "newNoticeIdsByRecipient": [
+            [
+              4,
+              9
+            ],
+            [
+              5,
+              10
+            ]
+          ],
+          "memberTotalsAfter": [
+            [
+              4,
+              1
+            ],
+            [
+              5,
+              2
+            ],
+            [
+              6,
+              1
+            ]
+          ],
+          "categoryMapsAfter": [
+            {
+              "uid": 5,
+              "data": "a:1:{s:6:\"system\";i:1;}"
+            },
+            {
+              "uid": 6,
+              "data": "a:1:{s:6:\"system\";i:1;}"
+            }
+          ],
+          "stockAfter": 1,
+          "exactTargetLogAfter": {
+            "uid": 3,
+            "magicid": 1,
+            "action": 2,
+            "dateline": 1797016435,
+            "amount": 1,
+            "credit": 0,
+            "price": 0,
+            "targetid": 1,
+            "idtype": "blogid",
+            "targetuid": 0
+          }
+        }
+      ],
+      "callRequests": [
+        {
+          "method": "GET",
+          "path": "/home.php?mod=space&uid=3&do=blog&id=1",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/home.php?mod=magic&action=mybox",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/home.php?mod=magic&mid=call&idtype=blogid&id=1&infloat=yes&handlekey=magics&inajax=1&ajaxtarget=fwin_content_magics",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/home.php?mod=magic&action=mybox&infloat=yes&inajax=1",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/home.php?mod=magic&action=mybox",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/home.php?mod=space&uid=3&do=blog&id=1",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/home.php?mod=magic&action=mybox",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/home.php?mod=magic&mid=call&idtype=blogid&id=1&infloat=yes&handlekey=magics&inajax=1&ajaxtarget=fwin_content_magics",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/home.php?mod=magic&action=mybox&infloat=yes&inajax=1",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/home.php?mod=magic&action=mybox",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/home.php?mod=space&uid=3&do=blog&id=1",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/home.php?mod=magic&action=mybox",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/home.php?mod=magic&mid=call&idtype=blogid&id=1&infloat=yes&handlekey=magics&inajax=1&ajaxtarget=fwin_content_magics",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/home.php?mod=magic&action=mybox&infloat=yes&inajax=1",
+          "status": 503
+        },
+        {
+          "method": "GET",
+          "path": "/home.php?mod=magic&action=mybox",
+          "status": 200
+        }
+      ],
+      "noticeRequests": [
+        {
+          "method": "GET",
+          "path": "/plugin.php?id=forum_notice%3Aunread&since=0&limit=200",
+          "status": 200,
+          "continuation": false,
+          "acknowledgement": false,
+          "nativePage": false,
+          "authority": {
+            "present": true,
+            "exactTime": true,
+            "hashValid": true
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/plugin.php?id=forum_notice%3Aseen",
+          "status": 200,
+          "continuation": false,
+          "acknowledgement": true,
+          "nativePage": false
+        },
+        {
+          "method": "GET",
+          "path": "/plugin.php?id=forum_notice%3Aunread&since=0&limit=200",
+          "status": 200,
+          "continuation": false,
+          "acknowledgement": false,
+          "nativePage": false,
+          "authority": {
+            "present": true,
+            "exactTime": true,
+            "hashValid": true
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/plugin.php?id=forum_notice%3Aunread&since=0&limit=200",
+          "status": 200,
+          "continuation": false,
+          "acknowledgement": false,
+          "nativePage": false,
+          "authority": {
+            "present": true,
+            "exactTime": true,
+            "hashValid": true
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/plugin.php?id=forum_notice%3Aunread&since=0&limit=200",
+          "status": 200,
+          "continuation": false,
+          "acknowledgement": false,
+          "nativePage": false,
+          "authority": {
+            "present": true,
+            "exactTime": true,
+            "hashValid": true
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/plugin.php?id=forum_notice%3Aseen",
+          "status": 200,
+          "continuation": false,
+          "acknowledgement": true,
+          "nativePage": false
+        },
+        {
+          "method": "GET",
+          "path": "/plugin.php?id=forum_notice%3Aunread&since=0&limit=200",
+          "status": 200,
+          "continuation": false,
+          "acknowledgement": false,
+          "nativePage": false,
+          "authority": {
+            "present": true,
+            "exactTime": true,
+            "hashValid": true
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/plugin.php?id=forum_notice%3Aunread&since=0&limit=200",
+          "status": 200,
+          "continuation": false,
+          "acknowledgement": false,
+          "nativePage": false,
+          "authority": {
+            "present": true,
+            "exactTime": true,
+            "hashValid": true
+          }
+        }
+      ]
+    },
+    "redis": {
+      "acknowledgmentConfigured": true,
+      "patchApplied": true,
+      "cache": "redis",
+      "exitCode": 0,
+      "appAttempts": 0,
+      "sdkRequests": 23,
+      "checks": [
+        "Call first",
+        "Acknowledgment first",
+        "Second-recipient counter failure rolls back the notice batch before stock accounting"
+      ],
+      "failures": [],
+      "races": [
+        {
+          "order": "Call first",
+          "cutoff": 1797016464,
+          "directDates": [
+            1797016464,
+            1797016464
+          ],
+          "edges": [
+            {
+              "table": "pre_common_member",
+              "index": "PRIMARY",
+              "record": "5",
+              "waitsBehind": "fixture"
+            },
+            {
+              "table": "pre_common_member",
+              "index": "PRIMARY",
+              "record": "4",
+              "waitsBehind": "first-request"
+            }
+          ],
+          "deadlocks": 0,
+          "acknowledgment": "newer-unread",
+          "noticeRowsVisibleBeforeCommit": 0,
+          "oldNoticeStateAfter": [
+            [
+              4,
+              1,
+              3
+            ],
+            [
+              5,
+              1,
+              3
+            ],
+            [
+              6,
+              1,
+              3
+            ]
+          ],
+          "newNoticeIdsByRecipient": [
+            [
+              4,
+              4
+            ],
+            [
+              5,
+              5
+            ]
+          ],
+          "memberTotalsAfter": [
+            [
+              4,
+              2
+            ],
+            [
+              5,
+              2
+            ],
+            [
+              6,
+              1
+            ]
+          ],
+          "categoryMapsAfter": [
+            {
+              "uid": 4,
+              "data": "a:1:{s:6:\"system\";i:1;}"
+            },
+            {
+              "uid": 5,
+              "data": "a:1:{s:6:\"system\";i:1;}"
+            },
+            {
+              "uid": 6,
+              "data": "a:1:{s:6:\"system\";i:1;}"
+            }
+          ],
+          "stockAfter": 2,
+          "exactTargetLogAfter": {
+            "uid": 3,
+            "magicid": 1,
+            "action": 2,
+            "dateline": 1797016464,
+            "amount": 1,
+            "credit": 0,
+            "price": 0,
+            "targetid": 1,
+            "idtype": "blogid",
+            "targetuid": 0
+          }
+        },
+        {
+          "order": "Acknowledgment first",
+          "cutoff": 1797016465,
+          "directDates": [
+            1797016465,
+            1797016465
+          ],
+          "edges": [
+            {
+              "table": "pre_home_notification",
+              "index": "PRIMARY",
+              "record": "6",
+              "waitsBehind": "fixture"
+            },
+            {
+              "table": "pre_common_member",
+              "index": "PRIMARY",
+              "record": "4",
+              "waitsBehind": "first-request"
+            }
+          ],
+          "deadlocks": 0,
+          "acknowledgment": "cleared",
+          "noticeRowsVisibleBeforeCommit": 0,
+          "oldNoticeStateAfter": [
+            [
+              4,
+              0,
+              0
+            ],
+            [
+              5,
+              1,
+              3
+            ],
+            [
+              6,
+              1,
+              3
+            ]
+          ],
+          "newNoticeIdsByRecipient": [
+            [
+              4,
+              9
+            ],
+            [
+              5,
+              10
+            ]
+          ],
+          "memberTotalsAfter": [
+            [
+              4,
+              1
+            ],
+            [
+              5,
+              2
+            ],
+            [
+              6,
+              1
+            ]
+          ],
+          "categoryMapsAfter": [
+            {
+              "uid": 5,
+              "data": "a:1:{s:6:\"system\";i:1;}"
+            },
+            {
+              "uid": 6,
+              "data": "a:1:{s:6:\"system\";i:1;}"
+            }
+          ],
+          "stockAfter": 1,
+          "exactTargetLogAfter": {
+            "uid": 3,
+            "magicid": 1,
+            "action": 2,
+            "dateline": 1797016465,
+            "amount": 1,
+            "credit": 0,
+            "price": 0,
+            "targetid": 1,
+            "idtype": "blogid",
+            "targetuid": 0
+          }
+        }
+      ],
+      "callRequests": [
+        {
+          "method": "GET",
+          "path": "/home.php?mod=space&uid=3&do=blog&id=1",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/home.php?mod=magic&action=mybox",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/home.php?mod=magic&mid=call&idtype=blogid&id=1&infloat=yes&handlekey=magics&inajax=1&ajaxtarget=fwin_content_magics",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/home.php?mod=magic&action=mybox&infloat=yes&inajax=1",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/home.php?mod=magic&action=mybox",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/home.php?mod=space&uid=3&do=blog&id=1",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/home.php?mod=magic&action=mybox",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/home.php?mod=magic&mid=call&idtype=blogid&id=1&infloat=yes&handlekey=magics&inajax=1&ajaxtarget=fwin_content_magics",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/home.php?mod=magic&action=mybox&infloat=yes&inajax=1",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/home.php?mod=magic&action=mybox",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/home.php?mod=space&uid=3&do=blog&id=1",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/home.php?mod=magic&action=mybox",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/home.php?mod=magic&mid=call&idtype=blogid&id=1&infloat=yes&handlekey=magics&inajax=1&ajaxtarget=fwin_content_magics",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/home.php?mod=magic&action=mybox&infloat=yes&inajax=1",
+          "status": 503
+        },
+        {
+          "method": "GET",
+          "path": "/home.php?mod=magic&action=mybox",
+          "status": 200
+        }
+      ],
+      "noticeRequests": [
+        {
+          "method": "GET",
+          "path": "/plugin.php?id=forum_notice%3Aunread&since=0&limit=200",
+          "status": 200,
+          "continuation": false,
+          "acknowledgement": false,
+          "nativePage": false,
+          "authority": {
+            "present": true,
+            "exactTime": true,
+            "hashValid": true
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/plugin.php?id=forum_notice%3Aseen",
+          "status": 200,
+          "continuation": false,
+          "acknowledgement": true,
+          "nativePage": false
+        },
+        {
+          "method": "GET",
+          "path": "/plugin.php?id=forum_notice%3Aunread&since=0&limit=200",
+          "status": 200,
+          "continuation": false,
+          "acknowledgement": false,
+          "nativePage": false,
+          "authority": {
+            "present": true,
+            "exactTime": true,
+            "hashValid": true
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/plugin.php?id=forum_notice%3Aunread&since=0&limit=200",
+          "status": 200,
+          "continuation": false,
+          "acknowledgement": false,
+          "nativePage": false,
+          "authority": {
+            "present": true,
+            "exactTime": true,
+            "hashValid": true
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/plugin.php?id=forum_notice%3Aunread&since=0&limit=200",
+          "status": 200,
+          "continuation": false,
+          "acknowledgement": false,
+          "nativePage": false,
+          "authority": {
+            "present": true,
+            "exactTime": true,
+            "hashValid": true
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/plugin.php?id=forum_notice%3Aseen",
+          "status": 200,
+          "continuation": false,
+          "acknowledgement": true,
+          "nativePage": false
+        },
+        {
+          "method": "GET",
+          "path": "/plugin.php?id=forum_notice%3Aunread&since=0&limit=200",
+          "status": 200,
+          "continuation": false,
+          "acknowledgement": false,
+          "nativePage": false,
+          "authority": {
+            "present": true,
+            "exactTime": true,
+            "hashValid": true
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/plugin.php?id=forum_notice%3Aunread&since=0&limit=200",
+          "status": 200,
+          "continuation": false,
+          "acknowledgement": false,
+          "nativePage": false,
+          "authority": {
+            "present": true,
+            "exactTime": true,
+            "hashValid": true
+          }
+        }
+      ]
+    },
+    "gate-off": {
+      "acknowledgmentConfigured": false,
+      "patchApplied": true,
+      "cache": "sql-only",
+      "exitCode": 0,
+      "appAttempts": 0,
+      "sdkRequests": 13,
+      "checks": [
+        "Gate off retains stock Call and issues no acknowledgment authority",
+        "Gate off takes the legacy insert branch on an injected counter error"
+      ],
+      "failures": [],
+      "races": [],
+      "callRequests": [
+        {
+          "method": "GET",
+          "path": "/home.php?mod=space&uid=3&do=blog&id=1",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/home.php?mod=magic&action=mybox",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/home.php?mod=magic&mid=call&idtype=blogid&id=1&infloat=yes&handlekey=magics&inajax=1&ajaxtarget=fwin_content_magics",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/home.php?mod=magic&action=mybox&infloat=yes&inajax=1",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/home.php?mod=magic&action=mybox",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/home.php?mod=space&uid=3&do=blog&id=1",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/home.php?mod=magic&action=mybox",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/home.php?mod=magic&mid=call&idtype=blogid&id=1&infloat=yes&handlekey=magics&inajax=1&ajaxtarget=fwin_content_magics",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/home.php?mod=magic&action=mybox&infloat=yes&inajax=1",
+          "status": 503
+        },
+        {
+          "method": "GET",
+          "path": "/home.php?mod=magic&action=mybox",
+          "status": 200
+        }
+      ],
+      "noticeRequests": [
+        {
+          "method": "GET",
+          "path": "/plugin.php?id=forum_notice%3Aunread&since=0&limit=200",
+          "status": 200,
+          "continuation": false,
+          "acknowledgement": false,
+          "nativePage": false
+        },
+        {
+          "method": "GET",
+          "path": "/plugin.php?id=forum_notice%3Aunread&since=0&limit=200",
+          "status": 200,
+          "continuation": false,
+          "acknowledgement": false,
+          "nativePage": false
+        },
+        {
+          "method": "GET",
+          "path": "/plugin.php?id=forum_notice%3Aunread&since=0&limit=200",
+          "status": 200,
+          "continuation": false,
+          "acknowledgement": false,
+          "nativePage": false
+        }
+      ]
+    },
+    "red": {
+      "acknowledgmentConfigured": true,
+      "patchApplied": false,
+      "cache": "sql-only",
+      "exitCode": 1,
+      "appAttempts": 0,
+      "sdkRequests": 19,
+      "checks": [],
+      "failures": [
+        {
+          "name": "Call first",
+          "message": "No part of the uncommitted Call batch may be visible"
+        },
+        {
+          "name": "Acknowledgment first",
+          "message": "No part of the uncommitted Call batch may be visible"
+        },
+        {
+          "name": "Second-recipient counter failure rolls back the notice batch before stock accounting",
+          "message": "No notice, badge, stock debit or log may survive a failed batch"
+        }
+      ],
+      "races": [
+        {
+          "order": "Call first",
+          "cutoff": 1797016521,
+          "directDates": [
+            1797016521,
+            1797016521
+          ],
+          "edges": [
+            {
+              "table": "pre_common_member",
+              "index": "PRIMARY",
+              "record": "5",
+              "waitsBehind": "fixture"
+            },
+            {
+              "table": "pre_common_member",
+              "index": "PRIMARY",
+              "record": "4",
+              "waitsBehind": "first-request"
+            }
+          ],
+          "deadlocks": 0,
+          "acknowledgment": "newer-unread",
+          "noticeRowsVisibleBeforeCommit": 2,
+          "oldNoticeStateAfter": [
+            [
+              4,
+              1,
+              3
+            ],
+            [
+              5,
+              1,
+              3
+            ],
+            [
+              6,
+              1,
+              3
+            ]
+          ],
+          "newNoticeIdsByRecipient": [
+            [
+              4,
+              4
+            ],
+            [
+              5,
+              5
+            ]
+          ],
+          "memberTotalsAfter": [
+            [
+              4,
+              2
+            ],
+            [
+              5,
+              2
+            ],
+            [
+              6,
+              1
+            ]
+          ],
+          "categoryMapsAfter": [
+            {
+              "uid": 4,
+              "data": "a:1:{s:6:\"system\";i:1;}"
+            },
+            {
+              "uid": 5,
+              "data": "a:1:{s:6:\"system\";i:1;}"
+            },
+            {
+              "uid": 6,
+              "data": "a:1:{s:6:\"system\";i:1;}"
+            }
+          ],
+          "stockAfter": 2,
+          "exactTargetLogAfter": {
+            "uid": 3,
+            "magicid": 1,
+            "action": 2,
+            "dateline": 1797016521,
+            "amount": 1,
+            "credit": 0,
+            "price": 0,
+            "targetid": 1,
+            "idtype": "blogid",
+            "targetuid": 0
+          }
+        },
+        {
+          "order": "Acknowledgment first",
+          "cutoff": 1797016522,
+          "directDates": [
+            1797016522,
+            1797016522
+          ],
+          "edges": [
+            {
+              "table": "pre_home_notification",
+              "index": "PRIMARY",
+              "record": "6",
+              "waitsBehind": "fixture"
+            },
+            {
+              "table": "pre_common_member",
+              "index": "PRIMARY",
+              "record": "4",
+              "waitsBehind": "first-request"
+            }
+          ],
+          "deadlocks": 0,
+          "acknowledgment": "newer-unread",
+          "noticeRowsVisibleBeforeCommit": 2,
+          "oldNoticeStateAfter": [
+            [
+              4,
+              1,
+              3
+            ],
+            [
+              5,
+              1,
+              3
+            ],
+            [
+              6,
+              1,
+              3
+            ]
+          ],
+          "newNoticeIdsByRecipient": [
+            [
+              4,
+              9
+            ],
+            [
+              5,
+              10
+            ]
+          ],
+          "memberTotalsAfter": [
+            [
+              4,
+              2
+            ],
+            [
+              5,
+              2
+            ],
+            [
+              6,
+              1
+            ]
+          ],
+          "categoryMapsAfter": [
+            {
+              "uid": 4,
+              "data": "a:1:{s:6:\"system\";i:1;}"
+            },
+            {
+              "uid": 5,
+              "data": "a:1:{s:6:\"system\";i:1;}"
+            },
+            {
+              "uid": 6,
+              "data": "a:1:{s:6:\"system\";i:1;}"
+            }
+          ],
+          "stockAfter": 1,
+          "exactTargetLogAfter": {
+            "uid": 3,
+            "magicid": 1,
+            "action": 2,
+            "dateline": 1797016522,
+            "amount": 1,
+            "credit": 0,
+            "price": 0,
+            "targetid": 1,
+            "idtype": "blogid",
+            "targetuid": 0
+          }
+        }
+      ],
+      "callRequests": [
+        {
+          "method": "GET",
+          "path": "/home.php?mod=space&uid=3&do=blog&id=1",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/home.php?mod=magic&action=mybox",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/home.php?mod=magic&mid=call&idtype=blogid&id=1&infloat=yes&handlekey=magics&inajax=1&ajaxtarget=fwin_content_magics",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/home.php?mod=magic&action=mybox&infloat=yes&inajax=1",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/home.php?mod=magic&action=mybox",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/home.php?mod=space&uid=3&do=blog&id=1",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/home.php?mod=magic&action=mybox",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/home.php?mod=magic&mid=call&idtype=blogid&id=1&infloat=yes&handlekey=magics&inajax=1&ajaxtarget=fwin_content_magics",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/home.php?mod=magic&action=mybox&infloat=yes&inajax=1",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/home.php?mod=magic&action=mybox",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/home.php?mod=space&uid=3&do=blog&id=1",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/home.php?mod=magic&action=mybox",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/home.php?mod=magic&mid=call&idtype=blogid&id=1&infloat=yes&handlekey=magics&inajax=1&ajaxtarget=fwin_content_magics",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/home.php?mod=magic&action=mybox&infloat=yes&inajax=1",
+          "status": 503
+        },
+        {
+          "method": "GET",
+          "path": "/home.php?mod=magic&action=mybox",
+          "status": 200
+        }
+      ],
+      "noticeRequests": [
+        {
+          "method": "GET",
+          "path": "/plugin.php?id=forum_notice%3Aunread&since=0&limit=200",
+          "status": 200,
+          "continuation": false,
+          "acknowledgement": false,
+          "nativePage": false,
+          "authority": {
+            "present": true,
+            "exactTime": true,
+            "hashValid": true
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/plugin.php?id=forum_notice%3Aseen",
+          "status": 200,
+          "continuation": false,
+          "acknowledgement": true,
+          "nativePage": false
+        },
+        {
+          "method": "GET",
+          "path": "/plugin.php?id=forum_notice%3Aunread&since=0&limit=200",
+          "status": 200,
+          "continuation": false,
+          "acknowledgement": false,
+          "nativePage": false,
+          "authority": {
+            "present": true,
+            "exactTime": true,
+            "hashValid": true
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/plugin.php?id=forum_notice%3Aseen",
+          "status": 200,
+          "continuation": false,
+          "acknowledgement": true,
+          "nativePage": false
+        }
+      ]
+    }
+  },
+  "groupedWriterRegression": {
+    "archiveSHA256": "7026a01ed52a392e0f0a4063cab5b1c4ea7f49688246022127422da3b8a73e79",
+    "nativeSDKRequests": 14,
+    "nativeAcknowledgementPosts": 6,
+    "appRequests": 0,
+    "laterRefreshDeferred": true,
+    "exactCutoffDeferred": true,
+    "olderBacklogCleared": true,
+    "storageFailureRolledBack": true,
+    "writerAfterClearRestoredPrompt": true,
+    "otherMemberAndPmUnchanged": true,
+    "separateHeaderReadback": true,
+    "unauthorizedProofsRefused": true,
+    "overlap": {
+      "writerFirst": {
+        "waits": [
+          "grouped-notice-row",
+          "recipient-member-row"
+        ],
+        "acknowledgement": "newer-unread",
+        "unread": 2,
+        "groupedCount": 2
+      },
+      "acknowledgementFirst": {
+        "waits": [
+          "grouped-notice-row",
+          "recipient-member-row"
+        ],
+        "acknowledgement": "cleared",
+        "unread": 1,
+        "groupedCount": 1
+      }
+    }
+  }
+}

@@ -45,6 +45,11 @@ function readPromptProjection(int $uid): ?array {
 }
 
 function withMemberLock(int $uid, callable $work): mixed {
+    return withMemberLocks([$uid], $work);
+}
+
+function withMemberLocks(array $uids, callable $work): mixed {
+    sort($uids, SORT_NUMERIC);
     $storage = primaryNoticeStorage();
     if ($storage === null) {
         throw new \RuntimeException('Unsupported forum notice storage layout');
@@ -68,9 +73,12 @@ function withMemberLock(int $uid, callable $work): mixed {
         if ($engines !== [['InnoDB'], ['InnoDB'], ['InnoDB']]) {
             throw new \RuntimeException('Forum notice tables must all use InnoDB');
         }
-        $owner = statement($db, "SELECT uid FROM `$members` WHERE uid = ? FOR UPDATE", [$uid])->fetch_row();
-        if (!$owner) {
-            throw new \RuntimeException('Forum notice member disappeared');
+        // Acquire every recipient in UID order before touching notice rows.
+        foreach ($uids as $uid) {
+            $owner = statement($db, "SELECT uid FROM `$members` WHERE uid = ? FOR UPDATE", [$uid])->fetch_row();
+            if (!$owner) {
+                throw new \RuntimeException('Forum notice member disappeared');
+            }
         }
         $result = $work($db, $members, $notices, $categories);
         if (!$db->commit()) {
@@ -144,4 +152,25 @@ function publishNotice(int $uid, array $notice, string $bucket, int $increment):
         invalidatePrompt($uid);
     }
     return $newUnread;
+}
+
+function publishDirectNotices(array $notices): void {
+    if (!$notices) {
+        return;
+    }
+    $uids = array_values(array_unique(array_map('intval', array_column($notices, 'uid'))));
+    withMemberLocks($uids, static function ($db, $members, $table) use ($uids, $notices) {
+        foreach ($notices as $notice) {
+            statement($db, "INSERT INTO `$table` (uid, `type`, `new`, authorid, author, note, category, dateline)
+                VALUES (?, ?, 1, ?, ?, ?, ?, ?)", [$notice['uid'], $notice['type'], $notice['authorid'],
+                $notice['author'], $notice['note'], $notice['category'], $notice['dateline']]);
+        }
+        // Stock direct inserts increment the total and omit the category map.
+        foreach ($uids as $uid) {
+            statement($db, "UPDATE `$members` SET newprompt = newprompt + 1 WHERE uid = ?", [$uid]);
+        }
+    });
+    foreach ($uids as $uid) {
+        invalidatePrompt($uid);
+    }
 }
