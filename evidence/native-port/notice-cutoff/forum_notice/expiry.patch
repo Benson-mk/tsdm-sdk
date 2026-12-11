@@ -1,0 +1,14 @@
+--- a/source/child/cron/cron_cleannotification.php
++++ b/source/child/cron/cron_cleannotification.php
+@@ -13,2 +13,9 @@
+-table_home_notification::t()->delete_clear(0, 2);
+-table_home_notification::t()->delete_clear(1, 30);
++$key = getglobal('config/forum_notice/atomic_ack_key');
++if(is_string($key) && preg_match('/\A[a-f0-9]{64}\z/', $key)
++	&& class_exists('helper_notification') && defined('helper_notification::FORUM_NOTICE_ATOMIC')) {
++	require_once DISCUZ_PLUGIN('forum_notice').'/expiry.php';
++	\ForumNotice\expireNotices(TIMESTAMP);
++} else {
++	table_home_notification::t()->delete_clear(0, 2);
++	table_home_notification::t()->delete_clear(1, 30);
++}

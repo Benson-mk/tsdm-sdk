@@ -1,0 +1,2192 @@
+{
+  "date": "2026-12-12",
+  "discuzCommit": "e5ccfa4cb134981ed7de1f7c0cd8f455224e213c",
+  "archiveSHA256": "d6b2ff9b9d47d350b4052c9add043ccbe9ac7d61a39971f1fc49d65351b378a9",
+  "node": "v26.0.0",
+  "inputs": {
+    "evidence/native-port/notice-cutoff/README.md": "e965db0ccba891761d09e752ad8356874eac0dd60ba253e3d03c13d3b2739287",
+    "evidence/native-port/notice-cutoff/alternate-writers.md": "a8fb1faba3c61265a569612ed1e5a1406b80c14547a691e791ba75ac1f5f2868",
+    "evidence/native-port/notice-cutoff/forum_notice/atomic-writer.patch": "728e30e6254191c87f2102a3ce401bb61bedf3eb69cf05f4fbe1f3a621921554",
+    "evidence/native-port/notice-cutoff/forum_notice/authority.php": "54f875f3327e951f46dc1040f7f96d3e9e5dafd5ca297252c9b2237d1b615e14",
+    "evidence/native-port/notice-cutoff/forum_notice/call-notice.patch": "3f3dc1b64f39debd655a83b8be7816e439ef72e3db73767faa2bc694dfb0658e",
+    "evidence/native-port/notice-cutoff/forum_notice/delnotice.patch": "996bee6d1e0ba0b2c0b5d6e7239e1da92d56f4d0f006754214512d229f90fd0f",
+    "evidence/native-port/notice-cutoff/forum_notice/discuz_plugin_forum_notice.json": "8654d36018e9fefbc5957cb90cd6421bb52b7a8d51ecdddad97ee7d87eddfda7",
+    "evidence/native-port/notice-cutoff/forum_notice/expiry.patch": "2637b82d25d832fe2ab14d62cb8a99c39b0bc79ffdf991d3067533e374ae1a68",
+    "evidence/native-port/notice-cutoff/forum_notice/expiry.php": "561ad6326732053ff36cbf3fc1d01bdcc64369988a3045bd1d7f4e2ce4ed4a32",
+    "evidence/native-port/notice-cutoff/forum_notice/follow-cleanup.patch": "7143bd0243ed9922da547af8a83eda3de72a462ff9ab308bfd655f29fe842928",
+    "evidence/native-port/notice-cutoff/forum_notice/follow-cleanup.php": "57b63c322e2a7f64d66545abe039e8848ade49568561691f8f2d9d7cf5c9c9c7",
+    "evidence/native-port/notice-cutoff/forum_notice/notice-page.patch": "9be66cfd9aad2c2a093cdbb3b80ce479dfe3eefdae744fb8d9ccae9e11b09d51",
+    "evidence/native-port/notice-cutoff/forum_notice/notice-page.php": "185bcc8b2fb667bdb33abd278cce847f0a6d6b86a9b765349a90fe9534cd1caa",
+    "evidence/native-port/notice-cutoff/forum_notice/poke-ignore.patch": "c43658f87c42a0281e7ebf838f33b6498c89e2d8c9f89b90cada267b2d1e0f97",
+    "evidence/native-port/notice-cutoff/forum_notice/poke-ignore.php": "e1945de650509c787445fafca398772f1c0499c606e44ffca6b40210b2a19e9d",
+    "evidence/native-port/notice-cutoff/forum_notice/poke-pending.php": "0da92c2f908756ba8e63370455afb885eb6589c7d26f89ae1f39dc63df4b0731",
+    "evidence/native-port/notice-cutoff/forum_notice/poke-reply.patch": "471810ec1d2ffbed0c6622455248222a3888a6938c8e7904743fdd80157ae2be",
+    "evidence/native-port/notice-cutoff/forum_notice/primary-prompt.patch": "f36088bfc5deb6954b2b98485caa1d13ba7a9f2f84ebebd6e750c45fb4aec542",
+    "evidence/native-port/notice-cutoff/forum_notice/quiet-bootstrap.patch": "a1b59631c08a3f77e6715ad107b70b91d004b813bd314d7acd7b9e46b1d03ee3",
+    "evidence/native-port/notice-cutoff/forum_notice/seen.inc.php": "6de5048eb744e5b40fe405e42c1d8537f50965a558c60d75caf8592748da53d4",
+    "evidence/native-port/notice-cutoff/forum_notice/storage.php": "d658ec3e85ca00f61f0aebebbe57bd13beaa9589232879601ed5435fa94a1260",
+    "evidence/native-port/notice-cutoff/forum_notice/unread.inc.php": "ef6a73889680ddc545a67e2b492851db4f4ef0a0e25e0b786da5f0a12e519240",
+    "evidence/native-port/notice-cutoff/forum_notice/visit-comment.patch": "b7ee24c651dfeb2e1796b09cc04b76f307c6a7d20e6c6cd6efe3397bd551c15c",
+    "evidence/native-port/notice-cutoff/stock-lab/Dockerfile.redis": "050859e4ada7b1643154961daa5327175212ccca4360c5b89741e53206fd8575",
+    "evidence/native-port/notice-cutoff/stock-lab/call-notice-cases.mjs": "a549be4d6aacc3588978eb5db04f442dec2627ba70e1630331d7f69254110394",
+    "evidence/native-port/notice-cutoff/stock-lab/call-notice-fixture.php": "852dbc91eeded7ded2ac452e4f701b75fb599efc2637bbe79bfaeedbff7b78cc",
+    "evidence/native-port/notice-cutoff/stock-lab/compose.yaml": "3bc2af9beccd0bb81f239397cd6dc091ffa23ef314ed4d416753c5f2bb5725e0",
+    "evidence/native-port/notice-cutoff/stock-lab/consumer.mjs": "a5a77ea2c48f24f68ce136a9b374a8d6d9e40b0452382be2dad0e4cddd4b5df3",
+    "evidence/native-port/notice-cutoff/stock-lab/delnotice-cases.mjs": "39fd84ec3a80f4d6231d9537a2d89f9fd149e80d466287df7eb27aca795767f4",
+    "evidence/native-port/notice-cutoff/stock-lab/delnotice-races.mjs": "577c7525d6608ad802bf3e1bcedd1940e8d89652f242aecb7c7c06571dc83861",
+    "evidence/native-port/notice-cutoff/stock-lab/expiry-cases.mjs": "7bae00a8f56cfb7146d99a2a68f2acf2d5ae2701d879ea15f64c83b22e689fa2",
+    "evidence/native-port/notice-cutoff/stock-lab/expiry-fixture.php": "aa10e054f272d5e9e28d5314aa2f1ac7be7bc19327dd066d3f750801c3dfaba2",
+    "evidence/native-port/notice-cutoff/stock-lab/expiry.stock.sha256": "231399001cd2329a6a69db44e66cad6f9ceb72ea6c8ba7ff16a23f448925046d",
+    "evidence/native-port/notice-cutoff/stock-lab/follow-cleanup-cases.mjs": "83daf5a2d503879de7f6d1a17e5e33ccc54e38b1dd5ecc408e7a5b2e4b117e91",
+    "evidence/native-port/notice-cutoff/stock-lab/notice-page-cases.mjs": "8c48891d2eaf8b4af36ea4bdf3f07ae2d817e2780ad30e6b1540d688b8eaa975",
+    "evidence/native-port/notice-cutoff/stock-lab/poke-ignore-cases.mjs": "ebe602490cfde2762dd631255b1b7a9c279316f877e250076174ade49e8e5207",
+    "evidence/native-port/notice-cutoff/stock-lab/poke-ignore-fixture.php": "fc7da9a967a43aefa6ec8a3a4cd70524a47a807586c5bf0bfed3351184ca5664",
+    "evidence/native-port/notice-cutoff/stock-lab/poke-reply-cases.mjs": "dd84c102d9754095227a93ee2fcaa07aa15105a6c3ddf19892b0db829de6f8c5",
+    "evidence/native-port/notice-cutoff/stock-lab/poke.stock.sha256": "2f61a514a1fd062fe1691893db9f31346e498b55b81301648ea38d237297a333",
+    "evidence/native-port/notice-cutoff/stock-lab/races.mjs": "2666353ead62db43178fe41bd5ccd711eeada61e9b81425022d4364877e4193c",
+    "evidence/native-port/notice-cutoff/stock-lab/redis-compose.yaml": "e16bf938a1b4773ab4331ad03c72b1c445a3005600374f2f65d79b898389c10b",
+    "evidence/native-port/notice-cutoff/stock-lab/replay.sh": "8530e7d33ecb035e5666f49b69f6c2e2e92b5f9021b89375595ad0de7fb56d83",
+    "evidence/native-port/notice-cutoff/stock-lab/state.php": "595ffa1f299df58c3192baf635a720f41b7986cba6072c39fe4c2530bd99b78c",
+    "evidence/native-port/notice-cutoff/stock-lab/stock.sha256": "7d7b12b2dba66d04b209b147dba401ec1101ee45add6ad68253add84fdbff9cd",
+    "evidence/native-port/notice-cutoff/stock-lab/visit-comment-cases.mjs": "27ce32064d19aeb70f1c374f1f62d5857efbbdcb5b3c1e55faf596e888ab3c53",
+    "evidence/native-port/notice-cutoff/stock-lab/visit-comment-fixture.php": "18e14874d15560fb26780f15f4d3f70fb56a6308fbf1af69bd66bff8a396b265",
+    "evidence/native-port/space-stock-lab/Dockerfile": "4a5a618f1728ca87958995cfcf103e777d4bda04f1cd76361e713018f35238f6",
+    "evidence/native-port/space-stock-lab/compose.yaml": "0284389c4f84528738c4d36febd10f0088fc0fe4846a04e14d98ddfc14b0e43b",
+    "evidence/native-port/space-stock-lab/configure.php": "06b73fd88e75750130a29f884194f9b5a075e852cd0f0ae0daa941fdf1406503",
+    "evidence/native-port/space-stock-lab/https.mjs": "3f7f088f197c18b9a18728d8414fbb24f4033e4f780ccb3a675d97bcc390c6c5",
+    "evidence/native-port/space-stock-lab/space-greeting-fixture.php": "3bafb0d7e32a2acc53f58ec5d1d989a78fb9af89a3711eabae94bca86a682147",
+    "evidence/native-port/space-stock-lab/stock.sha256": "ac5fade24354c7987f3767d04d34ce2ab6ff398e5a75da8424d13cf475088fe0"
+  },
+  "patchedCronSHA256": "3b9531778bdd3a456bc3338ebc36d72f0558fa064add5a5c11a5531923b5a4c0",
+  "runs": {
+    "sql": {
+      "configuration": {
+        "keyConfigured": true,
+        "writerInstalled": true,
+        "driver": "db_driver_mysqli"
+      },
+      "candidateApplied": true,
+      "cache": "sql-only",
+      "checks": [
+        "Strict stock expiry boundaries and unchanged projections",
+        "Expiry then acknowledgment retains the old newly read row",
+        "Acknowledgment then expiry removes the newly read row",
+        "Grouped writer before expiry preserves the refreshed ID",
+        "Expiry before grouped writer creates a new group",
+        "A recipient failure rolls back that recipient and permits the next run to finish"
+      ],
+      "nativeSDKRequests": 18,
+      "appAttempts": 0,
+      "routes": [
+        {
+          "method": "GET",
+          "path": "/plugin.php?id=forum_notice%3Aunread&since=0&limit=200",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/plugin.php?id=forum_notice%3Aunread&since=0&limit=200",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/plugin.php?id=forum_notice%3Aunread&since=0&limit=200",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/plugin.php?id=forum_notice%3Aseen",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/plugin.php?id=forum_notice%3Aunread&since=0&limit=200",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/plugin.php?id=forum_notice%3Aunread&since=0&limit=200",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/plugin.php?id=forum_notice%3Aunread&since=0&limit=200",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/plugin.php?id=forum_notice%3Aseen",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/plugin.php?id=forum_notice%3Aunread&since=0&limit=200",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/plugin.php?id=forum_notice%3Aunread&since=0&limit=200",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/plugin.php?id=forum_notice%3Aunread&since=0&limit=200",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/plugin.php?id=forum_notice%3Aunread&since=0&limit=200",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/plugin.php?id=forum_notice%3Aunread&since=0&limit=200",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/plugin.php?id=forum_notice%3Aunread&since=0&limit=200",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/plugin.php?id=forum_notice%3Aunread&since=0&limit=200",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/plugin.php?id=forum_notice%3Aunread&since=0&limit=200",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/plugin.php?id=forum_notice%3Aunread&since=0&limit=200",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/plugin.php?id=forum_notice%3Aunread&since=0&limit=200",
+          "status": 200
+        }
+      ],
+      "boundary": {
+        "clock": 1797019110,
+        "beforeCounts": {
+          "notices": 150,
+          "archive": 3
+        },
+        "noticesAfter": [
+          {
+            "id": "2",
+            "uid": 1,
+            "new": 0,
+            "dateline": 1796846310,
+            "note": "Read at cutoff",
+            "from_num": 3
+          },
+          {
+            "id": "3",
+            "uid": 1,
+            "new": 0,
+            "dateline": 1796846311,
+            "note": "Read inside cutoff",
+            "from_num": 3
+          },
+          {
+            "id": "5",
+            "uid": 1,
+            "new": 1,
+            "dateline": 1794427110,
+            "note": "Unread at cutoff",
+            "from_num": 3
+          },
+          {
+            "id": "6",
+            "uid": 1,
+            "new": 1,
+            "dateline": 1794427111,
+            "note": "Unread inside cutoff",
+            "from_num": 3
+          },
+          {
+            "id": "8",
+            "uid": 2,
+            "new": 1,
+            "dateline": 1794427110,
+            "note": "Other unread at cutoff",
+            "from_num": 3
+          },
+          {
+            "id": "9",
+            "uid": 2,
+            "new": 2,
+            "dateline": 1794427109,
+            "note": "Other flag",
+            "from_num": 3
+          }
+        ],
+        "archiveLabelsAfter": [
+          "Archive 0",
+          "Archive 1"
+        ],
+        "observations": [
+          {
+            "member": "1",
+            "unreadIds": [
+              "6",
+              "5"
+            ],
+            "badge": 3
+          },
+          {
+            "member": "2",
+            "unreadIds": [
+              "8"
+            ],
+            "badge": 2
+          }
+        ],
+        "optimizeStatements": 1
+      },
+      "races": [
+        {
+          "name": "Expiry then acknowledgment retains the old newly read row",
+          "id": "151",
+          "proofCutoff": 1797019110,
+          "firstEdge": {
+            "requester": "36",
+            "blocker": "34",
+            "table": "pre_home_notification",
+            "index": "PRIMARY",
+            "record": "151"
+          },
+          "secondObservation": {
+            "edge": {
+              "requester": "37",
+              "blocker": "36",
+              "table": "pre_common_member",
+              "index": "PRIMARY",
+              "record": "1"
+            }
+          },
+          "deadlocks": 0,
+          "results": [
+            {
+              "status": "fulfilled",
+              "value": {
+                "completed": true,
+                "optimizeStatements": 1
+              }
+            },
+            {
+              "status": "fulfilled",
+              "value": {
+                "kind": "cleared"
+              }
+            }
+          ],
+          "noticesBefore": [
+            {
+              "id": "151",
+              "uid": 1,
+              "new": 0,
+              "dateline": 1796759910,
+              "note": "Old read",
+              "from_num": 3
+            },
+            {
+              "id": "152",
+              "uid": 1,
+              "new": 1,
+              "dateline": 1796759910,
+              "note": "Transition candidate",
+              "from_num": 3
+            },
+            {
+              "id": "153",
+              "uid": 1,
+              "new": 1,
+              "dateline": 1797019050,
+              "note": "Recent unread",
+              "from_num": 3
+            },
+            {
+              "id": "154",
+              "uid": 2,
+              "new": 1,
+              "dateline": 1794340710,
+              "note": "Other old unread",
+              "from_num": 3
+            },
+            {
+              "id": "155",
+              "uid": 2,
+              "new": 1,
+              "dateline": 1797019050,
+              "note": "Other recent unread",
+              "from_num": 3
+            }
+          ],
+          "noticesAfter": [
+            {
+              "id": "152",
+              "uid": 1,
+              "new": 0,
+              "dateline": 1796759910,
+              "note": "Transition candidate",
+              "from_num": 0
+            },
+            {
+              "id": "153",
+              "uid": 1,
+              "new": 0,
+              "dateline": 1797019050,
+              "note": "Recent unread",
+              "from_num": 0
+            },
+            {
+              "id": "155",
+              "uid": 2,
+              "new": 1,
+              "dateline": 1797019050,
+              "note": "Other recent unread",
+              "from_num": 3
+            }
+          ],
+          "promptsBefore": [
+            {
+              "uid": 1,
+              "newprompt": 3,
+              "newpm": 7
+            },
+            {
+              "uid": 2,
+              "newprompt": 2,
+              "newpm": 4
+            }
+          ],
+          "promptsAfter": [
+            {
+              "uid": 1,
+              "newprompt": 0,
+              "newpm": 7
+            },
+            {
+              "uid": 2,
+              "newprompt": 2,
+              "newpm": 4
+            }
+          ],
+          "observations": [
+            {
+              "member": "1",
+              "unreadIds": [],
+              "badge": 0
+            },
+            {
+              "member": "2",
+              "unreadIds": [
+                "155"
+              ],
+              "badge": 2
+            }
+          ]
+        },
+        {
+          "name": "Acknowledgment then expiry removes the newly read row",
+          "id": "157",
+          "proofCutoff": 1797019111,
+          "firstEdge": {
+            "requester": "53",
+            "blocker": "52",
+            "table": "pre_home_notification",
+            "index": "PRIMARY",
+            "record": "157"
+          },
+          "secondObservation": {
+            "edge": {
+              "requester": "56",
+              "blocker": "53",
+              "table": "pre_common_member",
+              "index": "PRIMARY",
+              "record": "1"
+            }
+          },
+          "deadlocks": 0,
+          "results": [
+            {
+              "status": "fulfilled",
+              "value": {
+                "kind": "cleared"
+              }
+            },
+            {
+              "status": "fulfilled",
+              "value": {
+                "completed": true,
+                "optimizeStatements": 1
+              }
+            }
+          ],
+          "noticesBefore": [
+            {
+              "id": "156",
+              "uid": 1,
+              "new": 0,
+              "dateline": 1796759911,
+              "note": "Old read",
+              "from_num": 3
+            },
+            {
+              "id": "157",
+              "uid": 1,
+              "new": 1,
+              "dateline": 1796759911,
+              "note": "Transition candidate",
+              "from_num": 3
+            },
+            {
+              "id": "158",
+              "uid": 1,
+              "new": 1,
+              "dateline": 1797019051,
+              "note": "Recent unread",
+              "from_num": 3
+            },
+            {
+              "id": "159",
+              "uid": 2,
+              "new": 1,
+              "dateline": 1794340711,
+              "note": "Other old unread",
+              "from_num": 3
+            },
+            {
+              "id": "160",
+              "uid": 2,
+              "new": 1,
+              "dateline": 1797019051,
+              "note": "Other recent unread",
+              "from_num": 3
+            }
+          ],
+          "noticesAfter": [
+            {
+              "id": "158",
+              "uid": 1,
+              "new": 0,
+              "dateline": 1797019051,
+              "note": "Recent unread",
+              "from_num": 0
+            },
+            {
+              "id": "160",
+              "uid": 2,
+              "new": 1,
+              "dateline": 1797019051,
+              "note": "Other recent unread",
+              "from_num": 3
+            }
+          ],
+          "promptsBefore": [
+            {
+              "uid": 1,
+              "newprompt": 3,
+              "newpm": 7
+            },
+            {
+              "uid": 2,
+              "newprompt": 2,
+              "newpm": 4
+            }
+          ],
+          "promptsAfter": [
+            {
+              "uid": 1,
+              "newprompt": 0,
+              "newpm": 7
+            },
+            {
+              "uid": 2,
+              "newprompt": 2,
+              "newpm": 4
+            }
+          ],
+          "observations": [
+            {
+              "member": "1",
+              "unreadIds": [],
+              "badge": 0
+            },
+            {
+              "member": "2",
+              "unreadIds": [
+                "160"
+              ],
+              "badge": 2
+            }
+          ]
+        },
+        {
+          "name": "Grouped writer before expiry preserves the refreshed ID",
+          "id": "161",
+          "firstEdge": {
+            "requester": "69",
+            "blocker": "67",
+            "table": "pre_home_notification",
+            "index": "PRIMARY",
+            "record": "161"
+          },
+          "secondObservation": {
+            "edge": {
+              "requester": "71",
+              "blocker": "69",
+              "table": "pre_common_member",
+              "index": "PRIMARY",
+              "record": "1"
+            }
+          },
+          "deadlocks": 0,
+          "results": [
+            {
+              "status": "fulfilled",
+              "value": {
+                "refreshed": true
+              }
+            },
+            {
+              "status": "fulfilled",
+              "value": {
+                "completed": true,
+                "optimizeStatements": 1
+              }
+            }
+          ],
+          "noticesBefore": [
+            {
+              "id": "161",
+              "uid": 1,
+              "new": 1,
+              "dateline": 1794340712,
+              "note": "Grouped candidate",
+              "from_num": 3
+            },
+            {
+              "id": "162",
+              "uid": 2,
+              "new": 1,
+              "dateline": 1797019052,
+              "note": "Other recent unread",
+              "from_num": 3
+            }
+          ],
+          "noticesAfter": [
+            {
+              "id": "161",
+              "uid": 1,
+              "new": 1,
+              "dateline": 1797019112,
+              "note": "post_reply",
+              "from_num": 4
+            },
+            {
+              "id": "162",
+              "uid": 2,
+              "new": 1,
+              "dateline": 1797019052,
+              "note": "Other recent unread",
+              "from_num": 3
+            }
+          ],
+          "promptsBefore": [
+            {
+              "uid": 1,
+              "newprompt": 3,
+              "newpm": 7
+            },
+            {
+              "uid": 2,
+              "newprompt": 2,
+              "newpm": 4
+            }
+          ],
+          "promptsAfter": [
+            {
+              "uid": 1,
+              "newprompt": 3,
+              "newpm": 7
+            },
+            {
+              "uid": 2,
+              "newprompt": 2,
+              "newpm": 4
+            }
+          ],
+          "observations": [
+            {
+              "member": "1",
+              "unreadIds": [
+                "161"
+              ],
+              "badge": 3
+            },
+            {
+              "member": "2",
+              "unreadIds": [
+                "162"
+              ],
+              "badge": 2
+            }
+          ]
+        },
+        {
+          "name": "Expiry before grouped writer creates a new group",
+          "id": "163",
+          "firstEdge": {
+            "requester": "84",
+            "blocker": "82",
+            "table": "pre_home_notification",
+            "index": "PRIMARY",
+            "record": "163"
+          },
+          "secondObservation": {
+            "edge": {
+              "requester": "87",
+              "blocker": "84",
+              "table": "pre_common_member",
+              "index": "PRIMARY",
+              "record": "1"
+            }
+          },
+          "deadlocks": 0,
+          "results": [
+            {
+              "status": "fulfilled",
+              "value": {
+                "completed": true,
+                "optimizeStatements": 1
+              }
+            },
+            {
+              "status": "fulfilled",
+              "value": {
+                "refreshed": true
+              }
+            }
+          ],
+          "noticesBefore": [
+            {
+              "id": "163",
+              "uid": 1,
+              "new": 1,
+              "dateline": 1794340712,
+              "note": "Grouped candidate",
+              "from_num": 3
+            },
+            {
+              "id": "164",
+              "uid": 2,
+              "new": 1,
+              "dateline": 1797019052,
+              "note": "Other recent unread",
+              "from_num": 3
+            }
+          ],
+          "noticesAfter": [
+            {
+              "id": "164",
+              "uid": 2,
+              "new": 1,
+              "dateline": 1797019052,
+              "note": "Other recent unread",
+              "from_num": 3
+            },
+            {
+              "id": "165",
+              "uid": 1,
+              "new": 1,
+              "dateline": 1797019113,
+              "note": "post_reply",
+              "from_num": 1
+            }
+          ],
+          "promptsBefore": [
+            {
+              "uid": 1,
+              "newprompt": 3,
+              "newpm": 7
+            },
+            {
+              "uid": 2,
+              "newprompt": 2,
+              "newpm": 4
+            }
+          ],
+          "promptsAfter": [
+            {
+              "uid": 1,
+              "newprompt": 4,
+              "newpm": 7
+            },
+            {
+              "uid": 2,
+              "newprompt": 2,
+              "newpm": 4
+            }
+          ],
+          "observations": [
+            {
+              "member": "1",
+              "unreadIds": [
+                "165"
+              ],
+              "badge": 4
+            },
+            {
+              "member": "2",
+              "unreadIds": [
+                "164"
+              ],
+              "badge": 2
+            }
+          ]
+        }
+      ],
+      "failureAndRetry": {
+        "failure": {
+          "completed": false,
+          "optimizeStatements": 0
+        },
+        "remainingRecipients": [
+          2
+        ],
+        "remainingAfterRetry": 0,
+        "archiveLabelsAfterRetry": [
+          "Archive 3600",
+          "Archive 7200"
+        ]
+      },
+      "failures": []
+    },
+    "redis": {
+      "configuration": {
+        "keyConfigured": true,
+        "writerInstalled": true,
+        "driver": "db_driver_mysqli"
+      },
+      "candidateApplied": true,
+      "cache": "redis",
+      "checks": [
+        "Strict stock expiry boundaries and unchanged projections",
+        "Expiry then acknowledgment retains the old newly read row",
+        "Acknowledgment then expiry removes the newly read row",
+        "Grouped writer before expiry preserves the refreshed ID",
+        "Expiry before grouped writer creates a new group",
+        "A recipient failure rolls back that recipient and permits the next run to finish"
+      ],
+      "nativeSDKRequests": 18,
+      "appAttempts": 0,
+      "routes": [
+        {
+          "method": "GET",
+          "path": "/plugin.php?id=forum_notice%3Aunread&since=0&limit=200",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/plugin.php?id=forum_notice%3Aunread&since=0&limit=200",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/plugin.php?id=forum_notice%3Aunread&since=0&limit=200",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/plugin.php?id=forum_notice%3Aseen",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/plugin.php?id=forum_notice%3Aunread&since=0&limit=200",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/plugin.php?id=forum_notice%3Aunread&since=0&limit=200",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/plugin.php?id=forum_notice%3Aunread&since=0&limit=200",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/plugin.php?id=forum_notice%3Aseen",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/plugin.php?id=forum_notice%3Aunread&since=0&limit=200",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/plugin.php?id=forum_notice%3Aunread&since=0&limit=200",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/plugin.php?id=forum_notice%3Aunread&since=0&limit=200",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/plugin.php?id=forum_notice%3Aunread&since=0&limit=200",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/plugin.php?id=forum_notice%3Aunread&since=0&limit=200",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/plugin.php?id=forum_notice%3Aunread&since=0&limit=200",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/plugin.php?id=forum_notice%3Aunread&since=0&limit=200",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/plugin.php?id=forum_notice%3Aunread&since=0&limit=200",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/plugin.php?id=forum_notice%3Aunread&since=0&limit=200",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/plugin.php?id=forum_notice%3Aunread&since=0&limit=200",
+          "status": 200
+        }
+      ],
+      "boundary": {
+        "clock": 1797019110,
+        "beforeCounts": {
+          "notices": 150,
+          "archive": 3
+        },
+        "noticesAfter": [
+          {
+            "id": "2",
+            "uid": 1,
+            "new": 0,
+            "dateline": 1796846310,
+            "note": "Read at cutoff",
+            "from_num": 3
+          },
+          {
+            "id": "3",
+            "uid": 1,
+            "new": 0,
+            "dateline": 1796846311,
+            "note": "Read inside cutoff",
+            "from_num": 3
+          },
+          {
+            "id": "5",
+            "uid": 1,
+            "new": 1,
+            "dateline": 1794427110,
+            "note": "Unread at cutoff",
+            "from_num": 3
+          },
+          {
+            "id": "6",
+            "uid": 1,
+            "new": 1,
+            "dateline": 1794427111,
+            "note": "Unread inside cutoff",
+            "from_num": 3
+          },
+          {
+            "id": "8",
+            "uid": 2,
+            "new": 1,
+            "dateline": 1794427110,
+            "note": "Other unread at cutoff",
+            "from_num": 3
+          },
+          {
+            "id": "9",
+            "uid": 2,
+            "new": 2,
+            "dateline": 1794427109,
+            "note": "Other flag",
+            "from_num": 3
+          }
+        ],
+        "archiveLabelsAfter": [
+          "Archive 0",
+          "Archive 1"
+        ],
+        "observations": [
+          {
+            "member": "1",
+            "unreadIds": [
+              "6",
+              "5"
+            ],
+            "badge": 3
+          },
+          {
+            "member": "2",
+            "unreadIds": [
+              "8"
+            ],
+            "badge": 2
+          }
+        ],
+        "optimizeStatements": 1
+      },
+      "races": [
+        {
+          "name": "Expiry then acknowledgment retains the old newly read row",
+          "id": "151",
+          "proofCutoff": 1797019110,
+          "firstEdge": {
+            "requester": "36",
+            "blocker": "34",
+            "table": "pre_home_notification",
+            "index": "PRIMARY",
+            "record": "151"
+          },
+          "secondObservation": {
+            "edge": {
+              "requester": "37",
+              "blocker": "36",
+              "table": "pre_common_member",
+              "index": "PRIMARY",
+              "record": "1"
+            }
+          },
+          "deadlocks": 0,
+          "results": [
+            {
+              "status": "fulfilled",
+              "value": {
+                "completed": true,
+                "optimizeStatements": 1
+              }
+            },
+            {
+              "status": "fulfilled",
+              "value": {
+                "kind": "cleared"
+              }
+            }
+          ],
+          "noticesBefore": [
+            {
+              "id": "151",
+              "uid": 1,
+              "new": 0,
+              "dateline": 1796759910,
+              "note": "Old read",
+              "from_num": 3
+            },
+            {
+              "id": "152",
+              "uid": 1,
+              "new": 1,
+              "dateline": 1796759910,
+              "note": "Transition candidate",
+              "from_num": 3
+            },
+            {
+              "id": "153",
+              "uid": 1,
+              "new": 1,
+              "dateline": 1797019050,
+              "note": "Recent unread",
+              "from_num": 3
+            },
+            {
+              "id": "154",
+              "uid": 2,
+              "new": 1,
+              "dateline": 1794340710,
+              "note": "Other old unread",
+              "from_num": 3
+            },
+            {
+              "id": "155",
+              "uid": 2,
+              "new": 1,
+              "dateline": 1797019050,
+              "note": "Other recent unread",
+              "from_num": 3
+            }
+          ],
+          "noticesAfter": [
+            {
+              "id": "152",
+              "uid": 1,
+              "new": 0,
+              "dateline": 1796759910,
+              "note": "Transition candidate",
+              "from_num": 0
+            },
+            {
+              "id": "153",
+              "uid": 1,
+              "new": 0,
+              "dateline": 1797019050,
+              "note": "Recent unread",
+              "from_num": 0
+            },
+            {
+              "id": "155",
+              "uid": 2,
+              "new": 1,
+              "dateline": 1797019050,
+              "note": "Other recent unread",
+              "from_num": 3
+            }
+          ],
+          "promptsBefore": [
+            {
+              "uid": 1,
+              "newprompt": 3,
+              "newpm": 7
+            },
+            {
+              "uid": 2,
+              "newprompt": 2,
+              "newpm": 4
+            }
+          ],
+          "promptsAfter": [
+            {
+              "uid": 1,
+              "newprompt": 0,
+              "newpm": 7
+            },
+            {
+              "uid": 2,
+              "newprompt": 2,
+              "newpm": 4
+            }
+          ],
+          "observations": [
+            {
+              "member": "1",
+              "unreadIds": [],
+              "badge": 0
+            },
+            {
+              "member": "2",
+              "unreadIds": [
+                "155"
+              ],
+              "badge": 2
+            }
+          ]
+        },
+        {
+          "name": "Acknowledgment then expiry removes the newly read row",
+          "id": "157",
+          "proofCutoff": 1797019111,
+          "firstEdge": {
+            "requester": "53",
+            "blocker": "52",
+            "table": "pre_home_notification",
+            "index": "PRIMARY",
+            "record": "157"
+          },
+          "secondObservation": {
+            "edge": {
+              "requester": "56",
+              "blocker": "53",
+              "table": "pre_common_member",
+              "index": "PRIMARY",
+              "record": "1"
+            }
+          },
+          "deadlocks": 0,
+          "results": [
+            {
+              "status": "fulfilled",
+              "value": {
+                "kind": "cleared"
+              }
+            },
+            {
+              "status": "fulfilled",
+              "value": {
+                "completed": true,
+                "optimizeStatements": 1
+              }
+            }
+          ],
+          "noticesBefore": [
+            {
+              "id": "156",
+              "uid": 1,
+              "new": 0,
+              "dateline": 1796759911,
+              "note": "Old read",
+              "from_num": 3
+            },
+            {
+              "id": "157",
+              "uid": 1,
+              "new": 1,
+              "dateline": 1796759911,
+              "note": "Transition candidate",
+              "from_num": 3
+            },
+            {
+              "id": "158",
+              "uid": 1,
+              "new": 1,
+              "dateline": 1797019051,
+              "note": "Recent unread",
+              "from_num": 3
+            },
+            {
+              "id": "159",
+              "uid": 2,
+              "new": 1,
+              "dateline": 1794340711,
+              "note": "Other old unread",
+              "from_num": 3
+            },
+            {
+              "id": "160",
+              "uid": 2,
+              "new": 1,
+              "dateline": 1797019051,
+              "note": "Other recent unread",
+              "from_num": 3
+            }
+          ],
+          "noticesAfter": [
+            {
+              "id": "158",
+              "uid": 1,
+              "new": 0,
+              "dateline": 1797019051,
+              "note": "Recent unread",
+              "from_num": 0
+            },
+            {
+              "id": "160",
+              "uid": 2,
+              "new": 1,
+              "dateline": 1797019051,
+              "note": "Other recent unread",
+              "from_num": 3
+            }
+          ],
+          "promptsBefore": [
+            {
+              "uid": 1,
+              "newprompt": 3,
+              "newpm": 7
+            },
+            {
+              "uid": 2,
+              "newprompt": 2,
+              "newpm": 4
+            }
+          ],
+          "promptsAfter": [
+            {
+              "uid": 1,
+              "newprompt": 0,
+              "newpm": 7
+            },
+            {
+              "uid": 2,
+              "newprompt": 2,
+              "newpm": 4
+            }
+          ],
+          "observations": [
+            {
+              "member": "1",
+              "unreadIds": [],
+              "badge": 0
+            },
+            {
+              "member": "2",
+              "unreadIds": [
+                "160"
+              ],
+              "badge": 2
+            }
+          ]
+        },
+        {
+          "name": "Grouped writer before expiry preserves the refreshed ID",
+          "id": "161",
+          "firstEdge": {
+            "requester": "69",
+            "blocker": "67",
+            "table": "pre_home_notification",
+            "index": "PRIMARY",
+            "record": "161"
+          },
+          "secondObservation": {
+            "edge": {
+              "requester": "71",
+              "blocker": "69",
+              "table": "pre_common_member",
+              "index": "PRIMARY",
+              "record": "1"
+            }
+          },
+          "deadlocks": 0,
+          "results": [
+            {
+              "status": "fulfilled",
+              "value": {
+                "refreshed": true
+              }
+            },
+            {
+              "status": "fulfilled",
+              "value": {
+                "completed": true,
+                "optimizeStatements": 1
+              }
+            }
+          ],
+          "noticesBefore": [
+            {
+              "id": "161",
+              "uid": 1,
+              "new": 1,
+              "dateline": 1794340712,
+              "note": "Grouped candidate",
+              "from_num": 3
+            },
+            {
+              "id": "162",
+              "uid": 2,
+              "new": 1,
+              "dateline": 1797019052,
+              "note": "Other recent unread",
+              "from_num": 3
+            }
+          ],
+          "noticesAfter": [
+            {
+              "id": "161",
+              "uid": 1,
+              "new": 1,
+              "dateline": 1797019112,
+              "note": "post_reply",
+              "from_num": 4
+            },
+            {
+              "id": "162",
+              "uid": 2,
+              "new": 1,
+              "dateline": 1797019052,
+              "note": "Other recent unread",
+              "from_num": 3
+            }
+          ],
+          "promptsBefore": [
+            {
+              "uid": 1,
+              "newprompt": 3,
+              "newpm": 7
+            },
+            {
+              "uid": 2,
+              "newprompt": 2,
+              "newpm": 4
+            }
+          ],
+          "promptsAfter": [
+            {
+              "uid": 1,
+              "newprompt": 3,
+              "newpm": 7
+            },
+            {
+              "uid": 2,
+              "newprompt": 2,
+              "newpm": 4
+            }
+          ],
+          "observations": [
+            {
+              "member": "1",
+              "unreadIds": [
+                "161"
+              ],
+              "badge": 3
+            },
+            {
+              "member": "2",
+              "unreadIds": [
+                "162"
+              ],
+              "badge": 2
+            }
+          ]
+        },
+        {
+          "name": "Expiry before grouped writer creates a new group",
+          "id": "163",
+          "firstEdge": {
+            "requester": "84",
+            "blocker": "82",
+            "table": "pre_home_notification",
+            "index": "PRIMARY",
+            "record": "163"
+          },
+          "secondObservation": {
+            "edge": {
+              "requester": "86",
+              "blocker": "84",
+              "table": "pre_common_member",
+              "index": "PRIMARY",
+              "record": "1"
+            }
+          },
+          "deadlocks": 0,
+          "results": [
+            {
+              "status": "fulfilled",
+              "value": {
+                "completed": true,
+                "optimizeStatements": 1
+              }
+            },
+            {
+              "status": "fulfilled",
+              "value": {
+                "refreshed": true
+              }
+            }
+          ],
+          "noticesBefore": [
+            {
+              "id": "163",
+              "uid": 1,
+              "new": 1,
+              "dateline": 1794340713,
+              "note": "Grouped candidate",
+              "from_num": 3
+            },
+            {
+              "id": "164",
+              "uid": 2,
+              "new": 1,
+              "dateline": 1797019053,
+              "note": "Other recent unread",
+              "from_num": 3
+            }
+          ],
+          "noticesAfter": [
+            {
+              "id": "164",
+              "uid": 2,
+              "new": 1,
+              "dateline": 1797019053,
+              "note": "Other recent unread",
+              "from_num": 3
+            },
+            {
+              "id": "165",
+              "uid": 1,
+              "new": 1,
+              "dateline": 1797019113,
+              "note": "post_reply",
+              "from_num": 1
+            }
+          ],
+          "promptsBefore": [
+            {
+              "uid": 1,
+              "newprompt": 3,
+              "newpm": 7
+            },
+            {
+              "uid": 2,
+              "newprompt": 2,
+              "newpm": 4
+            }
+          ],
+          "promptsAfter": [
+            {
+              "uid": 1,
+              "newprompt": 4,
+              "newpm": 7
+            },
+            {
+              "uid": 2,
+              "newprompt": 2,
+              "newpm": 4
+            }
+          ],
+          "observations": [
+            {
+              "member": "1",
+              "unreadIds": [
+                "165"
+              ],
+              "badge": 4
+            },
+            {
+              "member": "2",
+              "unreadIds": [
+                "164"
+              ],
+              "badge": 2
+            }
+          ]
+        }
+      ],
+      "failureAndRetry": {
+        "failure": {
+          "completed": false,
+          "optimizeStatements": 0
+        },
+        "remainingRecipients": [
+          2
+        ],
+        "remainingAfterRetry": 0,
+        "archiveLabelsAfterRetry": [
+          "Archive 3600",
+          "Archive 7200"
+        ]
+      },
+      "failures": []
+    },
+    "gateOff": {
+      "configuration": {
+        "keyConfigured": false,
+        "writerInstalled": true,
+        "driver": "db_driver_mysqli"
+      },
+      "candidateApplied": true,
+      "cache": "sql-only",
+      "checks": [
+        "Strict stock expiry boundaries and unchanged projections",
+        "Gate off preserves stock behavior with no signed authority or member wait"
+      ],
+      "nativeSDKRequests": 5,
+      "appAttempts": 0,
+      "routes": [
+        {
+          "method": "GET",
+          "path": "/plugin.php?id=forum_notice%3Aunread&since=0&limit=200",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/plugin.php?id=forum_notice%3Aunread&since=0&limit=200",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/plugin.php?id=forum_notice%3Aunread&since=0&limit=200",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/plugin.php?id=forum_notice%3Aunread&since=0&limit=200",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/plugin.php?id=forum_notice%3Aunread&since=0&limit=200",
+          "status": 200
+        }
+      ],
+      "boundary": {
+        "clock": 1797019110,
+        "beforeCounts": {
+          "notices": 150,
+          "archive": 3
+        },
+        "noticesAfter": [
+          {
+            "id": "2",
+            "uid": 1,
+            "new": 0,
+            "dateline": 1796846310,
+            "note": "Read at cutoff",
+            "from_num": 3
+          },
+          {
+            "id": "3",
+            "uid": 1,
+            "new": 0,
+            "dateline": 1796846311,
+            "note": "Read inside cutoff",
+            "from_num": 3
+          },
+          {
+            "id": "5",
+            "uid": 1,
+            "new": 1,
+            "dateline": 1794427110,
+            "note": "Unread at cutoff",
+            "from_num": 3
+          },
+          {
+            "id": "6",
+            "uid": 1,
+            "new": 1,
+            "dateline": 1794427111,
+            "note": "Unread inside cutoff",
+            "from_num": 3
+          },
+          {
+            "id": "8",
+            "uid": 2,
+            "new": 1,
+            "dateline": 1794427110,
+            "note": "Other unread at cutoff",
+            "from_num": 3
+          },
+          {
+            "id": "9",
+            "uid": 2,
+            "new": 2,
+            "dateline": 1794427109,
+            "note": "Other flag",
+            "from_num": 3
+          }
+        ],
+        "archiveLabelsAfter": [
+          "Archive 0",
+          "Archive 1"
+        ],
+        "observations": [
+          {
+            "member": "1",
+            "unreadIds": [
+              "6",
+              "5"
+            ],
+            "badge": 3
+          },
+          {
+            "member": "2",
+            "unreadIds": [
+              "8"
+            ],
+            "badge": 2
+          }
+        ],
+        "optimizeStatements": 1
+      },
+      "races": [],
+      "failures": []
+    },
+    "patchOff": {
+      "configuration": {
+        "keyConfigured": true,
+        "writerInstalled": true,
+        "driver": "db_driver_mysqli"
+      },
+      "candidateApplied": false,
+      "cache": "sql-only",
+      "checks": [
+        "Strict stock expiry boundaries and unchanged projections"
+      ],
+      "nativeSDKRequests": 6,
+      "appAttempts": 0,
+      "routes": [
+        {
+          "method": "GET",
+          "path": "/plugin.php?id=forum_notice%3Aunread&since=0&limit=200",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/plugin.php?id=forum_notice%3Aunread&since=0&limit=200",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/plugin.php?id=forum_notice%3Aunread&since=0&limit=200",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/plugin.php?id=forum_notice%3Aseen",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/plugin.php?id=forum_notice%3Aunread&since=0&limit=200",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/plugin.php?id=forum_notice%3Aseen",
+          "status": 200
+        }
+      ],
+      "boundary": {
+        "clock": 1797019110,
+        "beforeCounts": {
+          "notices": 150,
+          "archive": 3
+        },
+        "noticesAfter": [
+          {
+            "id": "2",
+            "uid": 1,
+            "new": 0,
+            "dateline": 1796846310,
+            "note": "Read at cutoff",
+            "from_num": 3
+          },
+          {
+            "id": "3",
+            "uid": 1,
+            "new": 0,
+            "dateline": 1796846311,
+            "note": "Read inside cutoff",
+            "from_num": 3
+          },
+          {
+            "id": "5",
+            "uid": 1,
+            "new": 1,
+            "dateline": 1794427110,
+            "note": "Unread at cutoff",
+            "from_num": 3
+          },
+          {
+            "id": "6",
+            "uid": 1,
+            "new": 1,
+            "dateline": 1794427111,
+            "note": "Unread inside cutoff",
+            "from_num": 3
+          },
+          {
+            "id": "8",
+            "uid": 2,
+            "new": 1,
+            "dateline": 1794427110,
+            "note": "Other unread at cutoff",
+            "from_num": 3
+          },
+          {
+            "id": "9",
+            "uid": 2,
+            "new": 2,
+            "dateline": 1794427109,
+            "note": "Other flag",
+            "from_num": 3
+          }
+        ],
+        "archiveLabelsAfter": [
+          "Archive 0",
+          "Archive 1"
+        ],
+        "observations": [
+          {
+            "member": "1",
+            "unreadIds": [
+              "6",
+              "5"
+            ],
+            "badge": 3
+          },
+          {
+            "member": "2",
+            "unreadIds": [
+              "8"
+            ],
+            "badge": 2
+          }
+        ],
+        "optimizeStatements": 1
+      },
+      "races": [
+        {
+          "name": "Expiry then acknowledgment retains the old newly read row",
+          "id": "151",
+          "proofCutoff": 1797019110,
+          "firstEdge": {
+            "requester": "36",
+            "blocker": "34",
+            "table": "pre_home_notification",
+            "index": "PRIMARY",
+            "record": "151"
+          },
+          "secondObservation": {
+            "finishedEarly": {
+              "kind": "cleared"
+            }
+          },
+          "deadlocks": 0,
+          "results": [
+            {
+              "status": "fulfilled",
+              "value": {
+                "completed": true,
+                "optimizeStatements": 1
+              }
+            },
+            {
+              "status": "fulfilled",
+              "value": {
+                "kind": "cleared"
+              }
+            }
+          ],
+          "noticesBefore": [
+            {
+              "id": "151",
+              "uid": 1,
+              "new": 0,
+              "dateline": 1796759910,
+              "note": "Old read",
+              "from_num": 3
+            },
+            {
+              "id": "152",
+              "uid": 1,
+              "new": 1,
+              "dateline": 1796759910,
+              "note": "Transition candidate",
+              "from_num": 3
+            },
+            {
+              "id": "153",
+              "uid": 1,
+              "new": 1,
+              "dateline": 1797019050,
+              "note": "Recent unread",
+              "from_num": 3
+            },
+            {
+              "id": "154",
+              "uid": 2,
+              "new": 1,
+              "dateline": 1794340710,
+              "note": "Other old unread",
+              "from_num": 3
+            },
+            {
+              "id": "155",
+              "uid": 2,
+              "new": 1,
+              "dateline": 1797019050,
+              "note": "Other recent unread",
+              "from_num": 3
+            }
+          ],
+          "noticesAfter": [
+            {
+              "id": "153",
+              "uid": 1,
+              "new": 0,
+              "dateline": 1797019050,
+              "note": "Recent unread",
+              "from_num": 0
+            },
+            {
+              "id": "155",
+              "uid": 2,
+              "new": 1,
+              "dateline": 1797019050,
+              "note": "Other recent unread",
+              "from_num": 3
+            }
+          ],
+          "promptsBefore": [
+            {
+              "uid": 1,
+              "newprompt": 3,
+              "newpm": 7
+            },
+            {
+              "uid": 2,
+              "newprompt": 2,
+              "newpm": 4
+            }
+          ],
+          "promptsAfter": [
+            {
+              "uid": 1,
+              "newprompt": 0,
+              "newpm": 7
+            },
+            {
+              "uid": 2,
+              "newprompt": 2,
+              "newpm": 4
+            }
+          ]
+        },
+        {
+          "name": "Acknowledgment then expiry removes the newly read row",
+          "id": "157",
+          "proofCutoff": 1797019111,
+          "firstEdge": {
+            "requester": "47",
+            "blocker": "46",
+            "table": "pre_home_notification",
+            "index": "PRIMARY",
+            "record": "157"
+          },
+          "secondObservation": {
+            "edge": {
+              "requester": "52",
+              "blocker": "47",
+              "table": "pre_home_notification",
+              "index": "PRIMARY",
+              "record": "157"
+            }
+          },
+          "deadlocks": 0,
+          "results": [
+            {
+              "status": "fulfilled",
+              "value": {
+                "kind": "cleared"
+              }
+            },
+            {
+              "status": "fulfilled",
+              "value": {
+                "completed": true,
+                "optimizeStatements": 1
+              }
+            }
+          ],
+          "noticesBefore": [
+            {
+              "id": "156",
+              "uid": 1,
+              "new": 0,
+              "dateline": 1796759911,
+              "note": "Old read",
+              "from_num": 3
+            },
+            {
+              "id": "157",
+              "uid": 1,
+              "new": 1,
+              "dateline": 1796759911,
+              "note": "Transition candidate",
+              "from_num": 3
+            },
+            {
+              "id": "158",
+              "uid": 1,
+              "new": 1,
+              "dateline": 1797019051,
+              "note": "Recent unread",
+              "from_num": 3
+            },
+            {
+              "id": "159",
+              "uid": 2,
+              "new": 1,
+              "dateline": 1794340711,
+              "note": "Other old unread",
+              "from_num": 3
+            },
+            {
+              "id": "160",
+              "uid": 2,
+              "new": 1,
+              "dateline": 1797019051,
+              "note": "Other recent unread",
+              "from_num": 3
+            }
+          ],
+          "noticesAfter": [
+            {
+              "id": "158",
+              "uid": 1,
+              "new": 0,
+              "dateline": 1797019051,
+              "note": "Recent unread",
+              "from_num": 0
+            },
+            {
+              "id": "160",
+              "uid": 2,
+              "new": 1,
+              "dateline": 1797019051,
+              "note": "Other recent unread",
+              "from_num": 3
+            }
+          ],
+          "promptsBefore": [
+            {
+              "uid": 1,
+              "newprompt": 3,
+              "newpm": 7
+            },
+            {
+              "uid": 2,
+              "newprompt": 2,
+              "newpm": 4
+            }
+          ],
+          "promptsAfter": [
+            {
+              "uid": 1,
+              "newprompt": 0,
+              "newpm": 7
+            },
+            {
+              "uid": 2,
+              "newprompt": 2,
+              "newpm": 4
+            }
+          ]
+        },
+        {
+          "name": "Grouped writer before expiry preserves the refreshed ID",
+          "id": "161",
+          "firstEdge": {
+            "requester": "60",
+            "blocker": "58",
+            "table": "pre_home_notification",
+            "index": "PRIMARY",
+            "record": "161"
+          },
+          "secondObservation": {
+            "edge": {
+              "requester": "62",
+              "blocker": "60",
+              "table": "pre_home_notification",
+              "index": "PRIMARY",
+              "record": "161"
+            }
+          },
+          "deadlocks": 0,
+          "results": [
+            {
+              "status": "fulfilled",
+              "value": {
+                "refreshed": true
+              }
+            },
+            {
+              "status": "fulfilled",
+              "value": {
+                "completed": true,
+                "optimizeStatements": 1
+              }
+            }
+          ],
+          "noticesBefore": [
+            {
+              "id": "161",
+              "uid": 1,
+              "new": 1,
+              "dateline": 1794340711,
+              "note": "Grouped candidate",
+              "from_num": 3
+            },
+            {
+              "id": "162",
+              "uid": 2,
+              "new": 1,
+              "dateline": 1797019051,
+              "note": "Other recent unread",
+              "from_num": 3
+            }
+          ],
+          "noticesAfter": [
+            {
+              "id": "161",
+              "uid": 1,
+              "new": 1,
+              "dateline": 1797019112,
+              "note": "post_reply",
+              "from_num": 4
+            },
+            {
+              "id": "162",
+              "uid": 2,
+              "new": 1,
+              "dateline": 1797019051,
+              "note": "Other recent unread",
+              "from_num": 3
+            }
+          ],
+          "promptsBefore": [
+            {
+              "uid": 1,
+              "newprompt": 3,
+              "newpm": 7
+            },
+            {
+              "uid": 2,
+              "newprompt": 2,
+              "newpm": 4
+            }
+          ],
+          "promptsAfter": [
+            {
+              "uid": 1,
+              "newprompt": 3,
+              "newpm": 7
+            },
+            {
+              "uid": 2,
+              "newprompt": 2,
+              "newpm": 4
+            }
+          ]
+        },
+        {
+          "name": "Expiry before grouped writer creates a new group",
+          "id": "163",
+          "firstEdge": {
+            "requester": "70",
+            "blocker": "68",
+            "table": "pre_home_notification",
+            "index": "PRIMARY",
+            "record": "163"
+          },
+          "secondObservation": {
+            "edge": {
+              "requester": "72",
+              "blocker": "70",
+              "table": "pre_home_notification",
+              "index": "PRIMARY",
+              "record": "163"
+            }
+          },
+          "deadlocks": 0,
+          "results": [
+            {
+              "status": "fulfilled",
+              "value": {
+                "completed": true,
+                "optimizeStatements": 1
+              }
+            },
+            {
+              "status": "fulfilled",
+              "value": {
+                "refreshed": true
+              }
+            }
+          ],
+          "noticesBefore": [
+            {
+              "id": "163",
+              "uid": 1,
+              "new": 1,
+              "dateline": 1794340712,
+              "note": "Grouped candidate",
+              "from_num": 3
+            },
+            {
+              "id": "164",
+              "uid": 2,
+              "new": 1,
+              "dateline": 1797019052,
+              "note": "Other recent unread",
+              "from_num": 3
+            }
+          ],
+          "noticesAfter": [
+            {
+              "id": "163",
+              "uid": 1,
+              "new": 1,
+              "dateline": 1797019112,
+              "note": "post_reply",
+              "from_num": 4
+            },
+            {
+              "id": "164",
+              "uid": 2,
+              "new": 1,
+              "dateline": 1797019052,
+              "note": "Other recent unread",
+              "from_num": 3
+            }
+          ],
+          "promptsBefore": [
+            {
+              "uid": 1,
+              "newprompt": 3,
+              "newpm": 7
+            },
+            {
+              "uid": 2,
+              "newprompt": 2,
+              "newpm": 4
+            }
+          ],
+          "promptsAfter": [
+            {
+              "uid": 1,
+              "newprompt": 3,
+              "newpm": 7
+            },
+            {
+              "uid": 2,
+              "newprompt": 2,
+              "newpm": 4
+            }
+          ]
+        }
+      ],
+      "failureAndRetry": {
+        "failure": {
+          "completed": false,
+          "optimizeStatements": 0
+        },
+        "remainingRecipients": [
+          1,
+          2
+        ]
+      },
+      "failures": [
+        "Expiry then acknowledgment retains the old newly read row",
+        "Acknowledgment then expiry removes the newly read row",
+        "Grouped writer before expiry preserves the refreshed ID",
+        "Expiry before grouped writer creates a new group",
+        "A recipient failure rolls back that recipient and permits the next run to finish"
+      ]
+    }
+  },
+  "pokeReplyRegression": {
+    "checks": [
+      "Reply preserves missing outbound notice behavior",
+      "Reply preserves unread outbound notice behavior",
+      "Reply preserves read outbound notice behavior",
+      "Badge failure rolls back the inbound pending removal",
+      "Reply first at cutoff",
+      "Acknowledgment first at cutoff",
+      "Acknowledgment clears older history before Reply",
+      "Notice-origin Reply keeps the exact callback a separate write"
+    ],
+    "nativeSDKRequests": 62,
+    "appAttempts": 0
+  }
+}

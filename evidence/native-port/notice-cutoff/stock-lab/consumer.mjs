@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { execFileSync } from "node:child_process";
+import { execFile, execFileSync } from "node:child_process";
 import { createHash, randomBytes } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { createNoticeClient } from "tsdm-sdk";
@@ -12,6 +12,8 @@ import { exercisePokeIgnore } from "./poke-ignore-cases.mjs";
 import { exerciseVisitComment } from "./visit-comment-cases.mjs";
 import { exerciseCallNotice } from "./call-notice-cases.mjs";
 import { exerciseDelete } from "./delnotice-cases.mjs";
+import { promisify } from "node:util";
+import { exerciseExpiry } from "./expiry-cases.mjs";
 import { deleteRaceLab } from "./delnotice-races.mjs";
 
 // Failures: App fallback, wrong caller, count or cursor drift, implicit ack,
@@ -484,7 +486,28 @@ async function exerciseQuietPolling() {
 try {
   await install();
   const pokeReply = process.env.TSDM_NATIVE_POKE_REPLY === "1";
-  if (pokeReply || process.env.TSDM_NATIVE_POKE_IGNORE === "1") {
+  if (process.env.TSDM_NATIVE_EXPIRY === "1") {
+    const configuration = fixture("/notice-fixture/state.php", "verify-ack-config");
+    assert.deepEqual(configuration, { keyConfigured: runAck, writerInstalled: true, driver: "db_driver_mysqli" });
+    const { candidateApplied } = fixture("/notice-fixture/expiry-fixture.php", "check-hook");
+    assert.equal(candidateApplied, process.env.TSDM_NATIVE_EXPIRY_PATCH === "1");
+    const sessions = new Map([["1", await login(founder)], ["2", await login(member)]]);
+    fixture("/notice-fixture/poke-ignore-fixture.php", "enable-pm");
+    const run = async operation => {
+      const { stdout } = await promisify(execFile)("docker", ["compose", ...composeFiles, "-p", project, "exec", "-T", "forum",
+        "php", "/notice-fixture/expiry-fixture.php", operation], { timeout: 35000 });
+      return JSON.parse(stdout);
+    };
+    const result = await exerciseExpiry({ sessions, checkHeader, lab: deleteRaceLab(base, compose, project),
+      noticeClient: uid => client(sessions.get(uid), uid), guardEnabled: runAck, run,
+      state: operation => fixture("/notice-fixture/expiry-fixture.php", operation) });
+    assert.equal(appAttempts, 0);
+    console.log(JSON.stringify({ discuzCommit: "e5ccfa4cb134981ed7de1f7c0cd8f455224e213c",
+      archiveSHA256: createHash("sha256").update(readFileSync(archive)).digest("hex"),
+      node: process.version, configuration, candidateApplied,
+      cache: useRedis ? "redis" : "sql-only", appAttempts, noticeRequests: trace, ...result }, null, 2));
+    assert.deepEqual(result.failures, [], "The native notice expiry job must coordinate with cutoff acknowledgment");
+  } else if (pokeReply || process.env.TSDM_NATIVE_POKE_IGNORE === "1") {
     const configuration = fixture("/notice-fixture/state.php", "verify-ack-config");
     assert.deepEqual(configuration, { keyConfigured: runAck, writerInstalled: true, driver: "db_driver_mysqli" });
     assert.deepEqual(fixture("/fixture/space-greeting-fixture.php", "setup"), { thirdMemberId: "3" });

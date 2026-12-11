@@ -12,6 +12,7 @@ services:
       TSDM_NATIVE_POKE_IGNORE_PATCH: ${TSDM_NATIVE_POKE_IGNORE_PATCH:-0}
       TSDM_NATIVE_VISIT_COMMENT_PATCH: ${TSDM_NATIVE_VISIT_COMMENT_PATCH:-0}
       TSDM_NATIVE_CALL_NOTICE_PATCH: ${TSDM_NATIVE_CALL_NOTICE_PATCH:-0}
+      TSDM_NATIVE_EXPIRY_PATCH: ${TSDM_NATIVE_EXPIRY_PATCH:-0}
       TSDM_NATIVE_NOTICE_ACK: ${TSDM_NATIVE_NOTICE_ACK:-0}
     volumes:
       - ${TSDM_NOTICE_FIXTURE:?Set the quiet notice fixture path}:/notice-fixture:ro
@@ -33,6 +34,7 @@ services:
         if [ "$$TSDM_NATIVE_VISIT_COMMENT_PATCH" = 1 ]; then patch --batch --forward -p1 < /notice-plugin/visit-comment.patch; fi
         if [ "$$TSDM_NATIVE_POKE_IGNORE_PATCH" = 1 ]; then patch --batch --forward -p1 < /notice-plugin/poke-ignore.patch; fi
         if [ "$$TSDM_NATIVE_POKE_REPLY_PATCH" = 1 ]; then patch --batch --forward -p1 < /notice-plugin/poke-reply.patch; fi
-        if [ "$TSDM_NATIVE_NOTICE_ACK" = 1 ]; then php /notice-fixture/state.php configure-ack-template; fi
+        if [ "$$TSDM_NATIVE_EXPIRY_PATCH" = 1 ]; then patch --batch --forward -p1 < /notice-plugin/expiry.patch; fi
+        if [ "$$TSDM_NATIVE_NOTICE_ACK" = 1 ]; then php /notice-fixture/state.php configure-ack-template; fi
         mkdir -p data/log data/plugindata data/download data/addonmd5 data/attachment
         exec php -d display_errors=0 -S 0.0.0.0:8080 -t /forum

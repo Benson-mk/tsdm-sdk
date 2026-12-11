@@ -44,21 +44,25 @@ function readPromptProjection(int $uid): ?array {
     return [$total, is_array($counts) ? $counts : []];
 }
 
+function requireNoticeAutocommit(\mysqli $db): void {
+    $state = statement($db, 'SELECT @@autocommit AS autocommit, @@in_transaction AS in_tx')->fetch_assoc();
+    if ((int)$state['autocommit'] !== 1 || (int)$state['in_tx'] !== 0) {
+        throw new \RuntimeException('Notice storage needs ownership of its transaction');
+    }
+}
+
 function withMemberLock(int $uid, callable $work): mixed {
     return withMemberLocks([$uid], $work);
 }
 
-function withMemberLocks(array $uids, callable $work): mixed {
+function withMemberLocks(array $uids, callable $work, bool $requireMember = true): mixed {
     sort($uids, SORT_NUMERIC);
     $storage = primaryNoticeStorage();
     if ($storage === null) {
         throw new \RuntimeException('Unsupported forum notice storage layout');
     }
     [$db, $members, $notices, $categories] = $storage;
-    $state = statement($db, 'SELECT @@autocommit AS autocommit, @@in_transaction AS in_tx')->fetch_assoc();
-    if ((int)$state['autocommit'] !== 1 || (int)$state['in_tx'] !== 0) {
-        throw new \RuntimeException('Notice storage needs ownership of its transaction');
-    }
+    requireNoticeAutocommit($db);
     statement($db, 'SET TRANSACTION ISOLATION LEVEL REPEATABLE READ');
     if (!$db->begin_transaction()) {
         throw new \RuntimeException('Forum notice transaction could not start');
@@ -76,7 +80,7 @@ function withMemberLocks(array $uids, callable $work): mixed {
         // Acquire every recipient in UID order before touching notice rows.
         foreach ($uids as $uid) {
             $owner = statement($db, "SELECT uid FROM `$members` WHERE uid = ? FOR UPDATE", [$uid])->fetch_row();
-            if (!$owner) {
+            if (!$owner && $requireMember) {
                 throw new \RuntimeException('Forum notice member disappeared');
             }
         }
