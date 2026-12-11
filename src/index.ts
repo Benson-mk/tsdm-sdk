@@ -508,6 +508,8 @@ export type {
   MagicShopResult, MagicInventoryResult, MagicLogDirection, MagicLogEntry,
   MagicLogResult, MagicOperation, MagicField, MagicPurchaseTerms, PreparedMagicForm,
   PreparedBlogCall, BlogCallPreparation, BlogCallRecipient, BlogCallResult,
+  PreparedVisitMagic, VisitMagicChoice, VisitMagicMethod, VisitMagicOption,
+  VisitMagicPreparation, VisitMagicRecipient, VisitMagicResult,
   MagicPreparation, MagicEffectResult,
 } from "./forum-client/tasks/types.js";
 

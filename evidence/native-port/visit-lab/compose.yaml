@@ -1,0 +1,4 @@
+services:
+  forum:
+    volumes:
+      - ${TSDM_VISIT_LAB:?Set the Call fixture directory}/fixture.php:/visit-fixture.php:ro

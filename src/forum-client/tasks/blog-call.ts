@@ -5,11 +5,7 @@ import {
   children,
   controlDisabled,
   descendants,
-  documentFrom,
   element,
-  hasClass,
-  label,
-  text,
   type Node,
 } from "../html.js";
 import type { NoticeSession } from "../notice-transport.js";
@@ -17,7 +13,7 @@ import { query } from "../posts/forms.js";
 import { accountFrom } from "../read-thread.js";
 import { nativePage } from "../spaces/native.js";
 import { spaceRoute } from "../spaces/routes.js";
-import { nativeMagicPage } from "./native.js";
+import { contextualMagicReceipt, magicUseAction, magicWindowParams, readContextualMagicCard } from "./contextual-magic.js";
 import { handoff, home, homeRoute, type taskMagicHost } from "./protocol.js";
 import type {
   BlogCallPreparation,
@@ -25,14 +21,6 @@ import type {
   BlogCallResult,
   PreparedBlogCall,
 } from "./types.js";
-
-const windowParams = {
-  infloat: "yes",
-  handlekey: "magics",
-  inajax: "1",
-  ajaxtarget: "fwin_content_magics",
-};
-const callAction = { mod: "magic", action: "mybox", infloat: "yes" };
 
 function offeredForm(
   doc: Node,
@@ -45,7 +33,7 @@ function offeredForm(
     (node) => node.tagName === "form" && attr(node, "id") === "magicform",
   );
   if (!form) return "browser" as const;
-  const action = homeRoute(attr(form, "action"), source, callAction);
+  const action = homeRoute(attr(form, "action"), source, magicUseAction);
   if (
     others.length ||
     !action ||
@@ -132,75 +120,13 @@ function offeredForm(
   };
 }
 
-function literalMarkup(source: string): string | null {
-  if (source.length > 65536) return null;
-  const literal =
-    /\s*(?:'((?:[^'\\\r\n]|\\['"\\])*)'|"((?:[^"\\\r\n]|\\['"\\])*)")\s*/y;
-  let result = "";
-  while (true) {
-    const portion = literal.exec(source);
-    if (!portion) return null;
-    result += (portion[1] ?? portion[2]!).replace(/\\(['"\\])/g, "$1");
-    if (literal.lastIndex === source.length) return result;
-    if (source[literal.lastIndex++] !== "+") return null;
-  }
-}
-
-function receiptRecipients(
-  doc: Node,
-  source: string,
-  expected: readonly string[],
-): BlogCallRecipient[] | null {
-  const scripts = descendants(doc, (node) => node.tagName === "script").map(
-    (node) => children(node).map(text).join(""),
-  );
-  const receipts = scripts.flatMap((script) => {
-    const match =
-      /^\s*var html = ([\s\S]*?);\s*\$\('hkey_magics'\)\.innerHTML = html;\s*\$\('hbtn_magics'\)\.style\.display = 'none';\s*setMenuPosition\('fwin_magics', 'fwin_magics', '00'\);\s*$/.exec(
-        script,
-      );
-    return match ? [match[1]!] : [];
+function receiptRecipients(doc: Node, source: string, expected: readonly string[]): BlogCallRecipient[] | null {
+  const receipt = contextualMagicReceipt(doc, source, expected.length);
+  if (!receipt || [...receipt.recipients.keys()].some((username) => !expected.includes(username))) return null;
+  return expected.flatMap((username) => {
+    const recipient = receipt.recipients.get(username);
+    return recipient ? [recipient] : [];
   });
-  if (receipts.length !== 1) return null;
-  const markup = literalMarkup(receipts[0]!);
-  if (!markup) return null;
-  const [list, ...extra] = descendants(
-    documentFrom(markup),
-    (node) => node.tagName === "ul" && hasClass(node, "mls"),
-  );
-  if (!list || extra.length) return null;
-  const rows = children(list).filter(element);
-  if (rows.length === 0 || rows.length > expected.length) return null;
-  const recipients = new Map<string, BlogCallRecipient>();
-  const ids = new Set<string>();
-  for (const row of rows) {
-    const anchors = descendants(row, (node) => node.tagName === "p").flatMap(
-      (p) => descendants(p, (node) => node.tagName === "a"),
-    );
-    const anchor = anchors[0];
-    if (row.tagName !== "li" || anchors.length !== 1 || !anchor) return null;
-    const username = label(anchor);
-    const destination = homeRoute(
-      attr(anchor, "href"),
-      source,
-      { mod: "space" },
-      ["uid"],
-    );
-    const memberId = id(destination?.searchParams.get("uid"));
-    if (
-      !memberId ||
-      ids.has(memberId) ||
-      recipients.has(username) ||
-      !expected.includes(username) ||
-      attr(anchor, "title") !== username
-    )
-      return null;
-    ids.add(memberId);
-    recipients.set(username, { memberId, username });
-  }
-  return expected.flatMap((username) =>
-    recipients.has(username) ? [recipients.get(username)!] : [],
-  );
 }
 
 function recipientNames(usernames: readonly string[]): string[] | null {
@@ -234,29 +160,6 @@ export function blogCallClient(host: ReturnType<typeof taskMagicHost>) {
       wire: Exclude<ReturnType<typeof offeredForm>, string>;
     }
   >();
-
-  async function inventory(owner: NoticeSession) {
-    for (let page = 1; page <= 100; page++) {
-      const address = home(host.origin, {
-        mod: "magic",
-        action: "mybox",
-        ...(page > 1 && { page: String(page) }),
-      });
-      const loaded = await host.read(address, owner);
-      if (loaded.kind !== "page") return loaded;
-      const listed =
-        loaded.identified &&
-        !loaded.page.data &&
-        nativeMagicPage(loaded.page.doc, address, "mybox", page, true);
-      if (!listed) return { kind: "invalid-response" } as const;
-      const item = listed.inventory.find(
-        (entry) => entry.identifier === "call",
-      );
-      if (item || page === listed.pages)
-        return { kind: "inventory" as const, item };
-    }
-    return { kind: "invalid-response" } as const;
-  }
 
   async function prepareBlogCall(blogId: string): Promise<BlogCallPreparation> {
     if (typeof blogId !== "string" || !id(blogId))
@@ -302,12 +205,12 @@ export function blogCallClient(host: ReturnType<typeof taskMagicHost>) {
         id: blogId,
       });
     if (!action) return { kind: "invalid-response" };
-    const stored = await inventory(owner);
+    const stored = await readContextualMagicCard(host, owner, "call");
     if (stored.kind !== "inventory") return stored;
     const card = stored.item;
     if (!card?.id || !card.count)
       return { kind: "refused", code: "call-not-owned" };
-    const window = query(action.href, windowParams);
+    const window = query(action.href, magicWindowParams);
     const loaded = await host.read(window, owner);
     if (loaded.kind !== "page") return loaded;
     if (loaded.page.data) return { kind: "invalid-response" };
@@ -352,7 +255,7 @@ export function blogCallClient(host: ReturnType<typeof taskMagicHost>) {
       decoded && !decoded.data && !decoded.failure
         ? receiptRecipients(decoded.doc, wire.url, names)
         : null;
-    const after = await inventory(owner);
+    const after = await readContextualMagicCard(host, owner, "call");
     const remainingCount =
       after.kind !== "inventory"
         ? null

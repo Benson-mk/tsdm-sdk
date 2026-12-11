@@ -217,6 +217,38 @@ export type BlogCallResult =
   | { kind: "not-confirmed" }
   | TaskMagicFailure;
 
+export type VisitMagicMethod = "visit" | "poke" | "comment";
+export type VisitMagicChoice =
+  | { readonly method: "visit" }
+  | { readonly method: "poke"; readonly icon: string }
+  | { readonly method: "comment"; readonly message: string };
+export interface VisitMagicOption {
+  readonly value: string;
+  readonly label: string;
+}
+export interface VisitMagicRecipient {
+  readonly memberId: string;
+  readonly username: string;
+}
+export interface PreparedVisitMagic {
+  readonly homeURL: string;
+  readonly magicId: string;
+  readonly name: string;
+  readonly count: number;
+  readonly methods: readonly VisitMagicOption[];
+  readonly pokeIcons: readonly VisitMagicOption[];
+  readonly messages: readonly VisitMagicOption[];
+}
+export type VisitMagicPreparation =
+  | { kind: "visit-magic-form"; form: PreparedVisitMagic }
+  | TaskMagicFailure
+  | TaskMagicHandoff;
+export type VisitMagicResult =
+  | { kind: "used"; magicId: string; method: VisitMagicMethod; recipients: readonly VisitMagicRecipient[]; remainingCount: number }
+  | { kind: "uncertain"; magicId: string; method: VisitMagicMethod; recipients: readonly VisitMagicRecipient[] | null; remainingCount: number | null }
+  | { kind: "not-confirmed" }
+  | TaskMagicFailure;
+
 export interface TaskMagicClient {
   readTasks(tab: ForumTaskTab): Promise<ForumTaskListResult>;
   readTask(taskId: string): Promise<ForumTaskDetailResult>;
@@ -232,6 +264,8 @@ export interface TaskMagicClient {
   /** Prepare the native Call action offered by an owned blog article. */
   prepareBlogCall(blogId: string): Promise<BlogCallPreparation>;
   confirmBlogCall(form: PreparedBlogCall, usernames: readonly string[], approved: boolean): Promise<BlogCallResult>;
+  prepareVisitMagic(): Promise<VisitMagicPreparation>;
+  confirmVisitMagic(form: PreparedVisitMagic, choice: VisitMagicChoice, approved: boolean): Promise<VisitMagicResult>;
   readMagicShop(page?: number): Promise<MagicShopResult>;
   readMagicInventory(page?: number): Promise<MagicInventoryResult>;
   readMagicLog(

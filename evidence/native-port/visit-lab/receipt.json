@@ -1,0 +1,1055 @@
+{
+  "date": "2026-12-12",
+  "discuzCommit": "e5ccfa4cb134981ed7de1f7c0cd8f455224e213c",
+  "archiveSHA256": "d6b2ff9b9d47d350b4052c9add043ccbe9ac7d61a39971f1fc49d65351b378a9",
+  "node": "v26.0.0",
+  "inputs": {
+    "docs/tasks.md": "28aa96e5943b6ac3d1a6af097b08dbdc4e1b3c38b9e02c882a7149c1ee0684ba",
+    "evidence/native-port/blog-call-lab/call.stock.sha256": "cf489e5d0c546f9475a4c111ecffb8ee45feee9e653df8f3e3167d6660eee2ff",
+    "evidence/native-port/blog-call-lab/compose.yaml": "d6ba8d19912814a41d45c31ed93e9bb280d98a6568ab752aa640e488242c8fc6",
+    "evidence/native-port/blog-call-lab/consumer.mjs": "15b7a6e495bfbd939e9b04586cf55eff92c09b0373548cb20a02358939c4f1c7",
+    "evidence/native-port/blog-call-lab/fixture.php": "a6ef88329b11af969758d5da9fa472bb94ac68b38ed237b3ee9dba2fdf9f9d47",
+    "evidence/native-port/blog-call-lab/replay.sh": "814e3640ef60643893bd666b4dba9906ee55729fb9e25204cb5477b1ba066427",
+    "evidence/native-port/space-stock-lab/Dockerfile": "4a5a618f1728ca87958995cfcf103e777d4bda04f1cd76361e713018f35238f6",
+    "evidence/native-port/space-stock-lab/compose.yaml": "0284389c4f84528738c4d36febd10f0088fc0fe4846a04e14d98ddfc14b0e43b",
+    "evidence/native-port/space-stock-lab/https.mjs": "3f7f088f197c18b9a18728d8414fbb24f4033e4f780ccb3a675d97bcc390c6c5",
+    "evidence/native-port/space-stock-lab/stock.sha256": "ac5fade24354c7987f3767d04d34ce2ab6ff398e5a75da8424d13cf475088fe0",
+    "evidence/native-port/visit-lab/README.md": "b9d302f772d91de40ba77456fb8e066289cbce46b7bed0415c4ffce8c675256d",
+    "evidence/native-port/visit-lab/compose.yaml": "76140eada00cf039f7c7cbebea25fec67f55715f8af3b67c0044d8002ba69276",
+    "evidence/native-port/visit-lab/consumer.mjs": "16c35d766fa24a2b6841dce1e9930229d73595cf2f8e8adc6ba92cee6583355e",
+    "evidence/native-port/visit-lab/effects.mjs": "2635d2c8b06e0f92a86904df97184beb192f904c42679614d67ad237ccf949ef",
+    "evidence/native-port/visit-lab/fixture.php": "ec15ec46c26103cf25bb401464ec906b96a275c62e2b1c77ffcde59ccdf8dc15",
+    "evidence/native-port/visit-lab/replay.sh": "20d172e6bf75d902748e708a3f8d21be075409e0b71086f28ec2a9ca9c6eac46",
+    "evidence/native-port/visit-lab/visit.stock.sha256": "aa4a06d241bd85369703bddd99099cc3ecfddaf45c80d8b1186491d0f388c1d5",
+    "src/forum-client/tasks/blog-call.ts": "1df5daf33e3db158a41634c904c3ee3c273737d182a8e79201a314a72fda967b",
+    "src/forum-client/tasks/client.ts": "a420e094d38e2683c26e5d45a3a0c6686ff015e3f57bfc2ae71b432cda7a9e2d",
+    "src/forum-client/tasks/contextual-magic.ts": "54e1c8a1cdbf80e90edfd50ba309d748832b1073c3e04d51d629c169dc146d42",
+    "src/forum-client/tasks/types.ts": "dc57675970560b7fa0024075270b2a60a09c0fe8ff8cee0f4dd5b35eb45052c5",
+    "src/forum-client/tasks/visit-magic.ts": "a85685fd753889fa68fee9aa8d71ea3c417464a93251fbdf95894619d671ee11",
+    "src/index.ts": "cd8c768a7512d33b6b1d0294168bca39de6457e712a96704f8fb5ea7614728f2"
+  },
+  "parentControl": {
+    "commit": "ab214bbd56a738dc94e67c6281612e149882918f",
+    "exitCode": 1,
+    "firstFailedCheck": "The installed SDK exposes contextual Visit preparation"
+  },
+  "rawStock": {
+    "archiveSHA256": "d6b2ff9b9d47d350b4052c9add043ccbe9ac7d61a39971f1fc49d65351b378a9",
+    "trace": [
+      {
+        "method": "GET",
+        "path": "/home.php?mod=magic&action=mybox",
+        "status": 200,
+        "provenance": "browser"
+      },
+      {
+        "method": "GET",
+        "path": "/home.php?mod=space&uid=2&do=home",
+        "status": 200,
+        "provenance": "browser"
+      },
+      {
+        "method": "GET",
+        "path": "/home.php?mod=magic&action=mybox&operation=use&magicid=1&infloat=yes&handlekey=magics&inajax=1&ajaxtarget=fwin_content_magics",
+        "status": 200,
+        "provenance": "browser"
+      },
+      {
+        "method": "POST",
+        "path": "/home.php?mod=magic&action=mybox&infloat=yes&inajax=1",
+        "status": 200,
+        "provenance": "browser"
+      },
+      {
+        "method": "GET",
+        "path": "/home.php?mod=space&do=friend&view=visitor",
+        "status": 200,
+        "provenance": "browser"
+      },
+      {
+        "method": "GET",
+        "path": "/home.php?mod=space&do=friend&view=visitor",
+        "status": 200,
+        "provenance": "browser"
+      },
+      {
+        "method": "GET",
+        "path": "/home.php?mod=magic&action=log&operation=uselog",
+        "status": 200,
+        "provenance": "browser"
+      },
+      {
+        "method": "GET",
+        "path": "/home.php?mod=magic&action=mybox",
+        "status": 200,
+        "provenance": "browser"
+      },
+      {
+        "method": "GET",
+        "path": "/home.php?mod=space&uid=2&do=home",
+        "status": 200,
+        "provenance": "browser"
+      },
+      {
+        "method": "GET",
+        "path": "/home.php?mod=magic&action=mybox&operation=use&magicid=1&infloat=yes&handlekey=magics&inajax=1&ajaxtarget=fwin_content_magics",
+        "status": 200,
+        "provenance": "browser"
+      },
+      {
+        "method": "POST",
+        "path": "/home.php?mod=magic&action=mybox&infloat=yes&inajax=1",
+        "status": 200,
+        "provenance": "browser"
+      },
+      {
+        "method": "GET",
+        "path": "/home.php?mod=spacecp&ac=poke",
+        "status": 200,
+        "provenance": "browser"
+      },
+      {
+        "method": "GET",
+        "path": "/home.php?mod=spacecp&ac=poke",
+        "status": 200,
+        "provenance": "browser"
+      },
+      {
+        "method": "GET",
+        "path": "/home.php?mod=magic&action=log&operation=uselog",
+        "status": 200,
+        "provenance": "browser"
+      },
+      {
+        "method": "GET",
+        "path": "/home.php?mod=magic&action=mybox",
+        "status": 200,
+        "provenance": "browser"
+      },
+      {
+        "method": "GET",
+        "path": "/home.php?mod=space&uid=2&do=home",
+        "status": 200,
+        "provenance": "browser"
+      },
+      {
+        "method": "GET",
+        "path": "/home.php?mod=magic&action=mybox&operation=use&magicid=1&infloat=yes&handlekey=magics&inajax=1&ajaxtarget=fwin_content_magics",
+        "status": 200,
+        "provenance": "browser"
+      },
+      {
+        "method": "POST",
+        "path": "/home.php?mod=magic&action=mybox&infloat=yes&inajax=1",
+        "status": 200,
+        "provenance": "browser"
+      },
+      {
+        "method": "GET",
+        "path": "/home.php?mod=space&uid=4&do=wall",
+        "status": 200,
+        "provenance": "browser"
+      },
+      {
+        "method": "GET",
+        "path": "/home.php?mod=space&uid=5&do=wall",
+        "status": 200,
+        "provenance": "browser"
+      },
+      {
+        "method": "GET",
+        "path": "/home.php?mod=magic&action=log&operation=uselog",
+        "status": 200,
+        "provenance": "browser"
+      },
+      {
+        "method": "GET",
+        "path": "/home.php?mod=magic&action=mybox",
+        "status": 200,
+        "provenance": "browser"
+      },
+      {
+        "method": "GET",
+        "path": "/home.php?mod=space&uid=3&do=home",
+        "status": 200,
+        "provenance": "browser"
+      },
+      {
+        "method": "GET",
+        "path": "/home.php?mod=magic&action=mybox&operation=use&magicid=1&infloat=yes&handlekey=magics&inajax=1&ajaxtarget=fwin_content_magics",
+        "status": 200,
+        "provenance": "browser"
+      },
+      {
+        "method": "POST",
+        "path": "/home.php?mod=magic&action=mybox&infloat=yes&inajax=1",
+        "status": 200,
+        "provenance": "browser"
+      }
+    ],
+    "blockedSDK": [],
+    "mode": "stock-browser-wire",
+    "results": [
+      {
+        "mode": "visit",
+        "recipients": [
+          4,
+          5
+        ],
+        "remaining": 2,
+        "exactUseLog": {
+          "uid": 2,
+          "magicid": 1,
+          "action": 2,
+          "dateline": 1797017142,
+          "amount": 1,
+          "credit": 0,
+          "price": 0,
+          "targetid": 2,
+          "idtype": "uid",
+          "targetuid": 0
+        },
+        "notices": []
+      },
+      {
+        "mode": "poke",
+        "recipients": [
+          4,
+          5
+        ],
+        "remaining": 1,
+        "exactUseLog": {
+          "uid": 2,
+          "magicid": 1,
+          "action": 2,
+          "dateline": 1797017142,
+          "amount": 1,
+          "credit": 0,
+          "price": 0,
+          "targetid": 2,
+          "idtype": "uid",
+          "targetuid": 0
+        },
+        "notices": [
+          [
+            4,
+            2,
+            1
+          ],
+          [
+            5,
+            2,
+            1
+          ]
+        ]
+      },
+      {
+        "mode": "comment",
+        "recipients": [
+          4,
+          5
+        ],
+        "remaining": 0,
+        "exactUseLog": {
+          "uid": 2,
+          "magicid": 1,
+          "action": 2,
+          "dateline": 1797017142,
+          "amount": 1,
+          "credit": 0,
+          "price": 0,
+          "targetid": 2,
+          "idtype": "uid",
+          "targetuid": 0
+        },
+        "notices": [
+          [
+            4,
+            0,
+            0
+          ],
+          [
+            5,
+            0,
+            0
+          ]
+        ]
+      }
+    ],
+    "noFriendsUnchanged": true,
+    "transmittedAppRequests": 0,
+    "discardedDeliveredResponse": false,
+    "stockFormFieldsInOrder": [
+      "formhash",
+      "handlekey",
+      "operation",
+      "magicid",
+      "visitway",
+      "visitway",
+      "visitway",
+      "visitmsg",
+      "visitmsg",
+      "visitmsg",
+      "visitmsg",
+      "visitmsg",
+      "visitmsg",
+      "visitpoke",
+      "visitpoke",
+      "visitpoke",
+      "visitpoke",
+      "visitpoke",
+      "visitpoke",
+      "visitpoke",
+      "visitpoke",
+      "visitpoke",
+      "visitpoke",
+      "visitpoke",
+      "visitpoke",
+      "visitpoke",
+      "usesubmit",
+      "operation",
+      "magicid",
+      "usesubmit"
+    ]
+  },
+  "installedSDK": {
+    "archiveSHA256": "d6b2ff9b9d47d350b4052c9add043ccbe9ac7d61a39971f1fc49d65351b378a9",
+    "trace": [
+      {
+        "method": "GET",
+        "path": "/home.php?mod=magic&action=mybox",
+        "status": 200,
+        "provenance": "sdk"
+      },
+      {
+        "method": "GET",
+        "path": "/home.php?mod=space&uid=2&do=home",
+        "status": 200,
+        "provenance": "sdk"
+      },
+      {
+        "method": "GET",
+        "path": "/home.php?mod=magic&action=mybox&operation=use&magicid=1&infloat=yes&handlekey=magics&inajax=1&ajaxtarget=fwin_content_magics",
+        "status": 200,
+        "provenance": "sdk"
+      },
+      {
+        "method": "GET",
+        "path": "/home.php?mod=magic&action=mybox",
+        "status": 200,
+        "provenance": "sdk"
+      },
+      {
+        "method": "GET",
+        "path": "/home.php?mod=space&uid=2&do=home",
+        "status": 200,
+        "provenance": "sdk"
+      },
+      {
+        "method": "GET",
+        "path": "/home.php?mod=magic&action=mybox&operation=use&magicid=1&infloat=yes&handlekey=magics&inajax=1&ajaxtarget=fwin_content_magics",
+        "status": 200,
+        "provenance": "sdk"
+      },
+      {
+        "method": "GET",
+        "path": "/home.php?mod=magic&action=mybox",
+        "status": 200,
+        "provenance": "sdk"
+      },
+      {
+        "method": "GET",
+        "path": "/home.php?mod=space&uid=2&do=home",
+        "status": 200,
+        "provenance": "sdk"
+      },
+      {
+        "method": "GET",
+        "path": "/home.php?mod=magic&action=mybox&operation=use&magicid=1&infloat=yes&handlekey=magics&inajax=1&ajaxtarget=fwin_content_magics",
+        "status": 200,
+        "provenance": "sdk"
+      },
+      {
+        "method": "GET",
+        "path": "/home.php?mod=magic&action=mybox",
+        "status": 200,
+        "provenance": "sdk"
+      },
+      {
+        "method": "GET",
+        "path": "/home.php?mod=space&uid=2&do=home",
+        "status": 200,
+        "provenance": "sdk"
+      },
+      {
+        "method": "GET",
+        "path": "/home.php?mod=magic&action=mybox&operation=use&magicid=1&infloat=yes&handlekey=magics&inajax=1&ajaxtarget=fwin_content_magics",
+        "status": 200,
+        "provenance": "sdk"
+      },
+      {
+        "method": "GET",
+        "path": "/home.php?mod=magic&action=mybox",
+        "status": 200,
+        "provenance": "sdk"
+      },
+      {
+        "method": "POST",
+        "path": "/home.php?mod=magic&action=mybox&infloat=yes&inajax=1",
+        "status": 200,
+        "provenance": "sdk"
+      },
+      {
+        "method": "GET",
+        "path": "/home.php?mod=magic&action=mybox",
+        "status": 200,
+        "provenance": "sdk"
+      },
+      {
+        "method": "GET",
+        "path": "/home.php?mod=magic&action=mybox",
+        "status": 200,
+        "provenance": "sdk"
+      },
+      {
+        "method": "GET",
+        "path": "/home.php?mod=space&do=friend&view=visitor",
+        "status": 200,
+        "provenance": "browser"
+      },
+      {
+        "method": "GET",
+        "path": "/home.php?mod=space&do=friend&view=visitor",
+        "status": 200,
+        "provenance": "browser"
+      },
+      {
+        "method": "GET",
+        "path": "/home.php?mod=magic&action=log&operation=uselog",
+        "status": 200,
+        "provenance": "browser"
+      },
+      {
+        "method": "GET",
+        "path": "/home.php?mod=magic&action=mybox",
+        "status": 200,
+        "provenance": "sdk"
+      },
+      {
+        "method": "GET",
+        "path": "/home.php?mod=space&uid=2&do=home",
+        "status": 200,
+        "provenance": "sdk"
+      },
+      {
+        "method": "GET",
+        "path": "/home.php?mod=magic&action=mybox&operation=use&magicid=1&infloat=yes&handlekey=magics&inajax=1&ajaxtarget=fwin_content_magics",
+        "status": 200,
+        "provenance": "sdk"
+      },
+      {
+        "method": "GET",
+        "path": "/home.php?mod=magic&action=mybox",
+        "status": 200,
+        "provenance": "sdk"
+      },
+      {
+        "method": "POST",
+        "path": "/home.php?mod=magic&action=mybox&infloat=yes&inajax=1",
+        "status": 200,
+        "provenance": "sdk"
+      },
+      {
+        "method": "GET",
+        "path": "/home.php?mod=magic&action=mybox",
+        "status": 200,
+        "provenance": "sdk"
+      },
+      {
+        "method": "GET",
+        "path": "/home.php?mod=spacecp&ac=poke",
+        "status": 200,
+        "provenance": "browser"
+      },
+      {
+        "method": "GET",
+        "path": "/home.php?mod=spacecp&ac=poke",
+        "status": 200,
+        "provenance": "browser"
+      },
+      {
+        "method": "GET",
+        "path": "/home.php?mod=magic&action=log&operation=uselog",
+        "status": 200,
+        "provenance": "browser"
+      },
+      {
+        "method": "GET",
+        "path": "/home.php?mod=magic&action=mybox",
+        "status": 200,
+        "provenance": "sdk"
+      },
+      {
+        "method": "GET",
+        "path": "/home.php?mod=space&uid=2&do=home",
+        "status": 200,
+        "provenance": "sdk"
+      },
+      {
+        "method": "GET",
+        "path": "/home.php?mod=magic&action=mybox&operation=use&magicid=1&infloat=yes&handlekey=magics&inajax=1&ajaxtarget=fwin_content_magics",
+        "status": 200,
+        "provenance": "sdk"
+      },
+      {
+        "method": "GET",
+        "path": "/home.php?mod=magic&action=mybox",
+        "status": 200,
+        "provenance": "sdk"
+      },
+      {
+        "method": "POST",
+        "path": "/home.php?mod=magic&action=mybox&infloat=yes&inajax=1",
+        "status": 200,
+        "provenance": "sdk"
+      },
+      {
+        "method": "GET",
+        "path": "/home.php?mod=magic&action=mybox",
+        "status": 200,
+        "provenance": "sdk"
+      },
+      {
+        "method": "GET",
+        "path": "/home.php?mod=space&uid=4&do=wall",
+        "status": 200,
+        "provenance": "browser"
+      },
+      {
+        "method": "GET",
+        "path": "/home.php?mod=space&uid=5&do=wall",
+        "status": 200,
+        "provenance": "browser"
+      },
+      {
+        "method": "GET",
+        "path": "/home.php?mod=magic&action=log&operation=uselog",
+        "status": 200,
+        "provenance": "browser"
+      },
+      {
+        "method": "GET",
+        "path": "/home.php?mod=magic&action=mybox",
+        "status": 200,
+        "provenance": "sdk"
+      },
+      {
+        "method": "GET",
+        "path": "/home.php?mod=magic&action=mybox",
+        "status": 200,
+        "provenance": "sdk"
+      },
+      {
+        "method": "GET",
+        "path": "/home.php?mod=space&uid=3&do=home",
+        "status": 200,
+        "provenance": "sdk"
+      },
+      {
+        "method": "GET",
+        "path": "/home.php?mod=magic&action=mybox&operation=use&magicid=1&infloat=yes&handlekey=magics&inajax=1&ajaxtarget=fwin_content_magics",
+        "status": 200,
+        "provenance": "sdk"
+      },
+      {
+        "method": "GET",
+        "path": "/home.php?mod=magic&action=mybox",
+        "status": 200,
+        "provenance": "sdk"
+      },
+      {
+        "method": "POST",
+        "path": "/home.php?mod=magic&action=mybox&infloat=yes&inajax=1",
+        "status": 200,
+        "provenance": "sdk"
+      },
+      {
+        "method": "GET",
+        "path": "/home.php?mod=magic&action=mybox",
+        "status": 200,
+        "provenance": "sdk"
+      }
+    ],
+    "blockedSDK": [],
+    "mode": "installed-sdk",
+    "results": [
+      {
+        "mode": "visit",
+        "recipients": [
+          4,
+          5
+        ],
+        "remaining": 2,
+        "exactUseLog": {
+          "uid": 2,
+          "magicid": 1,
+          "action": 2,
+          "dateline": 1797017142,
+          "amount": 1,
+          "credit": 0,
+          "price": 0,
+          "targetid": 2,
+          "idtype": "uid",
+          "targetuid": 0
+        },
+        "notices": []
+      },
+      {
+        "mode": "poke",
+        "recipients": [
+          4,
+          5
+        ],
+        "remaining": 1,
+        "exactUseLog": {
+          "uid": 2,
+          "magicid": 1,
+          "action": 2,
+          "dateline": 1797017142,
+          "amount": 1,
+          "credit": 0,
+          "price": 0,
+          "targetid": 2,
+          "idtype": "uid",
+          "targetuid": 0
+        },
+        "notices": [
+          [
+            4,
+            2,
+            1
+          ],
+          [
+            5,
+            2,
+            1
+          ]
+        ]
+      },
+      {
+        "mode": "comment",
+        "recipients": [
+          4,
+          5
+        ],
+        "remaining": 0,
+        "exactUseLog": {
+          "uid": 2,
+          "magicid": 1,
+          "action": 2,
+          "dateline": 1797017142,
+          "amount": 1,
+          "credit": 0,
+          "price": 0,
+          "targetid": 2,
+          "idtype": "uid",
+          "targetuid": 0
+        },
+        "notices": [
+          [
+            4,
+            0,
+            0
+          ],
+          [
+            5,
+            0,
+            0
+          ]
+        ]
+      }
+    ],
+    "noFriendsUnchanged": true,
+    "transmittedAppRequests": 0,
+    "discardedDeliveredResponse": false
+  },
+  "lostResponse": {
+    "archiveSHA256": "d6b2ff9b9d47d350b4052c9add043ccbe9ac7d61a39971f1fc49d65351b378a9",
+    "trace": [
+      {
+        "method": "GET",
+        "path": "/home.php?mod=magic&action=mybox",
+        "status": 200,
+        "provenance": "sdk"
+      },
+      {
+        "method": "GET",
+        "path": "/home.php?mod=space&uid=2&do=home",
+        "status": 200,
+        "provenance": "sdk"
+      },
+      {
+        "method": "GET",
+        "path": "/home.php?mod=magic&action=mybox&operation=use&magicid=1&infloat=yes&handlekey=magics&inajax=1&ajaxtarget=fwin_content_magics",
+        "status": 200,
+        "provenance": "sdk"
+      },
+      {
+        "method": "GET",
+        "path": "/home.php?mod=magic&action=mybox",
+        "status": 200,
+        "provenance": "sdk"
+      },
+      {
+        "method": "GET",
+        "path": "/home.php?mod=space&uid=2&do=home",
+        "status": 200,
+        "provenance": "sdk"
+      },
+      {
+        "method": "GET",
+        "path": "/home.php?mod=magic&action=mybox&operation=use&magicid=1&infloat=yes&handlekey=magics&inajax=1&ajaxtarget=fwin_content_magics",
+        "status": 200,
+        "provenance": "sdk"
+      },
+      {
+        "method": "GET",
+        "path": "/home.php?mod=magic&action=mybox",
+        "status": 200,
+        "provenance": "sdk"
+      },
+      {
+        "method": "GET",
+        "path": "/home.php?mod=space&uid=2&do=home",
+        "status": 200,
+        "provenance": "sdk"
+      },
+      {
+        "method": "GET",
+        "path": "/home.php?mod=magic&action=mybox&operation=use&magicid=1&infloat=yes&handlekey=magics&inajax=1&ajaxtarget=fwin_content_magics",
+        "status": 200,
+        "provenance": "sdk"
+      },
+      {
+        "method": "GET",
+        "path": "/home.php?mod=magic&action=mybox",
+        "status": 200,
+        "provenance": "sdk"
+      },
+      {
+        "method": "GET",
+        "path": "/home.php?mod=space&uid=2&do=home",
+        "status": 200,
+        "provenance": "sdk"
+      },
+      {
+        "method": "GET",
+        "path": "/home.php?mod=magic&action=mybox&operation=use&magicid=1&infloat=yes&handlekey=magics&inajax=1&ajaxtarget=fwin_content_magics",
+        "status": 200,
+        "provenance": "sdk"
+      },
+      {
+        "method": "GET",
+        "path": "/home.php?mod=magic&action=mybox",
+        "status": 200,
+        "provenance": "sdk"
+      },
+      {
+        "method": "POST",
+        "path": "/home.php?mod=magic&action=mybox&infloat=yes&inajax=1",
+        "status": 200,
+        "provenance": "sdk"
+      },
+      {
+        "method": "GET",
+        "path": "/home.php?mod=magic&action=mybox",
+        "status": 200,
+        "provenance": "sdk"
+      },
+      {
+        "method": "GET",
+        "path": "/home.php?mod=magic&action=mybox",
+        "status": 200,
+        "provenance": "sdk"
+      },
+      {
+        "method": "GET",
+        "path": "/home.php?mod=space&do=friend&view=visitor",
+        "status": 200,
+        "provenance": "browser"
+      },
+      {
+        "method": "GET",
+        "path": "/home.php?mod=space&do=friend&view=visitor",
+        "status": 200,
+        "provenance": "browser"
+      },
+      {
+        "method": "GET",
+        "path": "/home.php?mod=magic&action=log&operation=uselog",
+        "status": 200,
+        "provenance": "browser"
+      },
+      {
+        "method": "GET",
+        "path": "/home.php?mod=magic&action=mybox",
+        "status": 200,
+        "provenance": "sdk"
+      },
+      {
+        "method": "GET",
+        "path": "/home.php?mod=space&uid=2&do=home",
+        "status": 200,
+        "provenance": "sdk"
+      },
+      {
+        "method": "GET",
+        "path": "/home.php?mod=magic&action=mybox&operation=use&magicid=1&infloat=yes&handlekey=magics&inajax=1&ajaxtarget=fwin_content_magics",
+        "status": 200,
+        "provenance": "sdk"
+      },
+      {
+        "method": "GET",
+        "path": "/home.php?mod=magic&action=mybox",
+        "status": 200,
+        "provenance": "sdk"
+      },
+      {
+        "method": "POST",
+        "path": "/home.php?mod=magic&action=mybox&infloat=yes&inajax=1",
+        "status": 200,
+        "provenance": "sdk"
+      },
+      {
+        "method": "GET",
+        "path": "/home.php?mod=magic&action=mybox",
+        "status": 200,
+        "provenance": "sdk"
+      },
+      {
+        "method": "GET",
+        "path": "/home.php?mod=spacecp&ac=poke",
+        "status": 200,
+        "provenance": "browser"
+      },
+      {
+        "method": "GET",
+        "path": "/home.php?mod=spacecp&ac=poke",
+        "status": 200,
+        "provenance": "browser"
+      },
+      {
+        "method": "GET",
+        "path": "/home.php?mod=magic&action=log&operation=uselog",
+        "status": 200,
+        "provenance": "browser"
+      },
+      {
+        "method": "GET",
+        "path": "/home.php?mod=magic&action=mybox",
+        "status": 200,
+        "provenance": "sdk"
+      },
+      {
+        "method": "GET",
+        "path": "/home.php?mod=space&uid=2&do=home",
+        "status": 200,
+        "provenance": "sdk"
+      },
+      {
+        "method": "GET",
+        "path": "/home.php?mod=magic&action=mybox&operation=use&magicid=1&infloat=yes&handlekey=magics&inajax=1&ajaxtarget=fwin_content_magics",
+        "status": 200,
+        "provenance": "sdk"
+      },
+      {
+        "method": "GET",
+        "path": "/home.php?mod=magic&action=mybox",
+        "status": 200,
+        "provenance": "sdk"
+      },
+      {
+        "method": "POST",
+        "path": "/home.php?mod=magic&action=mybox&infloat=yes&inajax=1",
+        "status": 200,
+        "provenance": "sdk"
+      },
+      {
+        "method": "GET",
+        "path": "/home.php?mod=magic&action=mybox",
+        "status": 200,
+        "provenance": "sdk"
+      },
+      {
+        "method": "GET",
+        "path": "/home.php?mod=space&uid=4&do=wall",
+        "status": 200,
+        "provenance": "browser"
+      },
+      {
+        "method": "GET",
+        "path": "/home.php?mod=space&uid=5&do=wall",
+        "status": 200,
+        "provenance": "browser"
+      },
+      {
+        "method": "GET",
+        "path": "/home.php?mod=magic&action=log&operation=uselog",
+        "status": 200,
+        "provenance": "browser"
+      },
+      {
+        "method": "GET",
+        "path": "/home.php?mod=magic&action=mybox",
+        "status": 200,
+        "provenance": "sdk"
+      },
+      {
+        "method": "GET",
+        "path": "/home.php?mod=magic&action=mybox",
+        "status": 200,
+        "provenance": "sdk"
+      },
+      {
+        "method": "GET",
+        "path": "/home.php?mod=space&uid=3&do=home",
+        "status": 200,
+        "provenance": "sdk"
+      },
+      {
+        "method": "GET",
+        "path": "/home.php?mod=magic&action=mybox&operation=use&magicid=1&infloat=yes&handlekey=magics&inajax=1&ajaxtarget=fwin_content_magics",
+        "status": 200,
+        "provenance": "sdk"
+      },
+      {
+        "method": "GET",
+        "path": "/home.php?mod=magic&action=mybox",
+        "status": 200,
+        "provenance": "sdk"
+      },
+      {
+        "method": "POST",
+        "path": "/home.php?mod=magic&action=mybox&infloat=yes&inajax=1",
+        "status": 200,
+        "provenance": "sdk"
+      },
+      {
+        "method": "GET",
+        "path": "/home.php?mod=magic&action=mybox",
+        "status": 200,
+        "provenance": "sdk"
+      }
+    ],
+    "blockedSDK": [],
+    "mode": "installed-sdk",
+    "results": [
+      {
+        "mode": "visit",
+        "recipients": [
+          4,
+          5
+        ],
+        "remaining": 2,
+        "exactUseLog": {
+          "uid": 2,
+          "magicid": 1,
+          "action": 2,
+          "dateline": 1797017142,
+          "amount": 1,
+          "credit": 0,
+          "price": 0,
+          "targetid": 2,
+          "idtype": "uid",
+          "targetuid": 0
+        },
+        "notices": []
+      },
+      {
+        "mode": "poke",
+        "recipients": [
+          4,
+          5
+        ],
+        "remaining": 1,
+        "exactUseLog": {
+          "uid": 2,
+          "magicid": 1,
+          "action": 2,
+          "dateline": 1797017142,
+          "amount": 1,
+          "credit": 0,
+          "price": 0,
+          "targetid": 2,
+          "idtype": "uid",
+          "targetuid": 0
+        },
+        "notices": [
+          [
+            4,
+            2,
+            1
+          ],
+          [
+            5,
+            2,
+            1
+          ]
+        ]
+      },
+      {
+        "mode": "comment",
+        "recipients": [
+          4,
+          5
+        ],
+        "remaining": 0,
+        "exactUseLog": {
+          "uid": 2,
+          "magicid": 1,
+          "action": 2,
+          "dateline": 1797017142,
+          "amount": 1,
+          "credit": 0,
+          "price": 0,
+          "targetid": 2,
+          "idtype": "uid",
+          "targetuid": 0
+        },
+        "notices": [
+          [
+            4,
+            0,
+            0
+          ],
+          [
+            5,
+            0,
+            0
+          ]
+        ]
+      }
+    ],
+    "noFriendsUnchanged": true,
+    "transmittedAppRequests": 0,
+    "discardedDeliveredResponse": true
+  },
+  "regressions": {
+    "call": {
+      "appAttempts": 0,
+      "requests": 25,
+      "posts": 3,
+      "checks": [
+        "Stock login and owned article expose Call",
+        "Reject malformed, foreign, and changed offers before POST",
+        "One-shot authority requires explicit approval, valid names and the original continuity",
+        "One POST notifies exactly two queued friends and verifies the card decrement",
+        "A lost response stays uncertain despite a fresh inventory observation and is never resent",
+        "Report the successful subset and verify removal of the final owned card",
+        "Independent stock usage page and primary database verify all exact blog effects"
+      ]
+    },
+    "installedTaskAndMagicObservations": 55,
+    "typecheck": "strict NodeNext, ES2023, types: [], noEmit"
+  }
+}

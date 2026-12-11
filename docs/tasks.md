@@ -64,6 +64,12 @@ Use `prepareBlogCall(blogId)` to open the signed-in member's article, check the 
 
 A native receipt returns the exact usernames and profile IDs the server accepted. A fresh inventory read checks the card decrement. The SDK returns `used` for every approved recipient, `partially-used` for a confirmed subset, or `uncertain` when the response or inventory is inconclusive. An uncertain result can still include an observed remaining quantity. Use fresh forum observations before offering another use. The original form is spent on its first dispatch.
 
+### Visit friends from the member Home view
+
+Call `prepareVisitMagic()` to read the owned Visit card, verify the Visit control on the current member's Home view, and open the numeric card form. The prepared choice includes the displayed methods, greeting icons, message presets and owned quantity. The forum selects the recipients from the member's friends according to its configured limit.
+
+Pass the original form with an approved `VisitMagicChoice` to `confirmVisitMagic(form, choice, true)`. Use `{ method: "visit" }` for a plain visit, `{ method: "poke", icon }` for one of the prepared icon values, or `{ method: "comment", message }` for a prepared message value. A changed card or quantity stops confirmation before submission. The SDK submits each approved form once and reads My Magic Items again. `used` requires both a qualified native recipient receipt and a one-card decrement. An unconfirmed response returns `uncertain` with the available readback. The forum's recipient pages supply the independent visitor, poke and wall checks in the stock replay.
+
 ## Direct Python requests
 
 Use an authenticated `requests.Session` configured for one attempt. Before invoking an effect, check that the forum offered the exact action for the selected task or magic and present the conditions, target and cost to the member. For `magic_write`, pass the ordered pairs from the current POST form and update only the visible controls the member approved. Keep the server's `formhash` and hidden fields private. Pass `legacy=True` for writes prepared from a native page or form. The structured write mode applies to an operation offered and qualified in v4.
