@@ -84,6 +84,31 @@ For a [moderator panel handoff](moderator-queues.md), pass the selection to a se
 
 Each effect uses a read returned by this client under the current admin token. An approved dispatch consumes that read or checkpoint. Choose a unique 8–64 character `operationId` for each new credit, group, report or ban effect. The forum uses `opid` to identify duplicate submissions. A `duplicate` response records the server's duplicate verdict, while an `uncertain` result calls for a separate read of the original targets. Preserve the operation ID and exact intent if you later decide to submit the same action again. The SDK sends no automatic retry and never starts a new ban from a cleanup failure. `refused` carries the action and recognized forum code, with the retry interval when supplied.
 
+## Native ACP sessions
+
+`createNativeAdminClient` uses ordinary ACP pages on the forum’s HTTPS origin. Give it the user’s existing forum cookie jar and its native ACP entry link. Keep `session().continuity` tied to the ordinary forum member session during the client’s ACP login and logout. Change it when that member session or cookie jar changes. Initiate ACP discovery deliberately. ACP navigations carry `NativeAdminRequest.effect: true` because the server can initialize a pending session or refresh its activity. Stock logout uses an effectful `GET`. The independent ordinary forum identity reads carry `effect: false`. Preserve the original request URL and any visible `Location` when reporting a redirect. Keep credentials, cookies and form values private.
+
+```ts
+import { createNativeAdminClient, type AdminCredentials, type NativeAdminClientOptions, type NativeAdminLogin } from "tsdm-sdk";
+
+export async function openNativeReportSession(
+  options: NativeAdminClientOptions,
+  entry: string,
+  reviewLogin: (offer: NativeAdminLogin) => Promise<AdminCredentials | null>,
+) {
+  const admin = createNativeAdminClient(options);
+  const state = await admin.readNativeAdminSession(entry);
+  if (state.kind !== "native-admin-login") return { admin, state };
+  const credentials = await reviewLogin(state);
+  if (!credentials) return { admin, state: { kind: "not-confirmed" } as const };
+  return { admin, state: await admin.openNativeAdminSession(state, credentials, true) };
+}
+```
+
+Show the offer’s member and question choices before approving login. A required or unknown question caption calls for an explicitly selected offered question and its answer. The password form can use either the existing forum authentication or a separate ACP cookie. Provide `separateAdminCookieBound(session)` for both layouts. Return `true` only when the effective jar has no separate ACP cookie or its current ACP cookie belongs to that same member. Track the effective cookie’s origin, path and replacement in the adapter and dispatch with the checked jar. Rotate the ordinary session continuity on external login, logout or replacement, including relogin to the same member. The SDK refreshes the form and checks the ordinary forum viewer again before sending credentials. It verifies the returned authorization on the original ACP entry. QR sign-in and other browser challenges use the forum UI. After a successful browser sign-in, `readNativeAdminAccess(entry)` qualifies the authorized frame. If the stock frame displays a generic avatar without a member ID, the SDK requires the host binding and a fresh ordinary forum page with the exact member UID and username. It repeats that check before logout. Exact name qualification can decline custom layouts and names whose displayed form collapses whitespace. A frame with a conflicting or unrecognized identity cannot grant access.
+
+Approve `closeNativeAdminSession(access, true)` against the current ACP grant. It refreshes the frame, opens the exact logout link, and checks for a native login prompt at the ACP entry and the same ordinary forum member. The readback can initialize a fresh pending ACP session. An attempted login or logout consumes prior local ACP grants and prepared effects. If the result is `uncertain`, inspect the current native ACP session before choosing another effect.
+
 ## Direct Python requests
 
 Use an authenticated `requests.Session` with retries disabled and a fixed canonical origin. Review the status, capability, target and limits before sending an effect. Keep passwords, the returned token and form hashes private. The helper keeps them in memory and returns the private HTTP response only to the caller responsible for decoding it. The caller must reauthenticate deliberately after loss of authorization and drop the token before changing the member session.

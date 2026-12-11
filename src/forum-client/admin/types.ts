@@ -20,6 +20,18 @@ export interface AdminClientOptions {
     ): Promise<HostResponse & { redirect: "none" | "opaque" | "followed" }>;
   };
 }
+/** Native ACP distinguishes effectful navigation from read-only form submissions. */
+export type NativeAdminRequest = AdminRequest | (Omit<AdminRequest, "method" | "effect" | "body"> & (
+  | { readonly method: "GET"; readonly effect: true; readonly body?: never }
+  | { readonly method: "POST"; readonly effect: false; readonly body: string }
+));
+export interface NativeAdminClientOptions extends Omit<AdminClientOptions, "transport"> {
+  /** The current jar has no separate ACP cookie, or one issued to the same member. */
+  separateAdminCookieBound(session: NoticeSession): boolean;
+  transport: {
+    request(url: string, request: NativeAdminRequest): ReturnType<AdminClientOptions["transport"]["request"]>;
+  };
+}
 export type AdminAction =
   "admincredit" | "admingroup" | "adminban" | "adminreport";
 export interface AdminLoginState {
@@ -111,6 +123,22 @@ export interface AdminWriteIntent {
   readonly operationId: string;
   readonly reason?: string;
   readonly notify?: boolean;
+}
+export interface NativeAdminAccess {
+  readonly kind: "native-admin-access";
+  readonly memberId: string;
+  readonly username: string;
+}
+export interface NativeAdminLogin {
+  readonly kind: "native-admin-login";
+  readonly memberId: string;
+  readonly username: string;
+  readonly securityQuestion: "optional" | "required" | "unknown";
+  readonly questions: readonly { readonly id: number; readonly label: string }[];
+}
+export interface NativeAdminClosed {
+  readonly kind: "native-admin-closed";
+  readonly memberId: string;
 }
 export interface AdminCreditAdjustment extends AdminWriteIntent {
   readonly memberIds: readonly string[];

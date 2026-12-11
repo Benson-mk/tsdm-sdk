@@ -13,6 +13,7 @@ const hash = (input, algorithm = "sha256", encoding = "hex") =>
 const consumer = readFileSync(
   new URL("../tests/install/admin.mjs", import.meta.url),
 );
+const sessionConsumer = readFileSync(new URL("../tests/install/native-admin-session.mjs", import.meta.url));
 const cwd = mkdtempSync(join(tmpdir(), "tsdm-admin-consumer-"));
 const run = (command, args) =>
   execFileSync(command, args, { cwd, encoding: "utf8" });
@@ -47,6 +48,9 @@ try {
   const example = /^```ts\n([\s\S]+?)^```$/m.exec(guide.toString());
   assert.ok(example);
   writeFileSync(join(cwd, "example.mts"), example[1]);
+  const nativeExample = /## Native ACP sessions[\s\S]*?^```ts\n([\s\S]+?)^```$/m.exec(guide.toString());
+  assert.ok(nativeExample);
+  writeFileSync(join(cwd, "native-session-example.mts"), nativeExample[1]);
   writeFileSync(join(cwd, "empty-types.d.ts"), "");
   run(process.execPath, [
     resolve("node_modules/typescript/bin/tsc"),
@@ -60,9 +64,12 @@ try {
     "--types",
     join(cwd, "empty-types.d.ts"),
     "example.mts",
+    "native-session-example.mts",
   ]);
   writeFileSync(join(cwd, "admin.mjs"), consumer);
   const results = JSON.parse(run(process.execPath, ["admin.mjs"]));
+  writeFileSync(join(cwd, "native-admin-session.mjs"), sessionConsumer);
+  const nativeSession = JSON.parse(run(process.execPath, ["native-admin-session.mjs"]));
   console.log(
     JSON.stringify(
       {
@@ -73,6 +80,8 @@ try {
         consumerSHA256: hash(consumer),
         guideSHA256: hash(guide),
         results,
+        nativeSessionSHA256: hash(sessionConsumer),
+        nativeSession,
       },
       null,
       2,

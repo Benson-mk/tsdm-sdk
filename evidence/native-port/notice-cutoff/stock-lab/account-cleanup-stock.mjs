@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import * as sdk from "tsdm-sdk";
 import { exerciseCleanupOverlap } from "./account-cleanup-races.mjs";
 
 const passwordField = "admin_" + "pass" + "word";
@@ -53,18 +54,121 @@ export async function accountCleanupBaseline({ origin, founder, member, observer
     await checkHeader(jar, snapshot.prompts.find(row => row.uid === uid).newprompt);
     return { uid, sdkUnread: found.forumUnreadCount, aggregate: snapshot.prompts.find(row => row.uid === uid).newprompt };
   }
-  const start = await admin("/admin.php");
-  const login = findForm(start.body, form => Boolean(input(form, passwordField)));
-  assert.ok(login, "Native ACP must serve a login form to the signed-in founder");
-  const loginFields = hidden(login);
-  assert.equal(loginFields.get("frames"), "yes");
-  assert.match(loginFields.get("formhash"), /^[a-f0-9]{8}$/);
-  loginFields.set("admin_type", "1");
-  loginFields.set("admin_username", "");
-  loginFields.set(passwordField, credentials.key);
-  loginFields.set("admin_questionid", "0");
-  loginFields.set("admin_answer", "");
-  await admin(action(login), { method: "POST", body: loginFields.toString() });
+  const sdkTrace = [];
+  let finishAdminSession;
+  const sdkSessionState = {};
+  if (process.env.TSDM_NATIVE_ACP_SDK_SESSION === "1") {
+    const sharedCookie = process.env.TSDM_NATIVE_ACP_SHARED_COOKIE === "1";
+    if (process.env.TSDM_NATIVE_ACP_IDENTIFIED_AVATAR === "1") state("enable-identified-avatar");
+    assert.equal(typeof sdk.createNativeAdminClient, "function", "The installed SDK must export the native ACP session client");
+    const memberId = "1";
+    const panelOrigin = "https://forum.test";
+    let issuedForFounder;
+    const panel = sdk.createNativeAdminClient({ origin: panelOrigin, session: () => ({ memberId, continuity: "disposable-acp" }),
+      separateAdminCookieBound(session) {
+        const cookie = founder.cookieWithSuffix("_adminauth");
+        return session.memberId === memberId && (cookie === undefined || cookie === issuedForFounder);
+      }, transport: {
+      async request(destination, request) {
+        const address = new URL(destination);
+        const action = actionName(address);
+        assert.equal(request.effect, address.pathname !== "/home.php");
+        assert.equal(address.origin, panelOrigin);
+        assert.ok(["/admin.php", "/home.php", "/index.php"].includes(address.pathname));
+        assert.ok([...address.searchParams.keys()].every(key => !/^(?:tsdmapp|tsdmv|tsdmform|nodoc)$/i.test(key)));
+        assert.ok(!address.searchParams.has("app") || address.searchParams.get("app") === "admin");
+        if (address.pathname === "/home.php") {
+          assert.equal(address.searchParams.get("mod"), "spacecp");
+          assert.equal(request.method, "GET");
+        }
+        assert.equal(request.fresh, true);
+        assert.equal(request.session.memberId, memberId);
+        let result;
+        try {
+          result = await founder.request(address.pathname + address.search, {
+            ...request, headers: { ...request.headers, host: address.host }, referer: panelOrigin + "/",
+          });
+        } catch (error) {
+          sdkTrace.push({ method: request.method, path: address.pathname, transportFailure: error.code ?? error.name });
+          throw error;
+        }
+        if (request.method === "POST" && request.effect && address.pathname === "/admin.php" &&
+            new URLSearchParams(request.body).get("admin_type") === memberId && result.status === 302) {
+          issuedForFounder = (result.headers["set-cookie"] ?? []).find(cookie => /^[^=]+_adminauth=[^;]+;/.test(cookie))?.split(";", 1)[0];
+        }
+        if (action === "logout") {
+          issuedForFounder = undefined;
+          sdkSessionState.afterLogoutResponse = state("observe-acp-session");
+        }
+        let frame;
+        if (address.pathname === "/admin.php" && result.status === 200) {
+          const info = result.body.match(/<div\b[^>]*id="frameuinfo"[^>]*>[\s\S]*?<p class="btnlink">/)?.[0] ?? "";
+          const avatar = tags(info, "img").find(tag => attribute(tag, "class")?.split(/\s+/).includes("user_avatar"));
+          const rawAvatar = avatar && (attribute(avatar, "src") ?? attribute(avatar, "data-src"));
+          const src = rawAvatar ? new URL(rawAvatar.replaceAll("&amp;", "&"), panelOrigin) : null;
+          frame = { loginForm: Boolean(input(result.body, passwordField)),
+            accountSelector: tags(result.body, "select").some(tag => attribute(tag, "name") === "admin_type"),
+            info: Boolean(info),
+            avatarClass: avatar && attribute(avatar, "class"), avatarUid: avatar && attribute(avatar, "data-uid"),
+            srcAttribute: Boolean(avatar && attribute(avatar, "src")), dataSrcAttribute: Boolean(avatar && attribute(avatar, "data-src")),
+            srcSameOrigin: src?.origin === panelOrigin, srcPath: src?.pathname, srcUid: src?.searchParams.get("uid"),
+            menu: /id="frameuinfo_menu"/.test(result.body), logout: /class="dzlogout y"/.test(result.body), navigation: /id="leftmenu"/.test(result.body), iframe: /id="main"/.test(result.body) };
+        }
+        sdkTrace.push({ method: request.method, effect: request.effect, path: address.pathname, action, status: result.status, frame });
+        const headers = Object.fromEntries(Object.entries(result.headers).filter(([, value]) => typeof value === "string"));
+        return { status: result.status, url: address.href, body: result.body, headers,
+          contentType: headers["content-type"] ?? "", redirect: headers.location ? "opaque" : "none" };
+      },
+    } });
+    sdkSessionState.before = state("observe-acp-session");
+    assert.equal(sdkSessionState.before.requiresForumAuth, sharedCookie);
+    assert.ok(founder.cookieWithSuffix("_auth"));
+    assert.equal(Boolean(founder.cookieWithSuffix("_adminauth")), false);
+    const offer = await panel.readNativeAdminSession(panelOrigin + "/admin.php");
+    assert.equal(offer.kind, "native-admin-login", JSON.stringify({ offer, sdkTrace }));
+    assert.equal(offer.memberId, memberId);
+    sdkSessionState.afterOffer = state("observe-acp-session");
+    assert.deepEqual(sdkSessionState.before.errorCounts, []);
+    assert.equal(sdkTrace.find(row => row.frame?.loginForm)?.frame.accountSelector, !sharedCookie, JSON.stringify(sdkTrace));
+    assert.deepEqual(sdkSessionState.afterOffer.errorCounts, sharedCookie ? [0] : [], JSON.stringify(sdkTrace));
+    const preApproval = sdkTrace.length;
+    const login = { ["pass" + "word"]: credentials.key };
+    assert.equal((await panel.openNativeAdminSession(offer, login, false)).kind, "not-confirmed");
+    assert.equal(sdkTrace.length, preApproval);
+    const grant = await panel.openNativeAdminSession(offer, login, true);
+    assert.equal(grant.kind, "native-admin-access", JSON.stringify({ grant, sdkTrace }));
+    assert.equal(grant.memberId, memberId);
+    sdkSessionState.afterLogin = state("observe-acp-session");
+    assert.deepEqual(sdkSessionState.afterLogin.errorCounts, [-1]);
+    assert.equal(Boolean(founder.cookieWithSuffix("_adminauth")), !sharedCookie);
+    assert.equal(sdkTrace.filter(row => row.method === "POST").length, 1);
+    finishAdminSession = async () => {
+      const before = sdkTrace.length;
+      assert.equal((await panel.closeNativeAdminSession(grant, false)).kind, "not-confirmed");
+      assert.equal(sdkTrace.length, before);
+      assert.deepEqual(await panel.closeNativeAdminSession(grant, true), { kind: "native-admin-closed", memberId }, JSON.stringify(sdkTrace));
+      assert.equal(sdkTrace.filter(row => row.method === "GET" && row.effect && row.action === "logout").length, 1);
+      assert.deepEqual(sdkSessionState.afterLogoutResponse.errorCounts, []);
+      assert.equal(Boolean(founder.cookieWithSuffix("_adminauth")), false);
+      assert.ok(founder.cookieWithSuffix("_auth"));
+      assert.equal((await panel.readNativeAdminAccess(panelOrigin + "/admin.php")).kind, "refused");
+      sdkSessionState.afterLogout = state("observe-acp-session");
+      assert.deepEqual(sdkSessionState.afterLogout.errorCounts, sharedCookie ? [0] : []);
+    };
+  } else {
+    const start = await admin("/admin.php");
+    const login = findForm(start.body, form => Boolean(input(form, passwordField)));
+    assert.ok(login, "Native ACP must serve a login form to the signed-in founder");
+    const loginFields = hidden(login);
+    assert.equal(loginFields.get("frames"), "yes");
+    assert.match(loginFields.get("formhash"), /^[a-f0-9]{8}$/);
+    loginFields.set("admin_type", "1");
+    loginFields.set("admin_username", "");
+    loginFields.set(passwordField, credentials.key);
+    loginFields.set("admin_questionid", "0");
+    loginFields.set("admin_answer", "");
+    await admin(action(login), { method: "POST", body: loginFields.toString() });
+  }
 
   const banPath = "/admin.php?action=members&operation=ban&uid=2";
   const subjects = scenario === "deletion-two-subjects" ? [2, 3] : [2];
@@ -150,5 +254,6 @@ export async function accountCleanupBaseline({ origin, founder, member, observer
   assert.deepEqual(snapshots.afterDeletion.pending, snapshots.beforeDeletion.pending);
   assert.deepEqual(snapshots.afterDeletion.archive, snapshots.beforeDeletion.archive);
   const deletionReads = await readAll(snapshots.afterDeletion);
-  return { trace, snapshots, banReads, deletionReads };
+  if (finishAdminSession) await finishAdminSession();
+  return { trace, sdkTrace, sdkSessionState, snapshots, banReads, deletionReads };
 }

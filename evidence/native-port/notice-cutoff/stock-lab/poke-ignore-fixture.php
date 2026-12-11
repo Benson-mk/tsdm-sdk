@@ -33,6 +33,15 @@ if ($arguments[1] === 'enable-pm') {
     table_common_setting::t()->update_setting('pmstatus', '1');
     updatecache('setting');
     echo '{}';
+} elseif ($arguments[1] === 'observe-acp-session') {
+    $rows = DB::fetch_all('SELECT uid, errorcount FROM %t WHERE uid = 1 AND panel = 1', ['common_admincp_session']);
+    echo json_encode(['requiresForumAuth' => (bool)getglobal('config/admincp/mustlogin'),
+        'errorCounts' => array_map('intval', array_column($rows, 'errorcount'))], JSON_THROW_ON_ERROR);
+} elseif ($arguments[1] === 'enable-identified-avatar') {
+    require_once libfile('function/cache');
+    table_common_setting::t()->update_setting('avatarmethod', 2);
+    updatecache('setting');
+    echo '{}';
 } elseif ($arguments[1] === 'seed-orphan-notices') {
     foreach ([0, 77] as $recipient) {
         foreach ([2, 3] as $author) {

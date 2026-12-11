@@ -183,6 +183,7 @@ for (const declaration of [
   "forum-client/bank/client.d.ts",
   "forum-client/moderation/client.d.ts",
   "forum-client/admin/client.d.ts",
+  "forum-client/admin/native-client.d.ts",
   "forum-client/admin/types.d.ts",
   "forum-client/moderation/types.d.ts",
   "forum-client/moderation/operations.d.ts",

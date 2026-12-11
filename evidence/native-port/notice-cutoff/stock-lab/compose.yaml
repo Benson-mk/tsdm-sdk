@@ -15,6 +15,7 @@ services:
       TSDM_NATIVE_ACCOUNT_CLEANUP_PATCH: ${TSDM_NATIVE_ACCOUNT_CLEANUP_PATCH:-0}
       TSDM_NATIVE_EXPIRY_PATCH: ${TSDM_NATIVE_EXPIRY_PATCH:-0}
       TSDM_NATIVE_NOTICE_ACK: ${TSDM_NATIVE_NOTICE_ACK:-0}
+      TSDM_NATIVE_ACP_SHARED_COOKIE: ${TSDM_NATIVE_ACP_SHARED_COOKIE:-0}
     volumes:
       - ${TSDM_NOTICE_FIXTURE:?Set the quiet notice fixture path}:/notice-fixture:ro
       - ${TSDM_NOTICE_PLUGIN:?Set the quiet notice plugin path}:/notice-plugin:ro
@@ -37,6 +38,6 @@ services:
         if [ "$$TSDM_NATIVE_POKE_REPLY_PATCH" = 1 ]; then patch --batch --forward -p1 < /notice-plugin/poke-reply.patch; fi
         if [ "$$TSDM_NATIVE_ACCOUNT_CLEANUP_PATCH" = 1 ]; then patch --batch --forward -p1 < /notice-plugin/account-cleanup.patch; fi
         if [ "$$TSDM_NATIVE_EXPIRY_PATCH" = 1 ]; then patch --batch --forward -p1 < /notice-plugin/expiry.patch; fi
-        if [ "$$TSDM_NATIVE_NOTICE_ACK" = 1 ]; then php /notice-fixture/state.php configure-ack-template; fi
+        php /notice-fixture/state.php configure-template
         mkdir -p data/log data/plugindata data/download data/addonmd5 data/attachment
         exec php -d display_errors=0 -S 0.0.0.0:8080 -t /forum

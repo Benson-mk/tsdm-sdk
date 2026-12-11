@@ -18,6 +18,7 @@ assert.deepEqual(Object.keys(sdk), [
   "createMessageClient",
   "createModerationClient",
   "createModeratorPanelClient",
+  "createNativeAdminClient",
   "createNoticeClient",
   "createPacketClient",
   "createPokemonClient",

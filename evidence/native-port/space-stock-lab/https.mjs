@@ -12,7 +12,7 @@ export async function localHttps(backend) {
   let key;
   let cert;
   try {
-    execFileSync("openssl", ["req", "-x509", "-newkey", "rsa:2048", "-nodes", "-days", "1", "-subj", "/CN=127.0.0.1", "-addext", "subjectAltName=IP:127.0.0.1", "-keyout", join(directory, "key.pem"), "-out", join(directory, "cert.pem")], { stdio: "ignore" });
+    execFileSync("openssl", ["req", "-x509", "-newkey", "rsa:2048", "-nodes", "-days", "1", "-subj", "/CN=127.0.0.1", "-addext", "subjectAltName=IP:127.0.0.1,DNS:forum.test", "-keyout", join(directory, "key.pem"), "-out", join(directory, "cert.pem")], { stdio: "ignore" });
     key = readFileSync(join(directory, "key.pem"));
     cert = readFileSync(join(directory, "cert.pem"));
   } finally {
@@ -37,6 +37,11 @@ export async function localHttps(backend) {
   function session() {
     const cookies = new Map();
     return {
+      cookieWithSuffix(suffix) {
+        const matches = [...cookies].filter(([name]) => name.endsWith(suffix));
+        assert.ok(matches.length <= 1, "The fixture jar has an ambiguous cookie");
+        return matches[0]?.join("=");
+      },
       forgetCookiesWithSuffix(suffix) {
         for (const name of cookies.keys()) {
           if (name.endsWith(suffix)) cookies.delete(name);
@@ -55,7 +60,14 @@ export async function localHttps(backend) {
             for (const header of received.headers["set-cookie"] ?? []) {
               const pair = header.split(";", 1)[0];
               const separator = pair.indexOf("=");
-              cookies.set(pair.slice(0, separator), pair.slice(separator + 1));
+              const name = pair.slice(0, separator);
+              const expiry = header.match(/;\s*expires=([^;]+)/i)?.[1];
+              const maxAge = header.match(/;\s*max-age=(-?\d+)/i)?.[1];
+              if (maxAge !== undefined ? Number(maxAge) <= 0 : expiry && Date.parse(expiry) <= Date.now()) {
+                cookies.delete(name);
+              } else {
+                cookies.set(name, pair.slice(separator + 1));
+              }
             }
             const chunks = [];
             received.on("data", chunk => chunks.push(chunk));

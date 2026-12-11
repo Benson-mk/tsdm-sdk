@@ -1,0 +1,824 @@
+{
+  "discuzCommit": "e5ccfa4cb134981ed7de1f7c0cd8f455224e213c",
+  "node": "v26.0.0",
+  "package": "tsdm-sdk@0.2.1",
+  "archiveSHA256": "51321fefa9d41f558503280dfb3956603ce26eccdf774c606368ab37a3e00b1f",
+  "installedChecks": {
+    "nativeSession": 59,
+    "legacyAdmin": 40,
+    "sdkInstallSmoke": "passed",
+    "packagedExamples": [
+      "example.mts",
+      "native-session-example.mts"
+    ]
+  },
+  "filesSHA256": {
+    "tests/install/consumer.mjs": "2d06569d56a808e95c8b0efef42cb1d18f4246b528a6f89f4450bd7c26da89e1",
+    "scripts/check-installed-admin.mjs": "125fb4298a9924240252d5e4ed9369308c6ba66853152ee96e780cdc8a790e9e",
+    "tests/install/native-admin-session.mjs": "6ac828f5d6ced5628f043607c6b1d7f43ce9f91a7b9c5ef551a6af2831ed40af",
+    "src/forum-client/admin/native-client.ts": "56b28c6df3902e0537449abe7996fcc7f3f71c782ea02629b3e5602719ab780c",
+    "src/forum-client/admin/native-panel.ts": "73d727bf73e9630f9ed4e9233d7ffda9bcb9cbd240abdebeda82c5b7e1c8f928",
+    "src/forum-client/admin/native-session.ts": "47b88fe0bab735ef6590a51af9aefed6d52bc128a87cf844eec78327b4eb71d5",
+    "src/forum-client/admin/types.ts": "240269c5ea08976abc7a9c38aa827f911fc2fd6df0f410f451e34d85f37227ac",
+    "evidence/native-port/space-stock-lab/https.mjs": "d70da38b50996434982a23ed7e1a3010aaee5183a7dfb9fec28b464109976f41",
+    "evidence/native-port/notice-cutoff/stock-lab/account-cleanup-stock.mjs": "d12a6541d41a7e5a396909c5d390426350ae36fa0e404779d2344613375a71f1",
+    "evidence/native-port/notice-cutoff/stock-lab/acp-session.stock.sha256": "fa3dc01c85169a6a569856a6db749a233c0dc4733f81bc8365c542687a1ce4ef",
+    "evidence/native-port/notice-cutoff/stock-lab/account-cleanup.stock.sha256": "9e4e021047387810f08d4d16fcab032211e1778dadedea0c16e25836d5b23965",
+    "evidence/native-port/notice-cutoff/stock-lab/stock.sha256": "7d7b12b2dba66d04b209b147dba401ec1101ee45add6ad68253add84fdbff9cd",
+    "evidence/native-port/notice-cutoff/stock-lab/compose.yaml": "81e47ade7b621fc1a09e61de1fc588566b7507154711aa267e4e9cc81b47ab1b",
+    "evidence/native-port/notice-cutoff/stock-lab/consumer.mjs": "cc9e2cf9fc27a2768c11a1350c98f221e4f3c2905c46d979cf4ff37dc0b07839",
+    "evidence/native-port/notice-cutoff/stock-lab/poke-ignore-fixture.php": "b08ef7d9fdea7e157f650d4ad17925e4facc4ce742d6f5f9ba6cf5bb717decd7",
+    "evidence/native-port/notice-cutoff/stock-lab/replay.sh": "326fc655dbe1341a3d8dd776eb53af43a84bf2ca6ba212fadda97ea121c6c562",
+    "evidence/native-port/notice-cutoff/stock-lab/state.php": "e4aba4f538c30cc320db0524f93fde350ac7bee3597401be4a06f44090383255"
+  },
+  "cases": {
+    "default": {
+      "cache": "sql-only",
+      "appAttempts": 0,
+      "nativeSDKRequests": 13,
+      "sdkSessionState": {
+        "before": {
+          "requiresForumAuth": false,
+          "errorCounts": []
+        },
+        "afterOffer": {
+          "requiresForumAuth": false,
+          "errorCounts": []
+        },
+        "afterLogin": {
+          "requiresForumAuth": false,
+          "errorCounts": [
+            -1
+          ]
+        },
+        "afterLogoutResponse": {
+          "requiresForumAuth": false,
+          "errorCounts": []
+        },
+        "afterLogout": {
+          "requiresForumAuth": false,
+          "errorCounts": []
+        }
+      },
+      "sdkTrace": [
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": null,
+          "status": 200,
+          "frame": {
+            "loginForm": true,
+            "accountSelector": true,
+            "info": false,
+            "srcAttribute": false,
+            "dataSrcAttribute": false,
+            "srcSameOrigin": false,
+            "menu": false,
+            "logout": false,
+            "navigation": false,
+            "iframe": false
+          }
+        },
+        {
+          "method": "GET",
+          "effect": false,
+          "path": "/home.php",
+          "action": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": null,
+          "status": 200,
+          "frame": {
+            "loginForm": true,
+            "accountSelector": true,
+            "info": false,
+            "srcAttribute": false,
+            "dataSrcAttribute": false,
+            "srcSameOrigin": false,
+            "menu": false,
+            "logout": false,
+            "navigation": false,
+            "iframe": false
+          }
+        },
+        {
+          "method": "GET",
+          "effect": false,
+          "path": "/home.php",
+          "action": null,
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "effect": true,
+          "path": "/admin.php",
+          "action": null,
+          "status": 302
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": null,
+          "status": 200,
+          "frame": {
+            "loginForm": false,
+            "accountSelector": false,
+            "info": true,
+            "avatarClass": "_avt avt user_avatar",
+            "srcAttribute": false,
+            "dataSrcAttribute": true,
+            "srcSameOrigin": true,
+            "srcPath": "/data/avatar/noavatar.svg",
+            "srcUid": null,
+            "menu": true,
+            "logout": true,
+            "navigation": true,
+            "iframe": true
+          }
+        },
+        {
+          "method": "GET",
+          "effect": false,
+          "path": "/home.php",
+          "action": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": null,
+          "status": 200,
+          "frame": {
+            "loginForm": false,
+            "accountSelector": false,
+            "info": true,
+            "avatarClass": "_avt avt user_avatar",
+            "srcAttribute": false,
+            "dataSrcAttribute": true,
+            "srcSameOrigin": true,
+            "srcPath": "/data/avatar/noavatar.svg",
+            "srcUid": null,
+            "menu": true,
+            "logout": true,
+            "navigation": true,
+            "iframe": true
+          }
+        },
+        {
+          "method": "GET",
+          "effect": false,
+          "path": "/home.php",
+          "action": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": "logout",
+          "status": 302
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": null,
+          "status": 200,
+          "frame": {
+            "loginForm": true,
+            "accountSelector": true,
+            "info": false,
+            "srcAttribute": false,
+            "dataSrcAttribute": false,
+            "srcSameOrigin": false,
+            "menu": false,
+            "logout": false,
+            "navigation": false,
+            "iframe": false
+          }
+        },
+        {
+          "method": "GET",
+          "effect": false,
+          "path": "/home.php",
+          "action": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": null,
+          "status": 200,
+          "frame": {
+            "loginForm": true,
+            "accountSelector": true,
+            "info": false,
+            "srcAttribute": false,
+            "dataSrcAttribute": false,
+            "srcSameOrigin": false,
+            "menu": false,
+            "logout": false,
+            "navigation": false,
+            "iframe": false
+          }
+        }
+      ]
+    },
+    "identified": {
+      "cache": "sql-only",
+      "appAttempts": 0,
+      "nativeSDKRequests": 11,
+      "sdkSessionState": {
+        "before": {
+          "requiresForumAuth": false,
+          "errorCounts": []
+        },
+        "afterOffer": {
+          "requiresForumAuth": false,
+          "errorCounts": []
+        },
+        "afterLogin": {
+          "requiresForumAuth": false,
+          "errorCounts": [
+            -1
+          ]
+        },
+        "afterLogoutResponse": {
+          "requiresForumAuth": false,
+          "errorCounts": []
+        },
+        "afterLogout": {
+          "requiresForumAuth": false,
+          "errorCounts": []
+        }
+      },
+      "sdkTrace": [
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": null,
+          "status": 200,
+          "frame": {
+            "loginForm": true,
+            "accountSelector": true,
+            "info": false,
+            "srcAttribute": false,
+            "dataSrcAttribute": false,
+            "srcSameOrigin": false,
+            "menu": false,
+            "logout": false,
+            "navigation": false,
+            "iframe": false
+          }
+        },
+        {
+          "method": "GET",
+          "effect": false,
+          "path": "/home.php",
+          "action": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": null,
+          "status": 200,
+          "frame": {
+            "loginForm": true,
+            "accountSelector": true,
+            "info": false,
+            "srcAttribute": false,
+            "dataSrcAttribute": false,
+            "srcSameOrigin": false,
+            "menu": false,
+            "logout": false,
+            "navigation": false,
+            "iframe": false
+          }
+        },
+        {
+          "method": "GET",
+          "effect": false,
+          "path": "/home.php",
+          "action": null,
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "effect": true,
+          "path": "/admin.php",
+          "action": null,
+          "status": 302
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": null,
+          "status": 200,
+          "frame": {
+            "loginForm": false,
+            "accountSelector": false,
+            "info": true,
+            "avatarClass": "_avt avt user_avatar",
+            "avatarUid": "1",
+            "srcAttribute": false,
+            "dataSrcAttribute": false,
+            "srcSameOrigin": false,
+            "menu": true,
+            "logout": true,
+            "navigation": true,
+            "iframe": true
+          }
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": null,
+          "status": 200,
+          "frame": {
+            "loginForm": false,
+            "accountSelector": false,
+            "info": true,
+            "avatarClass": "_avt avt user_avatar",
+            "avatarUid": "1",
+            "srcAttribute": false,
+            "dataSrcAttribute": false,
+            "srcSameOrigin": false,
+            "menu": true,
+            "logout": true,
+            "navigation": true,
+            "iframe": true
+          }
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": "logout",
+          "status": 302
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": null,
+          "status": 200,
+          "frame": {
+            "loginForm": true,
+            "accountSelector": true,
+            "info": false,
+            "srcAttribute": false,
+            "dataSrcAttribute": false,
+            "srcSameOrigin": false,
+            "menu": false,
+            "logout": false,
+            "navigation": false,
+            "iframe": false
+          }
+        },
+        {
+          "method": "GET",
+          "effect": false,
+          "path": "/home.php",
+          "action": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": null,
+          "status": 200,
+          "frame": {
+            "loginForm": true,
+            "accountSelector": true,
+            "info": false,
+            "srcAttribute": false,
+            "dataSrcAttribute": false,
+            "srcSameOrigin": false,
+            "menu": false,
+            "logout": false,
+            "navigation": false,
+            "iframe": false
+          }
+        }
+      ]
+    },
+    "redis": {
+      "cache": "redis",
+      "appAttempts": 0,
+      "nativeSDKRequests": 13,
+      "sdkSessionState": {
+        "before": {
+          "requiresForumAuth": false,
+          "errorCounts": []
+        },
+        "afterOffer": {
+          "requiresForumAuth": false,
+          "errorCounts": []
+        },
+        "afterLogin": {
+          "requiresForumAuth": false,
+          "errorCounts": [
+            -1
+          ]
+        },
+        "afterLogoutResponse": {
+          "requiresForumAuth": false,
+          "errorCounts": []
+        },
+        "afterLogout": {
+          "requiresForumAuth": false,
+          "errorCounts": []
+        }
+      },
+      "sdkTrace": [
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": null,
+          "status": 200,
+          "frame": {
+            "loginForm": true,
+            "accountSelector": true,
+            "info": false,
+            "srcAttribute": false,
+            "dataSrcAttribute": false,
+            "srcSameOrigin": false,
+            "menu": false,
+            "logout": false,
+            "navigation": false,
+            "iframe": false
+          }
+        },
+        {
+          "method": "GET",
+          "effect": false,
+          "path": "/home.php",
+          "action": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": null,
+          "status": 200,
+          "frame": {
+            "loginForm": true,
+            "accountSelector": true,
+            "info": false,
+            "srcAttribute": false,
+            "dataSrcAttribute": false,
+            "srcSameOrigin": false,
+            "menu": false,
+            "logout": false,
+            "navigation": false,
+            "iframe": false
+          }
+        },
+        {
+          "method": "GET",
+          "effect": false,
+          "path": "/home.php",
+          "action": null,
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "effect": true,
+          "path": "/admin.php",
+          "action": null,
+          "status": 302
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": null,
+          "status": 200,
+          "frame": {
+            "loginForm": false,
+            "accountSelector": false,
+            "info": true,
+            "avatarClass": "_avt avt user_avatar",
+            "srcAttribute": false,
+            "dataSrcAttribute": true,
+            "srcSameOrigin": true,
+            "srcPath": "/data/avatar/noavatar.svg",
+            "srcUid": null,
+            "menu": true,
+            "logout": true,
+            "navigation": true,
+            "iframe": true
+          }
+        },
+        {
+          "method": "GET",
+          "effect": false,
+          "path": "/home.php",
+          "action": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": null,
+          "status": 200,
+          "frame": {
+            "loginForm": false,
+            "accountSelector": false,
+            "info": true,
+            "avatarClass": "_avt avt user_avatar",
+            "srcAttribute": false,
+            "dataSrcAttribute": true,
+            "srcSameOrigin": true,
+            "srcPath": "/data/avatar/noavatar.svg",
+            "srcUid": null,
+            "menu": true,
+            "logout": true,
+            "navigation": true,
+            "iframe": true
+          }
+        },
+        {
+          "method": "GET",
+          "effect": false,
+          "path": "/home.php",
+          "action": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": "logout",
+          "status": 302
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": null,
+          "status": 200,
+          "frame": {
+            "loginForm": true,
+            "accountSelector": true,
+            "info": false,
+            "srcAttribute": false,
+            "dataSrcAttribute": false,
+            "srcSameOrigin": false,
+            "menu": false,
+            "logout": false,
+            "navigation": false,
+            "iframe": false
+          }
+        },
+        {
+          "method": "GET",
+          "effect": false,
+          "path": "/home.php",
+          "action": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": null,
+          "status": 200,
+          "frame": {
+            "loginForm": true,
+            "accountSelector": true,
+            "info": false,
+            "srcAttribute": false,
+            "dataSrcAttribute": false,
+            "srcSameOrigin": false,
+            "menu": false,
+            "logout": false,
+            "navigation": false,
+            "iframe": false
+          }
+        }
+      ]
+    },
+    "shared": {
+      "cache": "sql-only",
+      "appAttempts": 0,
+      "nativeSDKRequests": 13,
+      "sdkSessionState": {
+        "before": {
+          "requiresForumAuth": true,
+          "errorCounts": []
+        },
+        "afterOffer": {
+          "requiresForumAuth": true,
+          "errorCounts": [
+            0
+          ]
+        },
+        "afterLogin": {
+          "requiresForumAuth": true,
+          "errorCounts": [
+            -1
+          ]
+        },
+        "afterLogoutResponse": {
+          "requiresForumAuth": true,
+          "errorCounts": []
+        },
+        "afterLogout": {
+          "requiresForumAuth": true,
+          "errorCounts": [
+            0
+          ]
+        }
+      },
+      "sdkTrace": [
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": null,
+          "status": 200,
+          "frame": {
+            "loginForm": true,
+            "accountSelector": false,
+            "info": false,
+            "srcAttribute": false,
+            "dataSrcAttribute": false,
+            "srcSameOrigin": false,
+            "menu": false,
+            "logout": false,
+            "navigation": false,
+            "iframe": false
+          }
+        },
+        {
+          "method": "GET",
+          "effect": false,
+          "path": "/home.php",
+          "action": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": null,
+          "status": 200,
+          "frame": {
+            "loginForm": true,
+            "accountSelector": false,
+            "info": false,
+            "srcAttribute": false,
+            "dataSrcAttribute": false,
+            "srcSameOrigin": false,
+            "menu": false,
+            "logout": false,
+            "navigation": false,
+            "iframe": false
+          }
+        },
+        {
+          "method": "GET",
+          "effect": false,
+          "path": "/home.php",
+          "action": null,
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "effect": true,
+          "path": "/admin.php",
+          "action": null,
+          "status": 302
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": null,
+          "status": 200,
+          "frame": {
+            "loginForm": false,
+            "accountSelector": false,
+            "info": true,
+            "avatarClass": "_avt avt user_avatar",
+            "srcAttribute": false,
+            "dataSrcAttribute": true,
+            "srcSameOrigin": true,
+            "srcPath": "/data/avatar/noavatar.svg",
+            "srcUid": null,
+            "menu": true,
+            "logout": true,
+            "navigation": true,
+            "iframe": true
+          }
+        },
+        {
+          "method": "GET",
+          "effect": false,
+          "path": "/home.php",
+          "action": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": null,
+          "status": 200,
+          "frame": {
+            "loginForm": false,
+            "accountSelector": false,
+            "info": true,
+            "avatarClass": "_avt avt user_avatar",
+            "srcAttribute": false,
+            "dataSrcAttribute": true,
+            "srcSameOrigin": true,
+            "srcPath": "/data/avatar/noavatar.svg",
+            "srcUid": null,
+            "menu": true,
+            "logout": true,
+            "navigation": true,
+            "iframe": true
+          }
+        },
+        {
+          "method": "GET",
+          "effect": false,
+          "path": "/home.php",
+          "action": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": "logout",
+          "status": 302
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": null,
+          "status": 200,
+          "frame": {
+            "loginForm": true,
+            "accountSelector": false,
+            "info": false,
+            "srcAttribute": false,
+            "dataSrcAttribute": false,
+            "srcSameOrigin": false,
+            "menu": false,
+            "logout": false,
+            "navigation": false,
+            "iframe": false
+          }
+        },
+        {
+          "method": "GET",
+          "effect": false,
+          "path": "/home.php",
+          "action": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": null,
+          "status": 200,
+          "frame": {
+            "loginForm": true,
+            "accountSelector": false,
+            "info": false,
+            "srcAttribute": false,
+            "dataSrcAttribute": false,
+            "srcSameOrigin": false,
+            "menu": false,
+            "logout": false,
+            "navigation": false,
+            "iframe": false
+          }
+        }
+      ]
+    }
+  }
+}

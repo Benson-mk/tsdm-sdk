@@ -5,17 +5,24 @@ if (PHP_SAPI !== 'cli' || getcwd() !== '/forum') {
 }
 define('NOTICE_FIXTURE_OPERATION', $argv[1] ?? '');
 if (!is_file('/forum/data/install.lock')) {
-    if (NOTICE_FIXTURE_OPERATION !== 'configure-ack-template' || getenv('TSDM_NATIVE_NOTICE_ACK') !== '1') {
+    if (NOTICE_FIXTURE_OPERATION !== 'configure-template') {
         exit(1);
     }
-    $key = bin2hex(random_bytes(32));
+    $templateOptions = '';
+    if (getenv('TSDM_NATIVE_NOTICE_ACK') === '1') {
+        $key = bin2hex(random_bytes(32));
+        $templateOptions .= "\n\$_config['forum_notice']['atomic_ack_key'] = '$key';\n";
+        if (getenv('TSDM_NATIVE_NOTICE_REDIS') === '1') {
+            $templateOptions .= "\$_config['memory']['redis']['server'] = 'redis';\n";
+        }
+    }
+    if (getenv('TSDM_NATIVE_ACP_SHARED_COOKIE') === '1') {
+        $templateOptions .= "\n\$_config['admincp']['mustlogin'] = 1;\n";
+    }
+    if ($templateOptions === '') exit;
     $configPath = '/forum/config/config_global_default.php';
     $template = preg_replace('/\?>\s*\z/', '', file_get_contents($configPath));
-    $template .= "\n\$_config['forum_notice']['atomic_ack_key'] = '$key';\n";
-    if (getenv('TSDM_NATIVE_NOTICE_REDIS') === '1') {
-        $template .= "\$_config['memory']['redis']['server'] = 'redis';\n";
-    }
-    if (file_put_contents($configPath, $template) === false) {
+    if (file_put_contents($configPath, $template.$templateOptions) === false) {
         exit(1);
     }
     exit;

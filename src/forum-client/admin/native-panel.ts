@@ -1,0 +1,249 @@
+import { nativeIdentity } from "../account-forms.js";
+import { documentFrom, attr, children, descendants, element, hasClass, hiddenInMarkup, text, visibleLabel, type Element, type Node } from "../html.js";
+import { safeURL } from "../routes.js";
+import type { NoticeSession } from "../notice-transport.js";
+import type { AdminFailure, NativeAdminAccess, NativeAdminClientOptions, NativeAdminRequest } from "./types.js";
+
+export const invalid = { kind: "invalid-input" } as const;
+export const malformed = { kind: "invalid-response" } as const;
+export const changed = { kind: "session-changed" } as const;
+export const unbound = { kind: "refused", code: "admin_identity_unverified" } as const;
+export const stale = { kind: "stale" } as const;
+export const memberIdPattern = /^[1-9]\d{0,17}$/;
+const adminPaths = ["/", "/index.php", "/admin.php"];
+const controls = ["input", "textarea", "button", "select", "object"];
+const refusals = new Map([
+  ["Sorry, you do not have permission to use this feature", "admin_noperm"],
+  ["抱歉，您无权使用此功能", "admin_noperm"],
+  ["Specified user does not exist", "member"],
+  ["指定用户不存在", "member"],
+  ["Users with split tables cannot edit credits", "archived"],
+  ["已优化的用户将不能编辑积分", "archived"],
+  ["This user is the site founder. You cannot change the user group of this user", "founder"],
+  ["该用户是站点创始人，您不能更改该用户的所属用户组", "founder"],
+  ["Expired user group is the same as the user's current user group", "expgroup_same"],
+  ["过期用户组和用户当前所属用户组相同", "expgroup_same"],
+  ["You have set too many extended user groups, exceeding the system allowed storage capacity", "extgroups_toomany"],
+  ["您设置了过多的扩展用户组，已超出系统允许的存储容量", "extgroups_toomany"],
+]);
+export const one = (nodes: Element[]): Element | undefined => nodes.length === 1 ? nodes[0]! : undefined;
+export const direct = (node: Node): Element[] => children(node).filter(element);
+export const byId = (node: Node, id: string): Element | undefined => one(descendants(node, (child) => attr(child, "id") === id));
+export const named = (node: Node, name: string): Element | undefined => one(descendants(node, (child) => controls.includes(child.tagName) && attr(child, "name") === name));
+
+interface PanelRoute {
+  url: URL;
+  style: "x5" | "legacy";
+  params: URLSearchParams;
+}
+
+export interface Scope {
+  entry: URL;
+  dispatch: PanelRoute;
+  session: NoticeSession;
+  username: string;
+}
+
+function panelRoute(raw: string, base: URL): PanelRoute | null {
+  const url = raw && safeURL(raw, base.href);
+  if (!url || url.origin !== base.origin || url.hash || !adminPaths.includes(url.pathname)) return null;
+  const params = new URLSearchParams(url.search);
+  if (new Set(params.keys()).size !== params.size) return null;
+  if (url.pathname === "/admin.php" && !params.has("app") && !params.has("platform")) return { url, style: "legacy", params };
+  if ((params.get("app") !== "admin" && !(url.pathname === "/admin.php" && !params.has("app"))) || params.has("action")) return null;
+  const rawPlatform = params.get("platform");
+  const platform = rawPlatform === null ? null : /^system(?:\?(?:action=([a-z]+))?)?$/.exec(rawPlatform);
+  if (rawPlatform !== null && !platform) return null;
+  params.delete("app");
+  params.delete("platform");
+  if (platform?.[1]) params.set("action", platform[1]);
+  return { url, style: "x5", params };
+}
+
+function panelViewer(doc: Node, entry: URL, session: NoticeSession): (Omit<Scope, "entry" | "session"> & { needsForumIdentity: boolean }) | null {
+  const info = byId(doc, "frameuinfo");
+  const menu = byId(doc, "frameuinfo_menu");
+  const frame = byId(doc, "main");
+  const navigation = byId(doc, "leftmenu");
+  if (!info || !menu || !frame || !navigation || navigation.tagName !== "ul" || frame.tagName !== "iframe" ||
+    attr(frame, "name") !== "main" || !hasClass(frame, "mainframe") || hiddenInMarkup(info)) return null;
+  const greeting = one(direct(info).filter((node) => node.tagName === "p" && hasClass(node, "greet")));
+  const name = greeting && one(direct(greeting).filter((node) => node.tagName === "em"));
+  const username = visibleLabel(name);
+  const avatar = one(direct(info).filter((node) => node.tagName === "img" && hasClass(node, "avt") && hasClass(node, "user_avatar")));
+  if (!username || !avatar || hiddenInMarkup(avatar)) return null;
+  const ids = new Set([attr(avatar, "data-uid")].filter(Boolean));
+  const sources = [attr(avatar, "src"), attr(avatar, "data-src")].filter(Boolean).map(raw => safeURL(raw, entry.href));
+  const urls = sources.map(source => source ? new URL(source) : null);
+  for (const url of urls) {
+    if (url?.origin !== entry.origin || !/\/(?:avatar\.php|avatar\/?)$/.test(url.pathname)) continue;
+    const uid = url.searchParams.getAll("uid");
+    if (uid.length !== 1 || !uid[0] || !memberIdPattern.test(uid[0])) return null;
+    ids.add(uid[0]);
+  }
+  if (ids.size && (ids.size !== 1 || !ids.has(session.memberId))) return null;
+  const needsForumIdentity = ids.size === 0;
+  if (needsForumIdentity && (text(name) !== username || !urls.length || urls.some(url =>
+    !url || url.origin !== entry.origin || url.search || url.hash || !/\/data\/avatar\/noavatar\.svg$/.test(url.pathname)))) return null;
+  const logout = one(descendants(menu, (node) => node.tagName === "a" && hasClass(node, "dzlogout") && attr(node, "target") === "_top"));
+  const dispatch = logout && panelRoute(attr(logout, "href"), entry);
+  if (!dispatch || dispatch.params.size !== 1 || dispatch.params.get("action") !== "logout" ||
+    (needsForumIdentity && dispatch.style !== "x5")) return null;
+  return { username, dispatch, needsForumIdentity };
+}
+
+function panelRefusal(doc: Node, allowLogin: boolean): AdminFailure | null {
+  const login = byId(doc, "loginform");
+  if (!allowLogin && login?.tagName === "form") return { kind: "refused", code: "admin_login" };
+  const root = byId(doc, "cpcontainer");
+  const box = root && one(descendants(root, (node) => hasClass(node, "infobox") && !hiddenInMarkup(node)));
+  const title = box && one(direct(box).filter((node) => node.tagName === "h4" && hasClass(node, "infotitle3")));
+  const code = refusals.get(visibleLabel(title));
+  return code ? { kind: "refused", code } : null;
+}
+
+export function onlyKnownControls(form: Element, known: Set<Element>) {
+  return descendants(form, (node) => controls.includes(node.tagName)).every((node) =>
+    known.has(node) && node.attrs.every(({ name }) => !name.startsWith("form")));
+}
+
+export function createNativeAdminPanel(options: NativeAdminClientOptions) {
+  const origin = safeURL(options.origin);
+  if (!origin || origin.origin !== options.origin || origin.port) throw new TypeError("A canonical HTTPS forum origin on port 443 is required.");
+  const access = new WeakMap<NativeAdminAccess, Scope>();
+  const sessionEpochs = new WeakMap<NoticeSession, number>();
+  let epoch = 0;
+  let writing = false;
+
+  function bind(session: NoticeSession) {
+    const binding = Object.freeze({ memberId: session.memberId, continuity: session.continuity });
+    sessionEpochs.set(binding, epoch);
+    return binding;
+  }
+
+  function owner() {
+    const session = options.session();
+    return session && memberIdPattern.test(session.memberId) && session.continuity ? bind(session) : null;
+  }
+
+  function current(session: NoticeSession) {
+    const active = options.session();
+    return sessionEpochs.get(session) === epoch && active?.memberId === session.memberId && active.continuity === session.continuity;
+  }
+
+  function separateCookieBound(session: NoticeSession) {
+    return options.separateAdminCookieBound?.(session) === true;
+  }
+
+  function renewAuthorization(session: NoticeSession) {
+    const continuing = current(session);
+    epoch++;
+    return continuing ? bind(session) : null;
+  }
+
+  function entryURL(raw: string) {
+    const route = panelRoute(raw, origin!);
+    return route && !route.params.size ? route.url : null;
+  }
+
+  async function exchange(url: URL, session: NoticeSession, spec: NativeAdminRequest):
+    Promise<{ answer: Awaited<ReturnType<NativeAdminClientOptions["transport"]["request"]>> } | AdminFailure> {
+    if (url.origin !== origin!.origin || url.hash) return invalid;
+    if (!current(session)) return changed;
+    const acp = adminPaths.includes(url.pathname);
+    if (acp && !separateCookieBound(session)) return unbound;
+    let answer;
+    try { answer = await options.transport.request(url.href, spec); }
+    catch { return current(session) ? { kind: "network" } as const : changed; }
+    if (!current(session)) return changed;
+    if (acp && !separateCookieBound(session)) return unbound;
+    if (answer.redirect === "followed" || answer.url !== url.href) return malformed;
+    return { answer };
+  }
+
+  async function htmlResponse(url: URL, spec: NativeAdminRequest, allowLogin: boolean): Promise<{ doc: Node; body: string } | AdminFailure> {
+    const reply = await exchange(url, spec.session, spec);
+    if ("kind" in reply) return reply;
+    const { answer } = reply;
+    if (answer.redirect !== "none") return malformed;
+    if ([401, 403, 429].includes(answer.status))
+      return { kind: "refused", code: answer.status === 401 ? "admin_login" : answer.status === 403 ? "admin_noperm" : "busy" };
+    if (answer.status !== 200 || !/^text\/html\b/i.test(answer.contentType)) return malformed;
+    const doc = documentFrom(answer.body);
+    return panelRefusal(doc, allowLogin) ?? { doc, body: answer.body };
+  }
+
+  function request(url: URL, session: NoticeSession, body?: string, allowLogin = false) {
+    const spec: NativeAdminRequest = body === undefined
+      ? { method: "GET", fresh: true, session, effect: adminPaths.includes(url.pathname), headers: {} }
+      : { method: "POST", fresh: true, session, effect: true, body, headers: { "Content-Type": "application/x-www-form-urlencoded" } };
+    return htmlResponse(url, spec, allowLogin);
+  }
+
+  async function scopeFrom(doc: Node, entry: URL, session: NoticeSession): Promise<Scope | null> {
+    const viewer = panelViewer(doc, entry, session);
+    if (!viewer) return null;
+    const { username, dispatch, needsForumIdentity } = viewer;
+    if (needsForumIdentity && await verifyForumIdentity(entry, session, username)) return null;
+    if (!current(session) || !separateCookieBound(session)) return null;
+    return { username, dispatch, entry, session };
+  }
+
+  async function verifyForumIdentity(entry: URL, session: NoticeSession, username: string): Promise<AdminFailure | null> {
+    if (!separateCookieBound(session)) return unbound;
+    const url = new URL("/home.php?mod=spacecp", entry);
+    const page = await request(url, session);
+    if ("kind" in page) return page;
+    if (!current(session)) return changed;
+    if (!separateCookieBound(session)) return unbound;
+    if (nativeIdentity(page.body, url) !== session.memberId) return malformed;
+    const header = byId(page.doc, "um");
+    const profile = header && one(descendants(header, node => node.tagName === "strong" && hasClass(node, "vwmy") && !hiddenInMarkup(node)));
+    const link = profile && one(direct(profile).filter(node => node.tagName === "a" && !hiddenInMarkup(node)));
+    const target = new URL("/home.php?mod=space&uid=" + session.memberId, entry);
+    if (!link || safeURL(attr(link, "href"), url.href)?.href !== target.href) return malformed;
+    return text(link) === username && visibleLabel(link) === username ? null : malformed;
+  }
+
+  function grant(scope: Scope): NativeAdminAccess {
+    const result = Object.freeze({ kind: "native-admin-access" as const, memberId: scope.session.memberId, username: scope.username });
+    access.set(result, scope);
+    return result;
+  }
+
+  async function readNativeAdminAccess(url: string): Promise<NativeAdminAccess | AdminFailure> {
+    const entry = entryURL(url);
+    if (!entry) return invalid;
+    const session = owner();
+    if (!session) return { kind: "refused", code: "admin_login" };
+    const view = await request(entry, session);
+    if ("kind" in view) return view;
+    const scope = await scopeFrom(view.doc, entry, session);
+    if (!current(session)) return changed;
+    return scope ? grant(scope) : malformed;
+  }
+
+  async function stillAuthorized(scope: Scope) {
+    const view = await request(scope.entry, scope.session);
+    if ("kind" in view) return false;
+    const viewer = await scopeFrom(view.doc, scope.entry, scope.session);
+    return viewer?.username === scope.username && viewer.dispatch.url.href === scope.dispatch.url.href;
+  }
+
+  function beginWrite() {
+    if (writing) return false;
+    writing = true;
+    return true;
+  }
+  function endWrite() {
+    writing = false;
+  }
+  function scopeFor(grant: NativeAdminAccess) {
+    const scope = access.get(grant);
+    return scope && sessionEpochs.get(scope.session) === epoch ? scope : undefined;
+  }
+  return { readNativeAdminAccess, request, exchange, entryURL, owner, scopeFrom, verifyForumIdentity, grant, renewAuthorization, separateCookieBound,
+    stillAuthorized, current, beginWrite, endWrite, scopeFor };
+}
+
+export type NativeAdminPanel = ReturnType<typeof createNativeAdminPanel>;
