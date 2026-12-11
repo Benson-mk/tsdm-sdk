@@ -706,6 +706,107 @@ for (const [path, input, title, firstTable] of statsCases) {
   };
 }
 
+const nativeRead = { representation: "native" };
+{
+  const firstPath = `${search}&srchtxt=%E6%B8%AC%E8%A9%A6&orderby=replies&ascdesc=asc&searchsubmit=yes`;
+  const nextPath = `${search}&searchid=4&orderby=replies&ascdesc=asc&searchsubmit=yes&page=2`;
+  const formMarkup = `<form method="post" action="${search}"><input name="srchtxt"><button name="searchsubmit" value="yes">Search</button></form>`;
+  const page2 = `<div class="sttl"><em>54 results</em></div><div id="threadlist"><ul><li class="pbw">
+    <h3><a href="forum.php?mod=viewthread&amp;tid=125">Result</a></h3></li></ul></div><div class="pg"><strong>2</strong></div>`;
+  const { client, done } = journey([
+    [search, {}, { contentType: "text/html", body: formMarkup }],
+    [firstPath, "search_filtered_x5.html"],
+    [nextPath, {}, { contentType: "text/html", body: page2 }],
+  ]);
+  assert.equal((await client.openSearch(nativeRead)).kind, "document-navigation");
+  const first = await client.submitSearch({ keyword: "測試", orderBy: "replies", ascending: true }, nativeRead);
+  assert.equal(first.kind, "search");
+  assert.equal(first.nextURL, url(nextPath));
+  const second = await client.continueSearch(first);
+  assert.equal(second.kind, "search");
+  assert.equal(second.pages.current, "2");
+  assert.equal(second.rows[0].id, "125");
+  observations.appFreeSearch = { searchId: first.searchId, page: second.pages.current, requests: done() };
+}
+{
+  const keyword = "論壇公告";
+  const encoded = encodeURIComponent(keyword);
+  const cursor = `${search}&searchid=71&orderby=dateline&ascdesc=desc&searchsubmit=yes`;
+  const initial = `${cursor}&kw=${encoded}`;
+  const page2 = `${cursor}&page=2`;
+  const emptyKeyword = "無匹配內容";
+  const emptyEncoded = encodeURIComponent(emptyKeyword);
+  const submit = (encodedKeyword) => `${search}&srchtxt=${encodedKeyword}&searchsubmit=yes`;
+  const resultPage = (shownKeyword, count, number, pagination = "") => `
+    <script>var discuz_uid = '35';</script>
+    <div class="sttl mbn"><h2>Results: <em>Found ${count} items related to "<span class="emfont">${shownKeyword}</span>"</em></h2></div>
+    <div id="threadlist">${count ? `<ul><li class="pbw"><h3 class="xs3"><a href="forum.php?mod=viewthread&amp;tid=${600 + number}&amp;highlight=${encoded}">Forum announcement</a></h3>
+    <p class="xg1">8 replies and 26 views</p><p>Announcement excerpt</p><p>Forum news</p></li></ul>` : '<p class="emp">Sorry, no matching results found.</p>'}</div>
+    ${pagination}`;
+  const html = (path, body, redirect = "none") => ({ contentType: "text/html", url: url(path), body, redirect });
+  const firstBody = resultPage(keyword, 54, 1, `<div class="pg"><strong>1</strong><a class="nxt" href="${page2.replaceAll("&", "&amp;")}">Next Page</a></div>`);
+  const secondBody = resultPage(keyword, 54, 2, '<div class="pg"><strong>2</strong></div>');
+  const { client, done } = journey([
+    [submit(encoded), {}, html(initial, firstBody, "followed")],
+    [page2, {}, html(page2, secondBody)],
+    [page2, {}, html(`${page2}&kw=${emptyEncoded}`, secondBody, "followed")],
+    [page2, {}, html(page2, resultPage(emptyKeyword, 54, 2, '<div class="pg"><strong>2</strong></div>'))],
+    [submit(emptyEncoded), {}, html(`${cursor.replace("searchid=71", "searchid=72")}&kw=${emptyEncoded}`, resultPage(emptyKeyword, 0, 1), "followed")],
+  ]);
+  const first = await client.submitSearch({ keyword }, nativeRead);
+  assert.equal(first.kind, "search");
+  assert.equal(first.searchId, "71");
+  assert.equal(first.sourceURL, url(initial));
+  assert.equal(first.keyword, keyword);
+  assert.equal(first.count, 54);
+  assert.equal(first.rows[0].id, "601");
+  assert.equal(first.nextURL, url(page2));
+  const second = await client.continueSearch(first);
+  assert.equal(second.kind, "search");
+  assert.equal(second.keyword, keyword);
+  assert.equal(second.pages.current, "2");
+  assert.equal(second.rows[0].id, "602");
+  assert.equal((await client.continueSearch(first)).kind, "invalid");
+  assert.equal((await client.continueSearch(first)).kind, "invalid");
+  const empty = await client.submitSearch({ keyword: emptyKeyword }, nativeRead);
+  assert.equal(empty.kind, "search");
+  assert.deepEqual([empty.searchId, empty.keyword, empty.count, empty.rows, empty.nextURL], ["72", emptyKeyword, 0, [], null]);
+  observations.appFreeDeployedSearchLayout = { keyword: first.keyword, count: first.count, page: second.pages.current, emptyCount: empty.count, requests: done() };
+}
+{
+  const cursor = `${search}&searchid=81&orderby=dateline&ascdesc=desc&searchsubmit=yes`;
+  const page2 = `${cursor}&page=2`;
+  const submit = (seconds) => `${search}&srchtxt=&srchfrom=${seconds}&searchsubmit=yes`;
+  const html = (path, count, number, pagination = "", redirect = "none") => ({
+    url: url(path),
+    contentType: "text/html",
+    redirect,
+    body: `<script>var discuz_uid = '35';</script>
+      <div class="sttl mbn"><h2>Results: <em>Found ${count} related topics</em></h2></div>
+      <div id="threadlist">${count ? `<ul><li class="pbw"><h3 class="xs3"><a href="forum.php?mod=viewthread&amp;tid=${700 + number}">Recent topic</a></h3></li></ul>` : '<p class="emp">Sorry, no matching results found.</p>'}</div>
+      ${pagination}`,
+  });
+  const { client, done } = journey([
+    [submit(604800), {}, html(`${cursor}&kw=`, 596, 1, `<div class="pg"><strong>1</strong><a class="nxt" href="${page2.replaceAll("&", "&amp;")}">Next Page</a></div>`, "followed")],
+    [page2, {}, html(page2, 596, 2, '<div class="pg"><strong>2</strong></div>')],
+    [submit(1), {}, html(`${cursor.replace("searchid=81", "searchid=82")}&kw=`, 0, 1, "", "followed")],
+  ]);
+  for (const sinceSeconds of [0, -1, 0.1, NaN, Infinity, Number.MAX_SAFE_INTEGER + 1]) {
+    assert.equal((await client.submitSearch({ sinceSeconds }, nativeRead)).kind, "invalid");
+  }
+  assert.equal((await client.submitSearch({ boardIds: ["31"] }, nativeRead)).kind, "invalid");
+  const first = await client.submitSearch({ sinceSeconds: 604800 }, nativeRead);
+  assert.equal(first.kind, "search");
+  assert.deepEqual([first.searchId, first.keyword, first.count, first.nextURL], ["81", null, 596, url(page2)]);
+  const second = await client.continueSearch(first);
+  assert.equal(second.kind, "search");
+  assert.deepEqual([second.keyword, second.count, second.pages.current, second.rows[0].id], [null, 596, "2", "702"]);
+  const empty = await client.submitSearch({ sinceSeconds: 1 }, nativeRead);
+  assert.equal(empty.kind, "search");
+  assert.deepEqual([empty.count, empty.keyword, empty.rows, empty.nextURL], [0, null, [], null]);
+  observations.appFreeDateOnlySearch = { count: first.count, page: second.pages.current, emptyCount: empty.count, requests: done() };
+}
+
 console.log(
   JSON.stringify({
     inputs: Object.fromEntries(

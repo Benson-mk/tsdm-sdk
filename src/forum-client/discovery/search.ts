@@ -1,5 +1,6 @@
 import type { ForumTransport } from "../../index.js";
-import { byId, descendants, hasClass, label } from "../html.js";
+import { attr, byId, descendants, hasClass, label } from "../html.js";
+import type { NativeReadOptions } from "../types.js";
 import {
   anchors,
   clean,
@@ -12,6 +13,7 @@ import {
   nativeThread,
   positive,
   receive,
+  receiveNative,
   sameAccount,
   structuredPaging,
   structuredRows,
@@ -73,6 +75,7 @@ function resultTarget(value: string, base: string): URL | null {
           "orderby",
           "ascdesc",
           "searchsubmit",
+          "kw",
           "page",
           "tsdmapp",
           "nodoc",
@@ -105,16 +108,16 @@ function submissionURL(origin: string, query: SearchQuery): URL | null {
     authorName = "",
     authorId,
     boardIds = [],
-    sinceSeconds,
+    sinceSeconds = 0,
     fullText,
     orderBy,
     ascending,
   } = query;
   if (
-    !(keyword.trim() || authorName.trim() || authorId) ||
+    !(keyword.trim() || authorName.trim() || authorId || sinceSeconds > 0) ||
     (authorId !== undefined && !positive(authorId)) ||
     boardIds.some((id) => !positive(id)) ||
-    (sinceSeconds !== undefined && integer(sinceSeconds) === null) ||
+    integer(sinceSeconds) === null ||
     (orderBy && !searchOrder.includes(orderBy))
   )
     return null;
@@ -134,7 +137,7 @@ function submissionURL(origin: string, query: SearchQuery): URL | null {
   params.set("searchsubmit", "yes");
   return url;
 }
-function decodeSearch(received: Received, prior?: SearchPage): SearchResult {
+function decodeSearch(received: Received, native: boolean, prior?: SearchPage): SearchResult {
   const { context, actual, payload, doc } = received;
   const returned = resultTarget(actual.href, actual.href);
   const returnedId = returned?.searchParams.get("searchid");
@@ -215,10 +218,21 @@ function decodeSearch(received: Received, prior?: SearchPage): SearchResult {
   }
   const listing = byId(doc, "threadlist");
   const summary = first(doc, (node) => hasClass(node, "sttl"));
+  const heading = summary && first(summary, (node) => node.tagName === "h2");
+  const deployedCount = label(heading).match(
+    /^Results:\s*Found (\d+) (?:items? related to\b|related topics?$)/i,
+  );
   const countText = label(summary).match(
     /(?:内容|內容|主题|主題)\s*(\d+)\s*个|\b(\d+)\s+(?:results|matches)/i,
   );
-  const count = countText ? Number(countText[1] ?? countText[2]) : null;
+  const visibleCount = deployedCount?.[1] ?? countText?.[1] ?? countText?.[2];
+  const count = visibleCount === undefined ? null : integer(Number(visibleCount));
+  const displayedKeyword = label(summary && first(summary, (node) => hasClass(node, "emfont")));
+  const urlKeyword = returned?.searchParams.get("kw")?.replace(/\s+/g, " ").trim();
+  const keywords = new Set([displayedKeyword, urlKeyword, prior?.keyword].filter(Boolean));
+  if (native && keywords.size > 1)
+    return failure(context, "invalid", "The forum returned a different search keyword.");
+  const keyword = displayedKeyword || (native && urlKeyword) || prior?.keyword || null;
   const entries = listing
     ? descendants(
         listing,
@@ -284,8 +298,6 @@ function decodeSearch(received: Received, prior?: SearchPage): SearchResult {
         template.searchParams.get("ascdesc") || "desc",
         pager.pages.current,
       );
-    const keyword =
-      summary && first(summary, (node) => hasClass(node, "emfont"));
     return {
       ...context,
       ...pager,
@@ -294,7 +306,7 @@ function decodeSearch(received: Received, prior?: SearchPage): SearchResult {
       searchId: id,
       count,
       rows,
-      keyword: keyword ? label(keyword) : (prior?.keyword ?? null),
+      keyword,
       fullText: null,
     };
   }
@@ -306,10 +318,22 @@ function decodeSearch(received: Received, prior?: SearchPage): SearchResult {
 }
 
 export function createSearchReads(origin: string, transport: ForumTransport) {
+  const nativePages = new WeakSet<SearchPage>();
+  function read(requested: URL, native: boolean, accepts: (value: string) => boolean) {
+    return native
+      ? receiveNative(requested, transport, accepts)
+      : receive(requested, transport, true, accepts);
+  }
+  function decode(received: Received, native: boolean, prior?: SearchPage) {
+    const result = decodeSearch(received, native, prior);
+    if (native && result.kind === "search") nativePages.add(result);
+    return result;
+  }
   return {
-    async openSearch(): Promise<DiscoveryFailure> {
+    async openSearch({ representation }: NativeReadOptions = {}): Promise<DiscoveryFailure> {
       const requested = new URL(searchPath, origin);
-      const received = await receive(requested, transport, true, (value) => {
+      const native = representation === "native";
+      const received = await read(requested, native, (value) => {
         const url = searchTarget(value, origin);
         return (
           !!url &&
@@ -318,19 +342,28 @@ export function createSearchReads(origin: string, transport: ForumTransport) {
         );
       });
       if ("kind" in received) return received;
+      if (native && !descendants(received.doc, (node) => node.tagName === "form").some((form) => {
+        const action = searchTarget(attr(form, "action"), requested.href);
+        return action && !action.searchParams.has("searchid") &&
+          first(form, (node) => node.tagName === "input" && attr(node, "name") === "srchtxt");
+      })) return failure(received.context, "incomplete", "The forum did not return a search form.");
       return handoff(
         received.context,
         "Open the native search form to inspect forum controls and restrictions.",
       );
     },
-    async submitSearch(query: SearchQuery): Promise<SearchResult> {
+    async submitSearch(
+      query: SearchQuery,
+      { representation }: NativeReadOptions = {},
+    ): Promise<SearchResult> {
       const requested = submissionURL(origin, query);
       if (!requested)
         return invalid(
           new URL(searchPath, origin).href,
           "Provide valid search criteria before submitting.",
         );
-      const received = await receive(requested, transport, true, (value) => {
+      const native = representation === "native";
+      const received = await read(requested, native, (value) => {
         const url = searchTarget(value, origin);
         return (
           !!url &&
@@ -339,11 +372,12 @@ export function createSearchReads(origin: string, transport: ForumTransport) {
             !!resultTarget(value, origin))
         );
       });
-      return "kind" in received ? received : decodeSearch(received);
+      return "kind" in received ? received : decode(received, native);
     },
     async continueSearch(
       prior: SearchPage,
       destination = prior.nextURL,
+      { representation }: NativeReadOptions = {},
     ): Promise<SearchResult> {
       const requested = destination && resultTarget(destination, origin);
       if (
@@ -355,14 +389,14 @@ export function createSearchReads(origin: string, transport: ForumTransport) {
           prior.sourceURL,
           "Choose a continuation offered by these search results.",
         );
-      const received = await receive(
-        requested,
-        transport,
-        true,
-        (value) =>
-          resultTarget(value, origin)?.searchParams.get("searchid") ===
-          prior.searchId,
-      );
+      const native = representation === "native" || nativePages.has(prior);
+      const received = await read(requested, native, (value) => {
+        const actual = resultTarget(value, origin);
+        return actual?.searchParams.get("searchid") === prior.searchId &&
+          (!native || ["orderby", "ascdesc", "page"].every((key) =>
+            actual.searchParams.get(key) === requested.searchParams.get(key),
+          ));
+      });
       if ("kind" in received) return received;
       if (
         !sameAccount(prior.account, received.context.account) &&
@@ -374,7 +408,14 @@ export function createSearchReads(origin: string, transport: ForumTransport) {
           "invalid",
           "The search viewer changed or could not be established.",
         );
-      return decodeSearch(received, prior);
+      if (native) {
+        const page = requested.searchParams.get("page") ?? "1";
+        const result = decode(received, native, prior);
+        if (result.kind === "search" && result.pages.current !== page)
+          return failure(received.context, "invalid", "The forum returned a different search page.");
+        return result;
+      }
+      return decode(received, native, prior);
     },
   };
 }

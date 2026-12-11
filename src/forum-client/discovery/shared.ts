@@ -99,7 +99,7 @@ export function target(
 }
 export function clean(url: URL): URL {
   const copy = new URL(url);
-  for (const key of ["tsdmapp", "nodoc", "tsdmpreview", "tsdmv"]) {
+  for (const key of ["tsdmapp", "nodoc", "tsdmpreview", "tsdmv", "tsdmform"]) {
     if (copy.searchParams.has(key)) copy.searchParams.delete(key);
   }
   return copy;
@@ -308,6 +308,16 @@ export interface Received {
   payload: Payload | null;
   doc: Node;
   body: string;
+}
+export async function receiveNative(
+  requested: URL,
+  transport: ForumTransport,
+  accepts: (destination: string) => boolean,
+): Promise<Received | DiscoveryFailure> {
+  const result = await receive(clean(requested), transport, false, accepts);
+  return "kind" in result || !result.payload
+    ? result
+    : failure(result.context, "incomplete", "The forum did not return a native page.");
 }
 export async function receive(
   requested: URL,
