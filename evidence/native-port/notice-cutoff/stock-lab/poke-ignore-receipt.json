@@ -1,0 +1,3670 @@
+{
+  "date": "2026-12-12",
+  "discuzCommit": "e5ccfa4cb134981ed7de1f7c0cd8f455224e213c",
+  "archiveSHA256": "d6b2ff9b9d47d350b4052c9add043ccbe9ac7d61a39971f1fc49d65351b378a9",
+  "node": "v26.0.0",
+  "inputs": {
+    "evidence/native-port/notice-cutoff/README.md": "37ecaa6fc4fdfab913d1db4d0845cdab75454eb4cc32a795305ae89691a8c00f",
+    "evidence/native-port/notice-cutoff/alternate-writers.md": "b7adf850d151c76b579a51fbe65e2260ec9f57c58d958db46cb457cd49d6e44b",
+    "evidence/native-port/notice-cutoff/forum_notice/atomic-writer.patch": "728e30e6254191c87f2102a3ce401bb61bedf3eb69cf05f4fbe1f3a621921554",
+    "evidence/native-port/notice-cutoff/forum_notice/authority.php": "54f875f3327e951f46dc1040f7f96d3e9e5dafd5ca297252c9b2237d1b615e14",
+    "evidence/native-port/notice-cutoff/forum_notice/call-notice.patch": "3f3dc1b64f39debd655a83b8be7816e439ef72e3db73767faa2bc694dfb0658e",
+    "evidence/native-port/notice-cutoff/forum_notice/delnotice.patch": "996bee6d1e0ba0b2c0b5d6e7239e1da92d56f4d0f006754214512d229f90fd0f",
+    "evidence/native-port/notice-cutoff/forum_notice/discuz_plugin_forum_notice.json": "8654d36018e9fefbc5957cb90cd6421bb52b7a8d51ecdddad97ee7d87eddfda7",
+    "evidence/native-port/notice-cutoff/forum_notice/follow-cleanup.patch": "7143bd0243ed9922da547af8a83eda3de72a462ff9ab308bfd655f29fe842928",
+    "evidence/native-port/notice-cutoff/forum_notice/follow-cleanup.php": "57b63c322e2a7f64d66545abe039e8848ade49568561691f8f2d9d7cf5c9c9c7",
+    "evidence/native-port/notice-cutoff/forum_notice/notice-page.patch": "9be66cfd9aad2c2a093cdbb3b80ce479dfe3eefdae744fb8d9ccae9e11b09d51",
+    "evidence/native-port/notice-cutoff/forum_notice/notice-page.php": "185bcc8b2fb667bdb33abd278cce847f0a6d6b86a9b765349a90fe9534cd1caa",
+    "evidence/native-port/notice-cutoff/forum_notice/poke-ignore.patch": "c43658f87c42a0281e7ebf838f33b6498c89e2d8c9f89b90cada267b2d1e0f97",
+    "evidence/native-port/notice-cutoff/forum_notice/poke-ignore.php": "ba0818e636eb5336376181a98ff7c91204786e326cfc2e45b5634648dc796834",
+    "evidence/native-port/notice-cutoff/forum_notice/primary-prompt.patch": "f36088bfc5deb6954b2b98485caa1d13ba7a9f2f84ebebd6e750c45fb4aec542",
+    "evidence/native-port/notice-cutoff/forum_notice/quiet-bootstrap.patch": "a1b59631c08a3f77e6715ad107b70b91d004b813bd314d7acd7b9e46b1d03ee3",
+    "evidence/native-port/notice-cutoff/forum_notice/seen.inc.php": "6de5048eb744e5b40fe405e42c1d8537f50965a558c60d75caf8592748da53d4",
+    "evidence/native-port/notice-cutoff/forum_notice/storage.php": "679bf076d6299f2d17ead49d7ea0a14b7e0fbb474c179e805634ed0839169e33",
+    "evidence/native-port/notice-cutoff/forum_notice/unread.inc.php": "ef6a73889680ddc545a67e2b492851db4f4ef0a0e25e0b786da5f0a12e519240",
+    "evidence/native-port/notice-cutoff/forum_notice/visit-comment.patch": "b7ee24c651dfeb2e1796b09cc04b76f307c6a7d20e6c6cd6efe3397bd551c15c",
+    "evidence/native-port/notice-cutoff/stock-lab/Dockerfile.redis": "050859e4ada7b1643154961daa5327175212ccca4360c5b89741e53206fd8575",
+    "evidence/native-port/notice-cutoff/stock-lab/call-notice-cases.mjs": "a549be4d6aacc3588978eb5db04f442dec2627ba70e1630331d7f69254110394",
+    "evidence/native-port/notice-cutoff/stock-lab/compose.yaml": "0b3dcd3a9cfa633138cca8311749c2cc2e6a518a31217a14db5b9f6d98880765",
+    "evidence/native-port/notice-cutoff/stock-lab/consumer.mjs": "8c6574fdba7922f2ff5d40719b37209c169d1c4f1f905ec51ec022c4d9e286df",
+    "evidence/native-port/notice-cutoff/stock-lab/delnotice-cases.mjs": "39fd84ec3a80f4d6231d9537a2d89f9fd149e80d466287df7eb27aca795767f4",
+    "evidence/native-port/notice-cutoff/stock-lab/delnotice-races.mjs": "034a326a6792eed59569cd604ccb40f5afc2cdd243b12a0a31e9ffbf5cb66f17",
+    "evidence/native-port/notice-cutoff/stock-lab/follow-cleanup-cases.mjs": "83daf5a2d503879de7f6d1a17e5e33ccc54e38b1dd5ecc408e7a5b2e4b117e91",
+    "evidence/native-port/notice-cutoff/stock-lab/notice-page-cases.mjs": "8c48891d2eaf8b4af36ea4bdf3f07ae2d817e2780ad30e6b1540d688b8eaa975",
+    "evidence/native-port/notice-cutoff/stock-lab/poke-ignore-cases.mjs": "ebe602490cfde2762dd631255b1b7a9c279316f877e250076174ade49e8e5207",
+    "evidence/native-port/notice-cutoff/stock-lab/poke-ignore-fixture.php": "1227677ce18726ccf35a8e5af38b90f7188cd2e92a1655ddae77e986c2fff9ce",
+    "evidence/native-port/notice-cutoff/stock-lab/poke.stock.sha256": "2f61a514a1fd062fe1691893db9f31346e498b55b81301648ea38d237297a333",
+    "evidence/native-port/notice-cutoff/stock-lab/races.mjs": "2666353ead62db43178fe41bd5ccd711eeada61e9b81425022d4364877e4193c",
+    "evidence/native-port/notice-cutoff/stock-lab/redis-compose.yaml": "e16bf938a1b4773ab4331ad03c72b1c445a3005600374f2f65d79b898389c10b",
+    "evidence/native-port/notice-cutoff/stock-lab/replay.sh": "c6af26b9e15a1f6e1f0cf0b7a76256da0a06a472fc23ef1953ceff66dea33d82",
+    "evidence/native-port/notice-cutoff/stock-lab/state.php": "595ffa1f299df58c3192baf635a720f41b7986cba6072c39fe4c2530bd99b78c",
+    "evidence/native-port/notice-cutoff/stock-lab/stock.sha256": "7d7b12b2dba66d04b209b147dba401ec1101ee45add6ad68253add84fdbff9cd",
+    "evidence/native-port/notice-cutoff/stock-lab/visit-comment-cases.mjs": "27ce32064d19aeb70f1c374f1f62d5857efbbdcb5b3c1e55faf596e888ab3c53",
+    "evidence/native-port/notice-cutoff/stock-lab/visit-comment-fixture.php": "18e14874d15560fb26780f15f4d3f70fb56a6308fbf1af69bd66bff8a396b265",
+    "evidence/native-port/space-stock-lab/Dockerfile": "4a5a618f1728ca87958995cfcf103e777d4bda04f1cd76361e713018f35238f6",
+    "evidence/native-port/space-stock-lab/compose.yaml": "0284389c4f84528738c4d36febd10f0088fc0fe4846a04e14d98ddfc14b0e43b",
+    "evidence/native-port/space-stock-lab/configure.php": "06b73fd88e75750130a29f884194f9b5a075e852cd0f0ae0daa941fdf1406503",
+    "evidence/native-port/space-stock-lab/https.mjs": "3f7f088f197c18b9a18728d8414fbb24f4033e4f780ccb3a675d97bcc390c6c5",
+    "evidence/native-port/space-stock-lab/space-greeting-fixture.php": "3bafb0d7e32a2acc53f58ec5d1d989a78fb9af89a3711eabae94bca86a682147",
+    "evidence/native-port/space-stock-lab/stock.sha256": "ac5fade24354c7987f3767d04d34ce2ab6ff398e5a75da8424d13cf475088fe0",
+    "evidence/native-port/visit-lab/compose.yaml": "76140eada00cf039f7c7cbebea25fec67f55715f8af3b67c0044d8002ba69276",
+    "evidence/native-port/visit-lab/fixture.php": "ec15ec46c26103cf25bb401464ec906b96a275c62e2b1c77ffcde59ccdf8dc15",
+    "evidence/native-port/visit-lab/visit.stock.sha256": "aa4a06d241bd85369703bddd99099cc3ecfddaf45c80d8b1186491d0f388c1d5"
+  },
+  "projectionColumns": {
+    "pending": ["uid", "fromuid"],
+    "archive": ["pid", "uid", "fromuid"],
+    "notices": ["id", "uid", "type", "authorid", "new", "dateline", "from_num"],
+    "prompts": ["uid", "newprompt", "newpm"],
+    "maps": ["uid", "data"]
+  },
+  "runs": {
+    "sql": {
+      "configuration": {
+        "keyConfigured": true,
+        "writerInstalled": true,
+        "driver": "db_driver_mysqli"
+      },
+      "candidateApplied": true,
+      "cache": "sql-only",
+      "checks": ["Ignore one preserves scoped stock effects", "Ignore All keeps named-author notices", "Notice delete failure rolls back the native inbox change", "Ignore first at cutoff", "Acknowledgment first at cutoff", "Acknowledgment first with older history"],
+      "appAttempts": 0,
+      "requests": [
+        {
+          "member": "1",
+          "method": "GET",
+          "path": "/home.php?mod=spacecp&ac=poke",
+          "status": 200
+        },
+        {
+          "member": "1",
+          "method": "GET",
+          "path": "/home.php?mod=spacecp&ac=poke&op=ignore&uid=2&handlekey=pokeignore&inajax=1&infloat=yes",
+          "status": 200
+        },
+        {
+          "member": "1",
+          "method": "POST",
+          "path": "/home.php?mod=spacecp&ac=poke&op=ignore&uid=2&inajax=1",
+          "status": 200
+        },
+        {
+          "member": "1",
+          "method": "GET",
+          "path": "/home.php?mod=spacecp&ac=poke",
+          "status": 200
+        },
+        {
+          "member": "2",
+          "method": "GET",
+          "path": "/home.php?mod=spacecp&ac=poke",
+          "status": 200
+        },
+        {
+          "member": "3",
+          "method": "GET",
+          "path": "/home.php?mod=spacecp&ac=poke",
+          "status": 200
+        },
+        {
+          "member": "1",
+          "method": "GET",
+          "path": "/home.php?mod=spacecp&ac=poke",
+          "status": 200
+        },
+        {
+          "member": "1",
+          "method": "GET",
+          "path": "/home.php?mod=spacecp&ac=poke&op=ignore&handlekey=allignore&inajax=1&infloat=yes",
+          "status": 200
+        },
+        {
+          "member": "1",
+          "method": "POST",
+          "path": "/home.php?mod=spacecp&ac=poke&op=ignore&uid=0&inajax=1",
+          "status": 200
+        },
+        {
+          "member": "1",
+          "method": "GET",
+          "path": "/home.php?mod=spacecp&ac=poke",
+          "status": 200
+        },
+        {
+          "member": "2",
+          "method": "GET",
+          "path": "/home.php?mod=spacecp&ac=poke",
+          "status": 200
+        },
+        {
+          "member": "3",
+          "method": "GET",
+          "path": "/home.php?mod=spacecp&ac=poke",
+          "status": 200
+        },
+        {
+          "member": "1",
+          "method": "GET",
+          "path": "/home.php?mod=spacecp&ac=poke",
+          "status": 200
+        },
+        {
+          "member": "1",
+          "method": "GET",
+          "path": "/home.php?mod=spacecp&ac=poke&op=ignore&uid=2&handlekey=pokeignore&inajax=1&infloat=yes",
+          "status": 200
+        },
+        {
+          "member": "1",
+          "method": "POST",
+          "path": "/home.php?mod=spacecp&ac=poke&op=ignore&uid=2&inajax=1",
+          "status": 503
+        },
+        {
+          "member": "1",
+          "method": "GET",
+          "path": "/home.php?mod=spacecp&ac=poke",
+          "status": 200
+        },
+        {
+          "member": "2",
+          "method": "GET",
+          "path": "/home.php?mod=spacecp&ac=poke",
+          "status": 200
+        },
+        {
+          "member": "3",
+          "method": "GET",
+          "path": "/home.php?mod=spacecp&ac=poke",
+          "status": 200
+        },
+        {
+          "member": "1",
+          "method": "GET",
+          "path": "/home.php?mod=spacecp&ac=poke",
+          "status": 200
+        },
+        {
+          "member": "1",
+          "method": "GET",
+          "path": "/home.php?mod=spacecp&ac=poke&op=ignore&uid=2&handlekey=pokeignore&inajax=1&infloat=yes",
+          "status": 200
+        },
+        {
+          "member": "1",
+          "method": "POST",
+          "path": "/home.php?mod=spacecp&ac=poke&op=ignore&uid=2&inajax=1",
+          "status": 200
+        },
+        {
+          "member": "1",
+          "method": "GET",
+          "path": "/home.php?mod=spacecp&ac=poke",
+          "status": 200
+        },
+        {
+          "member": "2",
+          "method": "GET",
+          "path": "/home.php?mod=spacecp&ac=poke",
+          "status": 200
+        },
+        {
+          "member": "3",
+          "method": "GET",
+          "path": "/home.php?mod=spacecp&ac=poke",
+          "status": 200
+        },
+        {
+          "member": "1",
+          "method": "GET",
+          "path": "/home.php?mod=spacecp&ac=poke",
+          "status": 200
+        },
+        {
+          "member": "1",
+          "method": "GET",
+          "path": "/home.php?mod=spacecp&ac=poke&op=ignore&uid=2&handlekey=pokeignore&inajax=1&infloat=yes",
+          "status": 200
+        },
+        {
+          "member": "1",
+          "method": "POST",
+          "path": "/home.php?mod=spacecp&ac=poke&op=ignore&uid=2&inajax=1",
+          "status": 200
+        },
+        {
+          "member": "1",
+          "method": "GET",
+          "path": "/home.php?mod=spacecp&ac=poke",
+          "status": 200
+        },
+        {
+          "member": "2",
+          "method": "GET",
+          "path": "/home.php?mod=spacecp&ac=poke",
+          "status": 200
+        },
+        {
+          "member": "3",
+          "method": "GET",
+          "path": "/home.php?mod=spacecp&ac=poke",
+          "status": 200
+        },
+        {
+          "member": "1",
+          "method": "GET",
+          "path": "/home.php?mod=spacecp&ac=poke",
+          "status": 200
+        },
+        {
+          "member": "1",
+          "method": "GET",
+          "path": "/home.php?mod=spacecp&ac=poke&op=ignore&uid=2&handlekey=pokeignore&inajax=1&infloat=yes",
+          "status": 200
+        },
+        {
+          "member": "1",
+          "method": "POST",
+          "path": "/home.php?mod=spacecp&ac=poke&op=ignore&uid=2&inajax=1",
+          "status": 200
+        },
+        {
+          "member": "1",
+          "method": "GET",
+          "path": "/home.php?mod=spacecp&ac=poke",
+          "status": 200
+        },
+        {
+          "member": "2",
+          "method": "GET",
+          "path": "/home.php?mod=spacecp&ac=poke",
+          "status": 200
+        },
+        {
+          "member": "3",
+          "method": "GET",
+          "path": "/home.php?mod=spacecp&ac=poke",
+          "status": 200
+        }
+      ],
+      "noticeRequests": [
+        {
+          "method": "GET",
+          "path": "/plugin.php?id=forum_notice%3Aunread&since=0&limit=200",
+          "status": 200,
+          "continuation": false,
+          "acknowledgement": false,
+          "nativePage": false,
+          "authority": {
+            "present": true,
+            "exactTime": true,
+            "hashValid": true
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/plugin.php?id=forum_notice%3Aunread&since=0&limit=200",
+          "status": 200,
+          "continuation": false,
+          "acknowledgement": false,
+          "nativePage": false,
+          "authority": {
+            "present": true,
+            "exactTime": true,
+            "hashValid": true
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/plugin.php?id=forum_notice%3Aunread&since=0&limit=200",
+          "status": 200,
+          "continuation": false,
+          "acknowledgement": false,
+          "nativePage": false,
+          "authority": {
+            "present": true,
+            "exactTime": true,
+            "hashValid": true
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/plugin.php?id=forum_notice%3Aunread&since=0&limit=200",
+          "status": 200,
+          "continuation": false,
+          "acknowledgement": false,
+          "nativePage": false,
+          "authority": {
+            "present": true,
+            "exactTime": true,
+            "hashValid": true
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/plugin.php?id=forum_notice%3Aunread&since=0&limit=200",
+          "status": 200,
+          "continuation": false,
+          "acknowledgement": false,
+          "nativePage": false,
+          "authority": {
+            "present": true,
+            "exactTime": true,
+            "hashValid": true
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/plugin.php?id=forum_notice%3Aunread&since=0&limit=200",
+          "status": 200,
+          "continuation": false,
+          "acknowledgement": false,
+          "nativePage": false,
+          "authority": {
+            "present": true,
+            "exactTime": true,
+            "hashValid": true
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/plugin.php?id=forum_notice%3Aunread&since=0&limit=200",
+          "status": 200,
+          "continuation": false,
+          "acknowledgement": false,
+          "nativePage": false,
+          "authority": {
+            "present": true,
+            "exactTime": true,
+            "hashValid": true
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/plugin.php?id=forum_notice%3Aunread&since=0&limit=200",
+          "status": 200,
+          "continuation": false,
+          "acknowledgement": false,
+          "nativePage": false,
+          "authority": {
+            "present": true,
+            "exactTime": true,
+            "hashValid": true
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/plugin.php?id=forum_notice%3Aunread&since=0&limit=200",
+          "status": 200,
+          "continuation": false,
+          "acknowledgement": false,
+          "nativePage": false,
+          "authority": {
+            "present": true,
+            "exactTime": true,
+            "hashValid": true
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/plugin.php?id=forum_notice%3Aunread&since=0&limit=200",
+          "status": 200,
+          "continuation": false,
+          "acknowledgement": false,
+          "nativePage": false,
+          "authority": {
+            "present": true,
+            "exactTime": true,
+            "hashValid": true
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/plugin.php?id=forum_notice%3Aseen",
+          "status": 200,
+          "continuation": false,
+          "acknowledgement": true,
+          "nativePage": false
+        },
+        {
+          "method": "GET",
+          "path": "/plugin.php?id=forum_notice%3Aunread&since=0&limit=200",
+          "status": 200,
+          "continuation": false,
+          "acknowledgement": false,
+          "nativePage": false,
+          "authority": {
+            "present": true,
+            "exactTime": true,
+            "hashValid": true
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/plugin.php?id=forum_notice%3Aunread&since=0&limit=200",
+          "status": 200,
+          "continuation": false,
+          "acknowledgement": false,
+          "nativePage": false,
+          "authority": {
+            "present": true,
+            "exactTime": true,
+            "hashValid": true
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/plugin.php?id=forum_notice%3Aunread&since=0&limit=200",
+          "status": 200,
+          "continuation": false,
+          "acknowledgement": false,
+          "nativePage": false,
+          "authority": {
+            "present": true,
+            "exactTime": true,
+            "hashValid": true
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/plugin.php?id=forum_notice%3Aunread&since=0&limit=200",
+          "status": 200,
+          "continuation": false,
+          "acknowledgement": false,
+          "nativePage": false,
+          "authority": {
+            "present": true,
+            "exactTime": true,
+            "hashValid": true
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/plugin.php?id=forum_notice%3Aseen",
+          "status": 200,
+          "continuation": false,
+          "acknowledgement": true,
+          "nativePage": false
+        },
+        {
+          "method": "GET",
+          "path": "/plugin.php?id=forum_notice%3Aunread&since=0&limit=200",
+          "status": 200,
+          "continuation": false,
+          "acknowledgement": false,
+          "nativePage": false,
+          "authority": {
+            "present": true,
+            "exactTime": true,
+            "hashValid": true
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/plugin.php?id=forum_notice%3Aunread&since=0&limit=200",
+          "status": 200,
+          "continuation": false,
+          "acknowledgement": false,
+          "nativePage": false,
+          "authority": {
+            "present": true,
+            "exactTime": true,
+            "hashValid": true
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/plugin.php?id=forum_notice%3Aunread&since=0&limit=200",
+          "status": 200,
+          "continuation": false,
+          "acknowledgement": false,
+          "nativePage": false,
+          "authority": {
+            "present": true,
+            "exactTime": true,
+            "hashValid": true
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/plugin.php?id=forum_notice%3Aunread&since=0&limit=200",
+          "status": 200,
+          "continuation": false,
+          "acknowledgement": false,
+          "nativePage": false,
+          "authority": {
+            "present": true,
+            "exactTime": true,
+            "hashValid": true
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/plugin.php?id=forum_notice%3Aseen",
+          "status": 200,
+          "continuation": false,
+          "acknowledgement": true,
+          "nativePage": false
+        },
+        {
+          "method": "GET",
+          "path": "/plugin.php?id=forum_notice%3Aunread&since=0&limit=200",
+          "status": 200,
+          "continuation": false,
+          "acknowledgement": false,
+          "nativePage": false,
+          "authority": {
+            "present": true,
+            "exactTime": true,
+            "hashValid": true
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/plugin.php?id=forum_notice%3Aunread&since=0&limit=200",
+          "status": 200,
+          "continuation": false,
+          "acknowledgement": false,
+          "nativePage": false,
+          "authority": {
+            "present": true,
+            "exactTime": true,
+            "hashValid": true
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/plugin.php?id=forum_notice%3Aunread&since=0&limit=200",
+          "status": 200,
+          "continuation": false,
+          "acknowledgement": false,
+          "nativePage": false,
+          "authority": {
+            "present": true,
+            "exactTime": true,
+            "hashValid": true
+          }
+        }
+      ],
+      "exitCode": 0,
+      "failures": [],
+      "parity": [
+        {
+          "sender": 2,
+          "before": {
+            "pending": [
+              [1, 2],
+              [1, 3],
+              [2, 1],
+              [2, 3]
+            ],
+            "archive": [
+              [1, 1, 2],
+              [2, 1, 3],
+              [3, 2, 1],
+              [4, 2, 3]
+            ],
+            "notices": [
+              ["1", 1, "poke", 2, 1, 1797018006, 2],
+              ["2", 1, "poke", 3, 1, 1797018006, 2],
+              ["3", 1, "poke", 2, 0, 1797018006, 0],
+              ["4", 1, "poke", 0, 0, 1797018006, 0],
+              ["5", 1, "comment", 2, 1, 1797018006, 2],
+              ["6", 2, "poke", 1, 1, 1797018006, 2],
+              ["7", 2, "poke", 3, 1, 1797018006, 2],
+              ["8", 3, "system", 0, 1, 1797018006, 2]
+            ],
+            "prompts": [
+              [1, 3, 7],
+              [2, 2, 3],
+              [3, 1, 5]
+            ],
+            "maps": [
+              [1, "a:2:{s:4:\"poke\";i:2;s:7:\"comment\";i:1;}"],
+              [2, "a:1:{s:4:\"poke\";i:2;}"],
+              [3, "a:1:{s:6:\"system\";i:1;}"]
+            ]
+          },
+          "after": {
+            "pending": [
+              [1, 3],
+              [2, 1],
+              [2, 3]
+            ],
+            "archive": [
+              [1, 1, 2],
+              [2, 1, 3],
+              [3, 2, 1],
+              [4, 2, 3]
+            ],
+            "notices": [
+              ["2", 1, "poke", 3, 1, 1797018006, 2],
+              ["4", 1, "poke", 0, 0, 1797018006, 0],
+              ["5", 1, "comment", 2, 1, 1797018006, 2],
+              ["6", 2, "poke", 1, 1, 1797018006, 2],
+              ["7", 2, "poke", 3, 1, 1797018006, 2],
+              ["8", 3, "system", 0, 1, 1797018006, 2]
+            ],
+            "prompts": [
+              [1, 3, 7],
+              [2, 2, 3],
+              [3, 1, 5]
+            ],
+            "maps": [
+              [1, "a:2:{s:4:\"poke\";i:2;s:7:\"comment\";i:1;}"],
+              [2, "a:1:{s:4:\"poke\";i:2;}"],
+              [3, "a:1:{s:6:\"system\";i:1;}"]
+            ]
+          }
+        },
+        {
+          "sender": 0,
+          "before": {
+            "pending": [
+              [1, 2],
+              [1, 3],
+              [2, 1],
+              [2, 3]
+            ],
+            "archive": [
+              [5, 1, 2],
+              [6, 1, 3],
+              [7, 2, 1],
+              [8, 2, 3]
+            ],
+            "notices": [
+              ["9", 1, "poke", 2, 1, 1797018007, 2],
+              ["10", 1, "poke", 3, 1, 1797018007, 2],
+              ["11", 1, "poke", 2, 0, 1797018007, 0],
+              ["12", 1, "poke", 0, 0, 1797018007, 0],
+              ["13", 1, "comment", 2, 1, 1797018007, 2],
+              ["14", 2, "poke", 1, 1, 1797018007, 2],
+              ["15", 2, "poke", 3, 1, 1797018007, 2],
+              ["16", 3, "system", 0, 1, 1797018007, 2]
+            ],
+            "prompts": [
+              [1, 3, 7],
+              [2, 2, 3],
+              [3, 1, 5]
+            ],
+            "maps": [
+              [1, "a:2:{s:4:\"poke\";i:2;s:7:\"comment\";i:1;}"],
+              [2, "a:1:{s:4:\"poke\";i:2;}"],
+              [3, "a:1:{s:6:\"system\";i:1;}"]
+            ]
+          },
+          "after": {
+            "pending": [
+              [2, 1],
+              [2, 3]
+            ],
+            "archive": [
+              [5, 1, 2],
+              [6, 1, 3],
+              [7, 2, 1],
+              [8, 2, 3]
+            ],
+            "notices": [
+              ["9", 1, "poke", 2, 1, 1797018007, 2],
+              ["10", 1, "poke", 3, 1, 1797018007, 2],
+              ["11", 1, "poke", 2, 0, 1797018007, 0],
+              ["13", 1, "comment", 2, 1, 1797018007, 2],
+              ["14", 2, "poke", 1, 1, 1797018007, 2],
+              ["15", 2, "poke", 3, 1, 1797018007, 2],
+              ["16", 3, "system", 0, 1, 1797018007, 2]
+            ],
+            "prompts": [
+              [1, 3, 7],
+              [2, 2, 3],
+              [3, 1, 5]
+            ],
+            "maps": [
+              [1, "a:2:{s:4:\"poke\";i:2;s:7:\"comment\";i:1;}"],
+              [2, "a:1:{s:4:\"poke\";i:2;}"],
+              [3, "a:1:{s:6:\"system\";i:1;}"]
+            ]
+          }
+        }
+      ],
+      "races": [
+        {
+          "order": "Ignore first at cutoff",
+          "cutoff": 1797018067,
+          "target": "25",
+          "firstEdge": {
+            "requester": "88",
+            "blocker": "87",
+            "table": "pre_home_notification",
+            "index": "PRIMARY",
+            "record": "25"
+          },
+          "secondEdge": {
+            "requester": "90",
+            "blocker": "88",
+            "table": "pre_common_member",
+            "index": "PRIMARY",
+            "record": "1"
+          },
+          "acknowledgment": {
+            "kind": "cleared"
+          },
+          "deadlocks": 0,
+          "result": {
+            "kind": "confirmed",
+            "action": "ignore-greeting",
+            "messageKey": null,
+            "destination": null,
+            "savedName": null
+          },
+          "before": {
+            "pending": [
+              [1, 2],
+              [1, 3],
+              [2, 1],
+              [2, 3]
+            ],
+            "archive": [
+              [13, 1, 2],
+              [14, 1, 3],
+              [15, 2, 1],
+              [16, 2, 3]
+            ],
+            "notices": [
+              ["25", 1, "poke", 2, 1, 1797018067, 2],
+              ["26", 1, "poke", 3, 1, 1797018007, 2],
+              ["27", 1, "poke", 2, 0, 1797018007, 0],
+              ["28", 1, "poke", 0, 0, 1797018007, 0],
+              ["29", 1, "comment", 2, 1, 1797018007, 2],
+              ["30", 2, "poke", 1, 1, 1797018007, 2],
+              ["31", 2, "poke", 3, 1, 1797018007, 2],
+              ["32", 3, "system", 0, 1, 1797018007, 2]
+            ],
+            "prompts": [
+              [1, 3, 7],
+              [2, 2, 3],
+              [3, 1, 5]
+            ],
+            "maps": [
+              [1, "a:2:{s:4:\"poke\";i:2;s:7:\"comment\";i:1;}"],
+              [2, "a:1:{s:4:\"poke\";i:2;}"],
+              [3, "a:1:{s:6:\"system\";i:1;}"]
+            ]
+          },
+          "held": {
+            "pending": [
+              [1, 2],
+              [1, 3],
+              [2, 1],
+              [2, 3]
+            ],
+            "archive": [
+              [13, 1, 2],
+              [14, 1, 3],
+              [15, 2, 1],
+              [16, 2, 3]
+            ],
+            "notices": [
+              ["25", 1, "poke", 2, 1, 1797018067, 2],
+              ["26", 1, "poke", 3, 1, 1797018007, 2],
+              ["27", 1, "poke", 2, 0, 1797018007, 0],
+              ["28", 1, "poke", 0, 0, 1797018007, 0],
+              ["29", 1, "comment", 2, 1, 1797018007, 2],
+              ["30", 2, "poke", 1, 1, 1797018007, 2],
+              ["31", 2, "poke", 3, 1, 1797018007, 2],
+              ["32", 3, "system", 0, 1, 1797018007, 2]
+            ],
+            "prompts": [
+              [1, 3, 7],
+              [2, 2, 3],
+              [3, 1, 5]
+            ],
+            "maps": [
+              [1, "a:2:{s:4:\"poke\";i:2;s:7:\"comment\";i:1;}"],
+              [2, "a:1:{s:4:\"poke\";i:2;}"],
+              [3, "a:1:{s:6:\"system\";i:1;}"]
+            ]
+          },
+          "after": {
+            "pending": [
+              [1, 3],
+              [2, 1],
+              [2, 3]
+            ],
+            "archive": [
+              [13, 1, 2],
+              [14, 1, 3],
+              [15, 2, 1],
+              [16, 2, 3]
+            ],
+            "notices": [
+              ["26", 1, "poke", 3, 0, 1797018007, 0],
+              ["28", 1, "poke", 0, 0, 1797018007, 0],
+              ["29", 1, "comment", 2, 0, 1797018007, 0],
+              ["30", 2, "poke", 1, 1, 1797018007, 2],
+              ["31", 2, "poke", 3, 1, 1797018007, 2],
+              ["32", 3, "system", 0, 1, 1797018007, 2]
+            ],
+            "prompts": [
+              [1, 0, 7],
+              [2, 2, 3],
+              [3, 1, 5]
+            ],
+            "maps": [
+              [2, "a:1:{s:4:\"poke\";i:2;}"],
+              [3, "a:1:{s:6:\"system\";i:1;}"]
+            ]
+          }
+        },
+        {
+          "order": "Acknowledgment first at cutoff",
+          "cutoff": 1797018068,
+          "target": "33",
+          "firstEdge": {
+            "requester": "113",
+            "blocker": "112",
+            "table": "pre_home_notification",
+            "index": "PRIMARY",
+            "record": "33"
+          },
+          "secondEdge": {
+            "requester": "115",
+            "blocker": "113",
+            "table": "pre_common_member",
+            "index": "PRIMARY",
+            "record": "1"
+          },
+          "acknowledgment": {
+            "kind": "newer-unread"
+          },
+          "deadlocks": 0,
+          "result": {
+            "kind": "confirmed",
+            "action": "ignore-greeting",
+            "messageKey": null,
+            "destination": null,
+            "savedName": null
+          },
+          "before": {
+            "pending": [
+              [1, 2],
+              [1, 3],
+              [2, 1],
+              [2, 3]
+            ],
+            "archive": [
+              [17, 1, 2],
+              [18, 1, 3],
+              [19, 2, 1],
+              [20, 2, 3]
+            ],
+            "notices": [
+              ["33", 1, "poke", 2, 1, 1797018068, 2],
+              ["34", 1, "poke", 3, 1, 1797018008, 2],
+              ["35", 1, "poke", 2, 0, 1797018008, 0],
+              ["36", 1, "poke", 0, 0, 1797018008, 0],
+              ["37", 1, "comment", 2, 1, 1797018008, 2],
+              ["38", 2, "poke", 1, 1, 1797018008, 2],
+              ["39", 2, "poke", 3, 1, 1797018008, 2],
+              ["40", 3, "system", 0, 1, 1797018008, 2]
+            ],
+            "prompts": [
+              [1, 3, 7],
+              [2, 2, 3],
+              [3, 1, 5]
+            ],
+            "maps": [
+              [1, "a:2:{s:4:\"poke\";i:2;s:7:\"comment\";i:1;}"],
+              [2, "a:1:{s:4:\"poke\";i:2;}"],
+              [3, "a:1:{s:6:\"system\";i:1;}"]
+            ]
+          },
+          "held": {
+            "pending": [
+              [1, 2],
+              [1, 3],
+              [2, 1],
+              [2, 3]
+            ],
+            "archive": [
+              [17, 1, 2],
+              [18, 1, 3],
+              [19, 2, 1],
+              [20, 2, 3]
+            ],
+            "notices": [
+              ["33", 1, "poke", 2, 1, 1797018068, 2],
+              ["34", 1, "poke", 3, 1, 1797018008, 2],
+              ["35", 1, "poke", 2, 0, 1797018008, 0],
+              ["36", 1, "poke", 0, 0, 1797018008, 0],
+              ["37", 1, "comment", 2, 1, 1797018008, 2],
+              ["38", 2, "poke", 1, 1, 1797018008, 2],
+              ["39", 2, "poke", 3, 1, 1797018008, 2],
+              ["40", 3, "system", 0, 1, 1797018008, 2]
+            ],
+            "prompts": [
+              [1, 3, 7],
+              [2, 2, 3],
+              [3, 1, 5]
+            ],
+            "maps": [
+              [1, "a:2:{s:4:\"poke\";i:2;s:7:\"comment\";i:1;}"],
+              [2, "a:1:{s:4:\"poke\";i:2;}"],
+              [3, "a:1:{s:6:\"system\";i:1;}"]
+            ]
+          },
+          "after": {
+            "pending": [
+              [1, 3],
+              [2, 1],
+              [2, 3]
+            ],
+            "archive": [
+              [17, 1, 2],
+              [18, 1, 3],
+              [19, 2, 1],
+              [20, 2, 3]
+            ],
+            "notices": [
+              ["34", 1, "poke", 3, 1, 1797018008, 2],
+              ["36", 1, "poke", 0, 0, 1797018008, 0],
+              ["37", 1, "comment", 2, 1, 1797018008, 2],
+              ["38", 2, "poke", 1, 1, 1797018008, 2],
+              ["39", 2, "poke", 3, 1, 1797018008, 2],
+              ["40", 3, "system", 0, 1, 1797018008, 2]
+            ],
+            "prompts": [
+              [1, 3, 7],
+              [2, 2, 3],
+              [3, 1, 5]
+            ],
+            "maps": [
+              [1, "a:2:{s:4:\"poke\";i:2;s:7:\"comment\";i:1;}"],
+              [2, "a:1:{s:4:\"poke\";i:2;}"],
+              [3, "a:1:{s:6:\"system\";i:1;}"]
+            ]
+          }
+        },
+        {
+          "order": "Acknowledgment first with older history",
+          "cutoff": 1797018069,
+          "target": "41",
+          "firstEdge": {
+            "requester": "139",
+            "blocker": "138",
+            "table": "pre_home_notification",
+            "index": "PRIMARY",
+            "record": "41"
+          },
+          "secondEdge": {
+            "requester": "141",
+            "blocker": "139",
+            "table": "pre_common_member",
+            "index": "PRIMARY",
+            "record": "1"
+          },
+          "acknowledgment": {
+            "kind": "cleared"
+          },
+          "deadlocks": 0,
+          "result": {
+            "kind": "confirmed",
+            "action": "ignore-greeting",
+            "messageKey": null,
+            "destination": null,
+            "savedName": null
+          },
+          "before": {
+            "pending": [
+              [1, 2],
+              [1, 3],
+              [2, 1],
+              [2, 3]
+            ],
+            "archive": [
+              [21, 1, 2],
+              [22, 1, 3],
+              [23, 2, 1],
+              [24, 2, 3]
+            ],
+            "notices": [
+              ["41", 1, "poke", 2, 1, 1797018009, 2],
+              ["42", 1, "poke", 3, 1, 1797018009, 2],
+              ["43", 1, "poke", 2, 0, 1797018009, 0],
+              ["44", 1, "poke", 0, 0, 1797018009, 0],
+              ["45", 1, "comment", 2, 1, 1797018009, 2],
+              ["46", 2, "poke", 1, 1, 1797018009, 2],
+              ["47", 2, "poke", 3, 1, 1797018009, 2],
+              ["48", 3, "system", 0, 1, 1797018009, 2]
+            ],
+            "prompts": [
+              [1, 3, 7],
+              [2, 2, 3],
+              [3, 1, 5]
+            ],
+            "maps": [
+              [1, "a:2:{s:4:\"poke\";i:2;s:7:\"comment\";i:1;}"],
+              [2, "a:1:{s:4:\"poke\";i:2;}"],
+              [3, "a:1:{s:6:\"system\";i:1;}"]
+            ]
+          },
+          "held": {
+            "pending": [
+              [1, 2],
+              [1, 3],
+              [2, 1],
+              [2, 3]
+            ],
+            "archive": [
+              [21, 1, 2],
+              [22, 1, 3],
+              [23, 2, 1],
+              [24, 2, 3]
+            ],
+            "notices": [
+              ["41", 1, "poke", 2, 1, 1797018009, 2],
+              ["42", 1, "poke", 3, 1, 1797018009, 2],
+              ["43", 1, "poke", 2, 0, 1797018009, 0],
+              ["44", 1, "poke", 0, 0, 1797018009, 0],
+              ["45", 1, "comment", 2, 1, 1797018009, 2],
+              ["46", 2, "poke", 1, 1, 1797018009, 2],
+              ["47", 2, "poke", 3, 1, 1797018009, 2],
+              ["48", 3, "system", 0, 1, 1797018009, 2]
+            ],
+            "prompts": [
+              [1, 3, 7],
+              [2, 2, 3],
+              [3, 1, 5]
+            ],
+            "maps": [
+              [1, "a:2:{s:4:\"poke\";i:2;s:7:\"comment\";i:1;}"],
+              [2, "a:1:{s:4:\"poke\";i:2;}"],
+              [3, "a:1:{s:6:\"system\";i:1;}"]
+            ]
+          },
+          "after": {
+            "pending": [
+              [1, 3],
+              [2, 1],
+              [2, 3]
+            ],
+            "archive": [
+              [21, 1, 2],
+              [22, 1, 3],
+              [23, 2, 1],
+              [24, 2, 3]
+            ],
+            "notices": [
+              ["42", 1, "poke", 3, 0, 1797018009, 0],
+              ["44", 1, "poke", 0, 0, 1797018009, 0],
+              ["45", 1, "comment", 2, 0, 1797018009, 0],
+              ["46", 2, "poke", 1, 1, 1797018009, 2],
+              ["47", 2, "poke", 3, 1, 1797018009, 2],
+              ["48", 3, "system", 0, 1, 1797018009, 2]
+            ],
+            "prompts": [
+              [1, 0, 7],
+              [2, 2, 3],
+              [3, 1, 5]
+            ],
+            "maps": [
+              [2, "a:1:{s:4:\"poke\";i:2;}"],
+              [3, "a:1:{s:6:\"system\";i:1;}"]
+            ]
+          }
+        }
+      ],
+      "rollback": {
+        "before": {
+          "pending": [
+            [1, 2],
+            [1, 3],
+            [2, 1],
+            [2, 3]
+          ],
+          "archive": [
+            [9, 1, 2],
+            [10, 1, 3],
+            [11, 2, 1],
+            [12, 2, 3]
+          ],
+          "notices": [
+            ["17", 1, "poke", 2, 1, 1797018007, 2],
+            ["18", 1, "poke", 3, 1, 1797018007, 2],
+            ["19", 1, "poke", 2, 0, 1797018007, 0],
+            ["20", 1, "poke", 0, 0, 1797018007, 0],
+            ["21", 1, "comment", 2, 1, 1797018007, 2],
+            ["22", 2, "poke", 1, 1, 1797018007, 2],
+            ["23", 2, "poke", 3, 1, 1797018007, 2],
+            ["24", 3, "system", 0, 1, 1797018007, 2]
+          ],
+          "prompts": [
+            [1, 3, 7],
+            [2, 2, 3],
+            [3, 1, 5]
+          ],
+          "maps": [
+            [1, "a:2:{s:4:\"poke\";i:2;s:7:\"comment\";i:1;}"],
+            [2, "a:1:{s:4:\"poke\";i:2;}"],
+            [3, "a:1:{s:6:\"system\";i:1;}"]
+          ]
+        },
+        "after": {
+          "pending": [
+            [1, 2],
+            [1, 3],
+            [2, 1],
+            [2, 3]
+          ],
+          "archive": [
+            [9, 1, 2],
+            [10, 1, 3],
+            [11, 2, 1],
+            [12, 2, 3]
+          ],
+          "notices": [
+            ["17", 1, "poke", 2, 1, 1797018007, 2],
+            ["18", 1, "poke", 3, 1, 1797018007, 2],
+            ["19", 1, "poke", 2, 0, 1797018007, 0],
+            ["20", 1, "poke", 0, 0, 1797018007, 0],
+            ["21", 1, "comment", 2, 1, 1797018007, 2],
+            ["22", 2, "poke", 1, 1, 1797018007, 2],
+            ["23", 2, "poke", 3, 1, 1797018007, 2],
+            ["24", 3, "system", 0, 1, 1797018007, 2]
+          ],
+          "prompts": [
+            [1, 3, 7],
+            [2, 2, 3],
+            [3, 1, 5]
+          ],
+          "maps": [
+            [1, "a:2:{s:4:\"poke\";i:2;s:7:\"comment\";i:1;}"],
+            [2, "a:1:{s:4:\"poke\";i:2;}"],
+            [3, "a:1:{s:6:\"system\";i:1;}"]
+          ]
+        },
+        "result": {
+          "kind": "uncertain"
+        }
+      }
+    },
+    "redis": {
+      "configuration": {
+        "keyConfigured": true,
+        "writerInstalled": true,
+        "driver": "db_driver_mysqli"
+      },
+      "candidateApplied": true,
+      "cache": "redis",
+      "checks": ["Ignore one preserves scoped stock effects", "Ignore All keeps named-author notices", "Notice delete failure rolls back the native inbox change", "Ignore first at cutoff", "Acknowledgment first at cutoff", "Acknowledgment first with older history"],
+      "appAttempts": 0,
+      "requests": [
+        {
+          "member": "1",
+          "method": "GET",
+          "path": "/home.php?mod=spacecp&ac=poke",
+          "status": 200
+        },
+        {
+          "member": "1",
+          "method": "GET",
+          "path": "/home.php?mod=spacecp&ac=poke&op=ignore&uid=2&handlekey=pokeignore&inajax=1&infloat=yes",
+          "status": 200
+        },
+        {
+          "member": "1",
+          "method": "POST",
+          "path": "/home.php?mod=spacecp&ac=poke&op=ignore&uid=2&inajax=1",
+          "status": 200
+        },
+        {
+          "member": "1",
+          "method": "GET",
+          "path": "/home.php?mod=spacecp&ac=poke",
+          "status": 200
+        },
+        {
+          "member": "2",
+          "method": "GET",
+          "path": "/home.php?mod=spacecp&ac=poke",
+          "status": 200
+        },
+        {
+          "member": "3",
+          "method": "GET",
+          "path": "/home.php?mod=spacecp&ac=poke",
+          "status": 200
+        },
+        {
+          "member": "1",
+          "method": "GET",
+          "path": "/home.php?mod=spacecp&ac=poke",
+          "status": 200
+        },
+        {
+          "member": "1",
+          "method": "GET",
+          "path": "/home.php?mod=spacecp&ac=poke&op=ignore&handlekey=allignore&inajax=1&infloat=yes",
+          "status": 200
+        },
+        {
+          "member": "1",
+          "method": "POST",
+          "path": "/home.php?mod=spacecp&ac=poke&op=ignore&uid=0&inajax=1",
+          "status": 200
+        },
+        {
+          "member": "1",
+          "method": "GET",
+          "path": "/home.php?mod=spacecp&ac=poke",
+          "status": 200
+        },
+        {
+          "member": "2",
+          "method": "GET",
+          "path": "/home.php?mod=spacecp&ac=poke",
+          "status": 200
+        },
+        {
+          "member": "3",
+          "method": "GET",
+          "path": "/home.php?mod=spacecp&ac=poke",
+          "status": 200
+        },
+        {
+          "member": "1",
+          "method": "GET",
+          "path": "/home.php?mod=spacecp&ac=poke",
+          "status": 200
+        },
+        {
+          "member": "1",
+          "method": "GET",
+          "path": "/home.php?mod=spacecp&ac=poke&op=ignore&uid=2&handlekey=pokeignore&inajax=1&infloat=yes",
+          "status": 200
+        },
+        {
+          "member": "1",
+          "method": "POST",
+          "path": "/home.php?mod=spacecp&ac=poke&op=ignore&uid=2&inajax=1",
+          "status": 503
+        },
+        {
+          "member": "1",
+          "method": "GET",
+          "path": "/home.php?mod=spacecp&ac=poke",
+          "status": 200
+        },
+        {
+          "member": "2",
+          "method": "GET",
+          "path": "/home.php?mod=spacecp&ac=poke",
+          "status": 200
+        },
+        {
+          "member": "3",
+          "method": "GET",
+          "path": "/home.php?mod=spacecp&ac=poke",
+          "status": 200
+        },
+        {
+          "member": "1",
+          "method": "GET",
+          "path": "/home.php?mod=spacecp&ac=poke",
+          "status": 200
+        },
+        {
+          "member": "1",
+          "method": "GET",
+          "path": "/home.php?mod=spacecp&ac=poke&op=ignore&uid=2&handlekey=pokeignore&inajax=1&infloat=yes",
+          "status": 200
+        },
+        {
+          "member": "1",
+          "method": "POST",
+          "path": "/home.php?mod=spacecp&ac=poke&op=ignore&uid=2&inajax=1",
+          "status": 200
+        },
+        {
+          "member": "1",
+          "method": "GET",
+          "path": "/home.php?mod=spacecp&ac=poke",
+          "status": 200
+        },
+        {
+          "member": "2",
+          "method": "GET",
+          "path": "/home.php?mod=spacecp&ac=poke",
+          "status": 200
+        },
+        {
+          "member": "3",
+          "method": "GET",
+          "path": "/home.php?mod=spacecp&ac=poke",
+          "status": 200
+        },
+        {
+          "member": "1",
+          "method": "GET",
+          "path": "/home.php?mod=spacecp&ac=poke",
+          "status": 200
+        },
+        {
+          "member": "1",
+          "method": "GET",
+          "path": "/home.php?mod=spacecp&ac=poke&op=ignore&uid=2&handlekey=pokeignore&inajax=1&infloat=yes",
+          "status": 200
+        },
+        {
+          "member": "1",
+          "method": "POST",
+          "path": "/home.php?mod=spacecp&ac=poke&op=ignore&uid=2&inajax=1",
+          "status": 200
+        },
+        {
+          "member": "1",
+          "method": "GET",
+          "path": "/home.php?mod=spacecp&ac=poke",
+          "status": 200
+        },
+        {
+          "member": "2",
+          "method": "GET",
+          "path": "/home.php?mod=spacecp&ac=poke",
+          "status": 200
+        },
+        {
+          "member": "3",
+          "method": "GET",
+          "path": "/home.php?mod=spacecp&ac=poke",
+          "status": 200
+        },
+        {
+          "member": "1",
+          "method": "GET",
+          "path": "/home.php?mod=spacecp&ac=poke",
+          "status": 200
+        },
+        {
+          "member": "1",
+          "method": "GET",
+          "path": "/home.php?mod=spacecp&ac=poke&op=ignore&uid=2&handlekey=pokeignore&inajax=1&infloat=yes",
+          "status": 200
+        },
+        {
+          "member": "1",
+          "method": "POST",
+          "path": "/home.php?mod=spacecp&ac=poke&op=ignore&uid=2&inajax=1",
+          "status": 200
+        },
+        {
+          "member": "1",
+          "method": "GET",
+          "path": "/home.php?mod=spacecp&ac=poke",
+          "status": 200
+        },
+        {
+          "member": "2",
+          "method": "GET",
+          "path": "/home.php?mod=spacecp&ac=poke",
+          "status": 200
+        },
+        {
+          "member": "3",
+          "method": "GET",
+          "path": "/home.php?mod=spacecp&ac=poke",
+          "status": 200
+        }
+      ],
+      "noticeRequests": [
+        {
+          "method": "GET",
+          "path": "/plugin.php?id=forum_notice%3Aunread&since=0&limit=200",
+          "status": 200,
+          "continuation": false,
+          "acknowledgement": false,
+          "nativePage": false,
+          "authority": {
+            "present": true,
+            "exactTime": true,
+            "hashValid": true
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/plugin.php?id=forum_notice%3Aunread&since=0&limit=200",
+          "status": 200,
+          "continuation": false,
+          "acknowledgement": false,
+          "nativePage": false,
+          "authority": {
+            "present": true,
+            "exactTime": true,
+            "hashValid": true
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/plugin.php?id=forum_notice%3Aunread&since=0&limit=200",
+          "status": 200,
+          "continuation": false,
+          "acknowledgement": false,
+          "nativePage": false,
+          "authority": {
+            "present": true,
+            "exactTime": true,
+            "hashValid": true
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/plugin.php?id=forum_notice%3Aunread&since=0&limit=200",
+          "status": 200,
+          "continuation": false,
+          "acknowledgement": false,
+          "nativePage": false,
+          "authority": {
+            "present": true,
+            "exactTime": true,
+            "hashValid": true
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/plugin.php?id=forum_notice%3Aunread&since=0&limit=200",
+          "status": 200,
+          "continuation": false,
+          "acknowledgement": false,
+          "nativePage": false,
+          "authority": {
+            "present": true,
+            "exactTime": true,
+            "hashValid": true
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/plugin.php?id=forum_notice%3Aunread&since=0&limit=200",
+          "status": 200,
+          "continuation": false,
+          "acknowledgement": false,
+          "nativePage": false,
+          "authority": {
+            "present": true,
+            "exactTime": true,
+            "hashValid": true
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/plugin.php?id=forum_notice%3Aunread&since=0&limit=200",
+          "status": 200,
+          "continuation": false,
+          "acknowledgement": false,
+          "nativePage": false,
+          "authority": {
+            "present": true,
+            "exactTime": true,
+            "hashValid": true
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/plugin.php?id=forum_notice%3Aunread&since=0&limit=200",
+          "status": 200,
+          "continuation": false,
+          "acknowledgement": false,
+          "nativePage": false,
+          "authority": {
+            "present": true,
+            "exactTime": true,
+            "hashValid": true
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/plugin.php?id=forum_notice%3Aunread&since=0&limit=200",
+          "status": 200,
+          "continuation": false,
+          "acknowledgement": false,
+          "nativePage": false,
+          "authority": {
+            "present": true,
+            "exactTime": true,
+            "hashValid": true
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/plugin.php?id=forum_notice%3Aunread&since=0&limit=200",
+          "status": 200,
+          "continuation": false,
+          "acknowledgement": false,
+          "nativePage": false,
+          "authority": {
+            "present": true,
+            "exactTime": true,
+            "hashValid": true
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/plugin.php?id=forum_notice%3Aseen",
+          "status": 200,
+          "continuation": false,
+          "acknowledgement": true,
+          "nativePage": false
+        },
+        {
+          "method": "GET",
+          "path": "/plugin.php?id=forum_notice%3Aunread&since=0&limit=200",
+          "status": 200,
+          "continuation": false,
+          "acknowledgement": false,
+          "nativePage": false,
+          "authority": {
+            "present": true,
+            "exactTime": true,
+            "hashValid": true
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/plugin.php?id=forum_notice%3Aunread&since=0&limit=200",
+          "status": 200,
+          "continuation": false,
+          "acknowledgement": false,
+          "nativePage": false,
+          "authority": {
+            "present": true,
+            "exactTime": true,
+            "hashValid": true
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/plugin.php?id=forum_notice%3Aunread&since=0&limit=200",
+          "status": 200,
+          "continuation": false,
+          "acknowledgement": false,
+          "nativePage": false,
+          "authority": {
+            "present": true,
+            "exactTime": true,
+            "hashValid": true
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/plugin.php?id=forum_notice%3Aunread&since=0&limit=200",
+          "status": 200,
+          "continuation": false,
+          "acknowledgement": false,
+          "nativePage": false,
+          "authority": {
+            "present": true,
+            "exactTime": true,
+            "hashValid": true
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/plugin.php?id=forum_notice%3Aseen",
+          "status": 200,
+          "continuation": false,
+          "acknowledgement": true,
+          "nativePage": false
+        },
+        {
+          "method": "GET",
+          "path": "/plugin.php?id=forum_notice%3Aunread&since=0&limit=200",
+          "status": 200,
+          "continuation": false,
+          "acknowledgement": false,
+          "nativePage": false,
+          "authority": {
+            "present": true,
+            "exactTime": true,
+            "hashValid": true
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/plugin.php?id=forum_notice%3Aunread&since=0&limit=200",
+          "status": 200,
+          "continuation": false,
+          "acknowledgement": false,
+          "nativePage": false,
+          "authority": {
+            "present": true,
+            "exactTime": true,
+            "hashValid": true
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/plugin.php?id=forum_notice%3Aunread&since=0&limit=200",
+          "status": 200,
+          "continuation": false,
+          "acknowledgement": false,
+          "nativePage": false,
+          "authority": {
+            "present": true,
+            "exactTime": true,
+            "hashValid": true
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/plugin.php?id=forum_notice%3Aunread&since=0&limit=200",
+          "status": 200,
+          "continuation": false,
+          "acknowledgement": false,
+          "nativePage": false,
+          "authority": {
+            "present": true,
+            "exactTime": true,
+            "hashValid": true
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/plugin.php?id=forum_notice%3Aseen",
+          "status": 200,
+          "continuation": false,
+          "acknowledgement": true,
+          "nativePage": false
+        },
+        {
+          "method": "GET",
+          "path": "/plugin.php?id=forum_notice%3Aunread&since=0&limit=200",
+          "status": 200,
+          "continuation": false,
+          "acknowledgement": false,
+          "nativePage": false,
+          "authority": {
+            "present": true,
+            "exactTime": true,
+            "hashValid": true
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/plugin.php?id=forum_notice%3Aunread&since=0&limit=200",
+          "status": 200,
+          "continuation": false,
+          "acknowledgement": false,
+          "nativePage": false,
+          "authority": {
+            "present": true,
+            "exactTime": true,
+            "hashValid": true
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/plugin.php?id=forum_notice%3Aunread&since=0&limit=200",
+          "status": 200,
+          "continuation": false,
+          "acknowledgement": false,
+          "nativePage": false,
+          "authority": {
+            "present": true,
+            "exactTime": true,
+            "hashValid": true
+          }
+        }
+      ],
+      "exitCode": 0,
+      "failures": [],
+      "parity": [
+        {
+          "sender": 2,
+          "before": {
+            "pending": [
+              [1, 2],
+              [1, 3],
+              [2, 1],
+              [2, 3]
+            ],
+            "archive": [
+              [1, 1, 2],
+              [2, 1, 3],
+              [3, 2, 1],
+              [4, 2, 3]
+            ],
+            "notices": [
+              ["1", 1, "poke", 2, 1, 1797018035, 2],
+              ["2", 1, "poke", 3, 1, 1797018035, 2],
+              ["3", 1, "poke", 2, 0, 1797018035, 0],
+              ["4", 1, "poke", 0, 0, 1797018035, 0],
+              ["5", 1, "comment", 2, 1, 1797018035, 2],
+              ["6", 2, "poke", 1, 1, 1797018035, 2],
+              ["7", 2, "poke", 3, 1, 1797018035, 2],
+              ["8", 3, "system", 0, 1, 1797018035, 2]
+            ],
+            "prompts": [
+              [1, 3, 7],
+              [2, 2, 3],
+              [3, 1, 5]
+            ],
+            "maps": [
+              [1, "a:2:{s:4:\"poke\";i:2;s:7:\"comment\";i:1;}"],
+              [2, "a:1:{s:4:\"poke\";i:2;}"],
+              [3, "a:1:{s:6:\"system\";i:1;}"]
+            ]
+          },
+          "after": {
+            "pending": [
+              [1, 3],
+              [2, 1],
+              [2, 3]
+            ],
+            "archive": [
+              [1, 1, 2],
+              [2, 1, 3],
+              [3, 2, 1],
+              [4, 2, 3]
+            ],
+            "notices": [
+              ["2", 1, "poke", 3, 1, 1797018035, 2],
+              ["4", 1, "poke", 0, 0, 1797018035, 0],
+              ["5", 1, "comment", 2, 1, 1797018035, 2],
+              ["6", 2, "poke", 1, 1, 1797018035, 2],
+              ["7", 2, "poke", 3, 1, 1797018035, 2],
+              ["8", 3, "system", 0, 1, 1797018035, 2]
+            ],
+            "prompts": [
+              [1, 3, 7],
+              [2, 2, 3],
+              [3, 1, 5]
+            ],
+            "maps": [
+              [1, "a:2:{s:4:\"poke\";i:2;s:7:\"comment\";i:1;}"],
+              [2, "a:1:{s:4:\"poke\";i:2;}"],
+              [3, "a:1:{s:6:\"system\";i:1;}"]
+            ]
+          }
+        },
+        {
+          "sender": 0,
+          "before": {
+            "pending": [
+              [1, 2],
+              [1, 3],
+              [2, 1],
+              [2, 3]
+            ],
+            "archive": [
+              [5, 1, 2],
+              [6, 1, 3],
+              [7, 2, 1],
+              [8, 2, 3]
+            ],
+            "notices": [
+              ["9", 1, "poke", 2, 1, 1797018035, 2],
+              ["10", 1, "poke", 3, 1, 1797018035, 2],
+              ["11", 1, "poke", 2, 0, 1797018035, 0],
+              ["12", 1, "poke", 0, 0, 1797018035, 0],
+              ["13", 1, "comment", 2, 1, 1797018035, 2],
+              ["14", 2, "poke", 1, 1, 1797018035, 2],
+              ["15", 2, "poke", 3, 1, 1797018035, 2],
+              ["16", 3, "system", 0, 1, 1797018035, 2]
+            ],
+            "prompts": [
+              [1, 3, 7],
+              [2, 2, 3],
+              [3, 1, 5]
+            ],
+            "maps": [
+              [1, "a:2:{s:4:\"poke\";i:2;s:7:\"comment\";i:1;}"],
+              [2, "a:1:{s:4:\"poke\";i:2;}"],
+              [3, "a:1:{s:6:\"system\";i:1;}"]
+            ]
+          },
+          "after": {
+            "pending": [
+              [2, 1],
+              [2, 3]
+            ],
+            "archive": [
+              [5, 1, 2],
+              [6, 1, 3],
+              [7, 2, 1],
+              [8, 2, 3]
+            ],
+            "notices": [
+              ["9", 1, "poke", 2, 1, 1797018035, 2],
+              ["10", 1, "poke", 3, 1, 1797018035, 2],
+              ["11", 1, "poke", 2, 0, 1797018035, 0],
+              ["13", 1, "comment", 2, 1, 1797018035, 2],
+              ["14", 2, "poke", 1, 1, 1797018035, 2],
+              ["15", 2, "poke", 3, 1, 1797018035, 2],
+              ["16", 3, "system", 0, 1, 1797018035, 2]
+            ],
+            "prompts": [
+              [1, 3, 7],
+              [2, 2, 3],
+              [3, 1, 5]
+            ],
+            "maps": [
+              [1, "a:2:{s:4:\"poke\";i:2;s:7:\"comment\";i:1;}"],
+              [2, "a:1:{s:4:\"poke\";i:2;}"],
+              [3, "a:1:{s:6:\"system\";i:1;}"]
+            ]
+          }
+        }
+      ],
+      "races": [
+        {
+          "order": "Ignore first at cutoff",
+          "cutoff": 1797018096,
+          "target": "25",
+          "firstEdge": {
+            "requester": "88",
+            "blocker": "87",
+            "table": "pre_home_notification",
+            "index": "PRIMARY",
+            "record": "25"
+          },
+          "secondEdge": {
+            "requester": "90",
+            "blocker": "88",
+            "table": "pre_common_member",
+            "index": "PRIMARY",
+            "record": "1"
+          },
+          "acknowledgment": {
+            "kind": "cleared"
+          },
+          "deadlocks": 0,
+          "result": {
+            "kind": "confirmed",
+            "action": "ignore-greeting",
+            "messageKey": null,
+            "destination": null,
+            "savedName": null
+          },
+          "before": {
+            "pending": [
+              [1, 2],
+              [1, 3],
+              [2, 1],
+              [2, 3]
+            ],
+            "archive": [
+              [13, 1, 2],
+              [14, 1, 3],
+              [15, 2, 1],
+              [16, 2, 3]
+            ],
+            "notices": [
+              ["25", 1, "poke", 2, 1, 1797018096, 2],
+              ["26", 1, "poke", 3, 1, 1797018036, 2],
+              ["27", 1, "poke", 2, 0, 1797018036, 0],
+              ["28", 1, "poke", 0, 0, 1797018036, 0],
+              ["29", 1, "comment", 2, 1, 1797018036, 2],
+              ["30", 2, "poke", 1, 1, 1797018036, 2],
+              ["31", 2, "poke", 3, 1, 1797018036, 2],
+              ["32", 3, "system", 0, 1, 1797018036, 2]
+            ],
+            "prompts": [
+              [1, 3, 7],
+              [2, 2, 3],
+              [3, 1, 5]
+            ],
+            "maps": [
+              [1, "a:2:{s:4:\"poke\";i:2;s:7:\"comment\";i:1;}"],
+              [2, "a:1:{s:4:\"poke\";i:2;}"],
+              [3, "a:1:{s:6:\"system\";i:1;}"]
+            ]
+          },
+          "held": {
+            "pending": [
+              [1, 2],
+              [1, 3],
+              [2, 1],
+              [2, 3]
+            ],
+            "archive": [
+              [13, 1, 2],
+              [14, 1, 3],
+              [15, 2, 1],
+              [16, 2, 3]
+            ],
+            "notices": [
+              ["25", 1, "poke", 2, 1, 1797018096, 2],
+              ["26", 1, "poke", 3, 1, 1797018036, 2],
+              ["27", 1, "poke", 2, 0, 1797018036, 0],
+              ["28", 1, "poke", 0, 0, 1797018036, 0],
+              ["29", 1, "comment", 2, 1, 1797018036, 2],
+              ["30", 2, "poke", 1, 1, 1797018036, 2],
+              ["31", 2, "poke", 3, 1, 1797018036, 2],
+              ["32", 3, "system", 0, 1, 1797018036, 2]
+            ],
+            "prompts": [
+              [1, 3, 7],
+              [2, 2, 3],
+              [3, 1, 5]
+            ],
+            "maps": [
+              [1, "a:2:{s:4:\"poke\";i:2;s:7:\"comment\";i:1;}"],
+              [2, "a:1:{s:4:\"poke\";i:2;}"],
+              [3, "a:1:{s:6:\"system\";i:1;}"]
+            ]
+          },
+          "after": {
+            "pending": [
+              [1, 3],
+              [2, 1],
+              [2, 3]
+            ],
+            "archive": [
+              [13, 1, 2],
+              [14, 1, 3],
+              [15, 2, 1],
+              [16, 2, 3]
+            ],
+            "notices": [
+              ["26", 1, "poke", 3, 0, 1797018036, 0],
+              ["28", 1, "poke", 0, 0, 1797018036, 0],
+              ["29", 1, "comment", 2, 0, 1797018036, 0],
+              ["30", 2, "poke", 1, 1, 1797018036, 2],
+              ["31", 2, "poke", 3, 1, 1797018036, 2],
+              ["32", 3, "system", 0, 1, 1797018036, 2]
+            ],
+            "prompts": [
+              [1, 0, 7],
+              [2, 2, 3],
+              [3, 1, 5]
+            ],
+            "maps": [
+              [2, "a:1:{s:4:\"poke\";i:2;}"],
+              [3, "a:1:{s:6:\"system\";i:1;}"]
+            ]
+          }
+        },
+        {
+          "order": "Acknowledgment first at cutoff",
+          "cutoff": 1797018097,
+          "target": "33",
+          "firstEdge": {
+            "requester": "113",
+            "blocker": "112",
+            "table": "pre_home_notification",
+            "index": "PRIMARY",
+            "record": "33"
+          },
+          "secondEdge": {
+            "requester": "115",
+            "blocker": "113",
+            "table": "pre_common_member",
+            "index": "PRIMARY",
+            "record": "1"
+          },
+          "acknowledgment": {
+            "kind": "newer-unread"
+          },
+          "deadlocks": 0,
+          "result": {
+            "kind": "confirmed",
+            "action": "ignore-greeting",
+            "messageKey": null,
+            "destination": null,
+            "savedName": null
+          },
+          "before": {
+            "pending": [
+              [1, 2],
+              [1, 3],
+              [2, 1],
+              [2, 3]
+            ],
+            "archive": [
+              [17, 1, 2],
+              [18, 1, 3],
+              [19, 2, 1],
+              [20, 2, 3]
+            ],
+            "notices": [
+              ["33", 1, "poke", 2, 1, 1797018097, 2],
+              ["34", 1, "poke", 3, 1, 1797018037, 2],
+              ["35", 1, "poke", 2, 0, 1797018037, 0],
+              ["36", 1, "poke", 0, 0, 1797018037, 0],
+              ["37", 1, "comment", 2, 1, 1797018037, 2],
+              ["38", 2, "poke", 1, 1, 1797018037, 2],
+              ["39", 2, "poke", 3, 1, 1797018037, 2],
+              ["40", 3, "system", 0, 1, 1797018037, 2]
+            ],
+            "prompts": [
+              [1, 3, 7],
+              [2, 2, 3],
+              [3, 1, 5]
+            ],
+            "maps": [
+              [1, "a:2:{s:4:\"poke\";i:2;s:7:\"comment\";i:1;}"],
+              [2, "a:1:{s:4:\"poke\";i:2;}"],
+              [3, "a:1:{s:6:\"system\";i:1;}"]
+            ]
+          },
+          "held": {
+            "pending": [
+              [1, 2],
+              [1, 3],
+              [2, 1],
+              [2, 3]
+            ],
+            "archive": [
+              [17, 1, 2],
+              [18, 1, 3],
+              [19, 2, 1],
+              [20, 2, 3]
+            ],
+            "notices": [
+              ["33", 1, "poke", 2, 1, 1797018097, 2],
+              ["34", 1, "poke", 3, 1, 1797018037, 2],
+              ["35", 1, "poke", 2, 0, 1797018037, 0],
+              ["36", 1, "poke", 0, 0, 1797018037, 0],
+              ["37", 1, "comment", 2, 1, 1797018037, 2],
+              ["38", 2, "poke", 1, 1, 1797018037, 2],
+              ["39", 2, "poke", 3, 1, 1797018037, 2],
+              ["40", 3, "system", 0, 1, 1797018037, 2]
+            ],
+            "prompts": [
+              [1, 3, 7],
+              [2, 2, 3],
+              [3, 1, 5]
+            ],
+            "maps": [
+              [1, "a:2:{s:4:\"poke\";i:2;s:7:\"comment\";i:1;}"],
+              [2, "a:1:{s:4:\"poke\";i:2;}"],
+              [3, "a:1:{s:6:\"system\";i:1;}"]
+            ]
+          },
+          "after": {
+            "pending": [
+              [1, 3],
+              [2, 1],
+              [2, 3]
+            ],
+            "archive": [
+              [17, 1, 2],
+              [18, 1, 3],
+              [19, 2, 1],
+              [20, 2, 3]
+            ],
+            "notices": [
+              ["34", 1, "poke", 3, 1, 1797018037, 2],
+              ["36", 1, "poke", 0, 0, 1797018037, 0],
+              ["37", 1, "comment", 2, 1, 1797018037, 2],
+              ["38", 2, "poke", 1, 1, 1797018037, 2],
+              ["39", 2, "poke", 3, 1, 1797018037, 2],
+              ["40", 3, "system", 0, 1, 1797018037, 2]
+            ],
+            "prompts": [
+              [1, 3, 7],
+              [2, 2, 3],
+              [3, 1, 5]
+            ],
+            "maps": [
+              [1, "a:2:{s:4:\"poke\";i:2;s:7:\"comment\";i:1;}"],
+              [2, "a:1:{s:4:\"poke\";i:2;}"],
+              [3, "a:1:{s:6:\"system\";i:1;}"]
+            ]
+          }
+        },
+        {
+          "order": "Acknowledgment first with older history",
+          "cutoff": 1797018098,
+          "target": "41",
+          "firstEdge": {
+            "requester": "139",
+            "blocker": "138",
+            "table": "pre_home_notification",
+            "index": "PRIMARY",
+            "record": "41"
+          },
+          "secondEdge": {
+            "requester": "141",
+            "blocker": "139",
+            "table": "pre_common_member",
+            "index": "PRIMARY",
+            "record": "1"
+          },
+          "acknowledgment": {
+            "kind": "cleared"
+          },
+          "deadlocks": 0,
+          "result": {
+            "kind": "confirmed",
+            "action": "ignore-greeting",
+            "messageKey": null,
+            "destination": null,
+            "savedName": null
+          },
+          "before": {
+            "pending": [
+              [1, 2],
+              [1, 3],
+              [2, 1],
+              [2, 3]
+            ],
+            "archive": [
+              [21, 1, 2],
+              [22, 1, 3],
+              [23, 2, 1],
+              [24, 2, 3]
+            ],
+            "notices": [
+              ["41", 1, "poke", 2, 1, 1797018038, 2],
+              ["42", 1, "poke", 3, 1, 1797018038, 2],
+              ["43", 1, "poke", 2, 0, 1797018038, 0],
+              ["44", 1, "poke", 0, 0, 1797018038, 0],
+              ["45", 1, "comment", 2, 1, 1797018038, 2],
+              ["46", 2, "poke", 1, 1, 1797018038, 2],
+              ["47", 2, "poke", 3, 1, 1797018038, 2],
+              ["48", 3, "system", 0, 1, 1797018038, 2]
+            ],
+            "prompts": [
+              [1, 3, 7],
+              [2, 2, 3],
+              [3, 1, 5]
+            ],
+            "maps": [
+              [1, "a:2:{s:4:\"poke\";i:2;s:7:\"comment\";i:1;}"],
+              [2, "a:1:{s:4:\"poke\";i:2;}"],
+              [3, "a:1:{s:6:\"system\";i:1;}"]
+            ]
+          },
+          "held": {
+            "pending": [
+              [1, 2],
+              [1, 3],
+              [2, 1],
+              [2, 3]
+            ],
+            "archive": [
+              [21, 1, 2],
+              [22, 1, 3],
+              [23, 2, 1],
+              [24, 2, 3]
+            ],
+            "notices": [
+              ["41", 1, "poke", 2, 1, 1797018038, 2],
+              ["42", 1, "poke", 3, 1, 1797018038, 2],
+              ["43", 1, "poke", 2, 0, 1797018038, 0],
+              ["44", 1, "poke", 0, 0, 1797018038, 0],
+              ["45", 1, "comment", 2, 1, 1797018038, 2],
+              ["46", 2, "poke", 1, 1, 1797018038, 2],
+              ["47", 2, "poke", 3, 1, 1797018038, 2],
+              ["48", 3, "system", 0, 1, 1797018038, 2]
+            ],
+            "prompts": [
+              [1, 3, 7],
+              [2, 2, 3],
+              [3, 1, 5]
+            ],
+            "maps": [
+              [1, "a:2:{s:4:\"poke\";i:2;s:7:\"comment\";i:1;}"],
+              [2, "a:1:{s:4:\"poke\";i:2;}"],
+              [3, "a:1:{s:6:\"system\";i:1;}"]
+            ]
+          },
+          "after": {
+            "pending": [
+              [1, 3],
+              [2, 1],
+              [2, 3]
+            ],
+            "archive": [
+              [21, 1, 2],
+              [22, 1, 3],
+              [23, 2, 1],
+              [24, 2, 3]
+            ],
+            "notices": [
+              ["42", 1, "poke", 3, 0, 1797018038, 0],
+              ["44", 1, "poke", 0, 0, 1797018038, 0],
+              ["45", 1, "comment", 2, 0, 1797018038, 0],
+              ["46", 2, "poke", 1, 1, 1797018038, 2],
+              ["47", 2, "poke", 3, 1, 1797018038, 2],
+              ["48", 3, "system", 0, 1, 1797018038, 2]
+            ],
+            "prompts": [
+              [1, 0, 7],
+              [2, 2, 3],
+              [3, 1, 5]
+            ],
+            "maps": [
+              [2, "a:1:{s:4:\"poke\";i:2;}"],
+              [3, "a:1:{s:6:\"system\";i:1;}"]
+            ]
+          }
+        }
+      ],
+      "rollback": {
+        "before": {
+          "pending": [
+            [1, 2],
+            [1, 3],
+            [2, 1],
+            [2, 3]
+          ],
+          "archive": [
+            [9, 1, 2],
+            [10, 1, 3],
+            [11, 2, 1],
+            [12, 2, 3]
+          ],
+          "notices": [
+            ["17", 1, "poke", 2, 1, 1797018036, 2],
+            ["18", 1, "poke", 3, 1, 1797018036, 2],
+            ["19", 1, "poke", 2, 0, 1797018036, 0],
+            ["20", 1, "poke", 0, 0, 1797018036, 0],
+            ["21", 1, "comment", 2, 1, 1797018036, 2],
+            ["22", 2, "poke", 1, 1, 1797018036, 2],
+            ["23", 2, "poke", 3, 1, 1797018036, 2],
+            ["24", 3, "system", 0, 1, 1797018036, 2]
+          ],
+          "prompts": [
+            [1, 3, 7],
+            [2, 2, 3],
+            [3, 1, 5]
+          ],
+          "maps": [
+            [1, "a:2:{s:4:\"poke\";i:2;s:7:\"comment\";i:1;}"],
+            [2, "a:1:{s:4:\"poke\";i:2;}"],
+            [3, "a:1:{s:6:\"system\";i:1;}"]
+          ]
+        },
+        "after": {
+          "pending": [
+            [1, 2],
+            [1, 3],
+            [2, 1],
+            [2, 3]
+          ],
+          "archive": [
+            [9, 1, 2],
+            [10, 1, 3],
+            [11, 2, 1],
+            [12, 2, 3]
+          ],
+          "notices": [
+            ["17", 1, "poke", 2, 1, 1797018036, 2],
+            ["18", 1, "poke", 3, 1, 1797018036, 2],
+            ["19", 1, "poke", 2, 0, 1797018036, 0],
+            ["20", 1, "poke", 0, 0, 1797018036, 0],
+            ["21", 1, "comment", 2, 1, 1797018036, 2],
+            ["22", 2, "poke", 1, 1, 1797018036, 2],
+            ["23", 2, "poke", 3, 1, 1797018036, 2],
+            ["24", 3, "system", 0, 1, 1797018036, 2]
+          ],
+          "prompts": [
+            [1, 3, 7],
+            [2, 2, 3],
+            [3, 1, 5]
+          ],
+          "maps": [
+            [1, "a:2:{s:4:\"poke\";i:2;s:7:\"comment\";i:1;}"],
+            [2, "a:1:{s:4:\"poke\";i:2;}"],
+            [3, "a:1:{s:6:\"system\";i:1;}"]
+          ]
+        },
+        "result": {
+          "kind": "uncertain"
+        }
+      }
+    },
+    "gate-off": {
+      "configuration": {
+        "keyConfigured": false,
+        "writerInstalled": true,
+        "driver": "db_driver_mysqli"
+      },
+      "candidateApplied": true,
+      "cache": "sql-only",
+      "checks": ["Ignore one preserves scoped stock effects", "Ignore All keeps named-author notices", "Gate off commits the inbox delete before a notice failure", "Gate off retains stock writes while the member row is held"],
+      "appAttempts": 0,
+      "requests": [
+        {
+          "member": "1",
+          "method": "GET",
+          "path": "/home.php?mod=spacecp&ac=poke",
+          "status": 200
+        },
+        {
+          "member": "1",
+          "method": "GET",
+          "path": "/home.php?mod=spacecp&ac=poke&op=ignore&uid=2&handlekey=pokeignore&inajax=1&infloat=yes",
+          "status": 200
+        },
+        {
+          "member": "1",
+          "method": "POST",
+          "path": "/home.php?mod=spacecp&ac=poke&op=ignore&uid=2&inajax=1",
+          "status": 200
+        },
+        {
+          "member": "1",
+          "method": "GET",
+          "path": "/home.php?mod=spacecp&ac=poke",
+          "status": 200
+        },
+        {
+          "member": "2",
+          "method": "GET",
+          "path": "/home.php?mod=spacecp&ac=poke",
+          "status": 200
+        },
+        {
+          "member": "3",
+          "method": "GET",
+          "path": "/home.php?mod=spacecp&ac=poke",
+          "status": 200
+        },
+        {
+          "member": "1",
+          "method": "GET",
+          "path": "/home.php?mod=spacecp&ac=poke",
+          "status": 200
+        },
+        {
+          "member": "1",
+          "method": "GET",
+          "path": "/home.php?mod=spacecp&ac=poke&op=ignore&handlekey=allignore&inajax=1&infloat=yes",
+          "status": 200
+        },
+        {
+          "member": "1",
+          "method": "POST",
+          "path": "/home.php?mod=spacecp&ac=poke&op=ignore&uid=0&inajax=1",
+          "status": 200
+        },
+        {
+          "member": "1",
+          "method": "GET",
+          "path": "/home.php?mod=spacecp&ac=poke",
+          "status": 200
+        },
+        {
+          "member": "2",
+          "method": "GET",
+          "path": "/home.php?mod=spacecp&ac=poke",
+          "status": 200
+        },
+        {
+          "member": "3",
+          "method": "GET",
+          "path": "/home.php?mod=spacecp&ac=poke",
+          "status": 200
+        },
+        {
+          "member": "1",
+          "method": "GET",
+          "path": "/home.php?mod=spacecp&ac=poke",
+          "status": 200
+        },
+        {
+          "member": "1",
+          "method": "GET",
+          "path": "/home.php?mod=spacecp&ac=poke&op=ignore&uid=2&handlekey=pokeignore&inajax=1&infloat=yes",
+          "status": 200
+        },
+        {
+          "member": "1",
+          "method": "POST",
+          "path": "/home.php?mod=spacecp&ac=poke&op=ignore&uid=2&inajax=1",
+          "status": 503
+        },
+        {
+          "member": "1",
+          "method": "GET",
+          "path": "/home.php?mod=spacecp&ac=poke",
+          "status": 200
+        },
+        {
+          "member": "2",
+          "method": "GET",
+          "path": "/home.php?mod=spacecp&ac=poke",
+          "status": 200
+        },
+        {
+          "member": "3",
+          "method": "GET",
+          "path": "/home.php?mod=spacecp&ac=poke",
+          "status": 200
+        },
+        {
+          "member": "1",
+          "method": "GET",
+          "path": "/home.php?mod=spacecp&ac=poke",
+          "status": 200
+        },
+        {
+          "member": "1",
+          "method": "GET",
+          "path": "/home.php?mod=spacecp&ac=poke&op=ignore&uid=2&handlekey=pokeignore&inajax=1&infloat=yes",
+          "status": 200
+        },
+        {
+          "member": "1",
+          "method": "POST",
+          "path": "/home.php?mod=spacecp&ac=poke&op=ignore&uid=2&inajax=1",
+          "status": 200
+        }
+      ],
+      "noticeRequests": [
+        {
+          "method": "GET",
+          "path": "/plugin.php?id=forum_notice%3Aunread&since=0&limit=200",
+          "status": 200,
+          "continuation": false,
+          "acknowledgement": false,
+          "nativePage": false
+        },
+        {
+          "method": "GET",
+          "path": "/plugin.php?id=forum_notice%3Aunread&since=0&limit=200",
+          "status": 200,
+          "continuation": false,
+          "acknowledgement": false,
+          "nativePage": false
+        },
+        {
+          "method": "GET",
+          "path": "/plugin.php?id=forum_notice%3Aunread&since=0&limit=200",
+          "status": 200,
+          "continuation": false,
+          "acknowledgement": false,
+          "nativePage": false
+        },
+        {
+          "method": "GET",
+          "path": "/plugin.php?id=forum_notice%3Aunread&since=0&limit=200",
+          "status": 200,
+          "continuation": false,
+          "acknowledgement": false,
+          "nativePage": false
+        },
+        {
+          "method": "GET",
+          "path": "/plugin.php?id=forum_notice%3Aunread&since=0&limit=200",
+          "status": 200,
+          "continuation": false,
+          "acknowledgement": false,
+          "nativePage": false
+        },
+        {
+          "method": "GET",
+          "path": "/plugin.php?id=forum_notice%3Aunread&since=0&limit=200",
+          "status": 200,
+          "continuation": false,
+          "acknowledgement": false,
+          "nativePage": false
+        },
+        {
+          "method": "GET",
+          "path": "/plugin.php?id=forum_notice%3Aunread&since=0&limit=200",
+          "status": 200,
+          "continuation": false,
+          "acknowledgement": false,
+          "nativePage": false
+        },
+        {
+          "method": "GET",
+          "path": "/plugin.php?id=forum_notice%3Aunread&since=0&limit=200",
+          "status": 200,
+          "continuation": false,
+          "acknowledgement": false,
+          "nativePage": false
+        },
+        {
+          "method": "GET",
+          "path": "/plugin.php?id=forum_notice%3Aunread&since=0&limit=200",
+          "status": 200,
+          "continuation": false,
+          "acknowledgement": false,
+          "nativePage": false
+        },
+        {
+          "method": "GET",
+          "path": "/plugin.php?id=forum_notice%3Aunread&since=0&limit=200",
+          "status": 200,
+          "continuation": false,
+          "acknowledgement": false,
+          "nativePage": false
+        }
+      ],
+      "exitCode": 0,
+      "failures": [],
+      "parity": [
+        {
+          "sender": 2,
+          "before": {
+            "pending": [
+              [1, 2],
+              [1, 3],
+              [2, 1],
+              [2, 3]
+            ],
+            "archive": [
+              [1, 1, 2],
+              [2, 1, 3],
+              [3, 2, 1],
+              [4, 2, 3]
+            ],
+            "notices": [
+              ["1", 1, "poke", 2, 1, 1797018168, 2],
+              ["2", 1, "poke", 3, 1, 1797018168, 2],
+              ["3", 1, "poke", 2, 0, 1797018168, 0],
+              ["4", 1, "poke", 0, 0, 1797018168, 0],
+              ["5", 1, "comment", 2, 1, 1797018168, 2],
+              ["6", 2, "poke", 1, 1, 1797018168, 2],
+              ["7", 2, "poke", 3, 1, 1797018168, 2],
+              ["8", 3, "system", 0, 1, 1797018168, 2]
+            ],
+            "prompts": [
+              [1, 3, 7],
+              [2, 2, 3],
+              [3, 1, 5]
+            ],
+            "maps": [
+              [1, "a:2:{s:4:\"poke\";i:2;s:7:\"comment\";i:1;}"],
+              [2, "a:1:{s:4:\"poke\";i:2;}"],
+              [3, "a:1:{s:6:\"system\";i:1;}"]
+            ]
+          },
+          "after": {
+            "pending": [
+              [1, 3],
+              [2, 1],
+              [2, 3]
+            ],
+            "archive": [
+              [1, 1, 2],
+              [2, 1, 3],
+              [3, 2, 1],
+              [4, 2, 3]
+            ],
+            "notices": [
+              ["2", 1, "poke", 3, 1, 1797018168, 2],
+              ["4", 1, "poke", 0, 0, 1797018168, 0],
+              ["5", 1, "comment", 2, 1, 1797018168, 2],
+              ["6", 2, "poke", 1, 1, 1797018168, 2],
+              ["7", 2, "poke", 3, 1, 1797018168, 2],
+              ["8", 3, "system", 0, 1, 1797018168, 2]
+            ],
+            "prompts": [
+              [1, 3, 7],
+              [2, 2, 3],
+              [3, 1, 5]
+            ],
+            "maps": [
+              [1, "a:2:{s:4:\"poke\";i:2;s:7:\"comment\";i:1;}"],
+              [2, "a:1:{s:4:\"poke\";i:2;}"],
+              [3, "a:1:{s:6:\"system\";i:1;}"]
+            ]
+          }
+        },
+        {
+          "sender": 0,
+          "before": {
+            "pending": [
+              [1, 2],
+              [1, 3],
+              [2, 1],
+              [2, 3]
+            ],
+            "archive": [
+              [5, 1, 2],
+              [6, 1, 3],
+              [7, 2, 1],
+              [8, 2, 3]
+            ],
+            "notices": [
+              ["9", 1, "poke", 2, 1, 1797018168, 2],
+              ["10", 1, "poke", 3, 1, 1797018168, 2],
+              ["11", 1, "poke", 2, 0, 1797018168, 0],
+              ["12", 1, "poke", 0, 0, 1797018168, 0],
+              ["13", 1, "comment", 2, 1, 1797018168, 2],
+              ["14", 2, "poke", 1, 1, 1797018168, 2],
+              ["15", 2, "poke", 3, 1, 1797018168, 2],
+              ["16", 3, "system", 0, 1, 1797018168, 2]
+            ],
+            "prompts": [
+              [1, 3, 7],
+              [2, 2, 3],
+              [3, 1, 5]
+            ],
+            "maps": [
+              [1, "a:2:{s:4:\"poke\";i:2;s:7:\"comment\";i:1;}"],
+              [2, "a:1:{s:4:\"poke\";i:2;}"],
+              [3, "a:1:{s:6:\"system\";i:1;}"]
+            ]
+          },
+          "after": {
+            "pending": [
+              [2, 1],
+              [2, 3]
+            ],
+            "archive": [
+              [5, 1, 2],
+              [6, 1, 3],
+              [7, 2, 1],
+              [8, 2, 3]
+            ],
+            "notices": [
+              ["9", 1, "poke", 2, 1, 1797018168, 2],
+              ["10", 1, "poke", 3, 1, 1797018168, 2],
+              ["11", 1, "poke", 2, 0, 1797018168, 0],
+              ["13", 1, "comment", 2, 1, 1797018168, 2],
+              ["14", 2, "poke", 1, 1, 1797018168, 2],
+              ["15", 2, "poke", 3, 1, 1797018168, 2],
+              ["16", 3, "system", 0, 1, 1797018168, 2]
+            ],
+            "prompts": [
+              [1, 3, 7],
+              [2, 2, 3],
+              [3, 1, 5]
+            ],
+            "maps": [
+              [1, "a:2:{s:4:\"poke\";i:2;s:7:\"comment\";i:1;}"],
+              [2, "a:1:{s:4:\"poke\";i:2;}"],
+              [3, "a:1:{s:6:\"system\";i:1;}"]
+            ]
+          }
+        }
+      ],
+      "races": [],
+      "rollback": {
+        "before": {
+          "pending": [
+            [1, 2],
+            [1, 3],
+            [2, 1],
+            [2, 3]
+          ],
+          "archive": [
+            [9, 1, 2],
+            [10, 1, 3],
+            [11, 2, 1],
+            [12, 2, 3]
+          ],
+          "notices": [
+            ["17", 1, "poke", 2, 1, 1797018169, 2],
+            ["18", 1, "poke", 3, 1, 1797018169, 2],
+            ["19", 1, "poke", 2, 0, 1797018169, 0],
+            ["20", 1, "poke", 0, 0, 1797018169, 0],
+            ["21", 1, "comment", 2, 1, 1797018169, 2],
+            ["22", 2, "poke", 1, 1, 1797018169, 2],
+            ["23", 2, "poke", 3, 1, 1797018169, 2],
+            ["24", 3, "system", 0, 1, 1797018169, 2]
+          ],
+          "prompts": [
+            [1, 3, 7],
+            [2, 2, 3],
+            [3, 1, 5]
+          ],
+          "maps": [
+            [1, "a:2:{s:4:\"poke\";i:2;s:7:\"comment\";i:1;}"],
+            [2, "a:1:{s:4:\"poke\";i:2;}"],
+            [3, "a:1:{s:6:\"system\";i:1;}"]
+          ]
+        },
+        "after": {
+          "pending": [
+            [1, 3],
+            [2, 1],
+            [2, 3]
+          ],
+          "archive": [
+            [9, 1, 2],
+            [10, 1, 3],
+            [11, 2, 1],
+            [12, 2, 3]
+          ],
+          "notices": [
+            ["17", 1, "poke", 2, 1, 1797018169, 2],
+            ["18", 1, "poke", 3, 1, 1797018169, 2],
+            ["19", 1, "poke", 2, 0, 1797018169, 0],
+            ["20", 1, "poke", 0, 0, 1797018169, 0],
+            ["21", 1, "comment", 2, 1, 1797018169, 2],
+            ["22", 2, "poke", 1, 1, 1797018169, 2],
+            ["23", 2, "poke", 3, 1, 1797018169, 2],
+            ["24", 3, "system", 0, 1, 1797018169, 2]
+          ],
+          "prompts": [
+            [1, 3, 7],
+            [2, 2, 3],
+            [3, 1, 5]
+          ],
+          "maps": [
+            [1, "a:2:{s:4:\"poke\";i:2;s:7:\"comment\";i:1;}"],
+            [2, "a:1:{s:4:\"poke\";i:2;}"],
+            [3, "a:1:{s:6:\"system\";i:1;}"]
+          ]
+        },
+        "result": {
+          "kind": "uncertain"
+        }
+      }
+    },
+    "red-final": {
+      "configuration": {
+        "keyConfigured": true,
+        "writerInstalled": true,
+        "driver": "db_driver_mysqli"
+      },
+      "candidateApplied": false,
+      "cache": "sql-only",
+      "checks": ["Ignore one preserves scoped stock effects", "Ignore All keeps named-author notices"],
+      "appAttempts": 0,
+      "requests": [
+        {
+          "member": "1",
+          "method": "GET",
+          "path": "/home.php?mod=spacecp&ac=poke",
+          "status": 200
+        },
+        {
+          "member": "1",
+          "method": "GET",
+          "path": "/home.php?mod=spacecp&ac=poke&op=ignore&uid=2&handlekey=pokeignore&inajax=1&infloat=yes",
+          "status": 200
+        },
+        {
+          "member": "1",
+          "method": "POST",
+          "path": "/home.php?mod=spacecp&ac=poke&op=ignore&uid=2&inajax=1",
+          "status": 200
+        },
+        {
+          "member": "1",
+          "method": "GET",
+          "path": "/home.php?mod=spacecp&ac=poke",
+          "status": 200
+        },
+        {
+          "member": "2",
+          "method": "GET",
+          "path": "/home.php?mod=spacecp&ac=poke",
+          "status": 200
+        },
+        {
+          "member": "3",
+          "method": "GET",
+          "path": "/home.php?mod=spacecp&ac=poke",
+          "status": 200
+        },
+        {
+          "member": "1",
+          "method": "GET",
+          "path": "/home.php?mod=spacecp&ac=poke",
+          "status": 200
+        },
+        {
+          "member": "1",
+          "method": "GET",
+          "path": "/home.php?mod=spacecp&ac=poke&op=ignore&handlekey=allignore&inajax=1&infloat=yes",
+          "status": 200
+        },
+        {
+          "member": "1",
+          "method": "POST",
+          "path": "/home.php?mod=spacecp&ac=poke&op=ignore&uid=0&inajax=1",
+          "status": 200
+        },
+        {
+          "member": "1",
+          "method": "GET",
+          "path": "/home.php?mod=spacecp&ac=poke",
+          "status": 200
+        },
+        {
+          "member": "2",
+          "method": "GET",
+          "path": "/home.php?mod=spacecp&ac=poke",
+          "status": 200
+        },
+        {
+          "member": "3",
+          "method": "GET",
+          "path": "/home.php?mod=spacecp&ac=poke",
+          "status": 200
+        },
+        {
+          "member": "1",
+          "method": "GET",
+          "path": "/home.php?mod=spacecp&ac=poke",
+          "status": 200
+        },
+        {
+          "member": "1",
+          "method": "GET",
+          "path": "/home.php?mod=spacecp&ac=poke&op=ignore&uid=2&handlekey=pokeignore&inajax=1&infloat=yes",
+          "status": 200
+        },
+        {
+          "member": "1",
+          "method": "POST",
+          "path": "/home.php?mod=spacecp&ac=poke&op=ignore&uid=2&inajax=1",
+          "status": 503
+        },
+        {
+          "member": "1",
+          "method": "GET",
+          "path": "/home.php?mod=spacecp&ac=poke",
+          "status": 200
+        },
+        {
+          "member": "1",
+          "method": "GET",
+          "path": "/home.php?mod=spacecp&ac=poke&op=ignore&uid=2&handlekey=pokeignore&inajax=1&infloat=yes",
+          "status": 200
+        },
+        {
+          "member": "1",
+          "method": "POST",
+          "path": "/home.php?mod=spacecp&ac=poke&op=ignore&uid=2&inajax=1",
+          "status": 200
+        },
+        {
+          "member": "1",
+          "method": "GET",
+          "path": "/home.php?mod=spacecp&ac=poke",
+          "status": 200
+        },
+        {
+          "member": "1",
+          "method": "GET",
+          "path": "/home.php?mod=spacecp&ac=poke&op=ignore&uid=2&handlekey=pokeignore&inajax=1&infloat=yes",
+          "status": 200
+        },
+        {
+          "member": "1",
+          "method": "POST",
+          "path": "/home.php?mod=spacecp&ac=poke&op=ignore&uid=2&inajax=1",
+          "status": 200
+        },
+        {
+          "member": "1",
+          "method": "GET",
+          "path": "/home.php?mod=spacecp&ac=poke",
+          "status": 200
+        },
+        {
+          "member": "1",
+          "method": "GET",
+          "path": "/home.php?mod=spacecp&ac=poke&op=ignore&uid=2&handlekey=pokeignore&inajax=1&infloat=yes",
+          "status": 200
+        },
+        {
+          "member": "1",
+          "method": "POST",
+          "path": "/home.php?mod=spacecp&ac=poke&op=ignore&uid=2&inajax=1",
+          "status": 503
+        }
+      ],
+      "noticeRequests": [
+        {
+          "method": "GET",
+          "path": "/plugin.php?id=forum_notice%3Aunread&since=0&limit=200",
+          "status": 200,
+          "continuation": false,
+          "acknowledgement": false,
+          "nativePage": false,
+          "authority": {
+            "present": true,
+            "exactTime": true,
+            "hashValid": true
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/plugin.php?id=forum_notice%3Aunread&since=0&limit=200",
+          "status": 200,
+          "continuation": false,
+          "acknowledgement": false,
+          "nativePage": false,
+          "authority": {
+            "present": true,
+            "exactTime": true,
+            "hashValid": true
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/plugin.php?id=forum_notice%3Aunread&since=0&limit=200",
+          "status": 200,
+          "continuation": false,
+          "acknowledgement": false,
+          "nativePage": false,
+          "authority": {
+            "present": true,
+            "exactTime": true,
+            "hashValid": true
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/plugin.php?id=forum_notice%3Aunread&since=0&limit=200",
+          "status": 200,
+          "continuation": false,
+          "acknowledgement": false,
+          "nativePage": false,
+          "authority": {
+            "present": true,
+            "exactTime": true,
+            "hashValid": true
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/plugin.php?id=forum_notice%3Aunread&since=0&limit=200",
+          "status": 200,
+          "continuation": false,
+          "acknowledgement": false,
+          "nativePage": false,
+          "authority": {
+            "present": true,
+            "exactTime": true,
+            "hashValid": true
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/plugin.php?id=forum_notice%3Aunread&since=0&limit=200",
+          "status": 200,
+          "continuation": false,
+          "acknowledgement": false,
+          "nativePage": false,
+          "authority": {
+            "present": true,
+            "exactTime": true,
+            "hashValid": true
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/plugin.php?id=forum_notice%3Aunread&since=0&limit=200",
+          "status": 200,
+          "continuation": false,
+          "acknowledgement": false,
+          "nativePage": false,
+          "authority": {
+            "present": true,
+            "exactTime": true,
+            "hashValid": true
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/plugin.php?id=forum_notice%3Aseen",
+          "status": 503,
+          "continuation": false,
+          "acknowledgement": true,
+          "nativePage": false
+        },
+        {
+          "method": "GET",
+          "path": "/plugin.php?id=forum_notice%3Aunread&since=0&limit=200",
+          "status": 200,
+          "continuation": false,
+          "acknowledgement": false,
+          "nativePage": false,
+          "authority": {
+            "present": true,
+            "exactTime": true,
+            "hashValid": true
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/plugin.php?id=forum_notice%3Aseen",
+          "status": 200,
+          "continuation": false,
+          "acknowledgement": true,
+          "nativePage": false
+        },
+        {
+          "method": "GET",
+          "path": "/plugin.php?id=forum_notice%3Aunread&since=0&limit=200",
+          "status": 200,
+          "continuation": false,
+          "acknowledgement": false,
+          "nativePage": false,
+          "authority": {
+            "present": true,
+            "exactTime": true,
+            "hashValid": true
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/plugin.php?id=forum_notice%3Aseen",
+          "status": 200,
+          "continuation": false,
+          "acknowledgement": true,
+          "nativePage": false
+        }
+      ],
+      "exitCode": 1,
+      "failures": [
+        {
+          "check": "Notice delete failure rolls back the native inbox change",
+          "message": "Pending state must roll back with the failed notice delete"
+        },
+        {
+          "check": "Ignore first at cutoff",
+          "message": "Expected values to be strictly deep-equal:"
+        },
+        {
+          "check": "Acknowledgment first at cutoff",
+          "message": "Expected values to be strictly deep-equal:"
+        },
+        {
+          "check": "Acknowledgment first with older history",
+          "message": "Expected values to be strictly deep-equal:"
+        }
+      ],
+      "parity": [
+        {
+          "sender": 2,
+          "before": {
+            "pending": [
+              [1, 2],
+              [1, 3],
+              [2, 1],
+              [2, 3]
+            ],
+            "archive": [
+              [1, 1, 2],
+              [2, 1, 3],
+              [3, 2, 1],
+              [4, 2, 3]
+            ],
+            "notices": [
+              ["1", 1, "poke", 2, 1, 1797018093, 2],
+              ["2", 1, "poke", 3, 1, 1797018093, 2],
+              ["3", 1, "poke", 2, 0, 1797018093, 0],
+              ["4", 1, "poke", 0, 0, 1797018093, 0],
+              ["5", 1, "comment", 2, 1, 1797018093, 2],
+              ["6", 2, "poke", 1, 1, 1797018093, 2],
+              ["7", 2, "poke", 3, 1, 1797018093, 2],
+              ["8", 3, "system", 0, 1, 1797018093, 2]
+            ],
+            "prompts": [
+              [1, 3, 7],
+              [2, 2, 3],
+              [3, 1, 5]
+            ],
+            "maps": [
+              [1, "a:2:{s:4:\"poke\";i:2;s:7:\"comment\";i:1;}"],
+              [2, "a:1:{s:4:\"poke\";i:2;}"],
+              [3, "a:1:{s:6:\"system\";i:1;}"]
+            ]
+          },
+          "after": {
+            "pending": [
+              [1, 3],
+              [2, 1],
+              [2, 3]
+            ],
+            "archive": [
+              [1, 1, 2],
+              [2, 1, 3],
+              [3, 2, 1],
+              [4, 2, 3]
+            ],
+            "notices": [
+              ["2", 1, "poke", 3, 1, 1797018093, 2],
+              ["4", 1, "poke", 0, 0, 1797018093, 0],
+              ["5", 1, "comment", 2, 1, 1797018093, 2],
+              ["6", 2, "poke", 1, 1, 1797018093, 2],
+              ["7", 2, "poke", 3, 1, 1797018093, 2],
+              ["8", 3, "system", 0, 1, 1797018093, 2]
+            ],
+            "prompts": [
+              [1, 3, 7],
+              [2, 2, 3],
+              [3, 1, 5]
+            ],
+            "maps": [
+              [1, "a:2:{s:4:\"poke\";i:2;s:7:\"comment\";i:1;}"],
+              [2, "a:1:{s:4:\"poke\";i:2;}"],
+              [3, "a:1:{s:6:\"system\";i:1;}"]
+            ]
+          }
+        },
+        {
+          "sender": 0,
+          "before": {
+            "pending": [
+              [1, 2],
+              [1, 3],
+              [2, 1],
+              [2, 3]
+            ],
+            "archive": [
+              [5, 1, 2],
+              [6, 1, 3],
+              [7, 2, 1],
+              [8, 2, 3]
+            ],
+            "notices": [
+              ["9", 1, "poke", 2, 1, 1797018093, 2],
+              ["10", 1, "poke", 3, 1, 1797018093, 2],
+              ["11", 1, "poke", 2, 0, 1797018093, 0],
+              ["12", 1, "poke", 0, 0, 1797018093, 0],
+              ["13", 1, "comment", 2, 1, 1797018093, 2],
+              ["14", 2, "poke", 1, 1, 1797018093, 2],
+              ["15", 2, "poke", 3, 1, 1797018093, 2],
+              ["16", 3, "system", 0, 1, 1797018093, 2]
+            ],
+            "prompts": [
+              [1, 3, 7],
+              [2, 2, 3],
+              [3, 1, 5]
+            ],
+            "maps": [
+              [1, "a:2:{s:4:\"poke\";i:2;s:7:\"comment\";i:1;}"],
+              [2, "a:1:{s:4:\"poke\";i:2;}"],
+              [3, "a:1:{s:6:\"system\";i:1;}"]
+            ]
+          },
+          "after": {
+            "pending": [
+              [2, 1],
+              [2, 3]
+            ],
+            "archive": [
+              [5, 1, 2],
+              [6, 1, 3],
+              [7, 2, 1],
+              [8, 2, 3]
+            ],
+            "notices": [
+              ["9", 1, "poke", 2, 1, 1797018093, 2],
+              ["10", 1, "poke", 3, 1, 1797018093, 2],
+              ["11", 1, "poke", 2, 0, 1797018093, 0],
+              ["13", 1, "comment", 2, 1, 1797018093, 2],
+              ["14", 2, "poke", 1, 1, 1797018093, 2],
+              ["15", 2, "poke", 3, 1, 1797018093, 2],
+              ["16", 3, "system", 0, 1, 1797018093, 2]
+            ],
+            "prompts": [
+              [1, 3, 7],
+              [2, 2, 3],
+              [3, 1, 5]
+            ],
+            "maps": [
+              [1, "a:2:{s:4:\"poke\";i:2;s:7:\"comment\";i:1;}"],
+              [2, "a:1:{s:4:\"poke\";i:2;}"],
+              [3, "a:1:{s:6:\"system\";i:1;}"]
+            ]
+          }
+        }
+      ],
+      "races": [
+        {
+          "order": "Ignore first at cutoff",
+          "cutoff": 1797018154,
+          "target": "25",
+          "firstEdge": {
+            "requester": "79",
+            "blocker": "78",
+            "table": "pre_home_notification",
+            "index": "PRIMARY",
+            "record": "25"
+          },
+          "secondEdge": {
+            "requester": "81",
+            "blocker": "79",
+            "table": "pre_home_notification",
+            "index": "PRIMARY",
+            "record": "25"
+          },
+          "acknowledgment": {
+            "kind": "unknown-effect"
+          },
+          "deadlocks": 1,
+          "result": {
+            "kind": "confirmed",
+            "action": "ignore-greeting",
+            "messageKey": null,
+            "destination": null,
+            "savedName": null
+          },
+          "before": {
+            "pending": [
+              [1, 2],
+              [1, 3],
+              [2, 1],
+              [2, 3]
+            ],
+            "archive": [
+              [13, 1, 2],
+              [14, 1, 3],
+              [15, 2, 1],
+              [16, 2, 3]
+            ],
+            "notices": [
+              ["25", 1, "poke", 2, 1, 1797018154, 2],
+              ["26", 1, "poke", 3, 1, 1797018094, 2],
+              ["27", 1, "poke", 2, 0, 1797018094, 0],
+              ["28", 1, "poke", 0, 0, 1797018094, 0],
+              ["29", 1, "comment", 2, 1, 1797018094, 2],
+              ["30", 2, "poke", 1, 1, 1797018094, 2],
+              ["31", 2, "poke", 3, 1, 1797018094, 2],
+              ["32", 3, "system", 0, 1, 1797018094, 2]
+            ],
+            "prompts": [
+              [1, 3, 7],
+              [2, 2, 3],
+              [3, 1, 5]
+            ],
+            "maps": [
+              [1, "a:2:{s:4:\"poke\";i:2;s:7:\"comment\";i:1;}"],
+              [2, "a:1:{s:4:\"poke\";i:2;}"],
+              [3, "a:1:{s:6:\"system\";i:1;}"]
+            ]
+          },
+          "held": {
+            "pending": [
+              [1, 3],
+              [2, 1],
+              [2, 3]
+            ],
+            "archive": [
+              [13, 1, 2],
+              [14, 1, 3],
+              [15, 2, 1],
+              [16, 2, 3]
+            ],
+            "notices": [
+              ["25", 1, "poke", 2, 1, 1797018154, 2],
+              ["26", 1, "poke", 3, 1, 1797018094, 2],
+              ["27", 1, "poke", 2, 0, 1797018094, 0],
+              ["28", 1, "poke", 0, 0, 1797018094, 0],
+              ["29", 1, "comment", 2, 1, 1797018094, 2],
+              ["30", 2, "poke", 1, 1, 1797018094, 2],
+              ["31", 2, "poke", 3, 1, 1797018094, 2],
+              ["32", 3, "system", 0, 1, 1797018094, 2]
+            ],
+            "prompts": [
+              [1, 3, 7],
+              [2, 2, 3],
+              [3, 1, 5]
+            ],
+            "maps": [
+              [1, "a:2:{s:4:\"poke\";i:2;s:7:\"comment\";i:1;}"],
+              [2, "a:1:{s:4:\"poke\";i:2;}"],
+              [3, "a:1:{s:6:\"system\";i:1;}"]
+            ]
+          },
+          "after": {
+            "pending": [
+              [1, 3],
+              [2, 1],
+              [2, 3]
+            ],
+            "archive": [
+              [13, 1, 2],
+              [14, 1, 3],
+              [15, 2, 1],
+              [16, 2, 3]
+            ],
+            "notices": [
+              ["26", 1, "poke", 3, 1, 1797018094, 2],
+              ["28", 1, "poke", 0, 0, 1797018094, 0],
+              ["29", 1, "comment", 2, 1, 1797018094, 2],
+              ["30", 2, "poke", 1, 1, 1797018094, 2],
+              ["31", 2, "poke", 3, 1, 1797018094, 2],
+              ["32", 3, "system", 0, 1, 1797018094, 2]
+            ],
+            "prompts": [
+              [1, 3, 7],
+              [2, 2, 3],
+              [3, 1, 5]
+            ],
+            "maps": [
+              [1, "a:2:{s:4:\"poke\";i:2;s:7:\"comment\";i:1;}"],
+              [2, "a:1:{s:4:\"poke\";i:2;}"],
+              [3, "a:1:{s:6:\"system\";i:1;}"]
+            ]
+          }
+        },
+        {
+          "order": "Acknowledgment first at cutoff",
+          "cutoff": 1797018154,
+          "target": "33",
+          "firstEdge": {
+            "requester": "95",
+            "blocker": "94",
+            "table": "pre_home_notification",
+            "index": "PRIMARY",
+            "record": "33"
+          },
+          "secondEdge": {
+            "requester": "97",
+            "blocker": "95",
+            "table": "pre_home_notification",
+            "index": "uid",
+            "record": "1, 1, 33"
+          },
+          "acknowledgment": {
+            "kind": "newer-unread"
+          },
+          "deadlocks": 0,
+          "result": {
+            "kind": "confirmed",
+            "action": "ignore-greeting",
+            "messageKey": null,
+            "destination": null,
+            "savedName": null
+          },
+          "before": {
+            "pending": [
+              [1, 2],
+              [1, 3],
+              [2, 1],
+              [2, 3]
+            ],
+            "archive": [
+              [17, 1, 2],
+              [18, 1, 3],
+              [19, 2, 1],
+              [20, 2, 3]
+            ],
+            "notices": [
+              ["33", 1, "poke", 2, 1, 1797018154, 2],
+              ["34", 1, "poke", 3, 1, 1797018094, 2],
+              ["35", 1, "poke", 2, 0, 1797018094, 0],
+              ["36", 1, "poke", 0, 0, 1797018094, 0],
+              ["37", 1, "comment", 2, 1, 1797018094, 2],
+              ["38", 2, "poke", 1, 1, 1797018094, 2],
+              ["39", 2, "poke", 3, 1, 1797018094, 2],
+              ["40", 3, "system", 0, 1, 1797018094, 2]
+            ],
+            "prompts": [
+              [1, 3, 7],
+              [2, 2, 3],
+              [3, 1, 5]
+            ],
+            "maps": [
+              [1, "a:2:{s:4:\"poke\";i:2;s:7:\"comment\";i:1;}"],
+              [2, "a:1:{s:4:\"poke\";i:2;}"],
+              [3, "a:1:{s:6:\"system\";i:1;}"]
+            ]
+          },
+          "held": {
+            "pending": [
+              [1, 3],
+              [2, 1],
+              [2, 3]
+            ],
+            "archive": [
+              [17, 1, 2],
+              [18, 1, 3],
+              [19, 2, 1],
+              [20, 2, 3]
+            ],
+            "notices": [
+              ["33", 1, "poke", 2, 1, 1797018154, 2],
+              ["34", 1, "poke", 3, 1, 1797018094, 2],
+              ["35", 1, "poke", 2, 0, 1797018094, 0],
+              ["36", 1, "poke", 0, 0, 1797018094, 0],
+              ["37", 1, "comment", 2, 1, 1797018094, 2],
+              ["38", 2, "poke", 1, 1, 1797018094, 2],
+              ["39", 2, "poke", 3, 1, 1797018094, 2],
+              ["40", 3, "system", 0, 1, 1797018094, 2]
+            ],
+            "prompts": [
+              [1, 3, 7],
+              [2, 2, 3],
+              [3, 1, 5]
+            ],
+            "maps": [
+              [1, "a:2:{s:4:\"poke\";i:2;s:7:\"comment\";i:1;}"],
+              [2, "a:1:{s:4:\"poke\";i:2;}"],
+              [3, "a:1:{s:6:\"system\";i:1;}"]
+            ]
+          },
+          "after": {
+            "pending": [
+              [1, 3],
+              [2, 1],
+              [2, 3]
+            ],
+            "archive": [
+              [17, 1, 2],
+              [18, 1, 3],
+              [19, 2, 1],
+              [20, 2, 3]
+            ],
+            "notices": [
+              ["34", 1, "poke", 3, 1, 1797018094, 2],
+              ["36", 1, "poke", 0, 0, 1797018094, 0],
+              ["37", 1, "comment", 2, 1, 1797018094, 2],
+              ["38", 2, "poke", 1, 1, 1797018094, 2],
+              ["39", 2, "poke", 3, 1, 1797018094, 2],
+              ["40", 3, "system", 0, 1, 1797018094, 2]
+            ],
+            "prompts": [
+              [1, 3, 7],
+              [2, 2, 3],
+              [3, 1, 5]
+            ],
+            "maps": [
+              [1, "a:2:{s:4:\"poke\";i:2;s:7:\"comment\";i:1;}"],
+              [2, "a:1:{s:4:\"poke\";i:2;}"],
+              [3, "a:1:{s:6:\"system\";i:1;}"]
+            ]
+          }
+        },
+        {
+          "order": "Acknowledgment first with older history",
+          "cutoff": 1797018155,
+          "target": "41",
+          "firstEdge": {
+            "requester": "112",
+            "blocker": "111",
+            "table": "pre_home_notification",
+            "index": "PRIMARY",
+            "record": "41"
+          },
+          "secondEdge": {
+            "requester": "114",
+            "blocker": "112",
+            "table": "pre_home_notification",
+            "index": "uid",
+            "record": "1, 1, 33"
+          },
+          "acknowledgment": {
+            "kind": "cleared"
+          },
+          "deadlocks": 1,
+          "result": {
+            "kind": "uncertain"
+          },
+          "before": {
+            "pending": [
+              [1, 2],
+              [1, 3],
+              [2, 1],
+              [2, 3]
+            ],
+            "archive": [
+              [21, 1, 2],
+              [22, 1, 3],
+              [23, 2, 1],
+              [24, 2, 3]
+            ],
+            "notices": [
+              ["41", 1, "poke", 2, 1, 1797018095, 2],
+              ["42", 1, "poke", 3, 1, 1797018095, 2],
+              ["43", 1, "poke", 2, 0, 1797018095, 0],
+              ["44", 1, "poke", 0, 0, 1797018095, 0],
+              ["45", 1, "comment", 2, 1, 1797018095, 2],
+              ["46", 2, "poke", 1, 1, 1797018095, 2],
+              ["47", 2, "poke", 3, 1, 1797018095, 2],
+              ["48", 3, "system", 0, 1, 1797018095, 2]
+            ],
+            "prompts": [
+              [1, 3, 7],
+              [2, 2, 3],
+              [3, 1, 5]
+            ],
+            "maps": [
+              [1, "a:2:{s:4:\"poke\";i:2;s:7:\"comment\";i:1;}"],
+              [2, "a:1:{s:4:\"poke\";i:2;}"],
+              [3, "a:1:{s:6:\"system\";i:1;}"]
+            ]
+          },
+          "held": {
+            "pending": [
+              [1, 3],
+              [2, 1],
+              [2, 3]
+            ],
+            "archive": [
+              [21, 1, 2],
+              [22, 1, 3],
+              [23, 2, 1],
+              [24, 2, 3]
+            ],
+            "notices": [
+              ["41", 1, "poke", 2, 1, 1797018095, 2],
+              ["42", 1, "poke", 3, 1, 1797018095, 2],
+              ["43", 1, "poke", 2, 0, 1797018095, 0],
+              ["44", 1, "poke", 0, 0, 1797018095, 0],
+              ["45", 1, "comment", 2, 1, 1797018095, 2],
+              ["46", 2, "poke", 1, 1, 1797018095, 2],
+              ["47", 2, "poke", 3, 1, 1797018095, 2],
+              ["48", 3, "system", 0, 1, 1797018095, 2]
+            ],
+            "prompts": [
+              [1, 3, 7],
+              [2, 2, 3],
+              [3, 1, 5]
+            ],
+            "maps": [
+              [1, "a:2:{s:4:\"poke\";i:2;s:7:\"comment\";i:1;}"],
+              [2, "a:1:{s:4:\"poke\";i:2;}"],
+              [3, "a:1:{s:6:\"system\";i:1;}"]
+            ]
+          },
+          "after": {
+            "pending": [
+              [1, 3],
+              [2, 1],
+              [2, 3]
+            ],
+            "archive": [
+              [21, 1, 2],
+              [22, 1, 3],
+              [23, 2, 1],
+              [24, 2, 3]
+            ],
+            "notices": [
+              ["41", 1, "poke", 2, 0, 1797018095, 0],
+              ["42", 1, "poke", 3, 0, 1797018095, 0],
+              ["43", 1, "poke", 2, 0, 1797018095, 0],
+              ["44", 1, "poke", 0, 0, 1797018095, 0],
+              ["45", 1, "comment", 2, 0, 1797018095, 0],
+              ["46", 2, "poke", 1, 1, 1797018095, 2],
+              ["47", 2, "poke", 3, 1, 1797018095, 2],
+              ["48", 3, "system", 0, 1, 1797018095, 2]
+            ],
+            "prompts": [
+              [1, 0, 7],
+              [2, 2, 3],
+              [3, 1, 5]
+            ],
+            "maps": [
+              [2, "a:1:{s:4:\"poke\";i:2;}"],
+              [3, "a:1:{s:6:\"system\";i:1;}"]
+            ]
+          }
+        }
+      ],
+      "rollback": {
+        "before": {
+          "pending": [
+            [1, 2],
+            [1, 3],
+            [2, 1],
+            [2, 3]
+          ],
+          "archive": [
+            [9, 1, 2],
+            [10, 1, 3],
+            [11, 2, 1],
+            [12, 2, 3]
+          ],
+          "notices": [
+            ["17", 1, "poke", 2, 1, 1797018093, 2],
+            ["18", 1, "poke", 3, 1, 1797018093, 2],
+            ["19", 1, "poke", 2, 0, 1797018093, 0],
+            ["20", 1, "poke", 0, 0, 1797018093, 0],
+            ["21", 1, "comment", 2, 1, 1797018093, 2],
+            ["22", 2, "poke", 1, 1, 1797018093, 2],
+            ["23", 2, "poke", 3, 1, 1797018093, 2],
+            ["24", 3, "system", 0, 1, 1797018093, 2]
+          ],
+          "prompts": [
+            [1, 3, 7],
+            [2, 2, 3],
+            [3, 1, 5]
+          ],
+          "maps": [
+            [1, "a:2:{s:4:\"poke\";i:2;s:7:\"comment\";i:1;}"],
+            [2, "a:1:{s:4:\"poke\";i:2;}"],
+            [3, "a:1:{s:6:\"system\";i:1;}"]
+          ]
+        },
+        "after": {
+          "pending": [
+            [1, 3],
+            [2, 1],
+            [2, 3]
+          ],
+          "archive": [
+            [9, 1, 2],
+            [10, 1, 3],
+            [11, 2, 1],
+            [12, 2, 3]
+          ],
+          "notices": [
+            ["17", 1, "poke", 2, 1, 1797018093, 2],
+            ["18", 1, "poke", 3, 1, 1797018093, 2],
+            ["19", 1, "poke", 2, 0, 1797018093, 0],
+            ["20", 1, "poke", 0, 0, 1797018093, 0],
+            ["21", 1, "comment", 2, 1, 1797018093, 2],
+            ["22", 2, "poke", 1, 1, 1797018093, 2],
+            ["23", 2, "poke", 3, 1, 1797018093, 2],
+            ["24", 3, "system", 0, 1, 1797018093, 2]
+          ],
+          "prompts": [
+            [1, 3, 7],
+            [2, 2, 3],
+            [3, 1, 5]
+          ],
+          "maps": [
+            [1, "a:2:{s:4:\"poke\";i:2;s:7:\"comment\";i:1;}"],
+            [2, "a:1:{s:4:\"poke\";i:2;}"],
+            [3, "a:1:{s:6:\"system\";i:1;}"]
+          ]
+        },
+        "result": {
+          "kind": "uncertain"
+        }
+      }
+    }
+  },
+  "visitRegression": {
+    "checks": ["Single-recipient wall parity and final card", "Visit first", "Acknowledgment first", "Second-recipient counter failure preserves walls and stops card accounting", "Plain Visit and Poke preserve their stock behavior"],
+    "appAttempts": 0,
+    "requests": 53
+  }
+}
