@@ -1,0 +1,34 @@
+{
+  "date": "2026-12-12",
+  "node": "v26.0.0",
+  "discuzCommit": "e5ccfa4cb134981ed7de1f7c0cd8f455224e213c",
+  "archiveSHA256": "9336b4d97b6dc59af5418794bf5ef903ec41da20a1fd60e15f92574149b1c2d1",
+  "concurrentCreates": 1,
+  "concurrentReplacements": 8,
+  "finalRevision": 11,
+  "appRequests": 0,
+  "requests": 74,
+  "statuses": {
+    "200": 52,
+    "400": 6,
+    "401": 1,
+    "403": 3,
+    "405": 1,
+    "409": 9,
+    "413": 1,
+    "415": 1
+  },
+  "inputs": {
+    "forum_sync/discuz_plugin_forum_sync.json": "3eaf613e08312a32f320993df83bcd00034224b234925bc8e943291021ac475a",
+    "forum_sync/document.inc.php": "ccde066dd72961ee4c9a59080d089a22a3d8a051827695e34fb26fe41a0d04c1",
+    "forum_sync/install.php": "6e7747c0910b2f14fa26466a53d094536b3e710726958ad34f520691d272519c",
+    "forum_sync/storage.php": "588b5593ba72b4375539c2dcb445b761287065da0c4b648087046d8eacb99838",
+    "lab/Dockerfile": "4a5a618f1728ca87958995cfcf103e777d4bda04f1cd76361e713018f35238f6",
+    "lab/bootstrap.php": "703461f7c984a8c71e4d343f73e7fd3b06985fbbbaed13e3392e1bc73f56dbd5",
+    "lab/compose.yaml": "ab5d8b8d6438301f63b4216fdab1bd5d43607f1a23487b1cfbd3be532cf4c98d",
+    "lab/consumer.mjs": "6dce09e2a6ecf10acc6afd157e52b7a89a1be4c389fac41ea33911f02ea49c8d",
+    "lab/prepare.php": "d6e8cc03d3f186d4c075fc301b65aed3c9a04fb777bceaf7be8eb1a9a37e3af0",
+    "lab/replay.sh": "6b09eaa0b1fac6a5130be527254e89b9ff59bbe5e8bfeeaf73f65a3dc0dddafe",
+    "lab/router.php": "b83a21b90e22fd193a4fd6dbbe3386730277401194e9bbed7c6a99736a0e4769"
+  }
+}

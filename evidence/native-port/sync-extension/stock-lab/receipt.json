@@ -1,0 +1,46 @@
+{
+  "date": "2026-12-12",
+  "node": "v26.0.0",
+  "discuzCommit": "e5ccfa4cb134981ed7de1f7c0cd8f455224e213c",
+  "archiveSHA256": "9336b4d97b6dc59af5418794bf5ef903ec41da20a1fd60e15f92574149b1c2d1",
+  "stockInstaller": true,
+  "https": true,
+  "stockPasswordLogins": 3,
+  "distinctSameMemberFormHashes": true,
+  "foreignSessionHash": {
+    "status": 503,
+    "sdkOutcome": "uncertain"
+  },
+  "independentLogout": true,
+  "concurrentCreates": 1,
+  "concurrentReplacements": 1,
+  "appRequests": 0,
+  "syncSDKRequests": 18,
+  "statuses": {
+    "200": 14,
+    "401": 1,
+    "409": 2,
+    "503": 1
+  },
+  "inputs": {
+    "compose.yaml": "b7e7b865287a99b67d90a78b0600c0d56528f32bba5d28fec0835aa69fa6716a",
+    "configure.php": "02be53bf629a1804e1dbd853f633f08ed0c3f2fc9429b4cef33c5e79b0e84bbf",
+    "consumer.mjs": "6f29dbc29134fbac7cb693f924929c62ad7c591f01bd3f6f23f8517b29bbfd03",
+    "https.mjs": "3f7f088f197c18b9a18728d8414fbb24f4033e4f780ccb3a675d97bcc390c6c5",
+    "replay.sh": "a7c994a6ceea632872683ed5cec4022ae9063da23c5b53198995df6c96acc434",
+    "stock.sha256": "9a39b95f39ed17e039adbe0e8051f0723450d55c9719f25c36092e06ab5d7fd2"
+  },
+  "installedProfileOperations": 62,
+  "installedProfileGuide": {
+    "guide": "docs/profile.md",
+    "links": "checked in archive",
+    "typescript": "Version 6.0.3",
+    "example": "compiled without DOM or ambient types and executed from the archive"
+  },
+  "sdkInputs": {
+    "src/forum-client/profile-client.ts": "6a99d653bd143cad3bbcba989aa7bf161081a34a779e0f44330f1fb3ec5d3ec1",
+    "src/forum-client/types.ts": "a7f445ca8b801e7a763ea99e7894894cff7109631a68d50e95db34fe7f36ac38",
+    "src/index.ts": "3160b4e602075e3fd77a324fc0a199451c344b110cbbc778ede4059cfe7d9e3b",
+    "docs/profile.md": "00aa2b3e7d2fc10551dce6034438854d693e2f9673e7b2ef5a87c6c27b20fe6e"
+  }
+}

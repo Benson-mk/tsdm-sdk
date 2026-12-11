@@ -1,5 +1,5 @@
 import { selectV4, unsupportedV4 } from "./v4-selection.js";
-import type { HostResponse } from "../index.js";
+import type { HostResponse, NativeReadOptions } from "./types.js";
 import type {
   AccountClientOptions,
   AccountFailure,
@@ -222,6 +222,9 @@ function parameters(url: URL, values: Record<string, string>): URL {
     copy.searchParams.set(key, value);
   return copy;
 }
+const nativeJson = /^application\/json(?:\s*;|$)/i;
+const formContentType = "application/x-www-form-urlencoded";
+
 function writeOutcome(
   response: HostResponse,
   member: string,
@@ -329,10 +332,15 @@ export function createProfileClient({
       };
     }
   }
-  async function pluginRead(action: string, active: Scope) {
-    const received = await exchange(plugin(action), active);
+  async function pluginRead(url: URL, active: Scope, nativeOnly = false) {
+    const received = await exchange(url, active);
     if (received.kind !== "response") return received;
     const { response } = received;
+    if (
+      nativeOnly &&
+      (!nativeJson.test(response.contentType) || response.status >= 500)
+    )
+      return { kind: "unavailable" } as const;
     const data = json(response.body);
     if (data.uid !== undefined && memberId(data.uid) !== active.member)
       return {
@@ -347,7 +355,7 @@ export function createProfileClient({
     return { kind: "data", data } as const;
   }
   async function deviceList(active: Scope) {
-    const result = await pluginRead("device", active);
+    const result = await pluginRead(plugin("device"), active);
     if (result.kind !== "data") return result;
     const { data } = result;
     if (
@@ -818,7 +826,7 @@ export function createProfileClient({
   }
   const snapshots = new WeakMap<
     ForumSyncDocument,
-    { active: Scope; hash: string }
+    { active: Scope; hash: string; url: URL; native: boolean }
   >();
   return {
     async listBlacklist(member: string) {
@@ -987,16 +995,25 @@ export function createProfileClient({
     },
     async downloadSync(
       member: string,
+      { representation }: NativeReadOptions = {},
     ): Promise<ProfileFailure | ForumSyncDocument> {
       const active = scope(member);
       if (!active) return { kind: "invalid" };
-      const result = await pluginRead("sync", active);
+      const native = representation === "native";
+      const url = native
+        ? new URL("/plugin.php?id=forum_sync%3Adocument", base)
+        : plugin("sync");
+      const result = await pluginRead(url, active, native);
       if (result.kind !== "data") return result;
       const { data } = result;
+      const hash = token(data.formhash);
+      const maxBytes = count(data.max_bytes) ? data.max_bytes : null;
       if (
         data.supported !== 1 ||
         !count(data.updated) ||
-        !(data.data === null || typeof data.data === "string")
+        !(data.data === null || typeof data.data === "string") ||
+        (native &&
+          (!hash || !maxBytes || (data.updated === 0 && data.data !== null)))
       )
         return { kind: "invalid" };
       const snapshot: ForumSyncDocument = Object.freeze({
@@ -1004,14 +1021,19 @@ export function createProfileClient({
         memberId: member,
         updated: data.updated,
         data: data.data,
-        maxBytes: count(data.max_bytes) ? data.max_bytes : null,
+        maxBytes,
       });
-      snapshots.set(snapshot, { active, hash: token(data.formhash) });
+      snapshots.set(snapshot, { active, hash, url, native });
       return snapshot;
     },
     async uploadSync(snapshot: ForumSyncDocument, data: string) {
       const pending = snapshots.get(snapshot);
-      if (!pending || !pending.hash || typeof data !== "string")
+      if (
+        !pending ||
+        !pending.hash ||
+        typeof data !== "string" ||
+        (pending.native && /[\uD800-\uDFFF]/u.test(data))
+      )
         return { kind: "invalid" } as const;
       if (session() !== pending.active.continuity)
         return { kind: "session-changed" } as const;
@@ -1026,17 +1048,21 @@ export function createProfileClient({
         base_updated: String(snapshot.updated),
         data,
       });
-      const result = await exchange(plugin("sync"), pending.active, {
+      const result = await exchange(pending.url, pending.active, {
         body: body.toString(),
+        ...(pending.native && { contentType: formContentType }),
       });
       if (result.kind !== "response") return result;
+      const { status, contentType } = result.response;
       const response = json(result.response.body);
       if (
-        response.uid !== undefined &&
-        memberId(response.uid) !== pending.active.member
+        ((pending.native || response.uid !== undefined) &&
+          memberId(response.uid) !== pending.active.member) ||
+        (pending.native &&
+          (!nativeJson.test(contentType) ||
+            (status >= 500 && response.error !== "revision_exhausted")))
       )
         return { kind: "uncertain" } as const;
-      const { status } = result.response;
       if (
         status === 409 &&
         response.ok === 0 &&
@@ -1062,7 +1088,7 @@ export function createProfileClient({
         status === 200 &&
         response.ok === 1 &&
         count(response.updated) &&
-        response.updated > 0
+        response.updated > (pending.native ? snapshot.updated : 0)
       )
         return { kind: "uploaded", updated: response.updated } as const;
       return { kind: "unverified" } as const;
@@ -1089,7 +1115,7 @@ export function createProfileClient({
       )
         return { kind: "invalid" } as const;
       const registration = { ...input };
-      const status = await pluginRead("status", active);
+      const status = await pluginRead(plugin("status"), active);
       if (status.kind !== "data") return status;
       if (status.data.device !== 1) return { kind: "unsupported" } as const;
       return writeDevice(

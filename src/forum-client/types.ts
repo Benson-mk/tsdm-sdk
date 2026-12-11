@@ -1,3 +1,8 @@
+export interface NativeReadOptions {
+  /** Select the forum route directly without an App API request. */
+  representation?: "native";
+}
+
 export interface HostResponse {
   status: number;
   url: string;

@@ -1,0 +1,21 @@
+{
+  "Title": "Discuz! Plugin",
+  "Data": {
+    "version": "X5.0",
+    "plugin": {
+      "available": "0",
+      "adminid": "1",
+      "name": "Forum Sync Research Bench",
+      "identifier": "forum_sync",
+      "description": "Account-scoped revisioned document using native forum sessions",
+      "datatables": "",
+      "directory": "forum_sync/",
+      "copyright": "TSDM SDK contributors",
+      "version": "0.1.0",
+      "__modules": [
+        { "name": "document", "menu": "", "url": "", "type": "11", "adminid": "0", "displayorder": "0" }
+      ]
+    },
+    "installfile": "install.php"
+  }
+}

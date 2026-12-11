@@ -1,3 +1,5 @@
+export type { NativeReadOptions } from "./forum-client/types.js";
+
 export { createActivityClient } from "./forum-client/activity-client.js";
 export type {
   ActivityClientOptions,

@@ -44,6 +44,12 @@ export function ownAccount(options: ProfileClientOptions, memberId: string) {
 
 Privacy-filter and site-blacklist reads check `/plugin.php?id=tsdmapp%3Aapi&action=status` in the current member session. Each operation requires its own name in `block_pages` and `v4: 1`. Use the corresponding native page if the capability is absent or the structured representation is unsupported. A rate limit, explicit refusal or changed session ends the attempt. Submit only controls qualified by the returned form.
 
+### Sync through a forum-owned module
+
+On a forum with the `forum_sync:document` module, call `downloadSync(memberId, { representation: "native" })`. Pass that snapshot to the existing `uploadSync(snapshot, confirmedText)`. Both requests use the same member session and the module on the forum’s HTTPS origin. A missing or unavailable module returns a failure. The module needs its own authoritative database table and an operator-managed cutover if existing sync records must carry over.
+
+For this module, `updated` is a revision number. A successful replacement advances it, including when the same text is uploaded again. After `conflict`, fetch a fresh snapshot and merge with the current document before offering another write. After `uncertain`, fetch the current document to reconcile the effect. Host transports send the supplied URL-encoded POST once and preserve the original status and content type.
+
 Keep form and sync objects in memory. Use each object for one dispatch and reload it for another effect. Use `refused` for an explicit negative result and `unverified` for an inconclusive response. `uncertain` can follow a dropped response or a change in account/session after dispatch. Keep the proposed edit available and inspect current state before offering a deliberate retry. A blacklist readback can establish the requested list state after a lost reply. Concurrent actions can produce that same state. Unsupported form controls or unavailable deployment features can require opening the native page in the host.
 
 ### Avatar uploader handoff
