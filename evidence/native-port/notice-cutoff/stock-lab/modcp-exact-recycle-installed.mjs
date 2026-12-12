@@ -9,6 +9,8 @@ const candidates = [["0", "12102", "12100"], ["1", "12202", "12200"]];
 export async function modcpExactRecycleInstalled({ origin, founder, credentials, state }) {
   const { fid } = state("seed-native-authored-posts");
   state("configure-exact-modcp-recycle", String(fid));
+  const changePolicyAtDispatch = process.env.TSDM_NATIVE_STOCK_MODCP_RECYCLE_DRIFT === "1";
+  const observe = () => state("observe-exact-modcp-recycle", String(fid));
   const trace = [];
   let fault, approval;
   let appAttempts = 0;
@@ -46,8 +48,13 @@ export async function modcpExactRecycleInstalled({ origin, founder, credentials,
           assert.deepEqual(Object.fromEntries([...fields].filter(([key])=>key!=="formhash")), {
             fid:String(fid),do:"delete",posttableid:slot,deletesubmit:"true",nocredit:"1","delete[]":pid,
           });
-          assert.equal(state("observe-exact-modcp-recycle",String(fid)).recycle,1);
+          assert.equal(observe().recycle,1);
           dispatch = { slot,pid };
+          if (changePolicyAtDispatch) {
+            state("set-exact-modcp-recycle", String(fid), "0");
+            assert.equal(observe().recycle, 0);
+            dispatch.recycleAtDispatch = 0;
+          }
           approval = null;
         }
       } else {
@@ -77,8 +84,9 @@ export async function modcpExactRecycleInstalled({ origin, founder, credentials,
   }
   const dashboard = expect(await sdk.readDashboard(native),"panel-login");
   expect(await sdk.login(dashboard.form, credentials.key, true),"dashboard");
-  const before = state("observe-exact-modcp-recycle",String(fid));
+  const before = observe();
   const outcomes = [];
+  const binChecks = [];
   for (const [slot,pid,tid] of candidates) {
     assert.equal(typeof sdk.preparePostDeletion,"function");
     const found = expect(await sdk.readSearch("posts",String(fid),native),"search-page");
@@ -92,21 +100,37 @@ export async function modcpExactRecycleInstalled({ origin, founder, credentials,
     assert.equal(prepared.plan.keepCredits,true);
     assert.equal(prepared.plan.postTableId,slot);
     expect(await sdk.submitPostDeletion(prepared.plan,false),"not-confirmed");
-    const observed = state("observe-exact-modcp-recycle",String(fid));
+    const observed = observe();
+    assert.equal(observed.recycle, 1);
     approval = {slot,pid};
     const result = await sdk.submitPostDeletion(prepared.plan,true);
     if (fault) throw fault;
     assert.equal(approval,null,JSON.stringify({result,trace}));
-    assert.deepEqual(result.observations?.map(row=>[row.postId,row.threadId,row.state]),[[pid,tid,"recycled"]],JSON.stringify({result,trace}));
+    expect(result, "completed");
+    const expectedState = changePolicyAtDispatch ? "post-missing" : "recycled";
+    assert.deepEqual(result.observations.map(row=>[row.postId,row.threadId,row.state]),[[pid,tid,expectedState]]);
     expect(await sdk.submitPostDeletion(prepared.plan,true),"stale");
-    const after = state("observe-exact-modcp-recycle",String(fid));
+    const after = observe();
+    assert.equal(after.recycle, changePolicyAtDispatch ? 0 : 1);
     assert.deepEqual(after.credit,observed.credit);
     for (const table of observed.tables) assert.deepEqual(after.tables.find(row=>row.tableId===table.tableId).posts,
-      table.posts.map(post=>String(post.pid)===pid ? {...post,invisible:-5} : post));
+      changePolicyAtDispatch ? table.posts.filter(post=>String(post.pid)!==pid) :
+        table.posts.map(post=>String(post.pid)===pid ? {...post,invisible:-5} : post));
     assert.deepEqual(after.threads,observed.threads.map(thread=>String(thread.tid)===tid ? {...thread,replies:thread.replies-1} : thread));
     outcomes.push(result);
+    if (changePolicyAtDispatch) {
+      state("set-exact-modcp-recycle", String(fid), "1");
+      const path = `/forum.php?mod=modcp&action=recyclebinpost&fid=${fid}&posttableid=${slot}`;
+      const bin = await founder.request(path, { headers: { Host: "forum.test" }, referer: canonical + "/" });
+      assert.equal(bin.status, 200);
+      assert.match(bin.body, new RegExp(`<option value="${fid}"\\s+selected`));
+      assert.match(bin.body, /<p class="emp">No related threads found<\/p>/);
+      assert.doesNotMatch(bin.body, new RegExp(`name="moderate\\[\\]"\\s+value="${pid}"`));
+      binChecks.push({ path, status: bin.status, postId: pid, state: "absent" });
+    }
   }
   assert.equal(appAttempts,0);
   assert.equal(routeViolations,0);
-  return { modcpInstalled: { trace,before,after:state("observe-exact-modcp-recycle",String(fid)),outcomes,appAttempts,routeViolations } };
+  return { modcpInstalled: { trace,before,after:observe(),outcomes,appAttempts,routeViolations,
+    ...(changePolicyAtDispatch && { recyclePolicyChangedAtDispatch: true, binChecks }) } };
 }

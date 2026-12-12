@@ -564,6 +564,17 @@ if ($arguments[1] === 'enable-pm') {
 } elseif ($arguments[1] === 'return-native-modcp-post-bin-target') {
     DB::update('forum_post_1', ['invisible' => -5], ['pid' => 12204]);
     echo '{}';
+} elseif ($arguments[1] === 'set-exact-modcp-recycle') {
+    require_once libfile('function/cache');
+    $fid = (int)$arguments[2];
+    $policy = $arguments[3];
+    if (!in_array($policy, ['0', '1'], true) ||
+        $fid !== (int)DB::result_first('SELECT fid FROM %t WHERE tid = 12100', ['forum_thread']) || !$fid) {
+        throw new InvalidArgumentException('Expected disposable board and recycle policy');
+    }
+    table_forum_forum::t()->update($fid, ['recyclebin' => (int)$policy]);
+    updatecache('forums');
+    echo '{}';
 } elseif ($arguments[1] === 'observe-exact-modcp-recycle') {
     $fid = (int)$arguments[2];
     $tables = [];
