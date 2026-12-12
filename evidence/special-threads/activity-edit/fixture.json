@@ -1,0 +1,287 @@
+{
+  "appCommit": "b071aa4ec93502458f0988ff2a5febff811a62e7",
+  "app": {
+    "post_v16_edit_activity_image.json": {
+      "sha256": "55e98f47424716425fdf2be4f7f2cc50928f08ba387969e2120688e079115ddd",
+      "target": {
+        "threadType": "activity",
+        "boardId": "7",
+        "threadId": "9600040",
+        "postId": "9700040"
+      },
+      "viewer": "31",
+      "activity": {
+        "types": [
+          "朋友聚会",
+          "出外郊游",
+          "自驾出行",
+          "公益活动",
+          "线上活动"
+        ],
+        "credit": {
+          "id": 1,
+          "title": "威望",
+          "unit": ""
+        },
+        "extnum": 0,
+        "inputs": [
+          {
+            "name": "starttimefrom[0]",
+            "type": "text",
+            "value": "2026-12-05 10:00"
+          },
+          {
+            "name": "starttimefrom[1]",
+            "type": "text",
+            "value": "2026-12-05 10:00"
+          },
+          {
+            "name": "starttimeto",
+            "type": "text",
+            "value": ""
+          },
+          {
+            "name": "activitytime",
+            "type": "checkbox",
+            "value": "1",
+            "checked": 0,
+            "disabled": 0,
+            "label": "时间范围"
+          },
+          {
+            "name": "activityplace",
+            "type": "text",
+            "value": "圖片地點"
+          },
+          {
+            "name": "activityclass",
+            "type": "text",
+            "value": "朋友聚会"
+          },
+          {
+            "name": "activitynumber",
+            "type": "text",
+            "value": "0"
+          },
+          {
+            "name": "gender",
+            "type": "select",
+            "value": "0",
+            "choices": [
+              {
+                "value": "0",
+                "label": "不限"
+              },
+              {
+                "value": "1",
+                "label": "男"
+              },
+              {
+                "value": "2",
+                "label": "女"
+              }
+            ]
+          },
+          {
+            "name": "userfield[]",
+            "type": "checkbox",
+            "value": "mobile",
+            "checked": 0,
+            "disabled": 0,
+            "label": "手机"
+          },
+          {
+            "name": "userfield[]",
+            "type": "checkbox",
+            "value": "qq",
+            "checked": 0,
+            "disabled": 0,
+            "label": "QQ"
+          },
+          {
+            "name": "userfield[]",
+            "type": "checkbox",
+            "value": "realname",
+            "checked": 0,
+            "disabled": 0,
+            "label": "真实姓名"
+          },
+          {
+            "name": "activitycredit",
+            "type": "text",
+            "value": "0"
+          },
+          {
+            "name": "cost",
+            "type": "text",
+            "value": "0"
+          },
+          {
+            "name": "activityexpiration",
+            "type": "text",
+            "value": ""
+          },
+          {
+            "name": "activityaid",
+            "type": "hidden",
+            "value": ""
+          },
+          {
+            "name": "activityaid_url",
+            "type": "hidden",
+            "value": ""
+          }
+        ]
+      }
+    },
+    "post_v16_edit_activity_ranged.json": {
+      "sha256": "6813169e000a93967a05f8a034aed14dcbaa66087e8d0aea3b820d9dedfae3ac",
+      "target": {
+        "threadType": "activity",
+        "boardId": "7",
+        "threadId": "9600041",
+        "postId": "9700041"
+      },
+      "viewer": "31",
+      "activity": {
+        "types": [
+          "朋友聚会",
+          "出外郊游",
+          "自驾出行",
+          "公益活动",
+          "线上活动"
+        ],
+        "credit": {
+          "id": 1,
+          "title": "威望",
+          "unit": ""
+        },
+        "extnum": 0,
+        "inputs": [
+          {
+            "name": "starttimefrom[0]",
+            "type": "text",
+            "value": "2026-12-02 10:00"
+          },
+          {
+            "name": "starttimefrom[1]",
+            "type": "text",
+            "value": "2026-12-02 10:00"
+          },
+          {
+            "name": "starttimeto",
+            "type": "text",
+            "value": "2026-12-02 18:00"
+          },
+          {
+            "name": "activitytime",
+            "type": "checkbox",
+            "value": "1",
+            "checked": 1,
+            "disabled": 0,
+            "label": "时间范围"
+          },
+          {
+            "name": "activityplace",
+            "type": "text",
+            "value": "測試地點"
+          },
+          {
+            "name": "activityclass",
+            "type": "text",
+            "value": "朋友聚会"
+          },
+          {
+            "name": "activitynumber",
+            "type": "text",
+            "value": "0"
+          },
+          {
+            "name": "gender",
+            "type": "select",
+            "value": "0",
+            "choices": [
+              {
+                "value": "0",
+                "label": "不限"
+              },
+              {
+                "value": "1",
+                "label": "男"
+              },
+              {
+                "value": "2",
+                "label": "女"
+              }
+            ]
+          },
+          {
+            "name": "userfield[]",
+            "type": "checkbox",
+            "value": "mobile",
+            "checked": 0,
+            "disabled": 0,
+            "label": "手机"
+          },
+          {
+            "name": "userfield[]",
+            "type": "checkbox",
+            "value": "qq",
+            "checked": 0,
+            "disabled": 0,
+            "label": "QQ"
+          },
+          {
+            "name": "userfield[]",
+            "type": "checkbox",
+            "value": "realname",
+            "checked": 0,
+            "disabled": 0,
+            "label": "真实姓名"
+          },
+          {
+            "name": "activitycredit",
+            "type": "text",
+            "value": "0"
+          },
+          {
+            "name": "cost",
+            "type": "text",
+            "value": "0"
+          },
+          {
+            "name": "activityexpiration",
+            "type": "text",
+            "value": ""
+          },
+          {
+            "name": "activityaid",
+            "type": "hidden",
+            "value": ""
+          },
+          {
+            "name": "activityaid_url",
+            "type": "hidden",
+            "value": ""
+          }
+        ]
+      }
+    },
+    "result_activity_refused.json": {
+      "sha256": "1e841bebf4b7b9c687f1247aed3471fb318fd93b7a9d8396e9a8c82a5eaa4443",
+      "reason": "activity_sort_please",
+      "text": "抱歉，活动所属类别不能为空"
+    }
+  },
+  "stockCommit": "e5ccfa4cb134981ed7de1f7c0cd8f455224e213c",
+  "stock": {
+    "upload/template/default/forum/post_activity.php": "3039368ccf258887c71f80aaa66110387f524801a13529ba7856c9915ef35c90",
+    "upload/template/default/forum/viewthread_activity.php": "559c3b19f31f7ceceb6226c31aec9bc12736af4cf3eaffa676210b515f0e6a25",
+    "upload/source/app/forum/child/thread/activity.php": "1a5eccd32987594793b167ddc0b9adfe05ee954247b466d8d377d9aa735e1958",
+    "upload/source/app/forum/extend/extend_thread_activity.php": "57a63e6c82b11773a1ae0c6644a4388a966e662f22a4650255ecba91f9632dd5",
+    "upload/source/app/forum/child/post/editpost.php": "3753bc69b5426ff14e2b21ad25033dac99768df0b2ff201cc84f810107c135d1",
+    "upload/source/i18n/EN/lang_message.php": "266bde52ccdf5458064d253b0962bb5d9c499a50f100e6601b946b81535943b8",
+    "upload/install/sql/sql_install.php": "68afdafba3a20cc061cacf7c79fe544ad9d6019d3025c600492a999a9216ac1f"
+  },
+  "nativeCategoryRefusal": "Sorry, the activity category cannot be empty"
+}

@@ -72,6 +72,14 @@ Submit approved changes through `editSpecialThread(form, changes)` on the same c
 
 The expiration field is the raw offered value. Stock can round a near deadline to `0` and recalculate a nonzero interval from dispatch time. The SDK edits polls only when the native thread and editor together establish no expiry. A write with unresolved expiry returns `unsupported` with `reason: "unqualified-expiration"`. Use the forum editor for deliberate deadline changes.
 
+## Edit an existing activity
+
+Call `openSpecialThreadEdit({ threadType: "activity", boardId, threadId, postId })` with the opening post. `form.activity` exposes the exact single or ranged time controls, category, place, capacity, cost, gender, application expiry, profile fields and credit terms. A missing field is `null`. Disabled controls are marked explicitly. A credit title can be available even when the credit ID, unit or limits are unknown.
+
+When `form.activity.canSubmit` is true, call `editSpecialThread(form, { place: "Main hall" })` on the same client after approval. Supply changed times in `YYYY-MM-DD HH:mm` in the forum time zone and keep the offered mode. If you set `requiredProfileFields`, give the selected offered field IDs. The SDK submits repeated `userfield[]` in the form's order. The image field reports `omitted`, `blank`, `unverified` or `verified`. Writes require a verified existing image and resubmit its exact attachment ID from the final preflight. A concurrent image change after that read can lead stock Discuz to delete the newer attachment. The native form has no atomic check for the attachment ID. An activity form without qualified editable fields returns `unsupported` with `reason: "unqualified-activity-fields"` before a write. Use the forum editor for image changes.
+
+The transport uses the same multipart metadata as debate editing. The SDK returns `refused` with `reason: "activity_sort_please"` for the recognized stock category notice. A fresh owner read must confirm the displayed terms and image before the SDK returns `edited`. The stock editor formats times to minute precision and the write reparses them, so even an unrelated edit can discard stored seconds.
+
 ## Direct HTTP preparation
 
 Set `FORUM_ORIGIN` to the forum origin and `FORUM_COOKIE` to the authenticated cookie header value. Set `READ_PATH` to the relative editor or thread path below, without a leading slash. Run either direct example with `APPROVE_SPECIAL` unset to capture the wire form. Inspect the viewer UID, board, thread, opening or selected reply, permission flags, and exact form destination. When the structured form is unavailable, open the native editor or thread under that account.

@@ -1,0 +1,664 @@
+{
+  "candidateSHA256": "1f67fcd96c84f94b6a55d9f8d5ec18bec1716ac9ba82823a493034c75a18fb68",
+  "fixtureSHA256": "c5a3ab70775fa6b76e27099bc85a0237151ab7d76ce964b37717938db585b385",
+  "replaySHA256": "974b02967e2c4dd80899cd1ce969b7b1116dc6d262878641f895983345f6596d",
+  "appCommit": "b071aa4ec93502458f0988ff2a5febff811a62e7",
+  "stockCommit": "e5ccfa4cb134981ed7de1f7c0cd8f455224e213c",
+  "appPins": {
+    "post_v16_edit_activity_image.json": "55e98f47424716425fdf2be4f7f2cc50928f08ba387969e2120688e079115ddd",
+    "post_v16_edit_activity_ranged.json": "6813169e000a93967a05f8a034aed14dcbaa66087e8d0aea3b820d9dedfae3ac",
+    "result_activity_refused.json": "1e841bebf4b7b9c687f1247aed3471fb318fd93b7a9d8396e9a8c82a5eaa4443"
+  },
+  "stockPins": {
+    "upload/template/default/forum/post_activity.php": "3039368ccf258887c71f80aaa66110387f524801a13529ba7856c9915ef35c90",
+    "upload/template/default/forum/viewthread_activity.php": "559c3b19f31f7ceceb6226c31aec9bc12736af4cf3eaffa676210b515f0e6a25",
+    "upload/source/app/forum/child/thread/activity.php": "1a5eccd32987594793b167ddc0b9adfe05ee954247b466d8d377d9aa735e1958",
+    "upload/source/app/forum/extend/extend_thread_activity.php": "57a63e6c82b11773a1ae0c6644a4388a966e662f22a4650255ecba91f9632dd5",
+    "upload/source/app/forum/child/post/editpost.php": "3753bc69b5426ff14e2b21ad25033dac99768df0b2ff201cc84f810107c135d1",
+    "upload/source/i18n/EN/lang_message.php": "266bde52ccdf5458064d253b0962bb5d9c499a50f100e6601b946b81535943b8",
+    "upload/install/sql/sql_install.php": "68afdafba3a20cc061cacf7c79fe544ad9d6019d3025c600492a999a9216ac1f"
+  },
+  "replay": "node evidence/special-threads/activity-edit/replay.mjs dist/tsdm-sdk-0.2.1.tgz",
+  "cases": [
+    {
+      "name": "single activity opening",
+      "nativeTrace": {
+        "appAttempts": 0,
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/forum.php",
+            "mod": "viewthread",
+            "action": null,
+            "response": 200
+          },
+          {
+            "method": "GET",
+            "path": "/forum.php",
+            "mod": "post",
+            "action": "edit",
+            "response": 200
+          }
+        ]
+      },
+      "publicParity": {
+        "mode": "single",
+        "image": {
+          "state": "blank",
+          "activityaid": ""
+        },
+        "credit": {
+          "amount": {
+            "value": "0",
+            "disabled": false
+          },
+          "title": "威望",
+          "id": null,
+          "unit": null,
+          "min": null,
+          "max": null
+        },
+        "missingNumericCreditId": true
+      }
+    },
+    {
+      "name": "ranged activity opening",
+      "nativeTrace": {
+        "appAttempts": 0,
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/forum.php",
+            "mod": "viewthread",
+            "action": null,
+            "response": 200
+          },
+          {
+            "method": "GET",
+            "path": "/forum.php",
+            "mod": "post",
+            "action": "edit",
+            "response": 200
+          }
+        ]
+      },
+      "publicParity": {
+        "mode": "range",
+        "image": {
+          "state": "blank",
+          "activityaid": ""
+        },
+        "credit": {
+          "amount": {
+            "value": "0",
+            "disabled": false
+          },
+          "title": "威望",
+          "id": null,
+          "unit": null,
+          "min": null,
+          "max": null
+        },
+        "missingNumericCreditId": true
+      }
+    },
+    {
+      "name": "omitted image aid",
+      "nativeTrace": {
+        "appAttempts": 0,
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/forum.php",
+            "mod": "viewthread",
+            "action": null,
+            "response": 200
+          },
+          {
+            "method": "GET",
+            "path": "/forum.php",
+            "mod": "post",
+            "action": "edit",
+            "response": 200
+          }
+        ]
+      },
+      "publicParity": {
+        "state": "omitted",
+        "canSubmit": false,
+        "edit": "unsupported"
+      }
+    },
+    {
+      "name": "blank aid despite displayed image",
+      "nativeTrace": {
+        "appAttempts": 0,
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/forum.php",
+            "mod": "viewthread",
+            "action": null,
+            "response": 200
+          },
+          {
+            "method": "GET",
+            "path": "/forum.php",
+            "mod": "post",
+            "action": "edit",
+            "response": 200
+          }
+        ]
+      },
+      "publicParity": {
+        "state": "blank",
+        "canSubmit": false,
+        "edit": "unsupported"
+      }
+    },
+    {
+      "name": "image markup inside opening message",
+      "nativeTrace": {
+        "appAttempts": 0,
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/forum.php",
+            "mod": "viewthread",
+            "action": null,
+            "response": 200
+          },
+          {
+            "method": "GET",
+            "path": "/forum.php",
+            "mod": "post",
+            "action": "edit",
+            "response": 200
+          }
+        ]
+      },
+      "publicParity": {
+        "state": "unverified",
+        "canSubmit": false,
+        "edit": "unsupported"
+      }
+    },
+    {
+      "name": "unmatched image identity",
+      "nativeTrace": {
+        "appAttempts": 0,
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/forum.php",
+            "mod": "viewthread",
+            "action": null,
+            "response": 200
+          },
+          {
+            "method": "GET",
+            "path": "/forum.php",
+            "mod": "post",
+            "action": "edit",
+            "response": 200
+          }
+        ]
+      },
+      "publicParity": {
+        "state": "unverified",
+        "canSubmit": false,
+        "edit": "unsupported"
+      }
+    },
+    {
+      "name": "disabled checked participant control",
+      "nativeTrace": {
+        "appAttempts": 0,
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/forum.php",
+            "mod": "viewthread",
+            "action": null,
+            "response": 200
+          },
+          {
+            "method": "GET",
+            "path": "/forum.php",
+            "mod": "post",
+            "action": "edit",
+            "response": 200
+          }
+        ]
+      },
+      "publicParity": {
+        "state": "verified",
+        "canSubmit": false,
+        "edit": "unsupported"
+      }
+    },
+    {
+      "name": "disabled active endpoint",
+      "nativeTrace": {
+        "appAttempts": 0,
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/forum.php",
+            "mod": "viewthread",
+            "action": null,
+            "response": 200
+          },
+          {
+            "method": "GET",
+            "path": "/forum.php",
+            "mod": "post",
+            "action": "edit",
+            "response": 200
+          }
+        ]
+      },
+      "publicParity": {
+        "state": "verified",
+        "canSubmit": false,
+        "edit": "unsupported"
+      }
+    },
+    {
+      "name": "omitted credit amount",
+      "nativeTrace": {
+        "appAttempts": 0,
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/forum.php",
+            "mod": "viewthread",
+            "action": null,
+            "response": 200
+          },
+          {
+            "method": "GET",
+            "path": "/forum.php",
+            "mod": "post",
+            "action": "edit",
+            "response": 200
+          }
+        ]
+      },
+      "publicParity": {
+        "state": "verified",
+        "canSubmit": false,
+        "edit": "unsupported"
+      }
+    },
+    {
+      "name": "stock doubled slash under the attachment root",
+      "nativeTrace": {
+        "appAttempts": 0,
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/forum.php",
+            "mod": "viewthread",
+            "action": null,
+            "response": 200
+          },
+          {
+            "method": "GET",
+            "path": "/forum.php",
+            "mod": "post",
+            "action": "edit",
+            "response": 200
+          }
+        ]
+      },
+      "publicParity": {
+        "image": {
+          "state": "verified",
+          "activityaid": "9",
+          "url": "https://activity.example.invalid/data/attachment/forum/fixture/activity.png"
+        },
+        "canSubmit": true
+      }
+    },
+    {
+      "name": "approved activity edit preserves positive aid and repeated fields",
+      "nativeTrace": {
+        "appAttempts": 0,
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/forum.php",
+            "mod": "viewthread",
+            "action": null,
+            "response": 200
+          },
+          {
+            "method": "GET",
+            "path": "/forum.php",
+            "mod": "post",
+            "action": "edit",
+            "response": 200
+          },
+          {
+            "method": "GET",
+            "path": "/forum.php",
+            "mod": "viewthread",
+            "action": null,
+            "response": 200
+          },
+          {
+            "method": "GET",
+            "path": "/forum.php",
+            "mod": "post",
+            "action": "edit",
+            "response": 200
+          },
+          {
+            "method": "POST",
+            "path": "/forum.php",
+            "mod": "post",
+            "action": "edit",
+            "response": 301
+          },
+          {
+            "method": "GET",
+            "path": "/forum.php",
+            "mod": "viewthread",
+            "action": null,
+            "response": 200
+          },
+          {
+            "method": "GET",
+            "path": "/forum.php",
+            "mod": "post",
+            "action": "edit",
+            "response": 200
+          }
+        ]
+      },
+      "publicParity": {
+        "kind": "edited",
+        "post": {
+          "threadId": "9600041",
+          "postId": "9700041",
+          "url": "https://activity.example.invalid/forum.php?mod=redirect&goto=findpost&ptid=9600041&pid=9700041"
+        }
+      }
+    },
+    {
+      "name": "empty category refused",
+      "nativeTrace": {
+        "appAttempts": 0,
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/forum.php",
+            "mod": "viewthread",
+            "action": null,
+            "response": 200
+          },
+          {
+            "method": "GET",
+            "path": "/forum.php",
+            "mod": "post",
+            "action": "edit",
+            "response": 200
+          },
+          {
+            "method": "GET",
+            "path": "/forum.php",
+            "mod": "viewthread",
+            "action": null,
+            "response": 200
+          },
+          {
+            "method": "GET",
+            "path": "/forum.php",
+            "mod": "post",
+            "action": "edit",
+            "response": 200
+          },
+          {
+            "method": "POST",
+            "path": "/forum.php",
+            "mod": "post",
+            "action": "edit",
+            "response": 200
+          }
+        ]
+      },
+      "publicParity": {
+        "kind": "refused",
+        "reason": "activity_sort_please"
+      }
+    },
+    {
+      "name": "lost response consumes the form",
+      "nativeTrace": {
+        "appAttempts": 0,
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/forum.php",
+            "mod": "viewthread",
+            "action": null,
+            "response": 200
+          },
+          {
+            "method": "GET",
+            "path": "/forum.php",
+            "mod": "post",
+            "action": "edit",
+            "response": 200
+          },
+          {
+            "method": "GET",
+            "path": "/forum.php",
+            "mod": "viewthread",
+            "action": null,
+            "response": 200
+          },
+          {
+            "method": "GET",
+            "path": "/forum.php",
+            "mod": "post",
+            "action": "edit",
+            "response": 200
+          },
+          {
+            "method": "POST",
+            "path": "/forum.php",
+            "mod": "post",
+            "action": "edit",
+            "response": "lost"
+          }
+        ]
+      },
+      "publicParity": {
+        "kind": "uncertain"
+      }
+    },
+    {
+      "name": "image changed before dispatch",
+      "nativeTrace": {
+        "appAttempts": 0,
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/forum.php",
+            "mod": "viewthread",
+            "action": null,
+            "response": 200
+          },
+          {
+            "method": "GET",
+            "path": "/forum.php",
+            "mod": "post",
+            "action": "edit",
+            "response": 200
+          },
+          {
+            "method": "GET",
+            "path": "/forum.php",
+            "mod": "viewthread",
+            "action": null,
+            "response": 200
+          },
+          {
+            "method": "GET",
+            "path": "/forum.php",
+            "mod": "post",
+            "action": "edit",
+            "response": 200
+          }
+        ]
+      },
+      "publicParity": {
+        "kind": "conflict"
+      }
+    },
+    {
+      "name": "different aid at readback prevents confirmation",
+      "nativeTrace": {
+        "appAttempts": 0,
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/forum.php",
+            "mod": "viewthread",
+            "action": null,
+            "response": 200
+          },
+          {
+            "method": "GET",
+            "path": "/forum.php",
+            "mod": "post",
+            "action": "edit",
+            "response": 200
+          },
+          {
+            "method": "GET",
+            "path": "/forum.php",
+            "mod": "viewthread",
+            "action": null,
+            "response": 200
+          },
+          {
+            "method": "GET",
+            "path": "/forum.php",
+            "mod": "post",
+            "action": "edit",
+            "response": 200
+          },
+          {
+            "method": "POST",
+            "path": "/forum.php",
+            "mod": "post",
+            "action": "edit",
+            "response": 301
+          },
+          {
+            "method": "GET",
+            "path": "/forum.php",
+            "mod": "viewthread",
+            "action": null,
+            "response": 200
+          },
+          {
+            "method": "GET",
+            "path": "/forum.php",
+            "mod": "post",
+            "action": "edit",
+            "response": 200
+          }
+        ]
+      },
+      "publicParity": {
+        "kind": "uncertain"
+      }
+    },
+    {
+      "name": "image changes cannot be selected",
+      "nativeTrace": {
+        "appAttempts": 0,
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/forum.php",
+            "mod": "viewthread",
+            "action": null,
+            "response": 200
+          },
+          {
+            "method": "GET",
+            "path": "/forum.php",
+            "mod": "post",
+            "action": "edit",
+            "response": 200
+          }
+        ]
+      },
+      "publicParity": {
+        "kind": "invalid-input"
+      }
+    }
+  ],
+  "red": [
+    {
+      "case": "public activity open on #71",
+      "candidateSHA256": "31a142d9ff60c881976df6214019989d907685ce4dbdd44b4c745c4a1994af2f",
+      "expected": "post-form",
+      "observed": "invalid-input"
+    },
+    {
+      "case": "accepted activity edit on opening-only candidate",
+      "candidateSHA256": "3e869c51a9d1fe5380ebe15e4eefb1370e8b688ecc1a1d81e97b63baaa5f1f5a",
+      "expected": "edited",
+      "observed": "invalid-input"
+    },
+    {
+      "case": "stock editor renders attachment-root double slash",
+      "expected": "verified",
+      "observed": "unverified"
+    },
+    {
+      "case": "activity image markup inside opening message",
+      "expected": "unverified",
+      "observed": "verified"
+    },
+    {
+      "case": "write using unqualified activity fields",
+      "expected": "unsupported",
+      "observed": "invalid-input"
+    }
+  ],
+  "regression": {
+    "posts": {
+      "cases": 57,
+      "receiptSHA256": "65e7236a5140ef27841459d13fd514d3b01f5a308edd840387b281ed9c6a7e62",
+      "matchesBaselineResults": true,
+      "baselineCandidateSHA256": "796db038b06268a3899b96de3817d9f86f99ba6b14f38487a67a0c1687738c68"
+    },
+    "special": {
+      "cases": 56,
+      "receiptSHA256": "1c22c35db84bceb7ea0fda188830f3658a528bdb04e81116d6fa666749c0cf4c",
+      "matchesBaselineResults": true,
+      "baselineCandidateSHA256": "796db038b06268a3899b96de3817d9f86f99ba6b14f38487a67a0c1687738c68"
+    },
+    "activity": {
+      "cases": 61,
+      "receiptSHA256": "9af1a1424e0b12e3c2d77553cae23d8498436aa6861d37b2f33f2c2465c9132f",
+      "matchesBaselineResults": true,
+      "baselineCandidateSHA256": "796db038b06268a3899b96de3817d9f86f99ba6b14f38487a67a0c1687738c68"
+    },
+    "debate-edit": {
+      "cases": 19,
+      "receiptSHA256": "bbcac2d3e1c35f1882f9dfd4d6c6f6d0304a1f9af48e3ff253a3a9e66fc94551"
+    },
+    "poll-edit": {
+      "cases": 10,
+      "receiptSHA256": "231e6ab663ad3d0bd3d2ed7f49ef9fb72213530fe8cf0179d63ccb5b34a164bb"
+    }
+  }
+}

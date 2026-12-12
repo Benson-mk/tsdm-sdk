@@ -24,8 +24,26 @@ export type {
 } from "./participation.js";
 import { createSpecialThreadEditor } from "./debate-edit.js";
 import { createPollThreadEditor } from "./poll-edit.js";
-import type { DebateEditForm, DebateEditInput, PollEditForm, PollEditInput, SpecialThreadEditForm, SpecialThreadEditInput, SpecialThreadEditPreparation, SpecialThreadEditResult, SpecialThreadEditTarget } from "./types.js";
+import { createActivityEditor } from "./activity-edit.js";
+import type {
+  ActivityEditForm,
+  ActivityEditInput,
+  DebateEditForm,
+  DebateEditInput,
+  PollEditForm,
+  PollEditInput,
+  SpecialThreadEditForm,
+  SpecialThreadEditInput,
+  SpecialThreadEditPreparation,
+  SpecialThreadEditResult,
+  SpecialThreadEditTarget,
+} from "./types.js";
 export type {
+  ActivityEditControl,
+  ActivityEditFields,
+  ActivityEditForm,
+  ActivityEditImage,
+  ActivityEditInput,
   DebateEditFields,
   DebateEditForm,
   DebateEditInput,
@@ -132,18 +150,25 @@ export function createSpecialThreadClient(options: SpecialThreadClientOptions) {
   }
   const debateEditor = createSpecialThreadEditor(editorOptions);
   const pollEditor = createPollThreadEditor(editorOptions);
+  const activityEditor = createActivityEditor(editorOptions);
   function openSpecialThreadEdit(target: SpecialThreadEditTarget<"debate">): Promise<SpecialThreadEditPreparation<DebateEditForm>>;
   function openSpecialThreadEdit(target: SpecialThreadEditTarget<"poll">): Promise<SpecialThreadEditPreparation<PollEditForm>>;
+  function openSpecialThreadEdit(target: SpecialThreadEditTarget<"activity">): Promise<SpecialThreadEditPreparation<ActivityEditForm>>;
   function openSpecialThreadEdit(target: SpecialThreadEditTarget): Promise<SpecialThreadEditPreparation>;
   function openSpecialThreadEdit(target: SpecialThreadEditTarget) {
+    if (target?.threadType === "activity")
+      return activityEditor.openActivity({ ...target, threadType: "activity" });
     return target?.threadType === "poll"
       ? pollEditor.openPollEdit({ ...target, threadType: "poll" })
       : debateEditor.openSpecialThreadEdit(target as SpecialThreadEditTarget<"debate">);
   }
   function editSpecialThread(form: DebateEditForm, input: DebateEditInput): Promise<SpecialThreadEditResult>;
   function editSpecialThread(form: PollEditForm, input: PollEditInput): Promise<SpecialThreadEditResult>;
+  function editSpecialThread(form: ActivityEditForm, input: ActivityEditInput): Promise<SpecialThreadEditResult>;
   function editSpecialThread(form: SpecialThreadEditForm, input: SpecialThreadEditInput): Promise<SpecialThreadEditResult>;
   function editSpecialThread(form: SpecialThreadEditForm, input: SpecialThreadEditInput) {
+    if (form?.target?.threadType === "activity")
+      return activityEditor.editActivity(form as ActivityEditForm, input as ActivityEditInput);
     return form?.target?.threadType === "poll"
       ? pollEditor.editPoll(form as PollEditForm, input as PollEditInput)
       : debateEditor.editSpecialThread(form as DebateEditForm, input as DebateEditInput);

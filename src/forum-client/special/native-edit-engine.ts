@@ -72,6 +72,7 @@ export async function submitOwnedSpecialEdit(
   target: SpecialThreadEditTarget,
   ready: { editor: Editor; editURL: string; fields: Pair[] },
   confirms: () => Promise<boolean>,
+  refusal?: (doc: Node) => Extract<SpecialThreadEditResult, { kind: "refused" }> | undefined,
 ): Promise<SpecialThreadEditResult> {
   if (!host.current(session)) return { kind: "session-changed" };
   const { editor, editURL, fields } = ready;
@@ -97,6 +98,11 @@ export async function submitOwnedSpecialEdit(
     /^\s*[{[]/.test(response.body)
   )
     return { kind: "uncertain" };
+  if (refusal && response.status === 200 && /^text\/html(?:;|$)/i.test(response.contentType)) {
+    const doc = documentBody(response.body, null);
+    const classified = doc && refusal(doc);
+    if (classified) return classified;
+  }
   // A special edit hook can change storage before a later validation fails.
   const result = writeOutcome(response, editor.url, session.memberId);
   if (result.kind !== "candidate") return { kind: "uncertain" };

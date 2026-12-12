@@ -503,6 +503,11 @@ export type {
 
 export { createSpecialThreadClient } from "./forum-client/special/client.js";
 export type {
+  ActivityEditControl,
+  ActivityEditFields,
+  ActivityEditForm,
+  ActivityEditImage,
+  ActivityEditInput,
   DebateEditFields,
   DebateEditForm,
   DebateEditInput,

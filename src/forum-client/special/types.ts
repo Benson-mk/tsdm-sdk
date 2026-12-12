@@ -51,7 +51,7 @@ export interface DebateEditFields {
   readonly endtime: string;
   readonly umpire: string;
 }
-export interface SpecialThreadEditTarget<Kind extends "debate" | "poll" = "debate" | "poll"> {
+export interface SpecialThreadEditTarget<Kind extends "debate" | "poll" | "activity" = "debate" | "poll" | "activity"> {
   readonly threadType: Kind;
   readonly boardId: string;
   readonly threadId: string;
@@ -82,7 +82,7 @@ export interface PollEditForm {
   readonly target: SpecialThreadEditTarget<"poll">;
   readonly poll: PollEditFields;
 }
-export type SpecialThreadEditForm = DebateEditForm | PollEditForm;
+export type SpecialThreadEditForm = DebateEditForm | PollEditForm | ActivityEditForm;
 export type SpecialThreadEditPreparation<Form extends SpecialThreadEditForm = SpecialThreadEditForm> =
   | { kind: "post-form"; form: Form }
   | Exclude<PostOpenResult, { kind: "post-form" }>;
@@ -93,9 +93,76 @@ export interface PollEditInput {
   readonly resultsAfterVoting?: boolean;
   readonly publicVoters?: boolean;
 }
-export type SpecialThreadEditInput = DebateEditInput | PollEditInput;
+export type SpecialThreadEditInput = DebateEditInput | PollEditInput | ActivityEditInput;
 export type SpecialThreadEditResult =
   | { kind: "edited"; post: WrittenPost }
-  | { kind: "refused"; reason?: "debate_endtime_invalid" }
-  | { kind: "unsupported"; reason: "unqualified-expiration" | "unqualified-poll-fields" }
+  | { kind: "refused"; reason?: "debate_endtime_invalid" | "activity_sort_please" }
+  | {
+      kind: "unsupported";
+      reason: "unqualified-expiration" | "unqualified-poll-fields" | "unqualified-activity-fields";
+    }
   | { kind: "invalid-input" | "session-changed" | "conflict" | "uncertain" };
+
+export interface ActivityEditControl {
+  readonly value: string;
+  readonly disabled: boolean;
+}
+export type ActivityEditImage =
+  | { readonly state: "omitted" }
+  | { readonly state: "blank"; readonly activityaid: "" }
+  | { readonly state: "unverified"; readonly activityaid: string | null }
+  | {
+      readonly state: "verified";
+      readonly activityaid: string;
+      readonly url: string;
+    };
+export interface ActivityEditFields {
+  readonly time: Readonly<{
+    mode: "single" | "range";
+    modeDisabled: boolean;
+    singleStart: ActivityEditControl | null;
+    rangeStart: ActivityEditControl | null;
+    rangeEnd: ActivityEditControl | null;
+  }>;
+  readonly category: ActivityEditControl | null;
+  readonly categories: readonly string[];
+  readonly place: ActivityEditControl | null;
+  readonly capacity: ActivityEditControl | null;
+  readonly gender: ActivityEditControl | null;
+  readonly cost: ActivityEditControl | null;
+  readonly expiresAt: ActivityEditControl | null;
+  readonly profileFields: readonly Readonly<{
+    value: string;
+    label: string;
+    checked: boolean;
+    disabled: boolean;
+  }>[];
+  readonly extraFields: ActivityEditControl | null;
+  readonly credit: Readonly<{
+    amount: ActivityEditControl;
+    title: string | null;
+    id: null;
+    unit: null;
+    min: number | null;
+    max: number | null;
+  }> | null;
+  readonly image: ActivityEditImage;
+  readonly canSubmit: boolean;
+}
+export interface ActivityEditForm {
+  readonly target: SpecialThreadEditTarget<"activity">;
+  readonly activity: ActivityEditFields;
+}
+export interface ActivityEditInput {
+  readonly time?:
+    | { mode: "single"; startsAt: string }
+    | { mode: "range"; startsAt: string; endsAt: string };
+  readonly place?: string;
+  readonly category?: string;
+  readonly capacity?: number;
+  readonly gender?: "0" | "1" | "2";
+  readonly cost?: number;
+  readonly expiresAt?: string;
+  readonly requiredProfileFields?: readonly string[];
+  readonly credit?: number;
+}

@@ -1,0 +1,353 @@
+{
+  "replay": "sh evidence/special-threads/activity-edit/stock-replay.sh dist/tsdm-sdk-0.2.1.tgz \"$DEBATE_STOCK_LAB\" \"$DISCUZ_CHECKOUT\"",
+  "discuzCommit": "e5ccfa4cb134981ed7de1f7c0cd8f455224e213c",
+  "candidateSHA256": "1f67fcd96c84f94b6a55d9f8d5ec18bec1716ac9ba82823a493034c75a18fb68",
+  "fixtureSHA256": "a8faa84c97fe7fadce4a89a4733901510a24cd98d5b19f2c716529e23bd95851",
+  "open": {
+    "kind": "post-form",
+    "form": {
+      "target": {
+        "threadType": "activity",
+        "boardId": "2",
+        "threadId": "18005",
+        "postId": "18105"
+      },
+      "activity": {
+        "time": {
+          "mode": "range",
+          "modeDisabled": false,
+          "singleStart": {
+            "value": "2026-12-19 11:38",
+            "disabled": false
+          },
+          "rangeStart": {
+            "value": "2026-12-19 11:38",
+            "disabled": false
+          },
+          "rangeEnd": {
+            "value": "2026-12-19 12:38",
+            "disabled": false
+          }
+        },
+        "category": {
+          "value": "Games",
+          "disabled": false
+        },
+        "categories": [
+          "Games",
+          "Outdoors"
+        ],
+        "place": {
+          "value": "Original room",
+          "disabled": false
+        },
+        "capacity": {
+          "value": "6",
+          "disabled": false
+        },
+        "cost": {
+          "value": "0",
+          "disabled": false
+        },
+        "expiresAt": {
+          "value": "",
+          "disabled": false
+        },
+        "gender": {
+          "value": "0",
+          "disabled": false
+        },
+        "profileFields": [
+          {
+            "value": "mobile",
+            "label": "Mobile",
+            "checked": true,
+            "disabled": false
+          },
+          {
+            "value": "qq",
+            "label": "QQ",
+            "checked": false,
+            "disabled": false
+          },
+          {
+            "value": "realname",
+            "label": "Name",
+            "checked": true,
+            "disabled": false
+          }
+        ],
+        "extraFields": null,
+        "credit": {
+          "amount": {
+            "value": "7",
+            "disabled": false
+          },
+          "title": "Fixture Credits",
+          "id": null,
+          "unit": null,
+          "min": null,
+          "max": null
+        },
+        "image": {
+          "state": "verified",
+          "activityaid": "9",
+          "url": "https://forum.test/data/attachment/forum/fixture/activity.png"
+        },
+        "canSubmit": true
+      }
+    }
+  },
+  "blank": {
+    "kind": "post-form",
+    "form": {
+      "target": {
+        "threadType": "activity",
+        "boardId": "2",
+        "threadId": "18006",
+        "postId": "18106"
+      },
+      "activity": {
+        "time": {
+          "mode": "single",
+          "modeDisabled": false,
+          "singleStart": {
+            "value": "2026-12-19 11:38",
+            "disabled": false
+          },
+          "rangeStart": {
+            "value": "2026-12-19 11:38",
+            "disabled": false
+          },
+          "rangeEnd": {
+            "value": "",
+            "disabled": false
+          }
+        },
+        "category": {
+          "value": "Games",
+          "disabled": false
+        },
+        "categories": [
+          "Games",
+          "Outdoors"
+        ],
+        "place": {
+          "value": "Original room",
+          "disabled": false
+        },
+        "capacity": {
+          "value": "6",
+          "disabled": false
+        },
+        "cost": {
+          "value": "0",
+          "disabled": false
+        },
+        "expiresAt": {
+          "value": "",
+          "disabled": false
+        },
+        "gender": {
+          "value": "0",
+          "disabled": false
+        },
+        "profileFields": [
+          {
+            "value": "mobile",
+            "label": "Mobile",
+            "checked": true,
+            "disabled": false
+          },
+          {
+            "value": "qq",
+            "label": "QQ",
+            "checked": false,
+            "disabled": false
+          },
+          {
+            "value": "realname",
+            "label": "Name",
+            "checked": true,
+            "disabled": false
+          }
+        ],
+        "extraFields": null,
+        "credit": {
+          "amount": {
+            "value": "7",
+            "disabled": false
+          },
+          "title": "Fixture Credits",
+          "id": null,
+          "unit": null,
+          "min": null,
+          "max": null
+        },
+        "image": {
+          "state": "blank",
+          "activityaid": ""
+        },
+        "canSubmit": false
+      }
+    }
+  },
+  "refused": {
+    "kind": "refused",
+    "reason": "activity_sort_please"
+  },
+  "accepted": {
+    "kind": "edited",
+    "post": {
+      "threadId": "18005",
+      "postId": "18105",
+      "url": "https://forum.test/forum.php?mod=redirect&goto=findpost&ptid=18005&pid=18105"
+    }
+  },
+  "storageAssertions": {
+    "unchangedAfterRefusal": true,
+    "unchangedBystander": true,
+    "unchangedAttachmentRows": true,
+    "storedActivity": {
+      "tid": "18005",
+      "uid": "2",
+      "aid": "9",
+      "cost": "0",
+      "starttimefrom": "1797680280",
+      "starttimeto": "1797683880",
+      "place": "Revised room &amp; hall",
+      "class": "Outdoors",
+      "gender": "0",
+      "number": "8",
+      "applynumber": "0",
+      "expiration": "0",
+      "ufield": "a:2:{s:9:\"userfield\";a:2:{i:0;s:6:\"mobile\";i:1;s:2:\"qq\";}s:8:\"extfield\";a:0:{}}",
+      "credit": "9"
+    }
+  },
+  "preservedAttachmentSHA256": "c85a0186741cbd5fb7752b90762b6c3978734af666fbc1ec2e540129fdaae4fb",
+  "verified": true,
+  "nativeTrace": {
+    "appAttempts": 0,
+    "requests": [
+      {
+        "method": "GET",
+        "path": "/forum.php",
+        "mod": "viewthread",
+        "action": null,
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/forum.php",
+        "mod": "post",
+        "action": "edit",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/forum.php",
+        "mod": "viewthread",
+        "action": null,
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/forum.php",
+        "mod": "post",
+        "action": "edit",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/forum.php",
+        "mod": "viewthread",
+        "action": null,
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/forum.php",
+        "mod": "post",
+        "action": "edit",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/forum.php",
+        "mod": "post",
+        "action": "edit",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/forum.php",
+        "mod": "viewthread",
+        "action": null,
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/forum.php",
+        "mod": "post",
+        "action": "edit",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/forum.php",
+        "mod": "viewthread",
+        "action": null,
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/forum.php",
+        "mod": "post",
+        "action": "edit",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/forum.php",
+        "mod": "post",
+        "action": "edit",
+        "status": 301
+      },
+      {
+        "method": "GET",
+        "path": "/forum.php",
+        "mod": "viewthread",
+        "action": null,
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/forum.php",
+        "mod": "post",
+        "action": "edit",
+        "status": 200
+      }
+    ]
+  },
+  "stockSourceChecks": {
+    "host": [
+      "upload/template/default/forum/post_activity.php: OK",
+      "upload/template/default/forum/viewthread_activity.php: OK",
+      "upload/source/app/forum/child/thread/activity.php: OK",
+      "upload/source/app/forum/extend/extend_thread_activity.php: OK",
+      "upload/source/app/forum/child/post/editpost.php: OK",
+      "upload/source/i18n/EN/lang_message.php: OK",
+      "upload/install/sql/sql_install.php: OK"
+    ],
+    "container": [
+      "/forum/template/default/forum/post_activity.php: OK",
+      "/forum/template/default/forum/viewthread_activity.php: OK",
+      "/forum/source/app/forum/child/thread/activity.php: OK",
+      "/forum/source/app/forum/extend/extend_thread_activity.php: OK",
+      "/forum/source/app/forum/child/post/editpost.php: OK",
+      "/forum/source/i18n/EN/lang_message.php: OK",
+      "/forum/install/sql/sql_install.php: OK"
+    ]
+  }
+}
