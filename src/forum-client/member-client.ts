@@ -16,6 +16,7 @@ import {
 } from "./member-reads.js";
 import { accountFrom } from "./read-thread.js";
 import { parseReadPayload } from "./structured-read.js";
+import type { NativeReadOptions } from "./types.js";
 import type { HostResponse } from "../index.js";
 
 export type MemberRequest =
@@ -89,6 +90,7 @@ export interface MemberClient {
   ): Promise<MentionSearch>;
   readNativeMentionNames(
     accountId: string,
+    options?: NativeReadOptions,
   ): Promise<MemberFailure | NativeMentions>;
   sendFriendRequest(input: SendFriendRequest): Promise<MemberEffectResult>;
   approveFriendRequest(
@@ -147,8 +149,17 @@ export function createMemberClient(options: MemberClientOptions): MemberClient {
     }
   }
 
-  async function identity(accountId: string, continuity: string) {
+  async function identity(accountId: string, continuity: string, native = false) {
     if (session() !== continuity) return stale;
+    if (native) {
+      const viewer = await accountClient.readIdentity({ representation: "native" });
+      if (session() !== continuity || viewer.kind === "session-changed") return stale;
+      if (viewer.kind === "rate-limited") return limited;
+      if (viewer.kind === "invalid") return invalid;
+      if (viewer.kind === "guest") return login;
+      if (viewer.kind !== "member") return unavailable;
+      return viewer.id === accountId ? { kind: "native-status" as const } : stale;
+    }
     const status = await accountClient.readStatus();
     if (session() !== continuity || status.kind === "session-changed")
       return stale;
@@ -173,15 +184,16 @@ export function createMemberClient(options: MemberClientOptions): MemberClient {
   async function mention(
     accountId: string,
     continuity: string,
+    stock: boolean,
     native: boolean,
     body?: URLSearchParams,
   ) {
     if (!positive(accountId)) return invalid;
-    const before = await identity(accountId, continuity);
+    const before = await identity(accountId, continuity, native);
     if (before.kind !== "status" && before.kind !== "native-status")
       return before;
     const url = path(
-      native
+      stock
         ? "/misc.php?mod=getatuser&inajax=1"
         : "/plugin.php?id=atplus%3Asearch",
     );
@@ -190,10 +202,10 @@ export function createMemberClient(options: MemberClientOptions): MemberClient {
     if (response.status === 429) return limited;
     if (response.status === 401) return login;
     if (response.status === 403) return unavailable;
-    if (!native && [404, 410].includes(response.status))
+    if (!stock && [404, 410].includes(response.status))
       return { kind: "unsupported" as const };
     if (response.status !== 200) return unavailable;
-    const after = await identity(accountId, continuity);
+    const after = await identity(accountId, continuity, native);
     return after.kind === "status" || after.kind === "native-status"
       ? response
       : after;
@@ -202,8 +214,9 @@ export function createMemberClient(options: MemberClientOptions): MemberClient {
   async function nativeMentions(
     accountId: string,
     continuity: string,
+    native = false,
   ): Promise<MemberFailure | NativeMentions> {
-    const response = await mention(accountId, continuity, true);
+    const response = await mention(accountId, continuity, true, native);
     if ("kind" in response)
       return response.kind === "unsupported" ? unavailable : response;
     const body = unwrap(response.body);
@@ -227,6 +240,7 @@ export function createMemberClient(options: MemberClientOptions): MemberClient {
       const response = await mention(
         accountId,
         continuity,
+        false,
         false,
         new URLSearchParams({ op: "init" }),
       );
@@ -257,6 +271,7 @@ export function createMemberClient(options: MemberClientOptions): MemberClient {
         accountId,
         continuity,
         false,
+        false,
         new URLSearchParams({ op: "search", q }),
       );
       if ("kind" in response)
@@ -271,9 +286,10 @@ export function createMemberClient(options: MemberClientOptions): MemberClient {
     },
     async readNativeMentionNames(
       accountId: string,
+      { representation }: NativeReadOptions = {},
     ): Promise<MemberFailure | NativeMentions> {
       const continuity = session();
-      return continuity ? nativeMentions(accountId, continuity) : stale;
+      return continuity ? nativeMentions(accountId, continuity, representation === "native") : stale;
     },
   };
 }

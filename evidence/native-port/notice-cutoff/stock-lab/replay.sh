@@ -80,6 +80,10 @@ if [ "${TSDM_NATIVE_STOCK_POST_COMMENT:-0}" = 1 ]; then
     test "${TSDM_NATIVE_STOCK_ACCOUNT_CLEANUP:-0}" = 1
     (cd "$TSDM_DISCUZ_UPSTREAM" && shasum -a 256 -c "$lab/post-comment.stock.sha256") >&2
 fi
+if [ "${TSDM_NATIVE_STOCK_MENTIONS:-0}" = 1 ]; then
+    test "${TSDM_NATIVE_STOCK_ACCOUNT_CLEANUP:-0}" = 1
+    (cd "$TSDM_DISCUZ_UPSTREAM" && shasum -a 256 -c "$lab/mentions.stock.sha256") >&2
+fi
 if [ "${TSDM_NATIVE_STOCK_REPORT_ROUNDTRIP:-0}" = 1 ]; then
     test "${TSDM_NATIVE_STOCK_ACCOUNT_CLEANUP:-0}" = 1
     (cd "$TSDM_DISCUZ_UPSTREAM" && shasum -a 256 -c "$lab/modcp-reports.stock.sha256" && shasum -a 256 -c "$lab/report-roundtrip.stock.sha256") >&2
@@ -196,6 +200,7 @@ cp "$lab/member-clean-sdk-cases.mjs" "$lab/member-others-sdk-cases.mjs" "$lab/me
 cp "$lab/member-groups-live-cases.mjs" "$lab/member-restrictions-live-cases.mjs" "$lab/member-avatar-live-cases.mjs" "$lab/member-postcomments-live-cases.mjs" "$lab/member-credit-set-cases.mjs" "$lab/admin-reports-live-cases.mjs" "$lab/member-credit-reward-cases.mjs" "$lab/member-authored-posts-live-cases.mjs" .
 cp "$lab/native-post-comment-installed.mjs" "$lab/native-nested-comment-research.mjs" "$lab/native-report-roundtrip-installed.mjs" "$lab/native-single-rating-installed.mjs" "$lab/modcp-exact-recycle-installed.mjs" "$lab/modcp-post-bin-installed.mjs" "$lab/modcp-thread-bin-installed.mjs" "$lab/modcp-reports-installed.mjs" "$lab/modcp-authored-thread-installed.mjs" "$lab/modcp-pending-thread-installed.mjs" "$lab/modcp-pending-reply-installed.mjs" "$lab/modcp-registration-installed.mjs" "$lab/modcp-split-reply-installed.mjs" .
 cp "$lab/member-unarchive-research.mjs" .
+cp "$lab/native-mentions-installed.mjs" .
 npm install --offline --ignore-scripts --engine-strict --no-audit --no-fund --cache "$consumer/npm-cache" "$archive" >&2
 docker compose "$@" -p "$project" up --build --wait -d >&2
 backend=$(docker compose "$@" -p "$project" port forum 8080)

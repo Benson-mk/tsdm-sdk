@@ -1,0 +1,123 @@
+{
+  "archiveSHA256": "edc6a6178c2d18d87014ad3b19249c7689fc96966180bee2237342ead4557095",
+  "discuzCommit": "e5ccfa4cb134981ed7de1f7c0cd8f455224e213c",
+  "replaySHA256": {
+    "replay.sh": "6065f48be1c1ccd6ef9e4a593d9e21911b985b628caef5ecf31f9dede042e881",
+    "mentions.stock.sha256": "908cde956c641dd8093b21d831210492728a80861e88b2f804d862be3f7fe8ca",
+    "poke-ignore-fixture.php": "574869da076b5d934caebb3825c8b3409cac0006465cc5a1e98cdb786b06fedc",
+    "account-cleanup-stock.mjs": "859ca00bb683087fa6fe4db2b91969b92a7483b3d2d1abb9643a152c9080db66",
+    "native-mentions-installed.mjs": "54627f48692ff339c401abaee27b38bc591bae66d12d5d54ee06d226111f3b43"
+  },
+  "runs": [
+    {
+      "cache": "sql-only",
+      "guardEnabled": false,
+      "appAttempts": 0,
+      "sdkRequests": 9
+    },
+    {
+      "cache": "redis",
+      "guardEnabled": true,
+      "appAttempts": 0,
+      "sdkRequests": 9
+    }
+  ],
+  "sameTraceAndResultsInBothRuns": {
+    "trace": [
+      {
+        "viewer": "2",
+        "route": "/home.php?mod=spacecp",
+        "method": "GET",
+        "effect": false
+      },
+      {
+        "viewer": "2",
+        "route": "/misc.php?mod=getatuser&inajax=1",
+        "method": "GET",
+        "effect": false
+      },
+      {
+        "viewer": "2",
+        "route": "/home.php?mod=spacecp",
+        "method": "GET",
+        "effect": false
+      },
+      {
+        "viewer": "3",
+        "route": "/home.php?mod=spacecp",
+        "method": "GET",
+        "effect": false
+      },
+      {
+        "viewer": "3",
+        "route": "/misc.php?mod=getatuser&inajax=1",
+        "method": "GET",
+        "effect": false
+      },
+      {
+        "viewer": "3",
+        "route": "/home.php?mod=spacecp",
+        "method": "GET",
+        "effect": false
+      },
+      {
+        "viewer": "3",
+        "route": "/home.php?mod=spacecp",
+        "method": "GET",
+        "effect": false
+      },
+      {
+        "viewer": "2",
+        "route": "/home.php?mod=spacecp",
+        "method": "GET",
+        "effect": false
+      },
+      {
+        "viewer": "2",
+        "route": "/misc.php?mod=getatuser&inajax=1",
+        "method": "GET",
+        "effect": false
+      }
+    ],
+    "appAttempts": 0,
+    "actual": {
+      "kind": "native",
+      "names": [
+        "labthird",
+        "labfounder"
+      ]
+    },
+    "empty": {
+      "kind": "native",
+      "names": []
+    },
+    "wrongViewer": {
+      "kind": "stale"
+    },
+    "replaced": {
+      "kind": "stale"
+    },
+    "sourceRecords": {
+      "follow": [
+        [
+          2,
+          3,
+          "labthird"
+        ]
+      ],
+      "friend": [
+        [
+          2,
+          1,
+          "labfounder"
+        ]
+      ]
+    }
+  },
+  "installedRegressions": {
+    "sdk": "strict NodeNext, ES2023, types: [], noEmit",
+    "memberCases": 10,
+    "node": "v26.0.0",
+    "npm": "11.12.1"
+  }
+}

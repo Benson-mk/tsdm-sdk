@@ -1,5 +1,6 @@
 import { nativePostCommentInstalled } from "./native-post-comment-installed.mjs";
 import { nativeNestedCommentResearch } from "./native-nested-comment-research.mjs";
+import { nativeMentionsInstalled } from "./native-mentions-installed.mjs";
 import { nativeReportRoundtripInstalled } from "./native-report-roundtrip-installed.mjs";
 import { nativeSingleRatingInstalled } from "./native-single-rating-installed.mjs";
 import { modcpSplitReplyInstalled } from "./modcp-split-reply-installed.mjs";
@@ -34,6 +35,9 @@ const input = (body, name) => tags(body, "input").find(tag => attribute(tag, "na
 const findForm = (body, has) => [...body.matchAll(/<form\b[^>]*>[\s\S]*?<\/form>/gi)].map(item => item[0]).find(has);
 
 export async function accountCleanupBaseline({ origin, founder, member, observer, credentials, state, run, client, checkHeader, lab, scenario, loginApplicant }) {
+  if (process.env.TSDM_NATIVE_STOCK_MENTIONS === "1") {
+    return nativeMentionsInstalled({ origin, member, observer, state });
+  }
   if (process.env.TSDM_NATIVE_STOCK_SINGLE_RATING === "1") return nativeSingleRatingInstalled({ origin, member, observer, founder, state });
   if (process.env.TSDM_NATIVE_STOCK_MODCP_EXACT_RECYCLE === "1") return modcpExactRecycleInstalled({ origin, founder, credentials, state });
   if (process.env.TSDM_NATIVE_STOCK_MODCP_POST_BIN === "1") return modcpPostBinInstalled({ founder, credentials, state });

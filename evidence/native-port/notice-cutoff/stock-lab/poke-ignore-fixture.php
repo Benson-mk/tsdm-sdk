@@ -663,6 +663,18 @@ if ($arguments[1] === 'enable-pm') {
     unset($row);
     $notices = rows('SELECT id, uid FROM %t WHERE uid IN (1, 2, 3) ORDER BY id', 'home_notification', ['uid']);
     echo json_encode(['rows' => $counts, 'logs' => $logs, 'notices' => $notices], JSON_THROW_ON_ERROR);
+} elseif (in_array($arguments[1], ['seed-native-stock-mentions', 'observe-native-stock-mentions'], true)) {
+    if ($arguments[1] === 'seed-native-stock-mentions') {
+        DB::insert('home_follow', ['uid' => 2, 'username' => 'labmember', 'followuid' => 3,
+            'fusername' => 'labthird', 'status' => 0, 'dateline' => TIMESTAMP]);
+        DB::insert('home_friend', ['uid' => 2, 'fuid' => 1,
+            'fusername' => 'labfounder', 'dateline' => TIMESTAMP]);
+    }
+    $edges = static function(string $table, string $target): array {
+        return array_map(static fn(array $row): array => [$row['uid'], $row[$target], $row['fusername']],
+            rows("SELECT uid, $target, fusername FROM %t WHERE uid IN (2, 3) ORDER BY uid, $target", $table, ['uid', $target]));
+    };
+    echo json_encode(['follow' => $edges('home_follow', 'followuid'), 'friend' => $edges('home_friend', 'fuid')], JSON_THROW_ON_ERROR);
 } elseif ($arguments[1] === 'seed-native-post-comment') {
     require_once libfile('function/cache');
     $settings = table_common_setting::t();
