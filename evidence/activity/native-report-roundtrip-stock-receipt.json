@@ -1,0 +1,738 @@
+{
+  "archiveSHA256": "653433a5c05be4751d0f7c08135f96dc18a4a4792a78f7a35e0fdeea91b098aa",
+  "discuzCommit": "e5ccfa4cb134981ed7de1f7c0cd8f455224e213c",
+  "accountCleanupPatchEnabled": false,
+  "replaySHA256": {
+    "replay.sh": "f3f3ed34d6c38535582b26d692019a2a5484798fe11d4c6ef4d5fb365ca05930",
+    "report-roundtrip.stock.sha256": "ea5b61e3f5a3c1290b62b7e765abd81348197b215136ce6d70e4938d8b5fb55e",
+    "modcp-reports.stock.sha256": "57ba39924905771fd4671e486520170087934c7312be5aa69d31e4d97620ad07",
+    "native-report-roundtrip-installed.mjs": "cc2a3cca3eed29869d573f2ea6ae1ca212c5cfaee3bfa31a70b202cc4ad0f96b",
+    "poke-ignore-fixture.php": "cabd6e15caaf2dc72a0d29dde592c5a41041672b9e0d5b8aa04b9106f72ab830",
+    "account-cleanup-stock.mjs": "7b6c31db5c4dc0290f56b3caf425e50ee2e62e6210186cd582afb4eedb6f797a",
+    "consumer.mjs": "9830a3561e2858977a8a8fbb9eb123abe64fcdf153f5a183780830da3ded3dd8"
+  },
+  "stock": {
+    "sql-only": {
+      "noticeGuardConfigured": false,
+      "sdkRequests": 32,
+      "requests": [
+        {
+          "memberId": "1",
+          "route": "/forum.php?mod=modcp&action=home",
+          "method": "GET",
+          "status": 200,
+          "dispatch": null
+        },
+        {
+          "memberId": "1",
+          "route": "/forum.php?mod=modcp&action=login",
+          "method": "POST",
+          "status": 302,
+          "dispatch": null
+        },
+        {
+          "memberId": "1",
+          "route": "/forum.php?mod=modcp&action=home",
+          "method": "GET",
+          "status": 200,
+          "dispatch": null
+        },
+        {
+          "memberId": "1",
+          "route": "/forum.php?mod=modcp&action=report",
+          "method": "GET",
+          "status": 200,
+          "dispatch": null
+        },
+        {
+          "memberId": "1",
+          "route": "/forum.php?mod=modcp&action=report&fid=2",
+          "method": "GET",
+          "status": 200,
+          "dispatch": null
+        },
+        {
+          "memberId": "2",
+          "route": "/forum.php?mod=viewthread&tid=14700",
+          "method": "GET",
+          "status": 200,
+          "dispatch": null
+        },
+        {
+          "memberId": "2",
+          "route": "/forum.php?mod=viewthread&tid=14700",
+          "method": "GET",
+          "status": 200,
+          "dispatch": null
+        },
+        {
+          "memberId": "2",
+          "route": "/misc.php?mod=report&rtype=post&rid=14702&tid=14700&fid=2&infloat=yes&handlekey=miscreport14702&inajax=1&ajaxtarget=fwin_content_miscreport14702",
+          "method": "GET",
+          "status": 200,
+          "dispatch": null
+        },
+        {
+          "memberId": "2",
+          "route": "/forum.php?mod=viewthread&tid=14700",
+          "method": "GET",
+          "status": 200,
+          "dispatch": null
+        },
+        {
+          "memberId": "2",
+          "route": "/misc.php?mod=report&rtype=post&rid=14702&tid=14700&fid=2&infloat=yes&handlekey=miscreport14702&inajax=1&ajaxtarget=fwin_content_miscreport14702",
+          "method": "GET",
+          "status": 200,
+          "dispatch": null
+        },
+        {
+          "memberId": "2",
+          "route": "/misc.php?mod=report",
+          "method": "POST",
+          "status": 200,
+          "dispatch": {
+            "action": "file",
+            "memberId": "2",
+            "message": "Disposable floor report & first detail",
+            "postId": "14702"
+          }
+        },
+        {
+          "memberId": "1",
+          "route": "/forum.php?mod=modcp&action=report",
+          "method": "GET",
+          "status": 200,
+          "dispatch": null
+        },
+        {
+          "memberId": "1",
+          "route": "/forum.php?mod=modcp&action=report&fid=2",
+          "method": "GET",
+          "status": 200,
+          "dispatch": null
+        },
+        {
+          "memberId": "3",
+          "route": "/forum.php?mod=viewthread&tid=14700",
+          "method": "GET",
+          "status": 200,
+          "dispatch": null
+        },
+        {
+          "memberId": "3",
+          "route": "/misc.php?mod=report&rtype=post&rid=14702&tid=14700&fid=2&infloat=yes&handlekey=miscreport14702&inajax=1&ajaxtarget=fwin_content_miscreport14702",
+          "method": "GET",
+          "status": 200,
+          "dispatch": null
+        },
+        {
+          "memberId": "3",
+          "route": "/forum.php?mod=viewthread&tid=14700",
+          "method": "GET",
+          "status": 200,
+          "dispatch": null
+        },
+        {
+          "memberId": "3",
+          "route": "/misc.php?mod=report&rtype=post&rid=14702&tid=14700&fid=2&infloat=yes&handlekey=miscreport14702&inajax=1&ajaxtarget=fwin_content_miscreport14702",
+          "method": "GET",
+          "status": 200,
+          "dispatch": null
+        },
+        {
+          "memberId": "3",
+          "route": "/forum.php?mod=viewthread&tid=14700",
+          "method": "GET",
+          "status": 200,
+          "dispatch": null
+        },
+        {
+          "memberId": "3",
+          "route": "/misc.php?mod=report&rtype=post&rid=14702&tid=14700&fid=2&infloat=yes&handlekey=miscreport14702&inajax=1&ajaxtarget=fwin_content_miscreport14702",
+          "method": "GET",
+          "status": 200,
+          "dispatch": null
+        },
+        {
+          "memberId": "3",
+          "route": "/forum.php?mod=viewthread&tid=14700",
+          "method": "GET",
+          "status": 200,
+          "dispatch": null
+        },
+        {
+          "memberId": "3",
+          "route": "/misc.php?mod=report&rtype=post&rid=14702&tid=14700&fid=2&infloat=yes&handlekey=miscreport14702&inajax=1&ajaxtarget=fwin_content_miscreport14702",
+          "method": "GET",
+          "status": 200,
+          "dispatch": null
+        },
+        {
+          "memberId": "3",
+          "route": "/misc.php?mod=report",
+          "method": "POST",
+          "status": 200,
+          "dispatch": {
+            "action": "file",
+            "memberId": "3",
+            "message": "Disposable second witness",
+            "postId": "14702"
+          }
+        },
+        {
+          "memberId": "1",
+          "route": "/forum.php?mod=modcp&action=report",
+          "method": "GET",
+          "status": 200,
+          "dispatch": null
+        },
+        {
+          "memberId": "1",
+          "route": "/forum.php?mod=modcp&action=report&fid=2",
+          "method": "GET",
+          "status": 200,
+          "dispatch": null
+        },
+        {
+          "memberId": "1",
+          "route": "/forum.php?mod=modcp&action=report",
+          "method": "GET",
+          "status": 200,
+          "dispatch": null
+        },
+        {
+          "memberId": "1",
+          "route": "/forum.php?mod=modcp&action=report&fid=2",
+          "method": "GET",
+          "status": 200,
+          "dispatch": null
+        },
+        {
+          "memberId": "1",
+          "route": "/forum.php?mod=modcp&action=report",
+          "method": "GET",
+          "status": 200,
+          "dispatch": null
+        },
+        {
+          "memberId": "1",
+          "route": "/forum.php?mod=modcp&action=report&fid=2",
+          "method": "GET",
+          "status": 200,
+          "dispatch": null
+        },
+        {
+          "memberId": "1",
+          "route": "/forum.php?mod=modcp&action=report&fid=2",
+          "method": "POST",
+          "status": 200,
+          "dispatch": {
+            "action": "resolve",
+            "memberId": "1",
+            "id": "802"
+          }
+        },
+        {
+          "memberId": "1",
+          "route": "/forum.php?mod=modcp&action=report&fid=2",
+          "method": "GET",
+          "status": 200,
+          "dispatch": null
+        },
+        {
+          "memberId": "1",
+          "route": "/forum.php?mod=modcp&action=report",
+          "method": "GET",
+          "status": 200,
+          "dispatch": null
+        },
+        {
+          "memberId": "1",
+          "route": "/forum.php?mod=modcp&action=report&fid=2",
+          "method": "GET",
+          "status": 200,
+          "dispatch": null
+        }
+      ],
+      "reportTransitions": {
+        "filed": {
+          "id": "802",
+          "url": "forum.php?mod=redirect&goto=findpost&ptid=0&pid=14702",
+          "message": "labmember&nbsp;:&nbsp;Disposable floor report &amp; first detail",
+          "uid": 2,
+          "username": "labmember",
+          "num": 1,
+          "dateline": 1797039460,
+          "opuid": 0,
+          "opname": "",
+          "optime": 0,
+          "opresult": "",
+          "fid": 2
+        },
+        "appended": {
+          "id": "802",
+          "url": "forum.php?mod=redirect&goto=findpost&ptid=0&pid=14702",
+          "message": "labmember&nbsp;:&nbsp;Disposable floor report &amp; first detail<br>labthird&nbsp;:&nbsp;Disposable second witness",
+          "uid": 2,
+          "username": "labmember",
+          "num": 2,
+          "dateline": 1797039460,
+          "opuid": 0,
+          "opname": "",
+          "optime": 0,
+          "opresult": "",
+          "fid": 2
+        },
+        "resolved": {
+          "id": "802",
+          "url": "forum.php?mod=redirect&goto=findpost&ptid=0&pid=14702",
+          "message": "labmember&nbsp;:&nbsp;Disposable floor report &amp; first detail<br>labthird&nbsp;:&nbsp;Disposable second witness",
+          "uid": 2,
+          "username": "labmember",
+          "num": 2,
+          "dateline": 1797039460,
+          "opuid": 1,
+          "opname": "labfounder",
+          "optime": 1797039461,
+          "opresult": "ignore",
+          "fid": 2
+        }
+      },
+      "notices": [
+        {
+          "id": "1",
+          "uid": 1,
+          "authorid": 0,
+          "new": 1,
+          "from_idtype": "newreport",
+          "note": "There is a new report from labmember waiting to be processed, <a href=\"admin.php?action=report\" target=\"_blank\">click here to enter the management center</a>."
+        },
+        {
+          "id": "2",
+          "uid": 2,
+          "authorid": 0,
+          "new": 1,
+          "from_idtype": "",
+          "note": "<a href=\"home.php?mod=space&uid=1\">labfounder</a> processed your report  <br />Disposable exact report was reviewed"
+        }
+      ],
+      "postsPreserved": true,
+      "creditLog": [],
+      "appAttempts": 0,
+      "receipt": {
+        "kind": "accepted",
+        "message": "Report submitted successfully ",
+        "target": {
+          "action": "report",
+          "threadURL": "https://forum.test/forum.php?mod=viewthread&tid=14700",
+          "postId": "14702"
+        },
+        "intent": {
+          "action": "report",
+          "message": "Disposable floor report & first detail"
+        }
+      },
+      "secondReceipt": {
+        "kind": "accepted",
+        "message": "Report submitted successfully ",
+        "target": {
+          "action": "report",
+          "threadURL": "https://forum.test/forum.php?mod=viewthread&tid=14700",
+          "postId": "14702"
+        },
+        "intent": {
+          "action": "report",
+          "message": "Disposable second witness"
+        }
+      },
+      "resolved": {
+        "kind": "acknowledged",
+        "id": "802",
+        "code": "modcp_report_success",
+        "pending": "absent"
+      },
+      "firstReview": {
+        "id": "802",
+        "reporterId": "2",
+        "threadId": null,
+        "postId": "14702",
+        "message": "labmember : Disposable floor report & first detail"
+      },
+      "combined": {
+        "id": "802",
+        "reporterId": "2",
+        "threadId": null,
+        "postId": "14702",
+        "message": "labmember : Disposable floor report & first detail\nlabthird : Disposable second witness"
+      },
+      "independentTarget": {
+        "status": 301,
+        "destination": "/forum.php?mod=viewthread&tid=14700&page=1#pid14702",
+        "postStatus": 200,
+        "postId": "14702"
+      }
+    },
+    "redis": {
+      "noticeGuardConfigured": true,
+      "sdkRequests": 32,
+      "requests": [
+        {
+          "memberId": "1",
+          "route": "/forum.php?mod=modcp&action=home",
+          "method": "GET",
+          "status": 200,
+          "dispatch": null
+        },
+        {
+          "memberId": "1",
+          "route": "/forum.php?mod=modcp&action=login",
+          "method": "POST",
+          "status": 302,
+          "dispatch": null
+        },
+        {
+          "memberId": "1",
+          "route": "/forum.php?mod=modcp&action=home",
+          "method": "GET",
+          "status": 200,
+          "dispatch": null
+        },
+        {
+          "memberId": "1",
+          "route": "/forum.php?mod=modcp&action=report",
+          "method": "GET",
+          "status": 200,
+          "dispatch": null
+        },
+        {
+          "memberId": "1",
+          "route": "/forum.php?mod=modcp&action=report&fid=2",
+          "method": "GET",
+          "status": 200,
+          "dispatch": null
+        },
+        {
+          "memberId": "2",
+          "route": "/forum.php?mod=viewthread&tid=14700",
+          "method": "GET",
+          "status": 200,
+          "dispatch": null
+        },
+        {
+          "memberId": "2",
+          "route": "/forum.php?mod=viewthread&tid=14700",
+          "method": "GET",
+          "status": 200,
+          "dispatch": null
+        },
+        {
+          "memberId": "2",
+          "route": "/misc.php?mod=report&rtype=post&rid=14702&tid=14700&fid=2&infloat=yes&handlekey=miscreport14702&inajax=1&ajaxtarget=fwin_content_miscreport14702",
+          "method": "GET",
+          "status": 200,
+          "dispatch": null
+        },
+        {
+          "memberId": "2",
+          "route": "/forum.php?mod=viewthread&tid=14700",
+          "method": "GET",
+          "status": 200,
+          "dispatch": null
+        },
+        {
+          "memberId": "2",
+          "route": "/misc.php?mod=report&rtype=post&rid=14702&tid=14700&fid=2&infloat=yes&handlekey=miscreport14702&inajax=1&ajaxtarget=fwin_content_miscreport14702",
+          "method": "GET",
+          "status": 200,
+          "dispatch": null
+        },
+        {
+          "memberId": "2",
+          "route": "/misc.php?mod=report",
+          "method": "POST",
+          "status": 200,
+          "dispatch": {
+            "action": "file",
+            "memberId": "2",
+            "message": "Disposable floor report & first detail",
+            "postId": "14702"
+          }
+        },
+        {
+          "memberId": "1",
+          "route": "/forum.php?mod=modcp&action=report",
+          "method": "GET",
+          "status": 200,
+          "dispatch": null
+        },
+        {
+          "memberId": "1",
+          "route": "/forum.php?mod=modcp&action=report&fid=2",
+          "method": "GET",
+          "status": 200,
+          "dispatch": null
+        },
+        {
+          "memberId": "3",
+          "route": "/forum.php?mod=viewthread&tid=14700",
+          "method": "GET",
+          "status": 200,
+          "dispatch": null
+        },
+        {
+          "memberId": "3",
+          "route": "/misc.php?mod=report&rtype=post&rid=14702&tid=14700&fid=2&infloat=yes&handlekey=miscreport14702&inajax=1&ajaxtarget=fwin_content_miscreport14702",
+          "method": "GET",
+          "status": 200,
+          "dispatch": null
+        },
+        {
+          "memberId": "3",
+          "route": "/forum.php?mod=viewthread&tid=14700",
+          "method": "GET",
+          "status": 200,
+          "dispatch": null
+        },
+        {
+          "memberId": "3",
+          "route": "/misc.php?mod=report&rtype=post&rid=14702&tid=14700&fid=2&infloat=yes&handlekey=miscreport14702&inajax=1&ajaxtarget=fwin_content_miscreport14702",
+          "method": "GET",
+          "status": 200,
+          "dispatch": null
+        },
+        {
+          "memberId": "3",
+          "route": "/forum.php?mod=viewthread&tid=14700",
+          "method": "GET",
+          "status": 200,
+          "dispatch": null
+        },
+        {
+          "memberId": "3",
+          "route": "/misc.php?mod=report&rtype=post&rid=14702&tid=14700&fid=2&infloat=yes&handlekey=miscreport14702&inajax=1&ajaxtarget=fwin_content_miscreport14702",
+          "method": "GET",
+          "status": 200,
+          "dispatch": null
+        },
+        {
+          "memberId": "3",
+          "route": "/forum.php?mod=viewthread&tid=14700",
+          "method": "GET",
+          "status": 200,
+          "dispatch": null
+        },
+        {
+          "memberId": "3",
+          "route": "/misc.php?mod=report&rtype=post&rid=14702&tid=14700&fid=2&infloat=yes&handlekey=miscreport14702&inajax=1&ajaxtarget=fwin_content_miscreport14702",
+          "method": "GET",
+          "status": 200,
+          "dispatch": null
+        },
+        {
+          "memberId": "3",
+          "route": "/misc.php?mod=report",
+          "method": "POST",
+          "status": 200,
+          "dispatch": {
+            "action": "file",
+            "memberId": "3",
+            "message": "Disposable second witness",
+            "postId": "14702"
+          }
+        },
+        {
+          "memberId": "1",
+          "route": "/forum.php?mod=modcp&action=report",
+          "method": "GET",
+          "status": 200,
+          "dispatch": null
+        },
+        {
+          "memberId": "1",
+          "route": "/forum.php?mod=modcp&action=report&fid=2",
+          "method": "GET",
+          "status": 200,
+          "dispatch": null
+        },
+        {
+          "memberId": "1",
+          "route": "/forum.php?mod=modcp&action=report",
+          "method": "GET",
+          "status": 200,
+          "dispatch": null
+        },
+        {
+          "memberId": "1",
+          "route": "/forum.php?mod=modcp&action=report&fid=2",
+          "method": "GET",
+          "status": 200,
+          "dispatch": null
+        },
+        {
+          "memberId": "1",
+          "route": "/forum.php?mod=modcp&action=report",
+          "method": "GET",
+          "status": 200,
+          "dispatch": null
+        },
+        {
+          "memberId": "1",
+          "route": "/forum.php?mod=modcp&action=report&fid=2",
+          "method": "GET",
+          "status": 200,
+          "dispatch": null
+        },
+        {
+          "memberId": "1",
+          "route": "/forum.php?mod=modcp&action=report&fid=2",
+          "method": "POST",
+          "status": 200,
+          "dispatch": {
+            "action": "resolve",
+            "memberId": "1",
+            "id": "802"
+          }
+        },
+        {
+          "memberId": "1",
+          "route": "/forum.php?mod=modcp&action=report&fid=2",
+          "method": "GET",
+          "status": 200,
+          "dispatch": null
+        },
+        {
+          "memberId": "1",
+          "route": "/forum.php?mod=modcp&action=report",
+          "method": "GET",
+          "status": 200,
+          "dispatch": null
+        },
+        {
+          "memberId": "1",
+          "route": "/forum.php?mod=modcp&action=report&fid=2",
+          "method": "GET",
+          "status": 200,
+          "dispatch": null
+        }
+      ],
+      "reportTransitions": {
+        "filed": {
+          "id": "802",
+          "url": "forum.php?mod=redirect&goto=findpost&ptid=0&pid=14702",
+          "message": "labmember&nbsp;:&nbsp;Disposable floor report &amp; first detail",
+          "uid": 2,
+          "username": "labmember",
+          "num": 1,
+          "dateline": 1797039460,
+          "opuid": 0,
+          "opname": "",
+          "optime": 0,
+          "opresult": "",
+          "fid": 2
+        },
+        "appended": {
+          "id": "802",
+          "url": "forum.php?mod=redirect&goto=findpost&ptid=0&pid=14702",
+          "message": "labmember&nbsp;:&nbsp;Disposable floor report &amp; first detail<br>labthird&nbsp;:&nbsp;Disposable second witness",
+          "uid": 2,
+          "username": "labmember",
+          "num": 2,
+          "dateline": 1797039460,
+          "opuid": 0,
+          "opname": "",
+          "optime": 0,
+          "opresult": "",
+          "fid": 2
+        },
+        "resolved": {
+          "id": "802",
+          "url": "forum.php?mod=redirect&goto=findpost&ptid=0&pid=14702",
+          "message": "labmember&nbsp;:&nbsp;Disposable floor report &amp; first detail<br>labthird&nbsp;:&nbsp;Disposable second witness",
+          "uid": 2,
+          "username": "labmember",
+          "num": 2,
+          "dateline": 1797039460,
+          "opuid": 1,
+          "opname": "labfounder",
+          "optime": 1797039461,
+          "opresult": "ignore",
+          "fid": 2
+        }
+      },
+      "notices": [
+        {
+          "id": "1",
+          "uid": 1,
+          "authorid": 0,
+          "new": 1,
+          "from_idtype": "newreport",
+          "note": "There is a new report from labmember waiting to be processed, <a href=\"admin.php?action=report\" target=\"_blank\">click here to enter the management center</a>."
+        },
+        {
+          "id": "2",
+          "uid": 2,
+          "authorid": 0,
+          "new": 1,
+          "from_idtype": "",
+          "note": "<a href=\"home.php?mod=space&uid=1\">labfounder</a> processed your report  <br />Disposable exact report was reviewed"
+        }
+      ],
+      "postsPreserved": true,
+      "creditLog": [],
+      "appAttempts": 0,
+      "receipt": {
+        "kind": "accepted",
+        "message": "Report submitted successfully ",
+        "target": {
+          "action": "report",
+          "threadURL": "https://forum.test/forum.php?mod=viewthread&tid=14700",
+          "postId": "14702"
+        },
+        "intent": {
+          "action": "report",
+          "message": "Disposable floor report & first detail"
+        }
+      },
+      "secondReceipt": {
+        "kind": "accepted",
+        "message": "Report submitted successfully ",
+        "target": {
+          "action": "report",
+          "threadURL": "https://forum.test/forum.php?mod=viewthread&tid=14700",
+          "postId": "14702"
+        },
+        "intent": {
+          "action": "report",
+          "message": "Disposable second witness"
+        }
+      },
+      "resolved": {
+        "kind": "acknowledged",
+        "id": "802",
+        "code": "modcp_report_success",
+        "pending": "absent"
+      },
+      "firstReview": {
+        "id": "802",
+        "reporterId": "2",
+        "threadId": null,
+        "postId": "14702",
+        "message": "labmember : Disposable floor report & first detail"
+      },
+      "combined": {
+        "id": "802",
+        "reporterId": "2",
+        "threadId": null,
+        "postId": "14702",
+        "message": "labmember : Disposable floor report & first detail\nlabthird : Disposable second witness"
+      },
+      "independentTarget": {
+        "status": 301,
+        "destination": "/forum.php?mod=viewthread&tid=14700&page=1#pid14702",
+        "postStatus": 200,
+        "postId": "14702"
+      }
+    }
+  }
+}

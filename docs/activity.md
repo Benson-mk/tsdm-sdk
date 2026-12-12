@@ -58,6 +58,12 @@ Pass `{ representation: "native" }` to `prepareActivity({ action: "rate", thread
 
 Read the exact post’s ledger with `readActivity({ view: "ratings", threadId, postId }, { representation: "native" })` before and after submission. The latter is an independent check of the displayed rater, signed scores, credit labels and units, times and reason. A native acknowledgement concerns the rating request. Verify balances, counters, and delivered notifications separately when those effects matter. The batch-rating plugin has its own persistent batch and item records.
 
+### File and verify a native post report
+
+Pass `{ representation: "native" }` to `prepareActivity({ action: "report", threadURL, postId }, options)`. Review the exact floor and choose or enter a reason within the returned `maxLength`. Submit the matching intent only after approval. The SDK refreshes the same thread and offered form before sending one report. A changed form requires a fresh review.
+
+The native filing receipt acknowledges the request without revealing the report record to the reporting member. An authorized moderator can verify the exact PID and reason in `readReports(forumId, 1, { representation: "native" })`. Stock may aggregate reports for the same floor and retain the first reporter as the resolution recipient. The moderator should reread the combined reason and resolve the current row through the native panel. [Native report resolution](moderator-queues.md#native-report-resolution)
+
 ### Python `requests`
 
 The direct endpoints use the same forum session. Create a `requests.Session` with the intended forum cookies through your host's sign-in flow. The following functions take that session and an `origin` without a trailing slash. Supply IDs from the thread. Keep `allow_redirects=False` for both form reads and submissions.

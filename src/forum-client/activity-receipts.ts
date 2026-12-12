@@ -254,23 +254,20 @@ function nativeReceipt(
     ...scripts.matchAll(
       /\berrorhandle_(\w+)\(\s*'((?:[^'\\]|\\.)*)'\s*,\s*(\{[^}]*\})\s*\)/g,
     ),
-  ].filter((m) => m[1] === handler);
-  if (
-    action === "report" &&
-    failures.length === 1 &&
-    failures[0]?.[3] === "{}"
-  ) {
+  ].filter((match) => match[1] === handler || (action === "report" && match[1] === "miscreport"));
+  if (action === "report" && failures.length === 1 && failures[0]?.[3] === "{}") {
+    const [, window, copy] = failures[0];
+    const reportSuccess = ["Report submitted successfully", "举报成功", "舉報成功"].includes(copy?.trim() ?? "");
     const dialogs = [
       ...scripts.matchAll(
         /\bshowDialog\(\s*'((?:[^'\\]|\\.)*)'\s*,\s*'right'/g,
       ),
     ];
-    if (
-      dialogs.length === 1 &&
-      dialogs[0]?.[1] === failures[0][2] &&
-      scripts.includes(`hideWindow('${handler}')`)
-    )
-      return { kind: "accepted", message: unescape(dialogs[0]![1]!) };
+    if (dialogs.length === 1 && dialogs[0]?.[1] === copy && scripts.includes(`hideWindow('${window}')`)) {
+      if (reportSuccess || (!nativeOnly && window === handler))
+        return { kind: "accepted", message: unescape(copy!) };
+      if (nativeOnly) return unknown;
+    }
   }
   const successes = [
     ...scripts.matchAll(

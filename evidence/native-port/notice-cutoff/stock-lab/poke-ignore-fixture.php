@@ -663,6 +663,39 @@ if ($arguments[1] === 'enable-pm') {
     unset($row);
     $notices = rows('SELECT id, uid FROM %t WHERE uid IN (1, 2, 3) ORDER BY id', 'home_notification', ['uid']);
     echo json_encode(['rows' => $counts, 'logs' => $logs, 'notices' => $notices], JSON_THROW_ON_ERROR);
+} elseif ($arguments[1] === 'seed-native-report-roundtrip') {
+    require_once libfile('function/cache');
+    $settings = table_common_setting::t();
+    $settings->update_batch(['report_reward' => ['min' => -5, 'max' => 5], 'creditstrans' => '1',
+        'report_receive' => ['adminuser' => [1], 'supmoderator' => []]]);
+    updatecache('setting');
+    $fid = (int)DB::result_first("SELECT fid FROM %t WHERE type = 'forum' AND status = 1 ORDER BY fid LIMIT 1", ['forum_forum']);
+    if (!$fid) throw new RuntimeException('The stock fixture has no forum board');
+    $tid = 14700;
+    $title = 'Disposable native report thread';
+    $time = TIMESTAMP - 60;
+    DB::insert('forum_thread', ['tid' => $tid, 'fid' => $fid, 'posttableid' => 0, 'authorid' => 1,
+        'author' => 'labfounder', 'subject' => $title, 'dateline' => $time, 'lastpost' => $time + 3,
+        'lastposter' => 'labmember', 'displayorder' => 0, 'maxposition' => 3, 'replies' => 2]);
+    foreach (['Disposable report opener', 'Disposable reported reply', 'Disposable reporter-owned reply'] as $index => $message) {
+        $position = $index + 1;
+        DB::insert('forum_post', ['pid' => $tid + $position, 'fid' => $fid, 'tid' => $tid, 'position' => $position,
+            'first' => $index === 0 ? 1 : 0, 'authorid' => $index === 2 ? 2 : 1, 'author' => $index === 2 ? 'labmember' : 'labfounder',
+            'subject' => $title, 'message' => $message, 'premsg' => '', 'bestanswer' => 0,
+            'dateline' => $time + $position, 'invisible' => 0]);
+    }
+    $url = 'forum.php?mod=redirect&goto=findpost&ptid=0&pid=14701';
+    DB::insert('common_report', ['id' => 801, 'urlkey' => md5($url), 'url' => $url, 'message' => 'Disposable unrelated pending report',
+        'uid' => 3, 'username' => 'labthird', 'dateline' => $time, 'fid' => $fid]);
+    echo json_encode(['fid' => $fid], JSON_THROW_ON_ERROR);
+} elseif ($arguments[1] === 'observe-native-report-roundtrip') {
+    $reports = rows('SELECT id, url, message, uid, username, num, dateline, opuid, opname, optime, opresult, fid FROM %t ORDER BY id',
+        'common_report', ['uid','num','dateline','opuid','optime','fid']);
+    $posts = rows('SELECT pid, tid, authorid, invisible, message FROM %t WHERE tid = 14700 ORDER BY pid',
+        'forum_post', ['pid','tid','authorid','invisible']);
+    $notices = rows("SELECT id, uid, authorid, `new`, from_idtype, note FROM %t WHERE `type` = 'report' ORDER BY id", 'home_notification', ['uid','authorid','new']);
+    $creditLog = rows("SELECT uid, relatedid FROM %t WHERE operation = 'RPC' ORDER BY logid", 'common_credit_log', ['uid','relatedid']);
+    echo json_encode(compact('reports','posts','notices','creditLog'), JSON_THROW_ON_ERROR);
 } elseif ($arguments[1] === 'seed-native-reports') {
     require_once libfile('function/cache');
     table_common_setting::t()->update_setting('report_reward', ['min' => -5, 'max' => 5]);

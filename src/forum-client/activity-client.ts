@@ -123,12 +123,12 @@ export function createActivityClient(options: ActivityClientOptions) {
       ? decodeActivityForm(opened.response, target, authority, owner.memberId, nativeOnly)
       : opened;
   }
-  async function refreshRating(target: Target, owner: ActivitySession, prepared: ActivityForm) {
+  async function refreshNativeForm(target: Target, owner: ActivitySession, prepared: ActivityForm) {
     const thread = await exchange(target.page, owner);
     if (thread.kind !== "response") return thread;
     const current = activityAuthority(target, thread.response, owner.memberId, true);
     if (current && "kind" in current) return current;
-    const changed = { kind: "invalid", message: "The rating form or terms changed. Reopen rating before approval." } as const;
+    const changed = { kind: "invalid", message: "The forum form or its terms changed. Open and review it again." } as const;
     if (!current) return changed;
     const form = await openForm(target, current, owner, true);
     if (form && "kind" in form) return form;
@@ -317,8 +317,8 @@ export function createActivityClient(options: ActivityClientOptions) {
       prepared.delete(preparation);
       const target = { ...entry.target.publicTarget };
       try {
-        if (entry.nativeOnly && entry.form && intent.action === "rate") {
-          const changed = await refreshRating(entry.target, entry.owner, entry.form);
+        if (entry.nativeOnly && entry.form && (intent.action === "rate" || intent.action === "report")) {
+          const changed = await refreshNativeForm(entry.target, entry.owner, entry.form);
           if (changed) return changed;
         }
         const result = await exchange(entry.url, entry.owner, true, body);

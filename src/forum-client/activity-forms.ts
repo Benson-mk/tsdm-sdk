@@ -389,6 +389,8 @@ function native(
   );
   if (
     controls.some(controlDisabled) ||
+    (nativeOnly && report && controls.some(node =>
+      node.attrs.some(({name}) => ["form", "formaction", "formmethod", "formenctype", "formtarget"].includes(name)))) ||
     messages.length !== 1 ||
     buttons.length !== 1 ||
     controls.length !== hidden.length + 2

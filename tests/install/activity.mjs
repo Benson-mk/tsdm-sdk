@@ -856,4 +856,32 @@ for (const [query, file] of [
     [query.view,[capabilityURL],[false]]);
   j.end();
 }
+{
+  const tid = "9900001", pid = "9910002";
+  const fields = json(formFile("report")).submit.fields;
+  const reportLink = changeRoute("report", tid, pid, 7).replaceAll("&", "&amp;");
+  const source = response(`<head><link rel="canonical" href="${threadURL(tid)}">
+    <script>var discuz_uid = '35';</script></head>
+    <div id="postlist"><h1 id="thread_subject">Activity thread</h1>
+    <div id="post_${pid}"><div class="pcb"><div id="postmessage_${pid}">Text</div></div>
+    <div class="pob"><a onclick="showWindow('miscreport${pid}', '${reportLink}', 'get', -1);return false;">Report</a></div></div></div>
+    <input name="formhash" type="hidden" value="${fields.formhash}">`, "text/html");
+  const inputs = Object.entries(fields).map(([name, value]) => `<input type="hidden" name="${name}" value="${value}">`).join("");
+  const form = response(`<root><![CDATA[<form method="post" id="form_miscreport${pid}" action="misc.php?mod=report">${inputs}<textarea name="message"></textarea><button id="report_submit" type="submit" value="true">Report</button></form>]]></root>`, "text/xml");
+  const receipt = fixture("tsdmapp/write_v13_report_ok.orig.txt").replace(/^[\s\S]*?(?=<\?xml)/, "");
+  for (const [body, result] of [[receipt, "accepted"], [receipt.replaceAll("举报成功", "Another action succeeded"), "unknown"]]) {
+    const j = journey("35", source, form, source, form, response(body, "text/xml"));
+    const prepared = await j.client.prepareActivity(reportTarget, { representation: "native" });
+    assert.equal(prepared.kind, "prepared");
+    const actual = await j.client.submitActivity(prepared.prepared, reportIntent);
+    const write = effect(j);
+    const sent = new URLSearchParams(write.body);
+    assert.deepEqual(j.capabilityCalls, []);
+    for (const { url } of j.requests)
+      assert.ok(["tsdmapp", "tsdmform", "tsdmv", "nodoc"].every(flag => !url.searchParams.has(flag)));
+    check(`native generic report dialog returns ${result}`, [actual.kind, sent.get("rid"), sent.get("fid"), j.requests.length],
+      [result, pid, "7", 5]);
+    j.end();
+  }
+}
 console.log(JSON.stringify(results));
