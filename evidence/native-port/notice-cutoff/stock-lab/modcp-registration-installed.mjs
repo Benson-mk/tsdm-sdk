@@ -178,6 +178,9 @@ export async function modcpRegistrationInstalled({ origin, founder, observer, cr
   const missing = await observer.request(deletedPath);
   assert.match(missing.body, /Sorry, the specified user space does not exist/);
   controls.push({ route: deletedPath, status: missing.status, profileMissing: true });
+  const directRejectedVerdicts = process.env.TSDM_NATIVE_STOCK_REJECTED_VERDICTS === "1"
+    ? await checkRejectedVerdicts({ origin, founder, rejected, rejectedPath, pending: open, observe })
+    : undefined;
   const reentry = process.env.TSDM_NATIVE_STOCK_REGISTRATION_REENTRY === "1"
     ? await resubmitRejectedApplicant({ origin, rejected, active, activeGroup, loginApplicant, state, observe,
       pending: open, panel, expect, sendVerdict: candidate => { approved = candidate; }, dispatches })
@@ -185,7 +188,7 @@ export async function modcpRegistrationInstalled({ origin, founder, observer, cr
   assert.equal(appAttempts, 0);
   return { modcpRegistration: { requests, controls, appAttempts, outsiderQueueStatus: outsiderQueue.status,
     before, afterApprove, afterIgnore, afterDelete, refusedChangedApplication: true, outcomes,
-    ...(reentry && { reentry }) } };
+    ...(reentry && { reentry }), ...(directRejectedVerdicts && { directRejectedVerdicts }) } };
 }
 
 // Failures: the wrong applicant's form is offered, an unapproved or stale review
@@ -326,4 +329,72 @@ async function resubmitRejectedApplicant({ origin, rejected, active, activeGroup
     independentProfile: { route: profilePath, status: independent.status, signedInUid: rejected.id, resubmission: false },
     refusedBeforeDispatch: ["wrong-member", "declined", "copied-form", "multiline-message", "changed-session",
       "changed-remark", "changed-action", "duplicate-approval", "concurrent-offer"] };
+}
+
+// Stock-only control. Follow the rejected row's offered actions with one
+// disposable UID. An error receipt alone does not establish zero effects.
+async function checkRejectedVerdicts({ origin, founder, rejected, rejectedPath, pending, observe }) {
+  const requests = [];
+  const path = url => url.pathname + url.search;
+  const destination = raw => {
+    const url = new URL(raw.replaceAll("&amp;", "&"), origin);
+    assert.equal(url.origin, origin);
+    assert.equal(url.pathname, "/forum.php");
+    assert.equal(url.searchParams.get("mod"), "modcp");
+    assert.equal(url.searchParams.get("action"), "moderate");
+    assert.equal(url.searchParams.get("op"), "members");
+    assert.doesNotMatch(decodeURIComponent(url.href), /tsdmapp|tsdmform|tsdmv|nodoc/i);
+    return url;
+  };
+  const before = observe();
+  const memberStatus = before.members.find(row => row.uid === rejected.id).status;
+  const validationStatus = before.validations.find(row => row.uid === rejected.id).status;
+  assert.deepEqual([memberStatus, validationStatus], [0, 1]);
+  const outcomes = [];
+  for (const verdict of ["validate", "ignore", "delete"]) {
+    const listed = await founder.request(rejectedPath);
+    assert.equal(listed.status, 200);
+    requests.push({ method: "GET", route: rejectedPath, status: listed.status });
+    const row = listed.body.match(new RegExp(`<tr id="pid_${rejected.id}"[^>]*>([\\s\\S]*?)</tr>`))?.[1];
+    assert.ok(row?.includes(rejected.name));
+    const links = [...row.matchAll(/<a href="([^"]+)" onclick="showWindow\('mods', this\.href\)">/g)]
+      .map(match => destination(match[1])).filter(url => url.searchParams.get("modact") === verdict);
+    assert.equal(links.length, 1);
+    const [dialog] = links;
+    assert.equal(dialog.searchParams.get("moderate[]"), rejected.id);
+    assert.equal(dialog.searchParams.get("filter"), "1");
+    assert.equal(dialog.searchParams.get("dosubmit"), "1");
+    for (const [key, value] of Object.entries({ infloat: "yes", handlekey: "mods", inajax: "1", ajaxtarget: "fwin_content_mods" }))
+      dialog.searchParams.set(key, value);
+    const form = await founder.request(dialog.href);
+    assert.equal(form.status, 200);
+    requests.push({ method: "GET", route: path(dialog), status: form.status });
+    const markup = form.body.match(/<form id="moderateform" method="post"[^>]*action="([^"]+)"[^>]*>([\s\S]*?)<\/form>/);
+    assert.ok(markup);
+    const action = destination(markup[1]);
+    assert.equal(action.searchParams.get("infloat"), "yes");
+    action.searchParams.set("inajax", "1");
+    const fields = new URLSearchParams([...markup[2].matchAll(/<input type="hidden" name="([^"]+)" value="([^"]*)"/g)]
+      .map(match => [match[1], match[2]]));
+    assert.equal(fields.size, 6);
+    assert.match(fields.get("formhash"), /^[a-f0-9]{8}$/);
+    assert.deepEqual(Object.fromEntries([...fields].filter(([key]) => key !== "formhash")), {
+      filter: "1", modact: verdict, modsubmit: "1", handlekey: "mods", "moderate[]": rejected.id,
+    });
+    assert.match(markup[2], /<input type="checkbox" name="sendemail" id="sendemail" class="pc" value="1"\s*\/>/);
+    fields.set("reason", "Disposable rejected-list verdict probe");
+    const receipt = await founder.request(action.href, { method: "POST", body: fields.toString(), referer: origin + rejectedPath });
+    assert.equal(receipt.status, 200);
+    requests.push({ method: "POST", route: path(action), status: receipt.status, verdict, uid: rejected.id });
+    assert.match(receipt.body, /Review failed, corresponding user not found/);
+    assert.doesNotMatch(receipt.body, /Moderation processing completed/);
+    assert.deepEqual(observe(), before);
+    const reloaded = await founder.request(rejectedPath);
+    assert.equal(reloaded.status, 200);
+    assert.ok(reloaded.body.includes(`id="pidcheck_${rejected.id}"`));
+    requests.push({ method: "GET", route: rejectedPath, status: reloaded.status });
+    outcomes.push({ verdict, receipt: "Review failed, corresponding user not found", rejectedRowStillPresent: true, storageUnchanged: true });
+  }
+  assert.ok(!(await pending()).items.some(row => row.id === rejected.id));
+  return { uid: rejected.id, memberStatus, validationStatus, requests, outcomes };
 }

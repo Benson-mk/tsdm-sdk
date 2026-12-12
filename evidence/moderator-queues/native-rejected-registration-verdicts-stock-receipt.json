@@ -1,0 +1,207 @@
+{
+  "archiveSHA256": "6be07bf4f5543aac3bd7020bba5386c3263d2f73477654e9d9ea3687a34691f2",
+  "discuzCommit": "e5ccfa4cb134981ed7de1f7c0cd8f455224e213c",
+  "accountCleanupPatchEnabled": false,
+  "replaySHA256": {
+    "replay.sh": "3a31b950d25de19313d7366927351c812b141fc7dac1cf373b8777295761eee5",
+    "modcp-registration.stock.sha256": "b834b875b6a2fb33907be68b73908fd11c6d7dbf5bb7487811e3424978511035",
+    "modcp-registration-installed.mjs": "95240492840feae63f309dca4cd06e814da5bcad44448bc2dd3b58e6a9726cd6",
+    "poke-ignore-fixture.php": "c17eb9c2ae3860b8d7773415cec8de5f838784c66b35f0bf8b8f95dcd79df80f",
+    "account-cleanup-stock.mjs": "302f8b76790a4519bb69dd2ca750f69e4f436c527220be97a7fbb208c1ce6a98",
+    "consumer.mjs": "9830a3561e2858977a8a8fbb9eb123abe64fcdf153f5a183780830da3ded3dd8"
+  },
+  "stock": {
+    "sql-only": {
+      "noticeGuardConfigured": false,
+      "sdkAppAttempts": 0,
+      "sdkRequests": 24,
+      "uid": "5",
+      "memberStatus": 0,
+      "validationStatus": 1,
+      "requests": [
+        {
+          "method": "GET",
+          "route": "/forum.php?mod=modcp&action=moderate&op=members&filter=1",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "route": "/forum.php?mod=modcp&action=moderate&op=members&moderate%5B%5D=5&modact=validate&filter=1&dosubmit=1&infloat=yes&handlekey=mods&inajax=1&ajaxtarget=fwin_content_mods",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "route": "/forum.php?mod=modcp&action=moderate&op=members&infloat=yes&inajax=1",
+          "status": 200,
+          "verdict": "validate",
+          "uid": "5"
+        },
+        {
+          "method": "GET",
+          "route": "/forum.php?mod=modcp&action=moderate&op=members&filter=1",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "route": "/forum.php?mod=modcp&action=moderate&op=members&filter=1",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "route": "/forum.php?mod=modcp&action=moderate&op=members&moderate%5B%5D=5&modact=ignore&filter=1&dosubmit=1&infloat=yes&handlekey=mods&inajax=1&ajaxtarget=fwin_content_mods",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "route": "/forum.php?mod=modcp&action=moderate&op=members&infloat=yes&inajax=1",
+          "status": 200,
+          "verdict": "ignore",
+          "uid": "5"
+        },
+        {
+          "method": "GET",
+          "route": "/forum.php?mod=modcp&action=moderate&op=members&filter=1",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "route": "/forum.php?mod=modcp&action=moderate&op=members&filter=1",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "route": "/forum.php?mod=modcp&action=moderate&op=members&moderate%5B%5D=5&modact=delete&filter=1&dosubmit=1&infloat=yes&handlekey=mods&inajax=1&ajaxtarget=fwin_content_mods",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "route": "/forum.php?mod=modcp&action=moderate&op=members&infloat=yes&inajax=1",
+          "status": 200,
+          "verdict": "delete",
+          "uid": "5"
+        },
+        {
+          "method": "GET",
+          "route": "/forum.php?mod=modcp&action=moderate&op=members&filter=1",
+          "status": 200
+        }
+      ],
+      "outcomes": [
+        {
+          "verdict": "validate",
+          "receipt": "Review failed, corresponding user not found",
+          "rejectedRowStillPresent": true,
+          "storageUnchanged": true
+        },
+        {
+          "verdict": "ignore",
+          "receipt": "Review failed, corresponding user not found",
+          "rejectedRowStillPresent": true,
+          "storageUnchanged": true
+        },
+        {
+          "verdict": "delete",
+          "receipt": "Review failed, corresponding user not found",
+          "rejectedRowStillPresent": true,
+          "storageUnchanged": true
+        }
+      ]
+    },
+    "redis": {
+      "noticeGuardConfigured": true,
+      "sdkAppAttempts": 0,
+      "sdkRequests": 24,
+      "uid": "5",
+      "memberStatus": 0,
+      "validationStatus": 1,
+      "requests": [
+        {
+          "method": "GET",
+          "route": "/forum.php?mod=modcp&action=moderate&op=members&filter=1",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "route": "/forum.php?mod=modcp&action=moderate&op=members&moderate%5B%5D=5&modact=validate&filter=1&dosubmit=1&infloat=yes&handlekey=mods&inajax=1&ajaxtarget=fwin_content_mods",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "route": "/forum.php?mod=modcp&action=moderate&op=members&infloat=yes&inajax=1",
+          "status": 200,
+          "verdict": "validate",
+          "uid": "5"
+        },
+        {
+          "method": "GET",
+          "route": "/forum.php?mod=modcp&action=moderate&op=members&filter=1",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "route": "/forum.php?mod=modcp&action=moderate&op=members&filter=1",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "route": "/forum.php?mod=modcp&action=moderate&op=members&moderate%5B%5D=5&modact=ignore&filter=1&dosubmit=1&infloat=yes&handlekey=mods&inajax=1&ajaxtarget=fwin_content_mods",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "route": "/forum.php?mod=modcp&action=moderate&op=members&infloat=yes&inajax=1",
+          "status": 200,
+          "verdict": "ignore",
+          "uid": "5"
+        },
+        {
+          "method": "GET",
+          "route": "/forum.php?mod=modcp&action=moderate&op=members&filter=1",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "route": "/forum.php?mod=modcp&action=moderate&op=members&filter=1",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "route": "/forum.php?mod=modcp&action=moderate&op=members&moderate%5B%5D=5&modact=delete&filter=1&dosubmit=1&infloat=yes&handlekey=mods&inajax=1&ajaxtarget=fwin_content_mods",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "route": "/forum.php?mod=modcp&action=moderate&op=members&infloat=yes&inajax=1",
+          "status": 200,
+          "verdict": "delete",
+          "uid": "5"
+        },
+        {
+          "method": "GET",
+          "route": "/forum.php?mod=modcp&action=moderate&op=members&filter=1",
+          "status": 200
+        }
+      ],
+      "outcomes": [
+        {
+          "verdict": "validate",
+          "receipt": "Review failed, corresponding user not found",
+          "rejectedRowStillPresent": true,
+          "storageUnchanged": true
+        },
+        {
+          "verdict": "ignore",
+          "receipt": "Review failed, corresponding user not found",
+          "rejectedRowStillPresent": true,
+          "storageUnchanged": true
+        },
+        {
+          "verdict": "delete",
+          "receipt": "Review failed, corresponding user not found",
+          "rejectedRowStillPresent": true,
+          "storageUnchanged": true
+        }
+      ]
+    }
+  }
+}
