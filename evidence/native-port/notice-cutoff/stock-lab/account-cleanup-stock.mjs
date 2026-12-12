@@ -11,6 +11,7 @@ import { exerciseStockMemberAvatar } from "./member-avatar-live-cases.mjs";
 import { exerciseStockMemberRestrictions } from "./member-restrictions-live-cases.mjs";
 import { exerciseStockMemberGroups } from "./member-groups-live-cases.mjs";
 import { exerciseStockMemberCreditNotice, exerciseStockMemberCreditSet } from "./member-credit-set-cases.mjs";
+import { exerciseStockAuthoredPosts, stockAuthoredPostsRequest } from "./member-authored-posts-live-cases.mjs";
 
 const passwordField = "admin_" + "pass" + "word";
 const attribute = (fragment, name) => fragment.match(new RegExp(`(?:^|\\s)${name}="([^"]*)"`, "i"))?.[1];
@@ -77,6 +78,10 @@ export async function accountCleanupBaseline({ origin, founder, member, observer
   let executeSdkGroups;
   let executeSdkPostComments;
   const postCommentsCase = process.env.TSDM_NATIVE_ACP_SDK_POSTCOMMENTS === "1";
+  const authoredPostsCase = process.env.TSDM_NATIVE_ACP_SDK_AUTHORED_POSTS === "1";
+  let executeSdkAuthoredPosts;
+  let authoredRouteViolations = 0;
+  let authoredAppAttempts = 0;
   let executeSdkAvatar;
   const avatarMode = process.env.TSDM_NATIVE_ACP_SDK_AVATAR;
   let executeSdkRestrictions;
@@ -120,6 +125,16 @@ export async function accountCleanupBaseline({ origin, founder, member, observer
       }, transport: {
       async request(destination, request) {
         const address = new URL(destination);
+        let authored;
+        if (authoredPostsCase) {
+          if (/tsdmapp/i.test(decodeURIComponent(address.href)) ||
+              [...address.searchParams.keys()].some(key => /^(?:tsdmv|tsdmform|nodoc)$/i.test(key))) {
+            authoredAppAttempts++;
+            throw new Error("App request during native authored-post inventory");
+          }
+          try { authored = stockAuthoredPostsRequest(address, request); }
+          catch (error) { authoredRouteViolations++; throw error; }
+        }
         if (creditSetCase && /tsdmapp/i.test(decodeURIComponent(address.href))) {
           creditAppAttempts++;
           throw new Error("Attempted TSDMApp request during the stock credit replay");
@@ -161,7 +176,7 @@ export async function accountCleanupBaseline({ origin, founder, member, observer
             assert.equal(postCommentDelete.cids, "");
           }
         }
-        assert.equal(request.effect, !postCommentSearch && !avatarAsset && !["/home.php", "/forum.php"].includes(address.pathname));
+        assert.equal(request.effect, authored?.kind !== "search" && !postCommentSearch && !avatarAsset && !["/home.php", "/forum.php"].includes(address.pathname));
         if (avatarAsset) {
           assert.equal(request.method, "GET");
           assert.equal(request.headers.Accept, "image/*");
@@ -320,7 +335,7 @@ export async function accountCleanupBaseline({ origin, founder, member, observer
           (restrictionChange && restrictionsAlteration === "lost-write-response") ||
           (postCommentDelete && postCommentsAlteration === "lost-delete-response") || (creditSet && dropCreditResponse));
         if (creditSet) dropCreditResponse = false;
-        sdkTrace.push({ method: request.method, effect: request.effect, path: address.pathname, action, operation,
+        sdkTrace.push({ method: request.method, effect: request.effect, path: address.pathname, action, operation, authored,
           status: result.status, frame, memberCleanup, othersCleanup, groupEdit, restrictionChange, avatarReset, postCommentSearch, postCommentDelete, creditTarget, creditSet, report, reward, ...(lostResponse ? { lostResponse } : {}) });
         if (lostResponse) throw new Error("Discarded disposable forum response after submission");
         const headers = Object.fromEntries(Object.entries(result.headers).filter(([, value]) => typeof value === "string"));
@@ -370,6 +385,7 @@ export async function accountCleanupBaseline({ origin, founder, member, observer
     }
     if (postCommentsCase) executeSdkPostComments = () => exerciseStockPostComments({ panel, access: grant, state,
       requests: () => sdkTrace, alter: value => { postCommentsAlteration = value; } });
+    if (authoredPostsCase) executeSdkAuthoredPosts = () => exerciseStockAuthoredPosts({ panel, access: grant, state, requests: () => sdkTrace });
     if (avatarMode !== undefined) executeSdkAvatar = () => exerciseStockMemberAvatar({ panel, access: grant, state, observer,
       requests: () => sdkTrace, mode: avatarMode });
     if (restrictionsCase) executeSdkRestrictions = () => exerciseStockMemberRestrictions({ panel, access: grant, state,
@@ -421,6 +437,14 @@ export async function accountCleanupBaseline({ origin, founder, member, observer
     await admin(action(login), { method: "POST", body: loginFields.toString() });
   }
 
+  if (executeSdkAuthoredPosts) {
+    assert.equal(scenario, "baseline");
+    const authoredPosts = await executeSdkAuthoredPosts();
+    await finishAdminSession();
+    assert.equal(authoredAppAttempts, 0);
+    assert.equal(authoredRouteViolations, 0);
+    return { trace, sdkTrace, sdkSessionState, authoredPosts: { ...authoredPosts, appAttempts: authoredAppAttempts, routeViolations: authoredRouteViolations } };
+  }
   if (executeSdkReports) {
     assert.equal(scenario, "baseline");
     const reports = await executeSdkReports();

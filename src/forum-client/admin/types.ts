@@ -474,6 +474,29 @@ export type NativeAdminOthersCleanupResult = AdminFailure | { readonly kind: "st
   readonly restriction?: { readonly ban: AdminBan; readonly mainExpiresOn: string | null };
 };
 
+export interface NativeAdminAuthoredPost {
+  readonly postId: string;
+  readonly threadId: string;
+  readonly forumId: string;
+  readonly subject: string;
+  readonly preview: string;
+  readonly displayedAt: string;
+}
+export interface NativeAdminAuthoredPosts {
+  readonly kind: "native-admin-authored-posts";
+  readonly memberId: string;
+  readonly username: string;
+  readonly beforeForumDate: string;
+  readonly tables: readonly {
+    readonly tableId: string;
+    readonly posts: readonly NativeAdminAuthoredPost[];
+  }[];
+}
+export type NativeAdminAuthoredPostRemovalResult = AdminFailure | {
+  readonly kind: "native-admin-authored-post-removal-observed";
+  readonly removed: readonly string[];
+  readonly remaining: NativeAdminAuthoredPosts;
+};
 export interface NativeAdminCredits {
   readonly kind: "native-admin-credits";
   readonly memberId: string;

@@ -1,0 +1,946 @@
+{
+  "package": "tsdm-sdk@0.2.1",
+  "node": "v26.0.0",
+  "npm": "11.12.1",
+  "archiveSHA256": "8178db0d779d643dec720fcba5dfa17e27b9995ff1d4b637727a5e4eb4eb2070",
+  "discuzCommit": "e5ccfa4cb134981ed7de1f7c0cd8f455224e213c",
+  "inputSHA256": {
+    "docs/admin.md": "5d48f3944b432fb6def55a4a3568cb6325e9ce593557bffd0b62d880bac9635f",
+    "scripts/check-installed-admin.mjs": "ae3f436fa15a74c105b5d7fe3ee70d418b4beb4697a515ff71797282da6fa3e8",
+    "src/index.ts": "f006e19c029ee61eb9b9f586424da4434f54cc9c71cb6972061a353d565b006c",
+    "src/forum-client/admin/native-client.ts": "5782b87da7add5c45488f3b8a886f44df30ec6f70402a3a029ecb559dded1ace",
+    "src/forum-client/admin/native-authored-posts.ts": "6a291108f2b2e3b03c6d8e03256c1e8a301c6e0ceae2aebc45aca83e8e422683",
+    "src/forum-client/admin/types.ts": "73c0b8f527d9c54db03b71ba79d1841b7580ebe752fd0034fad38b2238f3a6ae",
+    "tests/install/native-admin-authored-posts.mjs": "e482fcc6710bb68267e4f6058df040e0f7bfde4e4c9d108ef7e467bb601e7f4d",
+    "evidence/admin/native-authored-post-pins.json": "21aad947f88389d60f12eb1ed6e827703bfd7439f21e060c923dd4d16f70730c",
+    "evidence/admin/native-authored-posts.md": "fae6333f56f05fa79bd216374dee57971f8ad73bacdf4cb2f77947def4d32926",
+    "evidence/admin/native-authored-posts-stock.md": "6d7657cf44fce3824452d39d3a2bc0ad6c7cc376ab17325a742ff7a623a73e0c",
+    "evidence/native-port/notice-cutoff/stock-lab/account-cleanup-stock.mjs": "c315763bcf021bbec674326e8c230913fbfafc96d17de07803ec6e1bcc22348f",
+    "evidence/native-port/notice-cutoff/stock-lab/poke-ignore-fixture.php": "b141b1b65d9b0c2e5d7d3b9acfecd0db49b0f98fcf69cf1f47401d0c5de521cb",
+    "evidence/native-port/notice-cutoff/stock-lab/replay.sh": "bd333787437202c77050d3bccfcfdd2fec97e98e42f12f4cbf54eedf87607f59",
+    "evidence/native-port/notice-cutoff/stock-lab/member-authored-posts-live-cases.mjs": "44e1284f07ec35e511e83fc48cb7901129ae56afd00a319e302669df4cb7fec2",
+    "evidence/native-port/notice-cutoff/stock-lab/member-authored-posts.stock.sha256": "8ffbb1a070ce89b501a62bc34dac4a492fb0181402caf543e986ba4f3c52fcc9"
+  },
+  "installed": {
+    "typecheck": "strict NodeNext, ES2023, types: [], noEmit",
+    "authoredCases": 32,
+    "otherAdminCases": {
+      "nativeSession": 59,
+      "nativeCreditSet": 49,
+      "nativeReports": 38,
+      "nativeCreditReward": 21
+    },
+    "authoredRequests": 180,
+    "authoredSearchPOSTs": 51,
+    "authoredAppAttempts": 0,
+    "authoredCaseDescriptions": [
+      "author inventory independently covers the base and split table with a fixed forum-date cutoff",
+      "both qualified empty results prove no matching posts before the reviewed cutoff",
+      "a copied grant or invalid date produces no author requests",
+      "a padded day is preserved in the served form without falling into the moving today shortcut",
+      "recent or future cutoffs cannot silently fall back to the moving server clock",
+      "a switched session cannot use the original ACP grant",
+      "a denied founder inventory establishes no table coverage",
+      "a physical split omitted by the offered search prevents a completeness claim",
+      "a single physical base table can use the implicit stock table selector",
+      "the pinned Simplified Chinese layout establishes an exact empty archive",
+      "a member editor needs the exact target UID and offered author link",
+      "an App URL in the author's member statistics is refused",
+      "the inventory is unqualified when the server silently fell back to the base table",
+      "the inventory is unqualified when an unrelated author appears in the exact author search",
+      "the inventory is unqualified when the requested end date changes",
+      "the inventory is unqualified when the echoed search is scoped to one forum",
+      "the inventory is unqualified when a repeated search result changed its post table inventory",
+      "the inventory is unqualified when an unrelated result form was returned",
+      "the inventory is unqualified when a result count does not match the number of rows",
+      "the inventory is unqualified when the advertised next page skips a page",
+      "the inventory is unqualified when the result lacks a qualified empty-state caption",
+      "an offset scan refuses a repeated post from a preceding page",
+      "an offset scan refuses a count change while paging",
+      "one post ID across two table slots leaves the combined inventory ambiguous",
+      "the ACP date-range refusal is distinct from an empty result",
+      "a fresh inventory and confirmed removal list verify the exact expected archive transition",
+      "post-removal reconciliation stays uncertain when the selected post is still present in storage",
+      "post-removal reconciliation stays uncertain when another old post also disappeared",
+      "post-removal reconciliation stays uncertain when an unrelated old post appeared",
+      "post-removal reconciliation stays uncertain when a stable post ID moved to a different thread",
+      "an unbound inventory and an unrelated or repeated ID cannot start readback",
+      "a changed ACP login cannot verify an old snapshot"
+    ]
+  },
+  "stock": [
+    {
+      "cache": "sql-only",
+      "guardEnabled": true,
+      "suiteSdkRequestCount": 40,
+      "authoredRequestCount": 27,
+      "readOnlySearchPOSTCount": 15,
+      "authoredTrace": [
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": "members",
+          "operation": "edit",
+          "status": 200,
+          "authored": {
+            "kind": "member",
+            "uid": "2"
+          }
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": "postsplit",
+          "operation": "manage",
+          "status": 200,
+          "authored": {
+            "kind": "tables"
+          }
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": "prune",
+          "operation": null,
+          "status": 200,
+          "authored": {
+            "kind": "offered"
+          }
+        },
+        {
+          "method": "POST",
+          "effect": false,
+          "path": "/admin.php",
+          "action": "prune",
+          "operation": null,
+          "status": 200,
+          "authored": {
+            "kind": "search",
+            "tableId": "0",
+            "page": 1,
+            "cutoff": "2020-01-01"
+          }
+        },
+        {
+          "method": "POST",
+          "effect": false,
+          "path": "/admin.php",
+          "action": "prune",
+          "operation": null,
+          "status": 200,
+          "authored": {
+            "kind": "search",
+            "tableId": "0",
+            "page": 2,
+            "cutoff": "2020-01-01"
+          }
+        },
+        {
+          "method": "POST",
+          "effect": false,
+          "path": "/admin.php",
+          "action": "prune",
+          "operation": null,
+          "status": 200,
+          "authored": {
+            "kind": "search",
+            "tableId": "1",
+            "page": 1,
+            "cutoff": "2020-01-01"
+          }
+        },
+        {
+          "method": "POST",
+          "effect": false,
+          "path": "/admin.php",
+          "action": "prune",
+          "operation": null,
+          "status": 200,
+          "authored": {
+            "kind": "search",
+            "tableId": "2",
+            "page": 1,
+            "cutoff": "2020-01-01"
+          }
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": "members",
+          "operation": "edit",
+          "status": 200,
+          "authored": {
+            "kind": "member",
+            "uid": "2"
+          }
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": "postsplit",
+          "operation": "manage",
+          "status": 200,
+          "authored": {
+            "kind": "tables"
+          }
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": "prune",
+          "operation": null,
+          "status": 200,
+          "authored": {
+            "kind": "offered"
+          }
+        },
+        {
+          "method": "POST",
+          "effect": false,
+          "path": "/admin.php",
+          "action": "prune",
+          "operation": null,
+          "status": 200,
+          "authored": {
+            "kind": "search",
+            "tableId": "0",
+            "page": 1,
+            "cutoff": "2020-01-01"
+          }
+        },
+        {
+          "method": "POST",
+          "effect": false,
+          "path": "/admin.php",
+          "action": "prune",
+          "operation": null,
+          "status": 200,
+          "authored": {
+            "kind": "search",
+            "tableId": "0",
+            "page": 2,
+            "cutoff": "2020-01-01"
+          }
+        },
+        {
+          "method": "POST",
+          "effect": false,
+          "path": "/admin.php",
+          "action": "prune",
+          "operation": null,
+          "status": 200,
+          "authored": {
+            "kind": "search",
+            "tableId": "1",
+            "page": 1,
+            "cutoff": "2020-01-01"
+          }
+        },
+        {
+          "method": "POST",
+          "effect": false,
+          "path": "/admin.php",
+          "action": "prune",
+          "operation": null,
+          "status": 200,
+          "authored": {
+            "kind": "search",
+            "tableId": "2",
+            "page": 1,
+            "cutoff": "2020-01-01"
+          }
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": "members",
+          "operation": "edit",
+          "status": 200,
+          "authored": {
+            "kind": "member",
+            "uid": "2"
+          }
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": "postsplit",
+          "operation": "manage",
+          "status": 200,
+          "authored": {
+            "kind": "tables"
+          }
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": "prune",
+          "operation": null,
+          "status": 200,
+          "authored": {
+            "kind": "offered"
+          }
+        },
+        {
+          "method": "POST",
+          "effect": false,
+          "path": "/admin.php",
+          "action": "prune",
+          "operation": null,
+          "status": 200,
+          "authored": {
+            "kind": "search",
+            "tableId": "0",
+            "page": 1,
+            "cutoff": "2020-01-01"
+          }
+        },
+        {
+          "method": "POST",
+          "effect": false,
+          "path": "/admin.php",
+          "action": "prune",
+          "operation": null,
+          "status": 200,
+          "authored": {
+            "kind": "search",
+            "tableId": "0",
+            "page": 2,
+            "cutoff": "2020-01-01"
+          }
+        },
+        {
+          "method": "POST",
+          "effect": false,
+          "path": "/admin.php",
+          "action": "prune",
+          "operation": null,
+          "status": 200,
+          "authored": {
+            "kind": "search",
+            "tableId": "1",
+            "page": 1,
+            "cutoff": "2020-01-01"
+          }
+        },
+        {
+          "method": "POST",
+          "effect": false,
+          "path": "/admin.php",
+          "action": "prune",
+          "operation": null,
+          "status": 200,
+          "authored": {
+            "kind": "search",
+            "tableId": "2",
+            "page": 1,
+            "cutoff": "2020-01-01"
+          }
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": "members",
+          "operation": "edit",
+          "status": 200,
+          "authored": {
+            "kind": "member",
+            "uid": "2"
+          }
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": "postsplit",
+          "operation": "manage",
+          "status": 200,
+          "authored": {
+            "kind": "tables"
+          }
+        },
+        {
+          "method": "GET",
+          "effect": true,
+          "path": "/admin.php",
+          "action": "prune",
+          "operation": null,
+          "status": 200,
+          "authored": {
+            "kind": "offered"
+          }
+        },
+        {
+          "method": "POST",
+          "effect": false,
+          "path": "/admin.php",
+          "action": "prune",
+          "operation": null,
+          "status": 200,
+          "authored": {
+            "kind": "search",
+            "tableId": "0",
+            "page": 1,
+            "cutoff": "2020-01-01"
+          }
+        },
+        {
+          "method": "POST",
+          "effect": false,
+          "path": "/admin.php",
+          "action": "prune",
+          "operation": null,
+          "status": 200,
+          "authored": {
+            "kind": "search",
+            "tableId": "1",
+            "page": 1,
+            "cutoff": "2020-01-01"
+          }
+        },
+        {
+          "method": "POST",
+          "effect": false,
+          "path": "/admin.php",
+          "action": "prune",
+          "operation": null,
+          "status": 200,
+          "authored": {
+            "kind": "search",
+            "tableId": "2",
+            "page": 1,
+            "cutoff": "2020-01-01"
+          }
+        }
+      ],
+      "chosen": [
+        "12102",
+        "12202"
+      ],
+      "recycledStillInStorage": true,
+      "tables": [
+        "0",
+        "1",
+        "2"
+      ],
+      "scanSizes": [
+        21,
+        3,
+        0
+      ],
+      "remainingSizes": [
+        20,
+        2,
+        0
+      ],
+      "appAttempts": 0,
+      "routeViolations": 0,
+      "independentStorage": {
+        "before": [
+          {
+            "tableId": "0",
+            "posts": [
+              {
+                "pid": 12101,
+                "tid": 12100,
+                "fid": 2,
+                "authorid": 3,
+                "dateline": 1577836200,
+                "invisible": 0
+              },
+              {
+                "pid": 12102,
+                "tid": 12100,
+                "fid": 2,
+                "authorid": 2,
+                "dateline": 1577836302,
+                "invisible": 0
+              },
+              {
+                "pid": 12103,
+                "tid": 12100,
+                "fid": 2,
+                "authorid": 2,
+                "dateline": 1577836303,
+                "invisible": 0
+              },
+              {
+                "pid": 12104,
+                "tid": 12100,
+                "fid": 2,
+                "authorid": 2,
+                "dateline": 1577836304,
+                "invisible": 0
+              },
+              {
+                "pid": 12105,
+                "tid": 12100,
+                "fid": 2,
+                "authorid": 2,
+                "dateline": 1577836305,
+                "invisible": 0
+              },
+              {
+                "pid": 12106,
+                "tid": 12100,
+                "fid": 2,
+                "authorid": 2,
+                "dateline": 1577836306,
+                "invisible": 0
+              },
+              {
+                "pid": 12107,
+                "tid": 12100,
+                "fid": 2,
+                "authorid": 2,
+                "dateline": 1577836307,
+                "invisible": 0
+              },
+              {
+                "pid": 12108,
+                "tid": 12100,
+                "fid": 2,
+                "authorid": 2,
+                "dateline": 1577836308,
+                "invisible": 0
+              },
+              {
+                "pid": 12109,
+                "tid": 12100,
+                "fid": 2,
+                "authorid": 2,
+                "dateline": 1577836309,
+                "invisible": 0
+              },
+              {
+                "pid": 12110,
+                "tid": 12100,
+                "fid": 2,
+                "authorid": 2,
+                "dateline": 1577836310,
+                "invisible": 0
+              },
+              {
+                "pid": 12111,
+                "tid": 12100,
+                "fid": 2,
+                "authorid": 2,
+                "dateline": 1577836311,
+                "invisible": 0
+              },
+              {
+                "pid": 12112,
+                "tid": 12100,
+                "fid": 2,
+                "authorid": 2,
+                "dateline": 1577836312,
+                "invisible": 0
+              },
+              {
+                "pid": 12113,
+                "tid": 12100,
+                "fid": 2,
+                "authorid": 2,
+                "dateline": 1577836313,
+                "invisible": 0
+              },
+              {
+                "pid": 12114,
+                "tid": 12100,
+                "fid": 2,
+                "authorid": 2,
+                "dateline": 1577836314,
+                "invisible": 0
+              },
+              {
+                "pid": 12115,
+                "tid": 12100,
+                "fid": 2,
+                "authorid": 2,
+                "dateline": 1577836315,
+                "invisible": 0
+              },
+              {
+                "pid": 12116,
+                "tid": 12100,
+                "fid": 2,
+                "authorid": 2,
+                "dateline": 1577836316,
+                "invisible": 0
+              },
+              {
+                "pid": 12117,
+                "tid": 12100,
+                "fid": 2,
+                "authorid": 2,
+                "dateline": 1577836317,
+                "invisible": 0
+              },
+              {
+                "pid": 12118,
+                "tid": 12100,
+                "fid": 2,
+                "authorid": 2,
+                "dateline": 1577836318,
+                "invisible": 0
+              },
+              {
+                "pid": 12119,
+                "tid": 12100,
+                "fid": 2,
+                "authorid": 2,
+                "dateline": 1577836319,
+                "invisible": 0
+              },
+              {
+                "pid": 12120,
+                "tid": 12100,
+                "fid": 2,
+                "authorid": 2,
+                "dateline": 1577836320,
+                "invisible": 0
+              },
+              {
+                "pid": 12121,
+                "tid": 12100,
+                "fid": 2,
+                "authorid": 2,
+                "dateline": 1577836321,
+                "invisible": 0
+              },
+              {
+                "pid": 12122,
+                "tid": 12100,
+                "fid": 2,
+                "authorid": 2,
+                "dateline": 1577836322,
+                "invisible": 0
+              },
+              {
+                "pid": 12130,
+                "tid": 12100,
+                "fid": 2,
+                "authorid": 2,
+                "dateline": 1577836800,
+                "invisible": 0
+              }
+            ]
+          },
+          {
+            "tableId": "1",
+            "posts": [
+              {
+                "pid": 12201,
+                "tid": 12200,
+                "fid": 2,
+                "authorid": 3,
+                "dateline": 1577836200,
+                "invisible": 0
+              },
+              {
+                "pid": 12202,
+                "tid": 12200,
+                "fid": 2,
+                "authorid": 2,
+                "dateline": 1577836302,
+                "invisible": 0
+              },
+              {
+                "pid": 12203,
+                "tid": 12200,
+                "fid": 2,
+                "authorid": 2,
+                "dateline": 1577836303,
+                "invisible": 0
+              },
+              {
+                "pid": 12204,
+                "tid": 12200,
+                "fid": 2,
+                "authorid": 2,
+                "dateline": 1577836304,
+                "invisible": 0
+              },
+              {
+                "pid": 12230,
+                "tid": 12200,
+                "fid": 2,
+                "authorid": 2,
+                "dateline": 1577836800,
+                "invisible": 0
+              }
+            ]
+          },
+          {
+            "tableId": "2",
+            "posts": []
+          }
+        ],
+        "after": [
+          {
+            "tableId": "0",
+            "posts": [
+              {
+                "pid": 12101,
+                "tid": 12100,
+                "fid": 2,
+                "authorid": 3,
+                "dateline": 1577836200,
+                "invisible": 0
+              },
+              {
+                "pid": 12103,
+                "tid": 12100,
+                "fid": 2,
+                "authorid": 2,
+                "dateline": 1577836303,
+                "invisible": 0
+              },
+              {
+                "pid": 12104,
+                "tid": 12100,
+                "fid": 2,
+                "authorid": 2,
+                "dateline": 1577836304,
+                "invisible": 0
+              },
+              {
+                "pid": 12105,
+                "tid": 12100,
+                "fid": 2,
+                "authorid": 2,
+                "dateline": 1577836305,
+                "invisible": 0
+              },
+              {
+                "pid": 12106,
+                "tid": 12100,
+                "fid": 2,
+                "authorid": 2,
+                "dateline": 1577836306,
+                "invisible": 0
+              },
+              {
+                "pid": 12107,
+                "tid": 12100,
+                "fid": 2,
+                "authorid": 2,
+                "dateline": 1577836307,
+                "invisible": 0
+              },
+              {
+                "pid": 12108,
+                "tid": 12100,
+                "fid": 2,
+                "authorid": 2,
+                "dateline": 1577836308,
+                "invisible": 0
+              },
+              {
+                "pid": 12109,
+                "tid": 12100,
+                "fid": 2,
+                "authorid": 2,
+                "dateline": 1577836309,
+                "invisible": 0
+              },
+              {
+                "pid": 12110,
+                "tid": 12100,
+                "fid": 2,
+                "authorid": 2,
+                "dateline": 1577836310,
+                "invisible": 0
+              },
+              {
+                "pid": 12111,
+                "tid": 12100,
+                "fid": 2,
+                "authorid": 2,
+                "dateline": 1577836311,
+                "invisible": 0
+              },
+              {
+                "pid": 12112,
+                "tid": 12100,
+                "fid": 2,
+                "authorid": 2,
+                "dateline": 1577836312,
+                "invisible": 0
+              },
+              {
+                "pid": 12113,
+                "tid": 12100,
+                "fid": 2,
+                "authorid": 2,
+                "dateline": 1577836313,
+                "invisible": 0
+              },
+              {
+                "pid": 12114,
+                "tid": 12100,
+                "fid": 2,
+                "authorid": 2,
+                "dateline": 1577836314,
+                "invisible": 0
+              },
+              {
+                "pid": 12115,
+                "tid": 12100,
+                "fid": 2,
+                "authorid": 2,
+                "dateline": 1577836315,
+                "invisible": 0
+              },
+              {
+                "pid": 12116,
+                "tid": 12100,
+                "fid": 2,
+                "authorid": 2,
+                "dateline": 1577836316,
+                "invisible": 0
+              },
+              {
+                "pid": 12117,
+                "tid": 12100,
+                "fid": 2,
+                "authorid": 2,
+                "dateline": 1577836317,
+                "invisible": 0
+              },
+              {
+                "pid": 12118,
+                "tid": 12100,
+                "fid": 2,
+                "authorid": 2,
+                "dateline": 1577836318,
+                "invisible": 0
+              },
+              {
+                "pid": 12119,
+                "tid": 12100,
+                "fid": 2,
+                "authorid": 2,
+                "dateline": 1577836319,
+                "invisible": 0
+              },
+              {
+                "pid": 12120,
+                "tid": 12100,
+                "fid": 2,
+                "authorid": 2,
+                "dateline": 1577836320,
+                "invisible": 0
+              },
+              {
+                "pid": 12121,
+                "tid": 12100,
+                "fid": 2,
+                "authorid": 2,
+                "dateline": 1577836321,
+                "invisible": 0
+              },
+              {
+                "pid": 12122,
+                "tid": 12100,
+                "fid": 2,
+                "authorid": 2,
+                "dateline": 1577836322,
+                "invisible": 0
+              },
+              {
+                "pid": 12130,
+                "tid": 12100,
+                "fid": 2,
+                "authorid": 2,
+                "dateline": 1577836800,
+                "invisible": 0
+              }
+            ]
+          },
+          {
+            "tableId": "1",
+            "posts": [
+              {
+                "pid": 12201,
+                "tid": 12200,
+                "fid": 2,
+                "authorid": 3,
+                "dateline": 1577836200,
+                "invisible": 0
+              },
+              {
+                "pid": 12203,
+                "tid": 12200,
+                "fid": 2,
+                "authorid": 2,
+                "dateline": 1577836303,
+                "invisible": 0
+              },
+              {
+                "pid": 12204,
+                "tid": 12200,
+                "fid": 2,
+                "authorid": 2,
+                "dateline": 1577836304,
+                "invisible": 0
+              },
+              {
+                "pid": 12230,
+                "tid": 12200,
+                "fid": 2,
+                "authorid": 2,
+                "dateline": 1577836800,
+                "invisible": 0
+              }
+            ]
+          },
+          {
+            "tableId": "2",
+            "posts": []
+          }
+        ]
+      }
+    },
+    {
+      "cache": "redis",
+      "guardEnabled": true,
+      "suiteSdkRequestCount": 40,
+      "authoredRequestCount": 27,
+      "readOnlySearchPOSTCount": 15,
+      "chosen": [
+        "12102",
+        "12202"
+      ],
+      "recycledStillInStorage": true,
+      "tables": [
+        "0",
+        "1",
+        "2"
+      ],
+      "scanSizes": [
+        21,
+        3,
+        0
+      ],
+      "remainingSizes": [
+        20,
+        2,
+        0
+      ],
+      "appAttempts": 0,
+      "routeViolations": 0,
+      "sameStorageAndAuthoredTraceAsSQL": true
+    }
+  ]
+}

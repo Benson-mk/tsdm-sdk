@@ -193,6 +193,28 @@ export async function reviewNativePostCommentCleanup(
 
 Each approved selection sends one deletion POST containing only the selected IDs from the reviewed page. The SDK refreshes the ACP viewer and exact search page before dispatch. It checks the iframe receipt as text and independently searches the current result pages for the expected remaining count and absence of the selected IDs. Success returns a fresh first page. Review it for another batch or restart the author search after an ambiguous response. This separate ACP operation covers the post-comment table. Authored posts, home comments, profile fields and avatars have separate cleanup contracts.
 
+## Native ACP authored-post inventory
+
+Use the founder’s ACP grant with `readNativeAdminAuthoredPosts(access, memberId, { beforeForumDate })`. Give an earlier forum date as `YYYY-MM-DD`. The date covers timestamps strictly before midnight at the start of that date in the forum’s configured search timezone. The SDK can refuse recent or future dates when the forum’s local day cannot be qualified. Stock Discuz can interpret its current day as a moving cutoff. The SDK reads the exact member’s offered search, checks its table picker against the founder’s Split Table Management page, then reads every matching result page for each table. The returned list includes the table, forum, thread and post IDs.
+
+```ts
+import { createNativeAdminClient, type NativeAdminClientOptions } from "tsdm-sdk";
+
+export async function inspectAuthoredPosts(
+  options: NativeAdminClientOptions,
+  entry: string,
+  memberId: string,
+  beforeForumDate: string,
+) {
+  const admin = createNativeAdminClient(options);
+  const access = await admin.readNativeAdminAccess(entry);
+  if (access.kind !== "native-admin-access") return access;
+  return admin.readNativeAdminAuthoredPosts(access, memberId, { beforeForumDate });
+}
+```
+
+For a separately authorized removal batch, keep the original inventory in the same client. Pass it and the exact removed post IDs to `verifyNativeAdminAuthoredPostRemoval(inventory, ids)`. The SDK repeats the scan and requires the expected IDs to disappear while all other post IDs, table slots, threads and boards match. A recognized empty result establishes zero matches within the qualified search scope. An observed transition establishes storage-search disappearance. Post and thread recycle state, credits, counters, concurrent attribution and any server-owned checkpoint require separate evidence. Use the existing [native ModCP selection workflow](moderator-queues.md#native-batch-post-deletion) for reviewed effect dispatch and recycle observation.
+
 ## Native ACP member deletion
 
 Use the native ACP session to prepare deletion for one to 50 distinct members by exact UID. `prepareNativeAdminMemberDeletion(access, memberIds)` requires an eligible operator with access to Members Search and Clean. The preview lists the matching UIDs and usernames and indicates whether the confirmation requires, offers, or omits UCenter deletion. Review those details with the operator before approving the irreversible action.

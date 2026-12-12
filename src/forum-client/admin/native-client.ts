@@ -1,4 +1,5 @@
 import { createNativeAdminAvatars } from "./native-avatars.js";
+import { createNativeAdminAuthoredPosts } from "./native-authored-posts.js";
 import { createNativeAdminCreditEditor } from "./native-credit-set.js";
 import { createNativeAdminMemberDeletion } from "./native-member-deletion.js";
 import { createNativeAdminGroups } from "./native-groups.js";
@@ -13,7 +14,7 @@ import type { AdminCredentials, AdminFailure, NativeAdminAccess, NativeAdminClie
   AdminMemberLookup, NativeAdminGroup, NativeAdminGroupChange, NativeAdminGroupChangeResult, NativeAdminGroupOptions,
   NativeAdminOthersRestrictionCleanup, NativeAdminOthersRestrictionIntent, NativeAdminMemberRestriction,
   NativeAdminMemberAvatar, NativeAdminMemberRestrictionChange, NativeAdminMemberRestrictionResult, NativeAdminMemberRestrictionReview, NativeAdminPostComments,
-  NativeAdminPostCommentDeleteResult, NativeAdminCredits, NativeAdminCreditSet, NativeAdminCreditSetResult,
+  NativeAdminPostCommentDeleteResult, NativeAdminAuthoredPosts, NativeAdminAuthoredPostRemovalResult, NativeAdminCredits, NativeAdminCreditSet, NativeAdminCreditSetResult,
   NativeAdminCreditReward, NativeAdminCreditRewardResult, AdminReportDecision, AdminReportScope, NativeAdminReports, NativeAdminReportEffect } from "./types.js";
 
 export function createNativeAdminClient(options: NativeAdminClientOptions): {
@@ -44,6 +45,9 @@ export function createNativeAdminClient(options: NativeAdminClientOptions): {
   readNativeAdminPostComments(access: NativeAdminAccess, memberId: string): Promise<NativeAdminPostComments | AdminFailure>;
   openNextNativeAdminPostComments(page: NativeAdminPostComments): Promise<NativeAdminPostComments | AdminFailure>;
   deleteNativeAdminPostComments(page: NativeAdminPostComments, ids: readonly string[], approved: boolean): Promise<NativeAdminPostCommentDeleteResult>;
+  readNativeAdminAuthoredPosts(access: NativeAdminAccess, memberId: string,
+    options: { beforeForumDate: string }): Promise<NativeAdminAuthoredPosts | AdminFailure | { readonly kind: "stale" }>;
+  verifyNativeAdminAuthoredPostRemoval(before: NativeAdminAuthoredPosts, removedPostIds: readonly string[]): Promise<NativeAdminAuthoredPostRemovalResult>;
   readNativeAdminMemberAvatar(access: NativeAdminAccess, memberId: string): Promise<NativeAdminMemberAvatar | AdminFailure>;
   readNativeAdminMemberRestriction(access: NativeAdminAccess, target: string | AdminMemberLookup):
     Promise<NativeAdminMemberRestrictionReview | AdminFailure>;
@@ -56,5 +60,6 @@ export function createNativeAdminClient(options: NativeAdminClientOptions): {
   return { readNativeAdminAccess: panel.readNativeAdminAccess, ...createNativeAdminSessions(panel),
     ...createNativeAdminMemberDeletion(panel), ...createNativeAdminOthers(panel), ...createNativeAdminGroups(panel),
     ...createNativeAdminRestrictions(panel, avatars), readNativeAdminMemberAvatar: avatars.readNativeAdminMemberAvatar,
-    ...createNativeAdminPostComments(panel), ...createNativeAdminCreditEditor(panel), ...createNativeAdminReports(panel) };
+    ...createNativeAdminPostComments(panel), ...createNativeAdminAuthoredPosts(panel, options.now ?? Date.now),
+    ...createNativeAdminCreditEditor(panel), ...createNativeAdminReports(panel) };
 }

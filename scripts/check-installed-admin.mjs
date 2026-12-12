@@ -17,6 +17,14 @@ const sessionConsumer = readFileSync(new URL("../tests/install/native-admin-sess
 const creditSetConsumer = readFileSync(new URL("../tests/install/native-admin-credit-set.mjs", import.meta.url));
 const reportsConsumer = readFileSync(new URL("../tests/install/native-admin-reports.mjs", import.meta.url));
 const rewardConsumer = readFileSync(new URL("../tests/install/native-admin-credit-reward.mjs", import.meta.url));
+const authoredConsumer = readFileSync(new URL("../tests/install/native-admin-authored-posts.mjs", import.meta.url));
+const authoredPins = JSON.parse(readFileSync(new URL("../evidence/admin/native-authored-post-pins.json", import.meta.url)));
+const authoredSource = process.env.TSDM_DISCUZ_UPSTREAM;
+if (authoredSource) {
+  for (const [file, digest] of Object.entries(authoredPins.discuz.files)) {
+    assert.equal(hash(readFileSync(join(authoredSource, file))), digest, file);
+  }
+}
 const cwd = mkdtempSync(join(tmpdir(), "tsdm-admin-consumer-"));
 const run = (command, args) =>
   execFileSync(command, args, { cwd, encoding: "utf8" });
@@ -66,6 +74,9 @@ try {
   const commentsExample = /## Native ACP post-comment cleanup[\s\S]*?^```ts\n([\s\S]+?)^```$/m.exec(guide.toString());
   assert.ok(commentsExample);
   writeFileSync(join(cwd, "native-post-comment-example.mts"), commentsExample[1]);
+  const authoredExample = /## Native ACP authored-post inventory[\s\S]*?^```ts\n([\s\S]+?)^```$/m.exec(guide.toString());
+  assert.ok(authoredExample);
+  writeFileSync(join(cwd, "native-authored-post-example.mts"), authoredExample[1]);
   const creditSetExample = /## Native ACP credit editor[\s\S]*?^```ts\n([\s\S]+?)^```$/m.exec(guide.toString());
   assert.ok(creditSetExample);
   writeFileSync(join(cwd, "native-credit-set-example.mts"), creditSetExample[1]);
@@ -93,6 +104,7 @@ try {
     "native-restriction-example.mts",
     "native-avatar-example.mts",
     "native-post-comment-example.mts",
+    "native-authored-post-example.mts",
     "native-credit-set-example.mts",
     "native-credit-reward-example.mts",
     "native-reports-example.mts",
@@ -128,6 +140,13 @@ try {
   for (const { requests } of nativeCreditReward.results) {
     assert.ok(requests.filter(({ method }) => method === "POST").length <= 1);
   }
+  writeFileSync(join(cwd, "native-admin-authored-posts.mjs"), authoredConsumer);
+  const nativeAuthoredPosts = JSON.parse(run(process.execPath, ["native-admin-authored-posts.mjs"]));
+  assert.equal(nativeAuthoredPosts.cases, nativeAuthoredPosts.results.length);
+  const authoredRequests = nativeAuthoredPosts.results.flatMap(({ requests }) => requests);
+  const authoredAppAttempts = authoredRequests.filter(({ url }) => /tsdmapp/i.test(decodeURIComponent(url))).length;
+  assert.equal(authoredAppAttempts, 0);
+  assert.ok(authoredRequests.filter(({ method }) => method === "POST").every(({ effect }) => effect === false));
   console.log(
     JSON.stringify(
       {
@@ -149,6 +168,8 @@ try {
         nativeCreditRewardSHA256: hash(rewardConsumer),
         nativeCreditReward: { ...nativeCreditReward, requests: rewardRequests.length,
           posts: rewardRequests.filter(({ method }) => method === "POST").length, appAttempts: rewardAppAttempts },
+        nativeAuthoredPostsSHA256: hash(authoredConsumer),
+        nativeAuthoredPosts: { ...nativeAuthoredPosts, requests: authoredRequests.length, appAttempts: authoredAppAttempts },
       },
       null,
       2,

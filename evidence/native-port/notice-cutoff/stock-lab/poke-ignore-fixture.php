@@ -150,6 +150,48 @@ if ($arguments[1] === 'enable-pm') {
     echo json_encode(['member' => $member, 'unrelated' => $unrelated, 'termExpiry' => $terms['main']['time'] ?? null,
         'restoreGroup' => $terms['main']['groupid'] ?? null, 'extExpiry' => $terms['ext'] ?? [], 'history' => $history,
         'historyTime' => $historyTime, 'comments' => $comments], JSON_THROW_ON_ERROR);
+} elseif ($arguments[1] === 'seed-native-authored-posts') {
+    require_once libfile('function/cache');
+    $slots = [0, 1, 2];
+    $info = [0 => ['memo' => 'Base'], 1 => ['memo' => 'Split'], 2 => ['memo' => 'Empty']];
+    foreach ([1, 2] as $slot) DB::query('CREATE TABLE %t LIKE %t', ['forum_post_'.$slot, 'forum_post']);
+    table_common_setting::t()->update_batch(['timeoffset' => 0, 'posttableids' => $slots, 'posttable_info' => $info]);
+    savecache('posttableids', $slots);
+    savecache('posttable_info', $info);
+    updatecache('setting');
+    $fid = (int)DB::result_first("SELECT fid FROM %t WHERE type = 'forum' AND status = 1 ORDER BY fid LIMIT 1", ['forum_forum']);
+    if (!$fid) throw new RuntimeException('The stock fixture has no forum board');
+    $cutoff = gmmktime(0, 0, 0, 1, 1, 2020);
+    foreach ([0 => 12100, 1 => 12200] as $slot => $base) {
+        $table = $slot ? 'forum_post_'.$slot : 'forum_post';
+        DB::insert('forum_thread', ['tid' => $base, 'fid' => $fid, 'posttableid' => $slot, 'authorid' => 3,
+            'author' => 'labthird', 'subject' => 'Disposable authored posts '.$slot, 'dateline' => $cutoff - 600]);
+        $create = static function (int $offset, int $uid, int $time) use ($table, $base, $fid): void {
+            DB::insert($table, ['pid' => $base + $offset, 'fid' => $fid, 'tid' => $base, 'position' => $offset,
+                'first' => $offset === 1 ? 1 : 0, 'authorid' => $uid, 'author' => $uid === 2 ? 'labmember' : 'labthird',
+                'subject' => 'Fixture post '.$offset, 'message' => 'Disposable authored-post fixture.',
+                'premsg' => '', 'bestanswer' => 0, 'dateline' => $time]);
+        };
+        $create(1, 3, $cutoff - 600);
+        foreach (range(2, $slot ? 4 : 22) as $offset) $create($offset, 2, $cutoff - 500 + $offset);
+        $create(30, 2, $cutoff);
+    }
+    echo json_encode(['fid' => $fid, 'cutoff' => $cutoff], JSON_THROW_ON_ERROR);
+} elseif ($arguments[1] === 'observe-native-authored-posts') {
+    $tables = [];
+    foreach ([0 => 'forum_post', 1 => 'forum_post_1', 2 => 'forum_post_2'] as $slot => $table) {
+        $values = rows('SELECT pid, tid, fid, authorid, dateline, invisible FROM %t WHERE pid BETWEEN 12101 AND 12230 ORDER BY pid',
+            $table, ['pid', 'tid', 'fid', 'authorid', 'dateline', 'invisible']);
+        $tables[] = ['tableId' => (string)$slot, 'posts' => $values];
+    }
+    echo json_encode($tables, JSON_THROW_ON_ERROR);
+} elseif ($arguments[1] === 'recycle-native-authored-post-fixture') {
+    DB::update('forum_post', ['invisible' => -5], ['pid' => 12102, 'authorid' => 2]);
+    echo '{}';
+} elseif ($arguments[1] === 'remove-native-authored-post-fixture') {
+    DB::delete('forum_post', ['pid' => 12102, 'authorid' => 2]);
+    DB::delete('forum_post_1', ['pid' => 12202, 'authorid' => 2]);
+    echo '{}';
 } elseif ($arguments[1] === 'seed-native-credit-reward') {
     require_once libfile('function/cache');
     require_once libfile('function/credit');
