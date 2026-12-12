@@ -11,12 +11,16 @@ import type {
   PanelSelectionOutcome,
 } from "./types.js";
 import type { ActivitySession } from "../activity-client.js";
+import { nativeIdentity, operationURL } from "../account-forms.js";
 import { id, record, string } from "../activity-protocol.js";
 import {
   attr,
   controlDisabled,
   descendants,
+  hasClass,
+  hiddenInMarkup,
   label,
+  type Element,
   type Node,
 } from "../html.js";
 import {
@@ -73,6 +77,7 @@ interface BinBinding {
   structured: boolean;
   filtered: boolean;
   posttable?: string;
+  scopedPostTable?: string;
   fields: PanelFields | null;
   search: BinSearch | null;
 }
@@ -85,6 +90,56 @@ interface BinData extends Omit<BinBinding, "owner"> {
 }
 const digits = (value: unknown): value is string =>
   typeof value === "string" && /^\d+$/.test(value);
+const postTableId = (value: unknown): value is string =>
+  digits(value) && /^(?:0|[1-9]\d*)$/.test(value) && Number.isSafeInteger(Number(value));
+
+function offeredPostTable(form: Element, table: string) {
+  const menus = descendants(form, (node) => attr(node, "name") === "posttableid");
+  if (!menus.length) return table === "0";
+  const menu = menus[0]!;
+  if (menus.length !== 1 || menu.tagName !== "select" || controlDisabled(menu)) return false;
+  const options = descendants(menu, (node) => node.tagName === "option");
+  const selected = options.filter((option) => option.attrs.some(({ name }) => name === "selected"));
+  const values = options.map((option) => attr(option, "value"));
+  return selected.length === 1 && attr(selected[0]!, "value") === table &&
+    !controlDisabled(selected[0]!) && values.every(postTableId) && new Set(values).size === values.length;
+}
+
+function postBinItem(row: Element, rowId: string, url: URL): ModeratorRecycleItem | null {
+  const links = descendants(row, (node) => node.tagName === "a" && !hiddenInMarkup(node));
+  const matches = links.flatMap((link) => {
+    const locator = operationURL(attr(link, "href"), url, "/forum.php", { mod: "redirect", goto: "findpost", pid: rowId });
+    const threadId = locator?.searchParams.get("ptid");
+    if (!locator || !positive(threadId) ||
+      [...locator.searchParams.keys()].some((key) => !["mod", "goto", "pid", "ptid", "modthreadkey"].includes(key))) return [];
+    return [{ link, threadId }];
+  });
+  const authorLinks = links.flatMap((link) => {
+    const author = operationURL(attr(link, "href"), url, "/home.php", { mod: "space" });
+    const uid = author?.searchParams.get("uid");
+    return author?.searchParams.size === 2 && (uid === "0" || positive(uid)) ? [{ link, uid }] : [];
+  });
+  if (matches.length !== 1 || authorLinks.length !== 1) return null;
+  return Object.freeze({ id: rowId, threadId: matches[0]!.threadId, title: label(matches[0]!.link),
+    author: label(authorLinks[0]!.link), authorId: id(authorLinks[0]!.uid) });
+}
+
+function scopedPostPager(form: Element, url: URL, forumId: string, number: number, table: string, filtered: boolean) {
+  const pagers = descendants(form, (node) => hasClass(node, "pg") && !hiddenInMarkup(node));
+  if (!pagers.length) return number === 1 ? false : null;
+  if (pagers.length !== 1) return null;
+  const current = descendants(pagers[0]!, (node) => node.tagName === "strong");
+  if (current.length !== 1 || label(current[0]!) !== String(number)) return null;
+  const next = descendants(pagers[0]!, (node) => node.tagName === "a" && hasClass(node, "nxt"));
+  if (!next.length) return false;
+  const op = filtered ? "search" : "list";
+  const offered = operationURL(attr(next[0]!, "href"), url, "/forum.php",
+    { mod: "modcp", action: "recyclebinpost", fid: forumId, op, page: String(number + 1) });
+  return next.length === 1 && offered &&
+    [...offered.searchParams.keys()].every((key) => ["mod", "action", "fid", "op", "page", "posttableid", "do"].includes(key)) &&
+    (!offered.searchParams.has("posttableid") || offered.searchParams.get("posttableid") === table) &&
+    !offered.searchParams.get("do") ? true : null;
+}
 
 function nativeBin(
   doc: Node,
@@ -93,12 +148,14 @@ function nativeBin(
   forumId: string,
   number: number,
   filtered: boolean,
+  scopedPostTable?: string,
 ): BinData | null {
   const action = actions[kind];
   if (!activePanelTab(doc, url, action) || selectedForum(doc) !== forumId)
     return null;
   const searchForms = panelForms(doc, url, action, "search");
   const searchForm = searchForms.length === 1 ? searchForms[0] : undefined;
+  if (scopedPostTable !== undefined && (!searchForm || !offeredPostTable(searchForm, scopedPostTable))) return null;
   const searchUrl =
     searchForm &&
     panelDestination(attr(searchForm, "action"), url, action, "search");
@@ -109,7 +166,7 @@ function nativeBin(
       searchForm,
       (node) =>
         ["button", "input"].includes(node.tagName) &&
-        attr(node, "type") === "submit" &&
+        (attr(node, "type") === "submit" || scopedPostTable !== undefined && node.tagName === "button" && !attr(node, "type")) &&
         attr(node, "name") === "searchsubmit" &&
         attr(node, "value") === "true" &&
         !controlDisabled(node),
@@ -129,6 +186,7 @@ function nativeBin(
       ? {
           url: searchUrl,
           token: searchToken,
+          ...(scopedPostTable !== undefined && { posttable: scopedPostTable }),
           filters: binIncludes(kind).filter((key) =>
             offered?.some((node) => attr(node, "name") === key),
           ),
@@ -137,7 +195,9 @@ function nativeBin(
   const bulk = panelForms(doc, url, action).filter(
     (form) => attr(form, "id") === "moderate",
   );
-  if (!bulk.length && offeredEmpty(doc))
+  const stockEmpty = scopedPostTable !== undefined && descendants(doc, (node) => hasClass(node, "emp") &&
+    !hiddenInMarkup(node) && label(node) === "No related threads found").length === 1;
+  if (!bulk.length && (scopedPostTable === undefined ? offeredEmpty(doc) : number === 1 && stockEmpty))
     return {
       items: [],
       number,
@@ -148,6 +208,7 @@ function nativeBin(
       search,
       filtered,
       structured: false,
+      ...(scopedPostTable !== undefined && { scopedPostTable, posttable: scopedPostTable }),
     };
   if (bulk.length !== 1) return null;
   const form = bulk[0]!;
@@ -161,7 +222,8 @@ function nativeBin(
     !formhash(served.formhash) ||
     !["list", "search"].includes(served.oldop ?? "") ||
     served.dosubmit !== "submit" ||
-    (kind === "posts" && !digits(served.posttableid))
+    (kind === "posts" && !digits(served.posttableid)) ||
+    (scopedPostTable !== undefined && (served.posttableid !== scopedPostTable || served.oldop !== (filtered ? "search" : "list")))
   )
     return null;
   const fields: PanelFields = {
@@ -170,7 +232,12 @@ function nativeBin(
   };
   const rows = selectedRows(form, (node) => node.tagName === "tr");
   if (!rows) return null;
-  const items = rows.map(({ id: rowId, row }) => {
+  const scopedRows = scopedPostTable === undefined ? null : rows.map(({ row, id }) =>
+    hiddenInMarkup(row) ? null : postBinItem(row, id, url));
+  if (scopedRows && (!scopedRows.length || !scopedRows.every((row) => row !== null))) return null;
+  const next = scopedPostTable === undefined ? hasNext(doc) : scopedPostPager(form, url, forumId, number, scopedPostTable, filtered);
+  if (next === null) return null;
+  const items = scopedRows ?? rows.map(({ id: rowId, row }) => {
     const links = descendants(row, (node) => node.tagName === "a");
     const content = links.find((link) =>
       kind === "posts"
@@ -205,12 +272,13 @@ function nativeBin(
     ...(kind === "posts" && { posttable: served.posttableid! }),
     items,
     number,
-    hasNext: hasNext(doc),
+    hasNext: next,
     restore: allowed("restore"),
     clear: allowed("delete"),
     search,
     filtered,
     structured: false,
+    ...(scopedPostTable !== undefined && { scopedPostTable }),
   };
 }
 
@@ -337,11 +405,13 @@ export function panelRecycle(panel: PanelContext) {
     forumId: string,
     number: number,
     structured: boolean,
+    scopedPostTable?: string,
   ) =>
     panelRoute(panel.origin, {
       action: actions[kind],
       fid: forumId,
       ...(number > 1 && { page: String(number) }),
+      ...(scopedPostTable !== undefined && { posttableid: scopedPostTable }),
       ...(structured && jsonV4Read),
     });
   function decode(
@@ -355,11 +425,15 @@ export function panelRecycle(panel: PanelContext) {
     forumId: string,
     number: number,
     filtered: boolean,
+    scopedPostTable?: string,
   ) {
-    const { data, doc } = reply.parsed;
+    const { data, doc, html } = reply.parsed;
+    if (scopedPostTable !== undefined &&
+      (data !== null || !/^text\/html\b/i.test(reply.response.contentType) || nativeIdentity(html, url) !== owner.memberId))
+      return null;
     if (data?.type === `modcp_${actions[kind]}`)
       return structuredBin(data, url, owner, kind, forumId, filtered);
-    return nativeBin(doc, url, kind, forumId, number, filtered);
+    return nativeBin(doc, url, kind, forumId, number, filtered, scopedPostTable);
   }
   function expose(
     bin: BinData,
@@ -370,6 +444,7 @@ export function panelRecycle(panel: PanelContext) {
     const page = Object.freeze({
       kind,
       forumId,
+      ...(bin.scopedPostTable !== undefined && { postTableId: bin.scopedPostTable }),
       number: bin.number,
       hasNext: bin.hasNext,
       items: Object.freeze(bin.items),
@@ -382,6 +457,7 @@ export function panelRecycle(panel: PanelContext) {
       structured: bin.structured,
       filtered: bin.filtered,
       ...(bin.posttable !== undefined && { posttable: bin.posttable }),
+      ...(bin.scopedPostTable !== undefined && { scopedPostTable: bin.scopedPostTable }),
       fields: bin.fields,
       search: bin.search,
     });
@@ -393,11 +469,12 @@ export function panelRecycle(panel: PanelContext) {
     number: number,
     owner: ActivitySession,
     structured: boolean,
+    scopedPostTable?: string,
   ): Promise<ModeratorRecycleResult> {
-    const url = readUrl(kind, forumId, number, structured);
-    const reply = await panel.read(url, owner);
+    const url = readUrl(kind, forumId, number, structured, scopedPostTable);
+    const reply = scopedPostTable === undefined ? await panel.read(url, owner) : await panel.readNative(url, owner);
     if (reply.kind !== "response") return reply;
-    const bin = decode(reply, url, owner, kind, forumId, number, false);
+    const bin = decode(reply, url, owner, kind, forumId, number, false, scopedPostTable);
     if (
       !bin &&
       structured &&
@@ -407,6 +484,66 @@ export function panelRecycle(panel: PanelContext) {
     if (!bin || bin.number !== number) return { kind: "invalid-response" };
     return expose(bin, owner, kind, forumId);
   }
+
+  function changeFields(fields: PanelFields, op: BinAction, selected: readonly string[]) {
+    const body = new URLSearchParams({ ...fields, op, oldop: "list", dosubmit: "submit" });
+    selected.forEach((postId, index) => body.set(`moderate[${index}]`, postId));
+    return body;
+  }
+
+  async function changeScopedPosts(
+    page: ModeratorRecycleBinPage,
+    bound: BinBinding,
+    table: string,
+    selected: readonly string[],
+    op: BinAction,
+  ): Promise<PanelFailure | PanelSelectionOutcome> {
+    const { owner } = bound;
+    const basis = new Map(page.items.filter((item) => selected.includes(item.id)).map((item) => [item.id, item]));
+    let fields: PanelFields | null = null;
+    const seen = new Set<string>();
+    for (let number = bound.filtered ? 1 : page.number; pageNumber(number); number++) {
+      const readback = await load("posts", page.forumId, number, owner, false, table);
+      if (!panel.current(owner)) return { kind: "session-changed" };
+      if (readback.kind !== "recycle-bin" || !(op === "restore" ? readback.page.canRestore : readback.page.canPermanentlyDelete))
+        break;
+      if (readback.page.items.some((item) => seen.has(item.id))) break;
+      for (const found of readback.page.items) {
+        seen.add(found.id);
+        const reviewed = basis.get(found.id);
+        if (reviewed && found.threadId === reviewed.threadId && found.authorId === reviewed.authorId &&
+          found.author === reviewed.author && found.title === reviewed.title) basis.delete(found.id);
+      }
+      if (!basis.size) {
+        fields = bindings.get(readback.page)?.fields ?? null;
+        break;
+      }
+      if (!bound.filtered || !readback.page.hasNext) break;
+    }
+    if (!fields) return { kind: "stale" };
+    const url = panelRoute(panel.origin, { action: actions.posts, fid: page.forumId, page: "1" });
+    const dispatched = await panel.write(url, owner, changeFields(fields, op, selected));
+    if (dispatched.kind === "refused") return dispatched;
+    if (dispatched.kind === "response") {
+      const problem = panelRefusal(dispatched.response, dispatched.parsed);
+      if (problem) return problem;
+    }
+    if (!panel.current(owner)) return { kind: "uncertain" };
+
+    // Stock redraws the list in its write reply. Use fresh unfiltered reads,
+    // including when the transport lost that reply.
+    const listed = new Set<string>();
+    for (let number = 1; pageNumber(number); number++) {
+      const verified = await load("posts", page.forumId, number, owner, false, table);
+      if (!panel.current(owner)) return { kind: "uncertain" };
+      if (verified.kind !== "recycle-bin" || verified.page.items.some(({ id: postId }) => listed.has(postId))) break;
+      verified.page.items.forEach(({ id: postId }) => listed.add(postId));
+      if (!verified.page.hasNext || selected.every((postId) => listed.has(postId)))
+        return assessSelection(selected, [...listed], true);
+    }
+    return assessSelection(selected, [...listed], false);
+  }
+
   async function change(
     page: ModeratorRecycleBinPage,
     ids: readonly string[],
@@ -430,20 +567,16 @@ export function panelRecycle(panel: PanelContext) {
     )
       return { kind: "invalid-input" };
     const selected = [...ids];
+    bindings.delete(page);
+    if (bound.scopedPostTable !== undefined)
+      return changeScopedPosts(page, bound, bound.scopedPostTable, selected, op);
     const url = panelRoute(panel.origin, {
       action: actions[page.kind],
       fid: page.forumId,
       page: "1",
       ...(bound.structured && jsonV4Write),
     });
-    const fields = new URLSearchParams({
-      ...bound.fields,
-      op,
-      oldop: "list",
-      dosubmit: "submit",
-    });
-    selected.forEach((item, index) => fields.set(`moderate[${index}]`, item));
-    bindings.delete(page);
+    const fields = changeFields(bound.fields, op, selected);
     const reply = await panel.write(url, bound.owner, fields);
     if (reply.kind !== "response") return reply;
     const problem = panelRefusal(reply.response, reply.parsed);
@@ -493,12 +626,14 @@ export function panelRecycle(panel: PanelContext) {
       forumId: string,
       number = 1,
       mode: ModeratorRecycleMode = "auto",
+      table?: string,
     ): Promise<ModeratorRecycleResult> {
       if (
         !Object.hasOwn(actions, kind) ||
         !positive(forumId) ||
         !pageNumber(number) ||
-        (mode !== "auto" && mode !== "native")
+        (mode !== "auto" && mode !== "native") ||
+        (table !== undefined && (mode !== "native" || kind !== "posts" || !postTableId(table)))
       )
         return { kind: "invalid-input" };
       const owner = panel.session();
@@ -508,7 +643,7 @@ export function panelRecycle(panel: PanelContext) {
           ? false
           : await discoverPanelMode(panel, owner, actions[kind]);
       return typeof structured === "boolean"
-        ? load(kind, forumId, number, owner, structured)
+        ? load(kind, forumId, number, owner, structured, table)
         : structured;
     },
     async searchRecycleBin(
@@ -550,6 +685,7 @@ export function panelRecycle(panel: PanelContext) {
         page.forumId,
         1,
         true,
+        bound.scopedPostTable,
       );
       return bin && bin.number === 1
         ? expose(bin, bound.owner, page.kind, page.forumId)

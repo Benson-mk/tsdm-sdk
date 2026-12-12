@@ -259,6 +259,21 @@ if ($arguments[1] === 'enable-pm') {
             'lastposter' => 'labmember'], ['tid' => $base]);
     }
     echo '{}';
+} elseif ($arguments[1] === 'seed-native-modcp-post-bin') {
+    require_once libfile('function/cache');
+    table_common_setting::t()->update_setting('topicperpage', 2);
+    updatecache('setting');
+    DB::update('forum_post', ['invisible' => -5], ['pid' => 12102]);
+    DB::query('UPDATE %t SET invisible = -5 WHERE pid IN (12202, 12203, 12204, 12228)', ['forum_post_1']);
+    DB::update('forum_thread', ['replies' => 22], ['tid' => 12100]);
+    DB::update('forum_thread', ['replies' => 1], ['tid' => 12200]);
+    echo '{}';
+} elseif ($arguments[1] === 'hide-native-modcp-post-bin-target') {
+    DB::update('forum_post_1', ['invisible' => -1], ['pid' => 12204]);
+    echo '{}';
+} elseif ($arguments[1] === 'return-native-modcp-post-bin-target') {
+    DB::update('forum_post_1', ['invisible' => -5], ['pid' => 12204]);
+    echo '{}';
 } elseif ($arguments[1] === 'observe-exact-modcp-recycle') {
     $fid = (int)$arguments[2];
     $tables = [];

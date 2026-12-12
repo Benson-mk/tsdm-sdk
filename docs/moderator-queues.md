@@ -26,6 +26,12 @@ Use `readSearch(kind, forumId, { representation: "native" })` for ordinary ModCP
 
 `search` sends one confirmed GET to the ordinary route. It changes temporary server-side search state. For replies with more pages, use `readSearchResults` with a page number the forum has offered on a previously seen page for that search. Threads share one slot. Posts have separate slots per board and post table. The SDK invalidates local handles when a search may replace their slot and checks the returned filters, count and page on continuation. Another session or browser tab can replace the server slot with the same visible evidence. On stock Discuz, the thread-type choice can disappear from the page 2 form even when the stored result remains valid.
 
+### Native post archive bins
+
+To read a specific post table, call `readRecycleBin("posts", forumId, pageNumber, "native", postTableId)`. Use `"0"` for the base table or an ID the forum offers. The returned `page.postTableId` identifies the qualified table, including an empty bin. The SDK keeps this table in every direct list request, confirmed `searchRecycleBin` POST, and restore or purge form. Follow `page.hasNext` for unfiltered pagination.
+
+Review the exact board, table, post IDs, and intended operation before passing `true` to `restoreFromRecycleBin` or `permanentlyDeleteFromRecycleBin`. The SDK rereads the unfiltered bin before writing, compares the selected rows, and uses the fresh form hash. For a filtered selection it may have to read several unfiltered pages. Each approved page is consumed once. After a successful or lost response, it reads the unfiltered scoped bin again. The selected rows’ presence or disappearance describes the observed bin state. Restore applies the forum's ordinary reply-credit rules.
+
 ### Native batch post deletion
 
 Use `preparePostDeletion` on a native post search result with `canDelete`. Display the returned `plan.targets`, including each board, thread, subject, and post role, and the reviewed `keepCredits` choice. An `opening-post` selection can remove its entire thread, including replies and associated content. Pass the original plan to `submitPostDeletion` after approval. `deleteSelectedPosts` can be used directly on results from a confirmed native reply-only search with `threadoption: "2"`. Other native selections use the explicit plan so the caller can show the full scope.

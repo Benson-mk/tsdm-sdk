@@ -1,3 +1,4 @@
+import { modcpPostBinInstalled } from "./modcp-post-bin-installed.mjs";
 import { nativeUnarchiveProbe } from "./member-unarchive-research.mjs";
 import { modcpExactRecycleInstalled } from "./modcp-exact-recycle-installed.mjs";
 import { exerciseStockMemberCreditReward, stockCreditRewardRequest } from "./member-credit-reward-cases.mjs";
@@ -23,6 +24,7 @@ const findForm = (body, has) => [...body.matchAll(/<form\b[^>]*>[\s\S]*?<\/form>
 
 export async function accountCleanupBaseline({ origin, founder, member, observer, credentials, state, run, client, checkHeader, lab, scenario }) {
   if (process.env.TSDM_NATIVE_STOCK_MODCP_EXACT_RECYCLE === "1") return modcpExactRecycleInstalled({ origin, founder, credentials, state });
+  if (process.env.TSDM_NATIVE_STOCK_MODCP_POST_BIN === "1") return modcpPostBinInstalled({ founder, credentials, state });
   const trace = [], snapshots = {};
   function actionName(url) {
     const platform = url.searchParams.get("platform");

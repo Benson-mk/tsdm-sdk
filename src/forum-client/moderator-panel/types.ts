@@ -161,6 +161,7 @@ export interface ModeratorRecycleItem {
 export interface ModeratorRecycleBinPage {
   readonly kind: ModeratorRecycleBinKind;
   readonly forumId: string;
+  readonly postTableId?: string;
   readonly number: number;
   readonly hasNext: boolean;
   readonly items: readonly ModeratorRecycleItem[];
@@ -254,6 +255,7 @@ export interface ModeratorPanelClient extends ModeratorSettings {
     forumId: string,
     number?: number,
     mode?: ModeratorRecycleMode,
+    postTableId?: string,
   ): Promise<ModeratorRecycleResult>;
   searchRecycleBin(
     page: ModeratorRecycleBinPage,
