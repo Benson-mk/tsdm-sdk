@@ -21,6 +21,7 @@ import {
   type Node,
 } from "./html.js";
 import type { MemberProfile, MemberProfileGroup } from "./member-profile-types.js";
+import type { Account } from "./types.js";
 
 const string = (value: unknown) => (typeof value === "string" ? value : "");
 const optional = (value: unknown) => string(value).trim() || null;
@@ -225,6 +226,31 @@ export function nativeProfileHeading(doc: Node): {
     : null;
 }
 
+export function nativeProfileAccount(doc: Node, base: string): Account | null {
+  const body = first(
+    doc,
+    (node) => node.tagName === "body" && attr(node, "id") === "space",
+  );
+  if (!body) return null;
+  const top = children(body).filter((node) => attr(node, "id") === "toptb");
+  if (top.length !== 1) return null;
+  const navigation = children(top[0]!).filter((node) => hasClass(node, "y"));
+  if (navigation.length !== 1) return null;
+  const links = children(navigation[0]!).filter(
+    (node): node is Element => element(node) && node.tagName === "a",
+  );
+  const logout = links.some((node) => {
+    const route = target(attr(node, "href"), base, "/member.php", "logging");
+    return route?.searchParams.get("action") === "logout";
+  });
+  const viewer = links.filter((node) => hasClass(node, "xw1"));
+  if (!logout || viewer.length !== 1) return null;
+  const route = target(attr(viewer[0]!, "href"), base, "/home.php", "space");
+  const id = positive(route?.searchParams.get("uid"));
+  const name = label(viewer[0]);
+  return id && name ? { kind: "member", id, name } : null;
+}
+
 function profileRows(root: Node | undefined) {
   const rows = new Map<string, Node>();
   if (!root) return rows;
@@ -240,6 +266,14 @@ function profileRows(root: Node | undefined) {
       });
   }
   return rows;
+}
+
+function profileRow(rows: ReadonlyMap<string, Node>, ...titles: string[]) {
+  for (const title of titles) {
+    const row = rows.get(title);
+    if (row) return row;
+  }
+  return undefined;
 }
 
 function nativeGroup(
@@ -311,29 +345,40 @@ export function nativeProfile(
   owner: string,
   base: string,
 ): MemberProfile | null {
-  const basic = profileRows(classNode(root, "pbm"));
+  const basicBlock = heading.parentNode;
+  const basic = profileRows(
+    basicBlock && hasClass(basicBlock, "pbm") ? basicBlock : classNode(root, "pbm"),
+  );
   const statistics = profileRows(byId(root, "psts"));
   const activityNode = byId(root, "pbbs");
   const activity = profileRows(activityNode);
   if (!basic.size && !statistics.size && !activity.size) return null;
   const groups = profileRows(activityNode?.parentNode ?? undefined);
-  const friendRow = basic.get("统计信息");
+  const friendRow = profileRow(basic, "统计信息", "Statistics");
   const friendsLink =
     friendRow &&
-    first(
-      friendRow,
-      (node) => node.tagName === "a" && /好友数/.test(label(node)),
-    );
+    first(friendRow, (node) => {
+      if (node.tagName !== "a") return false;
+      const route = target(attr(node, "href"), base, "/home.php", "space");
+      return (
+        route?.searchParams.get("do") === "friend" &&
+        route.searchParams.get("uid") === owner
+      );
+    });
   const friendsURL =
     friendsLink &&
     target(attr(friendsLink, "href"), base, "/home.php", "space");
-  const signature = basic.get("个人签名");
+  const signature = profileRow(basic, "个人签名", "Personal Signature");
   const excluded = new Set([
     "邮箱状态",
+    "Email Status",
     "视频认证",
     "自定义头衔",
+    "Custom Title",
     "个人签名",
+    "Personal Signature",
     "统计信息",
+    "Statistics",
   ]);
   const avatarHeader = byId(doc, "uhd");
   const avatar =
@@ -365,13 +410,24 @@ export function nativeProfile(
     root,
     (node) =>
       node.tagName === "h2" &&
-      /^(管理以下版块|管理以下版塊)$/.test(label(node)),
+      /^(管理以下版块|管理以下版塊|Manage Following Forums)$/.test(label(node)),
   )?.parentNode;
-  const status = (key: string) => {
-    const value = label(basic.get(key));
-    return /^(已|未)[验驗][证證]$/.test(value) ? value.startsWith("已") : null;
+  const status = (...titles: string[]) => {
+    const value = label(profileRow(basic, ...titles));
+    if (/^(已[验驗][证證]|Verified)$/.test(value)) return true;
+    if (/^(未[验驗][证證]|Unverified)$/.test(value)) return false;
+    return null;
   };
-  const detail = (key: string) => label(activity.get(key)) || null;
+  const detail = (...titles: string[]) =>
+    label(profileRow(activity, ...titles)) || null;
+  const totals = ["积分", "Credits"];
+  const excludedStatistics = new Set([
+    ...totals,
+    "已用空间",
+    "Used Space",
+    "Buyer Credit",
+    "Seller Credit",
+  ]);
   const notice = first(
     doc,
     (node) => attr(node, "id") === "myprompt" && hasClass(node, "new"),
@@ -392,9 +448,9 @@ export function nativeProfile(
         hasClass(node, "olicon") ||
         (node.tagName === "img" && attr(node, "alt") === "online"),
     ),
-    emailVerified: status("邮箱状态"),
+    emailVerified: status("邮箱状态", "Email Status"),
     videoVerified: status("视频认证"),
-    customTitle: label(basic.get("自定义头衔")) || null,
+    customTitle: label(profileRow(basic, "自定义头衔", "Custom Title")) || null,
     signature: signature ? content(signature, base) : [],
     secondaryTitleURL: secondaryTitle(byId(doc, "ct") ?? root, base),
     fields: [...basic]
@@ -425,32 +481,27 @@ export function nativeProfile(
         )
       : [],
     groups: {
-      admin: nativeGroup(groups.get("管理组"), base),
-      member: nativeGroup(groups.get("用户组"), base),
+      admin: nativeGroup(profileRow(groups, "管理组", "Management Team"), base),
+      member: nativeGroup(profileRow(groups, "用户组", "User Group"), base),
     },
     activity: {
-      onlineHours: count(label(activity.get("在线时间"))),
-      registeredAt: detail("注册时间"),
-      lastVisitedAt: detail("最后访问"),
-      lastActiveAt: detail("上次活动时间"),
-      lastPostedAt: detail("上次发表时间"),
-      registeredIP: detail("注册 IP"),
-      lastVisitIP: detail("上次访问 IP"),
-      timezone: detail("所在时区"),
+      onlineHours: count(label(profileRow(activity, "在线时间", "Online Time"))),
+      registeredAt: detail("注册时间", "Registration Date"),
+      lastVisitedAt: detail("最后访问", "Last Visit"),
+      lastActiveAt: detail("上次活动时间", "Last Activity Time"),
+      lastPostedAt: detail("上次发表时间", "Last Post Time"),
+      registeredIP: detail("注册 IP", "Registration IP"),
+      lastVisitIP: detail("上次访问 IP", "Last Visit IP"),
+      timezone: detail("所在时区", "Time Zone"),
     },
     timeOffsetHours: null,
     checkin: nativeCheckin(root),
     stats: {
       friends: count(label(friendsLink)),
-      friendsURL:
-        friendsURL &&
-        friendsURL.searchParams.get("uid") === owner &&
-        friendsURL.searchParams.get("do") === "friend"
-          ? friendsURL.href
-          : null,
-      points: numberLabel(label(statistics.get("积分"))).value,
+      friendsURL: friendsURL?.href ?? null,
+      points: numberLabel(label(profileRow(statistics, ...totals))).value,
       credits: [...statistics]
-        .filter(([title]) => title !== "积分" && title !== "已用空间")
+        .filter(([title]) => !excludedStatistics.has(title))
         .map(([title, row]) => {
           const text = label(row);
           return { id: null, title, text, ...numberLabel(text) };

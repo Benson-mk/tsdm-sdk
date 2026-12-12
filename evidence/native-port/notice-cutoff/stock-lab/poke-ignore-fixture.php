@@ -663,6 +663,56 @@ if ($arguments[1] === 'enable-pm') {
     unset($row);
     $notices = rows('SELECT id, uid FROM %t WHERE uid IN (1, 2, 3) ORDER BY id', 'home_notification', ['uid']);
     echo json_encode(['rows' => $counts, 'logs' => $logs, 'notices' => $notices], JSON_THROW_ON_ERROR);
+} elseif ($arguments[1] === 'seed-native-member-profile') {
+    require_once libfile('function/cache');
+    require_once libfile('function/friend');
+    table_common_setting::t()->update_batch(['homepagestyle' => 1, 'allowquickviewprofile' => 1,
+        'friendstatus' => 1, 'nsprofiles' => 0]);
+    $member = DB::fetch_first('SELECT groupid FROM %t WHERE uid = 2', ['common_member']);
+    $viewer = DB::fetch_first('SELECT groupid FROM %t WHERE uid = 3', ['common_member']);
+    DB::update('common_usergroup_field', ['allowviewprofile' => 1], ['groupid' => $viewer['groupid']]);
+    DB::update('common_usergroup_field', ['maxsigsize' => 200], ['groupid' => $member['groupid']]);
+    foreach (['bio', 'site'] as $field) {
+        DB::update('common_member_profile_setting', ['available' => 1, 'invisible' => 0], ['fieldid' => $field]);
+    }
+    DB::update('common_member', ['email' => 'profile-owner@example.invalid', 'emailstatus' => 1, 'credits' => 372,
+        'regdate' => 1700050000, 'timeoffset' => '8'], ['uid' => 2]);
+    DB::update('common_member_count', ['extcredits1' => 416, 'oltime' => 17], ['uid' => 2]);
+    DB::update('common_member_status', ['regip' => '192.0.2.41', 'regport' => 12345,
+        'lastip' => '192.0.2.42', 'port' => 23456, 'lastvisit' => 1700053600,
+        'lastactivity' => 1700057200, 'lastpost' => 1700060800, 'buyercredit' => 5], ['uid' => 2]);
+    $fields = ['bio' => 'Disposable private bio', 'site' => 'https://profile-site.example.invalid/'];
+    if (DB::result_first('SELECT uid FROM %t WHERE uid = 2', ['common_member_profile'])) {
+        DB::update('common_member_profile', $fields, ['uid' => 2]);
+    } else {
+        DB::insert('common_member_profile', ['uid' => 2, 'fields' => '{}'] + $fields);
+    }
+    DB::update('common_member_field_home', ['privacy' => serialize(['profile' => ['bio' => 3]])], ['uid' => 2]);
+    DB::update('common_member_field_forum', ['customstatus' => 'Disposable profile title',
+        'sightml' => '<strong>Disposable signature</strong>'], ['uid' => 2]);
+    DB::insert('common_member_username_history', ['username' => 'stock-old-profile-name', 'uid' => 2, 'dateline' => 1700040000]);
+    DB::insert('home_friend', ['uid' => 2, 'fuid' => 1, 'fusername' => DB::result_first('SELECT username FROM %t WHERE uid = 1', ['common_member']), 'gid' => 1, 'dateline' => TIMESTAMP - 60]);
+    friend_cache(2);
+    foreach (['common_member', 'common_member_count', 'common_member_status', 'common_member_profile',
+              'common_member_field_forum', 'common_member_field_home'] as $table) C::t($table)->clear_cache(2);
+    updatecache(['setting','usergroups','profilesetting']);
+    echo '{}';
+} elseif ($arguments[1] === 'native-member-profile-ordinary-layout') {
+    require_once libfile('function/cache');
+    table_common_setting::t()->update_setting('homepagestyle', 0);
+    DB::update('common_member', ['emailstatus' => 0], ['uid' => 2]);
+    table_common_member::t()->clear_cache(2);
+    updatecache('setting');
+    echo '{}';
+} elseif ($arguments[1] === 'observe-native-member-profile-visits') {
+    $rows = rows('SELECT uid, vuid FROM %t WHERE uid = 2 ORDER BY vuid', 'home_visitor', ['uid','vuid']);
+    echo json_encode($rows, JSON_THROW_ON_ERROR);
+} elseif ($arguments[1] === 'observe-native-member-profile') {
+    $member = DB::fetch_first('SELECT m.uid, m.username, m.groupid, m.email, m.emailstatus, m.credits,
+        c.extcredits1, c.oltime, c.friends, s.regip, s.lastip, p.bio, p.site, f.customstatus, f.sightml
+        FROM %t m JOIN %t c USING (uid) JOIN %t s USING (uid) JOIN %t p USING (uid) JOIN %t f USING (uid) WHERE m.uid = 2',
+        ['common_member', 'common_member_count', 'common_member_status', 'common_member_profile', 'common_member_field_forum']);
+    echo json_encode($member, JSON_THROW_ON_ERROR);
 } elseif ($arguments[1] === 'seed-native-stock-friends') {
     require_once libfile('function/cache');
     require_once libfile('function/friend');

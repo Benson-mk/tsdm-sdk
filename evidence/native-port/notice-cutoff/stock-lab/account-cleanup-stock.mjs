@@ -3,6 +3,7 @@ import { nativePostCommentInstalled } from "./native-post-comment-installed.mjs"
 import { nativeNestedCommentResearch } from "./native-nested-comment-research.mjs";
 import { nativeMentionsInstalled } from "./native-mentions-installed.mjs";
 import { nativeFavoritesInstalled } from "./native-favorites-installed.mjs";
+import { nativeMemberProfileInstalled } from "./native-member-profile-installed.mjs";
 import { nativeFriendsInstalled } from "./native-friends-installed.mjs";
 import { nativeReportRoundtripInstalled } from "./native-report-roundtrip-installed.mjs";
 import { nativeSingleRatingInstalled } from "./native-single-rating-installed.mjs";
@@ -38,6 +39,9 @@ const input = (body, name) => tags(body, "input").find(tag => attribute(tag, "na
 const findForm = (body, has) => [...body.matchAll(/<form\b[^>]*>[\s\S]*?<\/form>/gi)].map(item => item[0]).find(has);
 
 export async function accountCleanupBaseline({ origin, founder, member, observer, credentials, state, run, client, checkHeader, lab, scenario, loginApplicant }) {
+  if (process.env.TSDM_NATIVE_STOCK_MEMBER_PROFILE === "1") {
+    return nativeMemberProfileInstalled({ origin, founder, observer, loginApplicant, state });
+  }
   if (process.env.TSDM_NATIVE_STOCK_FRIENDS === "1") {
     return nativeFriendsInstalled({ origin, member, observer, loginApplicant, state });
   }

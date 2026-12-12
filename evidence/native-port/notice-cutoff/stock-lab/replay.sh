@@ -94,6 +94,10 @@ if [ "${TSDM_NATIVE_STOCK_FAVORITES:-0}" = 1 ]; then
     test "${TSDM_NATIVE_STOCK_ACCOUNT_CLEANUP:-0}" = 1
     (cd "$TSDM_DISCUZ_UPSTREAM" && shasum -a 256 -c "$lab/favorites.stock.sha256") >&2
 fi
+if [ "${TSDM_NATIVE_STOCK_MEMBER_PROFILE:-0}" = 1 ]; then
+    test "${TSDM_NATIVE_STOCK_ACCOUNT_CLEANUP:-0}" = 1
+    (cd "$TSDM_DISCUZ_UPSTREAM" && shasum -a 256 -c "$lab/member-profile.stock.sha256") >&2
+fi
 if [ "${TSDM_NATIVE_STOCK_FRIENDS:-0}" = 1 ]; then
     test "${TSDM_NATIVE_STOCK_ACCOUNT_CLEANUP:-0}" = 1
     (cd "$TSDM_DISCUZ_UPSTREAM" && shasum -a 256 -c "$lab/friends.stock.sha256") >&2
@@ -217,7 +221,7 @@ cp "$lab/native-moderator-comment-installed.mjs" .
 cp "$lab/member-unarchive-research.mjs" .
 cp "$lab/native-mentions-installed.mjs" .
 cp "$lab/native-favorites-installed.mjs" .
-cp "$lab/native-friends-installed.mjs" .
+cp "$lab/native-friends-installed.mjs" "$lab/native-member-profile-installed.mjs" .
 npm install --offline --ignore-scripts --engine-strict --no-audit --no-fund --cache "$consumer/npm-cache" "$archive" >&2
 docker compose "$@" -p "$project" up --build --wait -d >&2
 backend=$(docker compose "$@" -p "$project" port forum 8080)

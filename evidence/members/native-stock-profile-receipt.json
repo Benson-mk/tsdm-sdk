@@ -1,0 +1,240 @@
+{
+  "baseline": {
+    "archiveSHA256": "2ad6f973852ad9537d128517f8a8b4ae437402fcb53eca3c586d027d66c148d3",
+    "rejectedRequest": "/home.php?mod=space&uid=2&nodoc=1&tsdmapp=json"
+  },
+  "archiveSHA256": "4308a522350e36ee064a2509065bbd2670c8a68ae61ee68d238f9b2ebe8e8e38",
+  "discuzCommit": "e5ccfa4cb134981ed7de1f7c0cd8f455224e213c",
+  "replaySHA256": "44ef1a2971a814695b917e697cf9f94814de7382fc0840e2437a533672b84922",
+  "stockPinsSHA256": "9b4951404cf3699d003f980e0ac92fdec54542263a8c87600e9fc017505ca701",
+  "fixtureSHA256": "c1bc66f2efc5e37c776218053a9fffb652423778c988d18410e51f3952061298",
+  "regression": {
+    "passed": [
+      "lookup",
+      "lists",
+      "mentions",
+      "friendEffects",
+      "favoriteEffects",
+      "native",
+      "unprovenAbsence",
+      "redirectedScope",
+      "fullProfiles",
+      "pinnedProfiles",
+      "guide"
+    ],
+    "sourcePin": {
+      "commit": "02df67e39ded906def5b868e8f8311ba735b316c",
+      "verifiedFiles": 36
+    }
+  },
+  "runs": [
+    {
+      "guardEnabled": false,
+      "cache": "sql-only",
+      "appAttempts": 0,
+      "sdkRequests": [
+        {
+          "viewer": "3",
+          "path": "/home.php?mod=space&do=profile&uid=2",
+          "status": 200
+        },
+        {
+          "viewer": "3",
+          "path": "/home.php?mod=space&do=profile&username=LabMember",
+          "status": 200
+        },
+        {
+          "viewer": "3",
+          "path": "/home.php?mod=space&do=profile&uid=2",
+          "status": 200
+        },
+        {
+          "viewer": "2",
+          "path": "/home.php?mod=space&do=profile&username=labmember",
+          "status": 200
+        },
+        {
+          "viewer": "1",
+          "path": "/home.php?mod=space&do=profile&uid=2",
+          "status": 200
+        },
+        {
+          "viewer": "3",
+          "path": "/home.php?mod=space&do=profile&username=labmember",
+          "status": 200
+        },
+        {
+          "viewer": "3",
+          "path": "/home.php?mod=space&do=profile&uid=999999",
+          "status": 200
+        },
+        {
+          "viewer": "3",
+          "path": "/home.php?mod=space&do=profile&username=stock-nonexistent-profile",
+          "status": 200
+        },
+        {
+          "viewer": "3",
+          "path": "/home.php?mod=space&do=profile&username=stock-old-profile-name",
+          "status": 200
+        },
+        {
+          "viewer": "3",
+          "path": "/home.php?mod=space&do=profile&uid=2",
+          "status": 200,
+          "substitute": "owner"
+        },
+        {
+          "viewer": "3",
+          "path": "/home.php?mod=space&do=profile&username=labmember",
+          "status": 200,
+          "substitute": "route"
+        },
+        {
+          "viewer": "3",
+          "path": "/home.php?mod=space&do=profile&uid=2",
+          "status": 200,
+          "substitute": "projection"
+        },
+        {
+          "viewer": "3",
+          "path": "/home.php?mod=space&do=profile&uid=2",
+          "status": 200
+        }
+      ],
+      "nativeOnlyRequests": 13,
+      "postRequests": 0,
+      "visits": [
+        {
+          "uid": 2,
+          "vuid": 1
+        },
+        {
+          "uid": 2,
+          "vuid": 3
+        }
+      ],
+      "cases": {
+        "byID": true,
+        "byName": true,
+        "separateViewer": true,
+        "self": true,
+        "founder": true,
+        "privateBioOwnerOnly": true,
+        "emailFounderOnly": true,
+        "ipWithheldForStranger": true,
+        "ordinaryLayout": true,
+        "themedLayout": true,
+        "unknownTargetsRefused": true,
+        "historicalNameRefused": true,
+        "wrongOwnerRefused": true,
+        "wrongRouteRefused": true,
+        "structuredProjectionRefused": true
+      }
+    },
+    {
+      "guardEnabled": true,
+      "cache": "redis",
+      "appAttempts": 0,
+      "sdkRequests": [
+        {
+          "viewer": "3",
+          "path": "/home.php?mod=space&do=profile&uid=2",
+          "status": 200
+        },
+        {
+          "viewer": "3",
+          "path": "/home.php?mod=space&do=profile&username=LabMember",
+          "status": 200
+        },
+        {
+          "viewer": "3",
+          "path": "/home.php?mod=space&do=profile&uid=2",
+          "status": 200
+        },
+        {
+          "viewer": "2",
+          "path": "/home.php?mod=space&do=profile&username=labmember",
+          "status": 200
+        },
+        {
+          "viewer": "1",
+          "path": "/home.php?mod=space&do=profile&uid=2",
+          "status": 200
+        },
+        {
+          "viewer": "3",
+          "path": "/home.php?mod=space&do=profile&username=labmember",
+          "status": 200
+        },
+        {
+          "viewer": "3",
+          "path": "/home.php?mod=space&do=profile&uid=999999",
+          "status": 200
+        },
+        {
+          "viewer": "3",
+          "path": "/home.php?mod=space&do=profile&username=stock-nonexistent-profile",
+          "status": 200
+        },
+        {
+          "viewer": "3",
+          "path": "/home.php?mod=space&do=profile&username=stock-old-profile-name",
+          "status": 200
+        },
+        {
+          "viewer": "3",
+          "path": "/home.php?mod=space&do=profile&uid=2",
+          "status": 200,
+          "substitute": "owner"
+        },
+        {
+          "viewer": "3",
+          "path": "/home.php?mod=space&do=profile&username=labmember",
+          "status": 200,
+          "substitute": "route"
+        },
+        {
+          "viewer": "3",
+          "path": "/home.php?mod=space&do=profile&uid=2",
+          "status": 200,
+          "substitute": "projection"
+        },
+        {
+          "viewer": "3",
+          "path": "/home.php?mod=space&do=profile&uid=2",
+          "status": 200
+        }
+      ],
+      "nativeOnlyRequests": 13,
+      "postRequests": 0,
+      "visits": [
+        {
+          "uid": 2,
+          "vuid": 1
+        },
+        {
+          "uid": 2,
+          "vuid": 3
+        }
+      ],
+      "cases": {
+        "byID": true,
+        "byName": true,
+        "separateViewer": true,
+        "self": true,
+        "founder": true,
+        "privateBioOwnerOnly": true,
+        "emailFounderOnly": true,
+        "ipWithheldForStranger": true,
+        "ordinaryLayout": true,
+        "themedLayout": true,
+        "unknownTargetsRefused": true,
+        "historicalNameRefused": true,
+        "wrongOwnerRefused": true,
+        "wrongRouteRefused": true,
+        "structuredProjectionRefused": true
+      }
+    }
+  ]
+}

@@ -1,6 +1,7 @@
 import { decodeFavorites } from "./favorites.js";
 import type { ForumTransport } from "../index.js";
 import {
+  clean,
   failure,
   first,
   integer,
@@ -15,6 +16,7 @@ import {
 import type { Context, DiscoveryFailure } from "./discovery/types.js";
 import {
   nativeProfile,
+  nativeProfileAccount,
   nativeProfileHeading,
   structuredProfile,
 } from "./member-profile.js";
@@ -522,21 +524,30 @@ export function createMemberReads(origin: string, transport: ForumTransport) {
         representation === "native",
       );
     },
-    lookupMember: (lookup: MemberLookup) => readMember(lookup, false),
-    readMemberProfile: (lookup: MemberLookup) => readMember(lookup, true),
+    lookupMember: (
+      lookup: MemberLookup,
+      { representation }: NativeReadOptions = {},
+    ) => readMember(lookup, false, representation === "native"),
+    readMemberProfile: (
+      lookup: MemberLookup,
+      { representation }: NativeReadOptions = {},
+    ) => readMember(lookup, true, representation === "native"),
   };
 
   function readMember(
     lookup: MemberLookup,
     full: false,
+    nativeOnly: boolean,
   ): Promise<MemberLookupResult>;
   function readMember(
     lookup: MemberLookup,
     full: true,
+    nativeOnly: boolean,
   ): Promise<MemberProfileResult>;
   async function readMember(
     lookup: MemberLookup,
     full: boolean,
+    nativeOnly: boolean,
   ): Promise<MemberLookupResult | MemberProfileResult> {
     const lookupById = "id" in lookup;
     const key = lookupById ? "uid" : "username";
@@ -544,12 +555,18 @@ export function createMemberReads(origin: string, transport: ForumTransport) {
     const url = new URL("/home.php?mod=space", origin);
     if (lookupById ? !positive(value) : !value || value.length > 100)
       return invalid(url.href, "Provide a member UID or username.");
+    if (nativeOnly) url.searchParams.set("do", "profile");
     url.searchParams.set(key, value);
     const accepts = (destination: string) => {
       const actual = target(destination, url.href, "/home.php", "space");
+      if (!actual) return false;
+      const page = actual.searchParams.get("do");
       return (
-        !!actual &&
-        (!full || [null, "profile"].includes(actual.searchParams.get("do"))) &&
+        (nativeOnly
+          ? page === "profile" &&
+            actual.href === clean(actual).href &&
+            !actual.searchParams.has("inajax")
+          : !full || [null, "profile"].includes(page)) &&
         (!actual.searchParams.has(key) ||
           (actual.searchParams.get(key) ?? "").toLowerCase() ===
             value.toLowerCase())
@@ -557,13 +574,10 @@ export function createMemberReads(origin: string, transport: ForumTransport) {
     };
     const app = new URL(url);
     app.searchParams.set("nodoc", "1");
-    for (const requested of [app, url]) {
-      const view = await receive(
-        requested,
-        transport,
-        requested === app,
-        accepts,
-      );
+    for (const requested of nativeOnly ? [url] : [app, url]) {
+      const view = nativeOnly
+        ? await receiveNative(requested, transport, accepts)
+        : await receive(requested, transport, requested === app, accepts);
       if ("kind" in view) return view;
       const { payload, doc, context, actual } = view;
       const structured =
@@ -587,7 +601,11 @@ export function createMemberReads(origin: string, transport: ForumTransport) {
           "invalid",
           "The returned member did not match the lookup.",
         );
-      const result = { ...context, sourceURL: url.href, member };
+      const account =
+        native && !payload && context.account.kind === "unknown"
+          ? nativeProfileAccount(doc, actual.href) ?? context.account
+          : context.account;
+      const result = { account, sourceURL: url.href, member };
       if (!full) return { ...result, kind: "member" };
       if (structured && typeof payload.schema === "number") {
         const profile = structuredProfile(payload, url.href);
