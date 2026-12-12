@@ -688,6 +688,39 @@ if ($arguments[1] === 'enable-pm') {
     DB::insert('common_report', ['id' => 801, 'urlkey' => md5($url), 'url' => $url, 'message' => 'Disposable unrelated pending report',
         'uid' => 3, 'username' => 'labthird', 'dateline' => $time, 'fid' => $fid]);
     echo json_encode(['fid' => $fid], JSON_THROW_ON_ERROR);
+} elseif ($arguments[1] === 'seed-native-reported-split-post') {
+    require_once libfile('function/cache');
+    $fid = (int)$arguments[2];
+    $tid = 14800;
+    $time = TIMESTAMP - 60;
+    $title = 'Disposable archived report thread';
+    DB::query('CREATE TABLE %t LIKE %t', ['forum_post_1', 'forum_post']);
+    $info = [0 => ['memo' => 'Base'], 1 => ['memo' => 'Split']];
+    table_common_setting::t()->update_batch(['posttableids' => [0,1], 'posttable_info' => $info, 'postperpage' => 10]);
+    savecache('posttableids', [0,1]);
+    savecache('posttable_info', $info);
+    updatecache('setting');
+    DB::insert('forum_thread', ['tid' => $tid, 'fid' => $fid, 'posttableid' => 1, 'authorid' => 1,
+        'author' => 'labfounder', 'subject' => $title, 'dateline' => $time, 'lastpost' => $time + 12,
+        'lastposter' => 'labfounder', 'displayorder' => 0, 'maxposition' => 12, 'replies' => 11]);
+    foreach (range(1,12) as $position) {
+        DB::insert('forum_post_1', ['pid' => $tid + $position, 'fid' => $fid, 'tid' => $tid, 'position' => $position,
+            'first' => $position === 1 ? 1 : 0, 'authorid' => 1, 'author' => 'labfounder', 'subject' => $title,
+            'message' => 'Disposable archived report floor '.$position, 'premsg' => '', 'bestanswer' => 0,
+            'dateline' => $time + $position, 'invisible' => 0]);
+    }
+    foreach ([803 => 'forum.php?mod=redirect&goto=findpost&ptid=0&pid=14812',
+        804 => 'forum.php?mod=redirect&goto=findpost&ptid=14800&pid=14812', 805 => 'https://unrelated.invalid/'] as $id => $url) {
+        DB::insert('common_report', ['id' => $id, 'urlkey' => md5($url), 'url' => $url, 'message' => 'Disposable reported target '.$id,
+            'uid' => 3, 'username' => 'labthird', 'dateline' => $time + $id - 803, 'fid' => $fid]);
+    }
+    echo '{}';
+} elseif ($arguments[1] === 'observe-native-reported-split-post') {
+    $post = rows('SELECT pid, tid, fid, position, authorid, invisible FROM %t WHERE pid = 14812', 'forum_post_1',
+        ['pid','tid','fid','position','authorid','invisible']);
+    $baseCount = (int)DB::result_first('SELECT COUNT(*) FROM %t WHERE pid = 14812', ['forum_post']);
+    $reports = rows('SELECT id, url, opuid FROM %t WHERE id BETWEEN 803 AND 805 ORDER BY id', 'common_report', ['opuid']);
+    echo json_encode(compact('post','baseCount','reports'), JSON_THROW_ON_ERROR);
 } elseif ($arguments[1] === 'observe-native-report-roundtrip') {
     $reports = rows('SELECT id, url, message, uid, username, num, dateline, opuid, opname, optime, opresult, fid FROM %t ORDER BY id',
         'common_report', ['uid','num','dateline','opuid','optime','fid']);

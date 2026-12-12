@@ -669,6 +669,8 @@ export type {
   ModeratorReportDecision,
   ModeratorReportDeletionHandoff,
   ModeratorReportItem,
+  ModeratorReportedPost,
+  ModeratorReportedPostResult,
   ModeratorReportResolution,
   ModeratorReportsPage,
   ModeratorReportsResult,

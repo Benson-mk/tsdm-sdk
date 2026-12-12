@@ -5,7 +5,7 @@ type HttpReadFailure = {
   readonly diagnostics?: ReadFailureDiagnostics;
 };
 
-function singleHeader(headers: HostResponse["headers"], name: string): string | undefined {
+export function singleHeader(headers: HostResponse["headers"], name: string): string | undefined {
   const matches = Object.entries(headers ?? {}).filter(([key]) => key.toLowerCase() === name);
   if (matches.length !== 1) return;
   const value = matches[0]?.[1];

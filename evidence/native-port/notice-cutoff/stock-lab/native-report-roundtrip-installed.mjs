@@ -25,6 +25,13 @@ export async function nativeReportRoundtripInstalled({ origin, founder, member, 
   const secondOwner = Object.freeze({ memberId: "3", continuity: "disposable-second-reporter" });
   const moderator = Object.freeze({ memberId: "1", continuity: "disposable-report-moderator" });
   let selected = firstOwner;
+  let moderatorSession = moderator;
+  let targetControl;
+  const targetLookup = process.env.TSDM_NATIVE_STOCK_REPORTED_POST === "1";
+  const postPage = `${threadURL}&page=1`;
+  const postFragment = `#pid${reportedPostId}`;
+  const splitThread = `${origin}/forum.php?mod=viewthread&tid=14800&page=2`;
+  const splitPaths = ["0", "14800"].map(tid => `/forum.php?mod=redirect&goto=findpost&ptid=${tid}&pid=14812`);
 
   function transport(jar, owner) {
     return { async request(destination, request) {
@@ -40,7 +47,13 @@ export async function nativeReportRoundtripInstalled({ origin, founder, member, 
         assert.equal(params.size, new Set(params.keys()).size);
         assert.equal(request.fresh, true);
         assert.deepEqual(request.session, owner());
-        if (request.session.memberId === "1") {
+        if (request.session.memberId === "1" && params.get("mod") !== "modcp") {
+          assert.equal(targetLookup, true);
+          assert.ok([origin + reportedPath, postPage, splitThread, ...splitPaths.map(path => origin + path)].includes(url.href));
+          assert.equal(request.method, "GET");
+          assert.equal(request.effect, false);
+          assert.equal(request.body, undefined);
+        } else if (request.session.memberId === "1") {
           assert.equal(url.pathname, "/forum.php");
           assert.equal(params.get("mod"), "modcp");
           const action = params.get("action");
@@ -103,8 +116,37 @@ export async function nativeReportRoundtripInstalled({ origin, founder, member, 
         assert.ok(body.includes(offered));
         body = body.replace(offered, 'name="rid" value="14701"');
       }
-      return { status: response.status, body, url: destination, redirect: "none",
-        contentType: String(response.headers["content-type"]), headers: response.headers };
+      const headers = { ...response.headers };
+      if (request.session.memberId === "1" && route === reportedPath) {
+        assert.equal(response.status, 301);
+        if (targetControl === "different-origin") headers.location = "https://unrelated.invalid/";
+        if (targetControl === "wrong-post") headers.location = `${postPage}#pid14701`;
+        if (targetControl === "ambiguous-location") headers.location = [headers.location, headers.location];
+        if (targetControl === "projection-location") {
+          const projected = new URL(postPage + postFragment);
+          projected.searchParams.set("tsdm" + "app", "json");
+          headers.location = projected.href;
+        }
+      }
+      if (targetControl === "different-known-thread" && route === splitPaths[1]) {
+        assert.equal(response.status, 301);
+        headers.location = `${postPage}#pid14812`;
+      }
+      if (request.session.memberId === "1" && url.href === postPage) {
+        if (targetControl === "different-board") {
+          const authority = `var fid = parseInt('${boardId}'), tid = parseInt('${threadId}');`;
+          assert.ok(body.includes(authority));
+          body = body.replace(authority, authority.replace(`'${boardId}'`, "'9999'"));
+        }
+        if (targetControl === "hidden-post") {
+          const wrapper = new RegExp(`<div id="post_${reportedPostId}"\\s*>`);
+          assert.match(body, wrapper);
+          body = body.replace(wrapper, `<div id="post_${reportedPostId}" hidden>`);
+        }
+      }
+      const redirect = targetControl === "host-followed" && route === reportedPath ? "followed" : "none";
+      return { status: response.status, body, url: destination, redirect,
+        contentType: String(response.headers["content-type"]), headers };
     } };
   }
   function expect(result, kind) {
@@ -114,7 +156,7 @@ export async function nativeReportRoundtripInstalled({ origin, founder, member, 
   }
   const first = createActivityClient({ origin, session: () => selected, transport: transport(member, () => selected) });
   const second = createActivityClient({ origin, session: () => secondOwner, transport: transport(observer, () => secondOwner) });
-  const panel = createModeratorPanelClient({ origin, session: () => moderator, transport: transport(founder, () => moderator) });
+  const panel = createModeratorPanelClient({ origin, session: () => moderatorSession, transport: transport(founder, () => moderatorSession) });
   const before = observe();
   const access = expect(await panel.readDashboard(native), "panel-login");
   expect(await panel.login(access.form, credentials.key, true), "dashboard");
@@ -155,6 +197,31 @@ export async function nativeReportRoundtripInstalled({ origin, founder, member, 
   assert.deepEqual([row.reporterId, row.threadId, row.postId], ["2", null, reportedPostId]);
   assert.equal(row.message, `labmember : ${messages[0]}`);
 
+  let reportedPost;
+  if (targetLookup) {
+    // Failures: a caller substitutes a report or session, or the server points
+    // to a different forum, post, representation, or a hidden placeholder.
+    const begin = requests.length;
+    expect(await panel.readReportedPost({ ...reviewed }, id), "stale");
+    expect(await panel.readReportedPost(reviewed, "99999"), "invalid-input");
+    moderatorSession = { ...moderator, continuity: "replacement-target-session" };
+    expect(await panel.readReportedPost(reviewed, id), "session-changed");
+    moderatorSession = moderator;
+    assert.equal(requests.length, begin);
+    for (const [control, count] of [["different-origin", 1], ["wrong-post", 1], ["ambiguous-location", 1],
+      ["projection-location", 1], ["host-followed", 1], ["different-board", 2], ["hidden-post", 2]]) {
+      targetControl = control;
+      const start = requests.length;
+      expect(await panel.readReportedPost(reviewed, id), "invalid-response");
+      assert.equal(requests.length - start, count);
+    }
+    targetControl = undefined;
+    const resolved = expect(await panel.readReportedPost(reviewed, id), "reported-post").post;
+    assert.deepEqual(resolved, { reportId: id, forumId: boardId, threadId, postId: reportedPostId,
+      destination: postPage + postFragment, title: "Disposable native report thread" });
+    assert.deepEqual(observe(), afterFirst);
+    reportedPost = { result: resolved, requests: requests.slice(begin), refusedControls: true };
+  }
   const servedTarget = await founder.request(reportedPath);
   assert.equal(servedTarget.status, 301);
   const destination = new URL(servedTarget.headers.location, origin);
@@ -195,6 +262,7 @@ export async function nativeReportRoundtripInstalled({ origin, founder, member, 
   assert.deepEqual(resolved, { kind: "acknowledged", id, code: "modcp_report_success", pending: "absent" });
   assert.equal(approved, undefined);
   assert.deepEqual((await read()).items.map(item => item.id), ["801"]);
+  if (targetLookup) expect(await panel.readReportedPost(fresh, id), "stale");
   assert.equal(effects().length, 3);
 
   const final = observe();
@@ -208,8 +276,37 @@ export async function nativeReportRoundtripInstalled({ origin, founder, member, 
   assert.equal(final.notices.length, 2);
   assert.deepEqual(final.notices.map(item => item.uid), [1, 2]);
   assert.ok(final.notices[1].note.includes(resolution.message));
+  if (targetLookup) {
+    state("seed-native-reported-split-post", boardId);
+    const stored = state("observe-native-reported-split-post");
+    assert.deepEqual(stored.post, [{ pid: 14812, tid: 14800, fid, position: 12, authorid: 1, invisible: 0 }]);
+    assert.equal(stored.baseCount, 0);
+    const splitPage = await read();
+    assert.deepEqual([splitPage.items.find(row => row.id === "803").threadId,
+      splitPage.items.find(row => row.id === "804").threadId], [null, "14800"]);
+    const start = requests.length;
+    expect(await panel.readReportedPost(splitPage, "805"), "unsupported");
+    assert.equal(requests.length, start);
+    targetControl = "different-known-thread";
+    expect(await panel.readReportedPost(splitPage, "804"), "invalid-response");
+    assert.equal(requests.length - start, 1);
+    targetControl = undefined;
+    const split = [];
+    for (const reportId of ["803", "804"]) {
+      const post = expect(await panel.readReportedPost(splitPage, reportId), "reported-post").post;
+      assert.deepEqual(post, { reportId, forumId: boardId, threadId: "14800", postId: "14812",
+        destination: splitThread + "#pid14812", title: "Disposable archived report thread" });
+      split.push(post);
+    }
+    const ordinary = await observer.request(splitThread);
+    assert.equal(ordinary.status, 200);
+    assert.ok(ordinary.body.includes('id="postmessage_14812"'));
+    assert.equal(ordinary.body.includes('id="postmessage_14801"'), false);
+    assert.deepEqual(state("observe-native-reported-split-post"), stored);
+    reportedPost.split = { results: split, requests: requests.slice(start), stored };
+  }
   assert.equal(appAttempts, 0);
   return { nativeReportRoundtrip: { appAttempts, requests, receipt, secondReceipt, resolved, before, afterFirst, aggregated, final,
-    firstReview: row, combined, independentTarget: { status: servedTarget.status, destination: destination.pathname + destination.search + destination.hash,
+    firstReview: row, combined, ...(reportedPost && { reportedPost }), independentTarget: { status: servedTarget.status, destination: destination.pathname + destination.search + destination.hash,
       postStatus: independentlyRead.status, postId: reportedPostId } } };
 }

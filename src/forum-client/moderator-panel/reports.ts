@@ -1,5 +1,6 @@
 import type {
   ModeratorReportItem,
+  ModeratorReportedPostResult,
   ModeratorReportsPage,
   ModeratorReportDecision,
   ModeratorReportsResult,
@@ -10,6 +11,7 @@ import type { PanelFailure, PanelLoginOffer } from "./types.js";
 import { nativeIdentity } from "../account-forms.js";
 import type { NativeReadOptions } from "../types.js";
 import { decodeNativeReports, nativeReportReceipt, type NativeReportList, type NativeReportRow } from "./native-reports.js";
+import { readNativeReportedPost } from "./native-reported-post.js";
 import type { ActivitySession } from "../activity-client.js";
 import { id, record, string } from "../activity-protocol.js";
 import {
@@ -220,6 +222,15 @@ export function panelReports(panel: PanelContext) {
       });
       bindings.set(offeredPage, { owner, submit });
       return { kind: "reports", page: offeredPage };
+    },
+    async readReportedPost(page: ModeratorReportsPage, reportId: string): Promise<ModeratorReportedPostResult> {
+      const binding = bindings.get(page);
+      if (!binding) return { kind: "stale" };
+      if (!panel.current(binding.owner)) return { kind: "session-changed" };
+      if (!binding.native) return { kind: "unsupported" };
+      const row = binding.native.rows.get(reportId);
+      if (!row) return { kind: "invalid-input" };
+      return readNativeReportedPost(panel, binding.owner, page.forumId, row);
     },
     async resolveReport(
       page: ModeratorReportsPage,

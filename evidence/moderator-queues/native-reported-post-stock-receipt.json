@@ -1,0 +1,404 @@
+{
+  "archiveSHA256": "81c1f372eb5ffcc90238d9a46d4183d003646115db0777a9eab95523d0934879",
+  "discuzCommit": "e5ccfa4cb134981ed7de1f7c0cd8f455224e213c",
+  "accountCleanupPatchEnabled": false,
+  "replaySHA256": {
+    "replay.sh": "f3f3ed34d6c38535582b26d692019a2a5484798fe11d4c6ef4d5fb365ca05930",
+    "report-roundtrip.stock.sha256": "d6500cef3e2632b13a23eb2cb59f4cbd16757855f1f64d42df668b8229ebde7c",
+    "modcp-reports.stock.sha256": "57ba39924905771fd4671e486520170087934c7312be5aa69d31e4d97620ad07",
+    "native-report-roundtrip-installed.mjs": "a9a9a1606ab72a11c182656ff99f7d44e672a34262c394894b10969071182966",
+    "poke-ignore-fixture.php": "32cacbe13a9e5a286d0e93907c568d3f0c6bc5f93ba3718cfd277af080641c28",
+    "account-cleanup-stock.mjs": "7b6c31db5c4dc0290f56b3caf425e50ee2e62e6210186cd582afb4eedb6f797a",
+    "consumer.mjs": "9830a3561e2858977a8a8fbb9eb123abe64fcdf153f5a183780830da3ded3dd8"
+  },
+  "stock": {
+    "sql-only": {
+      "noticeGuardConfigured": false,
+      "totalSDKRequests": 50,
+      "appAttempts": 0,
+      "lookups": {
+        "result": {
+          "reportId": "802",
+          "forumId": "2",
+          "threadId": "14700",
+          "postId": "14702",
+          "destination": "https://forum.test/forum.php?mod=viewthread&tid=14700&page=1#pid14702",
+          "title": "Disposable native report thread"
+        },
+        "requests": [
+          {
+            "memberId": "1",
+            "route": "/forum.php?mod=redirect&goto=findpost&ptid=0&pid=14702",
+            "method": "GET",
+            "status": 301,
+            "dispatch": null
+          },
+          {
+            "memberId": "1",
+            "route": "/forum.php?mod=redirect&goto=findpost&ptid=0&pid=14702",
+            "method": "GET",
+            "status": 301,
+            "dispatch": null
+          },
+          {
+            "memberId": "1",
+            "route": "/forum.php?mod=redirect&goto=findpost&ptid=0&pid=14702",
+            "method": "GET",
+            "status": 301,
+            "dispatch": null
+          },
+          {
+            "memberId": "1",
+            "route": "/forum.php?mod=redirect&goto=findpost&ptid=0&pid=14702",
+            "method": "GET",
+            "status": 301,
+            "dispatch": null
+          },
+          {
+            "memberId": "1",
+            "route": "/forum.php?mod=redirect&goto=findpost&ptid=0&pid=14702",
+            "method": "GET",
+            "status": 301,
+            "dispatch": null
+          },
+          {
+            "memberId": "1",
+            "route": "/forum.php?mod=redirect&goto=findpost&ptid=0&pid=14702",
+            "method": "GET",
+            "status": 301,
+            "dispatch": null
+          },
+          {
+            "memberId": "1",
+            "route": "/forum.php?mod=viewthread&tid=14700&page=1",
+            "method": "GET",
+            "status": 200,
+            "dispatch": null
+          },
+          {
+            "memberId": "1",
+            "route": "/forum.php?mod=redirect&goto=findpost&ptid=0&pid=14702",
+            "method": "GET",
+            "status": 301,
+            "dispatch": null
+          },
+          {
+            "memberId": "1",
+            "route": "/forum.php?mod=viewthread&tid=14700&page=1",
+            "method": "GET",
+            "status": 200,
+            "dispatch": null
+          },
+          {
+            "memberId": "1",
+            "route": "/forum.php?mod=redirect&goto=findpost&ptid=0&pid=14702",
+            "method": "GET",
+            "status": 301,
+            "dispatch": null
+          },
+          {
+            "memberId": "1",
+            "route": "/forum.php?mod=viewthread&tid=14700&page=1",
+            "method": "GET",
+            "status": 200,
+            "dispatch": null
+          }
+        ],
+        "refusedControls": true,
+        "split": {
+          "results": [
+            {
+              "reportId": "803",
+              "forumId": "2",
+              "threadId": "14800",
+              "postId": "14812",
+              "destination": "https://forum.test/forum.php?mod=viewthread&tid=14800&page=2#pid14812",
+              "title": "Disposable archived report thread"
+            },
+            {
+              "reportId": "804",
+              "forumId": "2",
+              "threadId": "14800",
+              "postId": "14812",
+              "destination": "https://forum.test/forum.php?mod=viewthread&tid=14800&page=2#pid14812",
+              "title": "Disposable archived report thread"
+            }
+          ],
+          "requests": [
+            {
+              "memberId": "1",
+              "route": "/forum.php?mod=redirect&goto=findpost&ptid=14800&pid=14812",
+              "method": "GET",
+              "status": 301,
+              "dispatch": null
+            },
+            {
+              "memberId": "1",
+              "route": "/forum.php?mod=redirect&goto=findpost&ptid=0&pid=14812",
+              "method": "GET",
+              "status": 301,
+              "dispatch": null
+            },
+            {
+              "memberId": "1",
+              "route": "/forum.php?mod=viewthread&tid=14800&page=2",
+              "method": "GET",
+              "status": 200,
+              "dispatch": null
+            },
+            {
+              "memberId": "1",
+              "route": "/forum.php?mod=redirect&goto=findpost&ptid=14800&pid=14812",
+              "method": "GET",
+              "status": 301,
+              "dispatch": null
+            },
+            {
+              "memberId": "1",
+              "route": "/forum.php?mod=viewthread&tid=14800&page=2",
+              "method": "GET",
+              "status": 200,
+              "dispatch": null
+            }
+          ],
+          "stored": {
+            "post": [
+              {
+                "pid": 14812,
+                "tid": 14800,
+                "fid": 2,
+                "position": 12,
+                "authorid": 1,
+                "invisible": 0
+              }
+            ],
+            "baseCount": 0,
+            "reports": [
+              {
+                "id": "803",
+                "url": "forum.php?mod=redirect&goto=findpost&ptid=0&pid=14812",
+                "opuid": 0
+              },
+              {
+                "id": "804",
+                "url": "forum.php?mod=redirect&goto=findpost&ptid=14800&pid=14812",
+                "opuid": 0
+              },
+              {
+                "id": "805",
+                "url": "https://unrelated.invalid/",
+                "opuid": 0
+              }
+            ]
+          }
+        }
+      },
+      "independentBasePost": {
+        "status": 301,
+        "destination": "/forum.php?mod=viewthread&tid=14700&page=1#pid14702",
+        "postStatus": 200,
+        "postId": "14702"
+      },
+      "resolution": {
+        "kind": "acknowledged",
+        "id": "802",
+        "code": "modcp_report_success",
+        "pending": "absent"
+      }
+    },
+    "redis": {
+      "noticeGuardConfigured": true,
+      "totalSDKRequests": 50,
+      "appAttempts": 0,
+      "lookups": {
+        "result": {
+          "reportId": "802",
+          "forumId": "2",
+          "threadId": "14700",
+          "postId": "14702",
+          "destination": "https://forum.test/forum.php?mod=viewthread&tid=14700&page=1#pid14702",
+          "title": "Disposable native report thread"
+        },
+        "requests": [
+          {
+            "memberId": "1",
+            "route": "/forum.php?mod=redirect&goto=findpost&ptid=0&pid=14702",
+            "method": "GET",
+            "status": 301,
+            "dispatch": null
+          },
+          {
+            "memberId": "1",
+            "route": "/forum.php?mod=redirect&goto=findpost&ptid=0&pid=14702",
+            "method": "GET",
+            "status": 301,
+            "dispatch": null
+          },
+          {
+            "memberId": "1",
+            "route": "/forum.php?mod=redirect&goto=findpost&ptid=0&pid=14702",
+            "method": "GET",
+            "status": 301,
+            "dispatch": null
+          },
+          {
+            "memberId": "1",
+            "route": "/forum.php?mod=redirect&goto=findpost&ptid=0&pid=14702",
+            "method": "GET",
+            "status": 301,
+            "dispatch": null
+          },
+          {
+            "memberId": "1",
+            "route": "/forum.php?mod=redirect&goto=findpost&ptid=0&pid=14702",
+            "method": "GET",
+            "status": 301,
+            "dispatch": null
+          },
+          {
+            "memberId": "1",
+            "route": "/forum.php?mod=redirect&goto=findpost&ptid=0&pid=14702",
+            "method": "GET",
+            "status": 301,
+            "dispatch": null
+          },
+          {
+            "memberId": "1",
+            "route": "/forum.php?mod=viewthread&tid=14700&page=1",
+            "method": "GET",
+            "status": 200,
+            "dispatch": null
+          },
+          {
+            "memberId": "1",
+            "route": "/forum.php?mod=redirect&goto=findpost&ptid=0&pid=14702",
+            "method": "GET",
+            "status": 301,
+            "dispatch": null
+          },
+          {
+            "memberId": "1",
+            "route": "/forum.php?mod=viewthread&tid=14700&page=1",
+            "method": "GET",
+            "status": 200,
+            "dispatch": null
+          },
+          {
+            "memberId": "1",
+            "route": "/forum.php?mod=redirect&goto=findpost&ptid=0&pid=14702",
+            "method": "GET",
+            "status": 301,
+            "dispatch": null
+          },
+          {
+            "memberId": "1",
+            "route": "/forum.php?mod=viewthread&tid=14700&page=1",
+            "method": "GET",
+            "status": 200,
+            "dispatch": null
+          }
+        ],
+        "refusedControls": true,
+        "split": {
+          "results": [
+            {
+              "reportId": "803",
+              "forumId": "2",
+              "threadId": "14800",
+              "postId": "14812",
+              "destination": "https://forum.test/forum.php?mod=viewthread&tid=14800&page=2#pid14812",
+              "title": "Disposable archived report thread"
+            },
+            {
+              "reportId": "804",
+              "forumId": "2",
+              "threadId": "14800",
+              "postId": "14812",
+              "destination": "https://forum.test/forum.php?mod=viewthread&tid=14800&page=2#pid14812",
+              "title": "Disposable archived report thread"
+            }
+          ],
+          "requests": [
+            {
+              "memberId": "1",
+              "route": "/forum.php?mod=redirect&goto=findpost&ptid=14800&pid=14812",
+              "method": "GET",
+              "status": 301,
+              "dispatch": null
+            },
+            {
+              "memberId": "1",
+              "route": "/forum.php?mod=redirect&goto=findpost&ptid=0&pid=14812",
+              "method": "GET",
+              "status": 301,
+              "dispatch": null
+            },
+            {
+              "memberId": "1",
+              "route": "/forum.php?mod=viewthread&tid=14800&page=2",
+              "method": "GET",
+              "status": 200,
+              "dispatch": null
+            },
+            {
+              "memberId": "1",
+              "route": "/forum.php?mod=redirect&goto=findpost&ptid=14800&pid=14812",
+              "method": "GET",
+              "status": 301,
+              "dispatch": null
+            },
+            {
+              "memberId": "1",
+              "route": "/forum.php?mod=viewthread&tid=14800&page=2",
+              "method": "GET",
+              "status": 200,
+              "dispatch": null
+            }
+          ],
+          "stored": {
+            "post": [
+              {
+                "pid": 14812,
+                "tid": 14800,
+                "fid": 2,
+                "position": 12,
+                "authorid": 1,
+                "invisible": 0
+              }
+            ],
+            "baseCount": 0,
+            "reports": [
+              {
+                "id": "803",
+                "url": "forum.php?mod=redirect&goto=findpost&ptid=0&pid=14812",
+                "opuid": 0
+              },
+              {
+                "id": "804",
+                "url": "forum.php?mod=redirect&goto=findpost&ptid=14800&pid=14812",
+                "opuid": 0
+              },
+              {
+                "id": "805",
+                "url": "https://unrelated.invalid/",
+                "opuid": 0
+              }
+            ]
+          }
+        }
+      },
+      "independentBasePost": {
+        "status": 301,
+        "destination": "/forum.php?mod=viewthread&tid=14700&page=1#pid14702",
+        "postStatus": 200,
+        "postId": "14702"
+      },
+      "resolution": {
+        "kind": "acknowledged",
+        "id": "802",
+        "code": "modcp_report_success",
+        "pending": "absent"
+      }
+    }
+  }
+}

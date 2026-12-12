@@ -178,6 +178,8 @@ For an offered reply archive, call `readQueue("replies", boardId, page, { repres
 
 Open `readReports("0", 1, { representation: "native" })` to find the offered boards. Pass a listed board ID, the page number, and the same options to read its pending reports. Native pages show the offered credit currency and exact values when the form includes them.
 
+Call `readReportedPost(page, reportId)` with the original native report page to inspect a reported floor. It reads the offered `findpost` link and one qualified thread page in the same forum session. A `reported-post` result supplies the board, thread, exact post, title and destination even when the report list has no thread ID. The host must expose an unfollowed 301 and its `Location` header. The SDK rejects a different origin, a different post, an unqualified continuation or a page where the floor is missing or hidden. Open the returned destination to read the floor in the forum.
+
 Pass the original page and one reviewed `ModeratorReportDecision` to `resolveReport`. With confirmation, the SDK refreshes the board selector and the reviewed row, compares its target, reporter, reason, and credit controls, then submits once using the current forum form. The page carries the choice of native representation. `pending: "absent"` means the forum returned the known success notice and the SDK found the report absent from a complete observed pending list for that board. The SDK scans up to the reviewed page number during readback. The forum can also notify a reporter and apply a configured credit change. Check those effects through independently authorized reads when needed.
 
 ## Administrator report deletion handoff

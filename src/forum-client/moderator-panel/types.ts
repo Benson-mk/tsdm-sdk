@@ -146,6 +146,17 @@ export interface ModeratorReportsPage {
     currency?: string;
   }> | null;
 }
+export interface ModeratorReportedPost {
+  readonly reportId: string;
+  readonly forumId: string;
+  readonly threadId: string;
+  readonly postId: string;
+  readonly destination: string;
+  readonly title: string;
+}
+export type ModeratorReportedPostResult =
+  | PanelFailure
+  | { kind: "reported-post"; post: ModeratorReportedPost };
 export interface ModeratorReportDecision {
   readonly id: string;
   readonly credit?: number;
@@ -250,6 +261,7 @@ export interface ModeratorPanelClient extends ModeratorSettings {
     page?: number,
     options?: NativeReadOptions,
   ): Promise<ModeratorReportsResult>;
+  readReportedPost(page: ModeratorReportsPage, reportId: string): Promise<ModeratorReportedPostResult>;
   resolveReport(
     page: ModeratorReportsPage,
     decision: ModeratorReportDecision,
