@@ -1,4 +1,5 @@
 import type { ModeratorSettings } from "./settings-types.js";
+import type { NativeReadOptions } from "../types.js";
 import type { ActivityClientOptions } from "../activity-client.js";
 
 export type PanelFailure =
@@ -21,6 +22,10 @@ export interface ModeratorDashboard {
   readonly forums: readonly Readonly<Record<string, unknown>>[];
   readonly notes: readonly Readonly<Record<string, unknown>>[];
   readonly isModerator: boolean;
+  readonly native?: Readonly<{
+    forumCoverage: "not-listed";
+    navigation: readonly Readonly<{ action: string; url: string; label: string }>[];
+  }>;
 }
 export type PanelLoginOffer = {
   kind: "panel-login";
@@ -58,6 +63,15 @@ export type ModeratorQueueOutcome =
   | { kind: "acknowledged"; id: string; code: string };
 
 export type ModeratorSearchKind = "threads" | "posts";
+export interface ModeratorSearchControls {
+  readonly forums: readonly { readonly id: string; readonly label: string }[];
+  readonly postTables: readonly { readonly id: string; readonly label: string }[];
+  readonly postTableId: string | null;
+  readonly filterValues: Readonly<Record<string, string>>;
+  readonly threadOptions: readonly { readonly id: string; readonly label: string }[];
+  readonly threadTypes: readonly { readonly id: string; readonly label: string }[];
+  readonly endtimeFixed: boolean;
+}
 export interface ModeratorSearchPage {
   readonly kind: ModeratorSearchKind;
   readonly forumId: string;
@@ -66,6 +80,7 @@ export interface ModeratorSearchPage {
   readonly items: readonly ModeratorSearchItem[];
   readonly canSearch: boolean;
   readonly canDelete: boolean;
+  readonly native?: ModeratorSearchControls;
 }
 export interface ModeratorSearchItem {
   readonly id: string;
@@ -80,6 +95,29 @@ export type ModeratorSearchResult =
   | PanelFailure
   | PanelLoginOffer
   | { kind: "search-page"; page: ModeratorSearchPage };
+
+export interface ModeratorPostDeletionTarget {
+  readonly postId: string;
+  readonly threadId: string;
+  readonly forumId: string;
+  readonly subject: string;
+  readonly role: "opening-post" | "reply";
+}
+export interface ModeratorPostDeletionPlan {
+  readonly targets: readonly ModeratorPostDeletionTarget[];
+  readonly keepCredits: boolean;
+  readonly postTableId: string;
+}
+export type ModeratorPostDeletionPreparation = PanelFailure | {
+  kind: "post-deletion-plan";
+  plan: ModeratorPostDeletionPlan;
+};
+export type ModeratorPostDeletionObservation = ModeratorPostDeletionTarget & {
+  readonly state: "still-present" | "post-missing" | "thread-missing" | "recycled" | "thread-recycled" | "thread-unavailable" | "unknown";
+};
+export type ModeratorPostDeletionOutcome = PanelSelectionOutcome & {
+  readonly observations?: readonly ModeratorPostDeletionObservation[];
+};
 
 export interface ModeratorReportItem {
   readonly id: string;
@@ -148,7 +186,7 @@ export interface ModeratorReportDeletionHandoff {
 }
 
 export interface ModeratorPanelClient extends ModeratorSettings {
-  readDashboard(): Promise<ModeratorDashboardResult>;
+  readDashboard(options?: NativeReadOptions): Promise<ModeratorDashboardResult>;
   login(
     form: ModeratorPanelLoginForm,
     password: string,
@@ -157,6 +195,7 @@ export interface ModeratorPanelClient extends ModeratorSettings {
   readSearch(
     kind: ModeratorSearchKind,
     forumId?: string,
+    options?: NativeReadOptions,
   ): Promise<ModeratorSearchResult>;
   search(
     page: ModeratorSearchPage,
@@ -172,7 +211,16 @@ export interface ModeratorPanelClient extends ModeratorSettings {
     ids: readonly string[],
     keepCredits: boolean,
     confirmed: boolean,
-  ): Promise<PanelFailure | PanelSelectionOutcome>;
+  ): Promise<PanelFailure | ModeratorPostDeletionOutcome>;
+  preparePostDeletion(
+    page: ModeratorSearchPage,
+    ids: readonly string[],
+    keepCredits: boolean,
+  ): Promise<ModeratorPostDeletionPreparation>;
+  submitPostDeletion(
+    plan: ModeratorPostDeletionPlan,
+    confirmed: boolean,
+  ): Promise<PanelFailure | ModeratorPostDeletionOutcome>;
   readQueue(
     kind: ModeratorQueueKind,
     forumId?: string,

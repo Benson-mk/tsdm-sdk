@@ -1,3 +1,4 @@
+import { modcpExactRecycleInstalled } from "./modcp-exact-recycle-installed.mjs";
 import { exerciseStockMemberCreditReward, stockCreditRewardRequest } from "./member-credit-reward-cases.mjs";
 import { exerciseStockAdminReportReward, exerciseStockAdminReports, stockReportRequest } from "./admin-reports-live-cases.mjs";
 import assert from "node:assert/strict";
@@ -20,6 +21,7 @@ const input = (body, name) => tags(body, "input").find(tag => attribute(tag, "na
 const findForm = (body, has) => [...body.matchAll(/<form\b[^>]*>[\s\S]*?<\/form>/gi)].map(item => item[0]).find(has);
 
 export async function accountCleanupBaseline({ origin, founder, member, observer, credentials, state, run, client, checkHeader, lab, scenario }) {
+  if (process.env.TSDM_NATIVE_STOCK_MODCP_EXACT_RECYCLE === "1") return modcpExactRecycleInstalled({ origin, founder, credentials, state });
   const trace = [], snapshots = {};
   function actionName(url) {
     const platform = url.searchParams.get("platform");

@@ -18,6 +18,9 @@ import { panelQueues } from "./queue.js";
 import { panelReports } from "./reports.js";
 import { panelSearch } from "./search.js";
 import { record, rows } from "../activity-protocol.js";
+import { nativeDashboard } from "./native-dashboard.js";
+import type { NativeReadOptions } from "../types.js";
+import { nativeIdentity } from "../account-forms.js";
 import type { ActivitySession } from "../activity-client.js";
 import {
   loginEvidence,
@@ -39,6 +42,7 @@ export function createModeratorPanelClient(
     {
       owner: ActivitySession;
       evidence: NonNullable<ReturnType<typeof loginEvidence>>;
+      nativeOnly: boolean;
     }
   >();
   const dashboardUrl = panelRoute(host.origin, {
@@ -46,20 +50,28 @@ export function createModeratorPanelClient(
     tsdmapp: "json",
     nodoc: "1",
   });
-  const offerLogin: PanelOfferLogin = (url, owner, parsed) => {
-    const evidence = loginEvidence(parsed, url);
+  const nativeDashboardUrl = panelRoute(host.origin, { action: "home" });
+  const offerLogin: PanelOfferLogin = (url, owner, parsed, nativeOnly) => {
+    const evidence = loginEvidence(parsed, url, nativeOnly ? url.searchParams.get("fid") ?? "0" : undefined);
     if (!evidence) return null;
     const form = Object.freeze({ forumId: evidence.forumId });
-    logins.set(form, { owner, evidence });
+    logins.set(form, { owner, evidence, nativeOnly });
     return { kind: "panel-login", form };
   };
   const panel = panelContext(host, offerLogin);
   async function readDashboard(
-    owner = host.session(),
+    owner: ActivitySession | null,
+    nativeOnly: boolean,
   ): Promise<ModeratorDashboardResult> {
     if (!owner) return { kind: "refused", code: "login" };
-    const reply = await panel.read(dashboardUrl, owner);
+    const reply = nativeOnly
+      ? await panel.readNative(nativeDashboardUrl, owner)
+      : await panel.read(dashboardUrl, owner);
     if (reply.kind !== "response") return reply;
+    if (nativeOnly) {
+      const page = nativeDashboard(reply.parsed.doc, nativeDashboardUrl);
+      return page ? { kind: "dashboard", page } : { kind: "invalid-response" };
+    }
     const data = reply.parsed.data;
     if (
       reply.response.status !== 200 ||
@@ -91,14 +103,14 @@ export function createModeratorPanelClient(
     if (confirmed !== true) return { kind: "not-confirmed" };
     const prepared = logins.get(form);
     if (!prepared) return { kind: "stale" };
-    const { owner, evidence } = prepared;
+    const { owner, evidence, nativeOnly } = prepared;
     if (!host.current(owner)) return { kind: "session-changed" };
-    if (typeof password !== "string" || !password.length)
+    if (typeof password !== "string" || !password.length || (nativeOnly && /[\0\r\n]/.test(password)))
       return { kind: "invalid-input" };
     logins.delete(form);
     const fields = new URLSearchParams({
       formhash: evidence.token,
-      fid: evidence.forumId,
+      fid: evidence.wireForumId,
       submit: "yes",
       login_panel: "yes",
       cppwd: password,
@@ -109,11 +121,15 @@ export function createModeratorPanelClient(
     const identity = panelIdentity(parsed, owner);
     if (identity === "refused") return { kind: "refused", code: "login" };
     if (identity) return { kind: "uncertain" };
-    if (loginEvidence(parsed, evidence.url))
+    if (loginEvidence(parsed, evidence.url, nativeOnly ? evidence.forumId : undefined))
       return { kind: "refused", code: "panel-password" };
     const problem = panelRefusal(response, parsed);
     if (problem) return problem;
     const data = parsed.data;
+    if (nativeOnly && data !== null) return { kind: "uncertain" };
+    const nativeOpened = nativeOnly && response.status === 200 &&
+      nativeIdentity(parsed.html, nativeDashboardUrl) === owner.memberId &&
+      nativeDashboard(parsed.doc, nativeDashboardUrl) !== null;
     const destination =
       typeof data?.url === "string"
         ? [
@@ -128,8 +144,8 @@ export function createModeratorPanelClient(
           )
         : false;
     if (
-      (response.status >= 300 && response.status < 400) ||
-      response.redirect === "opaque" ||
+      (nativeOnly ? [301, 302, 303].includes(response.status) : response.status >= 300 && response.status < 400) ||
+      response.redirect === "opaque" || nativeOpened ||
       (response.status === 200 &&
         (data?.type === "modcp_home" ||
           (data?.type === "result" &&
@@ -137,7 +153,7 @@ export function createModeratorPanelClient(
             data.kind === "redirect" &&
             destination)))
     ) {
-      const verified = await readDashboard(owner);
+      const verified = await readDashboard(owner, nativeOnly);
       return verified.kind === "dashboard"
         ? verified
         : verified.kind === "panel-login"
@@ -147,7 +163,7 @@ export function createModeratorPanelClient(
     return { kind: "uncertain" };
   }
   return {
-    readDashboard: () => readDashboard(),
+    readDashboard: ({ representation }: NativeReadOptions = {}) => readDashboard(host.session(), representation === "native"),
     login,
     ...panelSearch(panel),
     ...panelReports(panel),

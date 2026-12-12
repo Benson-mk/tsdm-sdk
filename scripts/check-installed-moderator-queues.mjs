@@ -18,6 +18,7 @@ const source = new URL(
   "../tests/install/moderator-queues.mjs",
   import.meta.url,
 );
+const nativeSearchSource = new URL("../tests/install/native-modcp-search.mjs", import.meta.url);
 const digest = (bytes, algorithm = "sha256", encoding = "hex") =>
   createHash(algorithm).update(bytes).digest(encoding);
 const run = (file, args) =>
@@ -94,6 +95,13 @@ try {
     join(directory, "guide-run.mjs"),
   );
   results.push(JSON.parse(run(process.execPath, ["guide-run.mjs"])));
+  copyFileSync(nativeSearchSource, join(directory, "native-modcp-search.mjs"));
+  const nativeSearch = JSON.parse(run(process.execPath, ["native-modcp-search.mjs"]));
+  assert.equal(nativeSearch.cases, nativeSearch.results.length);
+  assert.equal(nativeSearch.cases, nativeSearch.searchCases + nativeSearch.deleteCases);
+  for (const { requests } of nativeSearch.results) {
+    for (const { url } of requests) assert.doesNotMatch(decodeURIComponent(url), /tsdmapp|tsdmform|tsdmv|nodoc/i);
+  }
   console.log(
     JSON.stringify(
       {
@@ -101,6 +109,8 @@ try {
         package: installed.version,
         archiveSHA256: digest(bytes),
         consumerSHA256: digest(readFileSync(source)),
+        nativeSearchConsumerSHA256: digest(readFileSync(nativeSearchSource)),
+        nativeSearch,
         guideSHA256: digest(guide),
         typescript: run(process.execPath, [tsc, "--version"]).trim(),
         results,

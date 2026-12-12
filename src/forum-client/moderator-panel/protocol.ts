@@ -12,7 +12,8 @@ import {
   responseIssue,
   string,
 } from "../activity-protocol.js";
-import { attr, controlDisabled, descendants, type Node } from "../html.js";
+import { attr, controlDisabled, descendants, hiddenInMarkup, type Element, type Node } from "../html.js";
+import { nativeIdentity } from "../account-forms.js";
 import { noticeHost } from "../notice-transport.js";
 import type { HostResponse } from "../types.js";
 
@@ -66,6 +67,7 @@ export const positive = (value: unknown): value is string =>
 export function loginEvidence(
   parsed: ReturnType<typeof answer>,
   requested: URL,
+  nativeForumId?: string,
 ) {
   const native = descendants(
     parsed.doc,
@@ -84,19 +86,22 @@ export function loginEvidence(
     const form = native[0]!;
     const fields = hidden(form, ["formhash", "fid", "submit", "login_panel"]);
     const url = panelDestination(attr(form, "action"), requested, "login");
+    const forumId = nativeForumId === "0" && fields?.fid === "" ? "0" : fields?.fid;
     if (
       attr(form, "method").toLowerCase() === "post" &&
+      (nativeForumId === undefined || (forumId === nativeForumId && qualifiedNativeLogin(form))) &&
       fields &&
       formhash(fields.formhash) &&
-      (fields.fid === "0" || positive(fields.fid)) &&
+      (forumId === "0" || positive(forumId)) &&
       fields.submit === "yes" &&
       fields.login_panel === "yes" &&
       url &&
       url.searchParams.size === 2
     )
-      return { url, token: fields.formhash, forumId: fields.fid };
+      return { url, token: fields.formhash, forumId: forumId!, wireForumId: fields.fid! };
   }
   if (
+    nativeForumId === undefined &&
     !native.length &&
     parsed.data?.ok === 0 &&
     parsed.data.error === "modcp_login" &&
@@ -108,9 +113,19 @@ export function loginEvidence(
         url: panelRoute(requested.origin, { action: "login" }),
         token: parsed.data.formhash,
         forumId: fid,
+        wireForumId: fid,
       };
   }
   return null;
+}
+
+function qualifiedNativeLogin(form: Element) {
+  if (hiddenInMarkup(form) || !["", "application/x-www-form-urlencoded"].includes(attr(form, "enctype").toLowerCase())) return false;
+  const inputs = descendants(form, (node) => attr(node, "name") === "cppwd" && !controlDisabled(node));
+  const password = inputs[0];
+  return inputs.length === 1 && password?.tagName === "input" && attr(password, "type") === "password" &&
+    !hiddenInMarkup(password) && !attr(password, "value") &&
+    !password.attrs.some(({name}) => ["form", "formaction", "formmethod", "formenctype"].includes(name));
 }
 
 export function panelIdentity(
@@ -164,7 +179,7 @@ export function panelHost(options: ModeratorPanelOptions) {
     owner: ActivitySession,
     fields?: URLSearchParams,
     effect = fields !== undefined,
-    login = false,
+    allowRedirect = false,
   ) {
     if (!current(owner)) return { kind: "session-changed" } as const;
     let response;
@@ -195,7 +210,7 @@ export function panelHost(options: ModeratorPanelOptions) {
     if (
       response.url !== url.href ||
       response.redirect === "followed" ||
-      (!login && response.redirect !== "none")
+      (!allowRedirect && response.redirect !== "none")
     )
       return { kind: effect ? "uncertain" : "invalid-response" } as const;
     return { kind: "response", response, parsed: answer(response) } as const;
@@ -207,11 +222,12 @@ export type PanelOfferLogin = (
   request: URL,
   owner: ActivitySession,
   parsed: ReturnType<typeof answer>,
+  nativeOnly: boolean,
 ) => PanelLoginOffer | null;
 export type PanelHost = ReturnType<typeof panelHost>;
 export type PanelContext = ReturnType<typeof panelContext>;
 export function panelContext(host: PanelHost, offerLogin: PanelOfferLogin) {
-  async function read(url: URL, owner: ActivitySession, effect = false) {
+  async function read(url: URL, owner: ActivitySession, effect = false, nativeOnly = false) {
     const reply = await host.request(url, owner, undefined, effect);
     if (reply.kind !== "response") return reply;
     const { parsed, response } = reply;
@@ -221,8 +237,16 @@ export function panelContext(host: PanelHost, offerLogin: PanelOfferLogin) {
         ? ({ kind: "refused", code: "login" } as const)
         : ({ kind: effect ? "uncertain" : identity } as const);
     if (response.status >= 500 && effect) return { kind: "uncertain" } as const;
+    if (nativeOnly && response.status === 200) {
+      if (parsed.data !== null) return { kind: "invalid-response" } as const;
+      const viewer = nativeIdentity(parsed.html, url);
+      if (viewer !== owner.memberId)
+        return panelRefusal(response, parsed) ?? {
+          kind: viewer === null ? "invalid-response" : "session-changed",
+        } as const;
+    }
     const login =
-      response.status === 200 ? offerLogin(url, owner, parsed) : null;
+      response.status === 200 ? offerLogin(url, owner, parsed, nativeOnly) : null;
     if (login) return login;
     const problem = panelRefusal(response, parsed);
     if (problem) return problem;
@@ -250,7 +274,8 @@ export function panelContext(host: PanelHost, offerLogin: PanelOfferLogin) {
     if (issue) return { kind: "refused", code: issue.code } as const;
     return response.status === 200 ? reply : ({ kind: "uncertain" } as const);
   }
-  return { ...host, read, write };
+  const readNative = (url: URL, owner: ActivitySession) => read(url, owner, false, true);
+  return { ...host, read, readNative, write };
 }
 
 export function exactFields(value: unknown, allowed: readonly string[]) {

@@ -185,6 +185,35 @@ if ($arguments[1] === 'enable-pm') {
         $tables[] = ['tableId' => (string)$slot, 'posts' => $values];
     }
     echo json_encode($tables, JSON_THROW_ON_ERROR);
+} elseif ($arguments[1] === 'configure-exact-modcp-recycle') {
+    require_once libfile('function/cache');
+    $fid = (int)$arguments[2];
+    table_forum_forum::t()->update($fid, ['recyclebin' => 1]);
+    updatecache('forums');
+    foreach ([0 => 12100, 1 => 12200] as $slot => $base) {
+        $table = $slot ? 'forum_post_'.$slot : 'forum_post';
+        DB::insert($table, ['pid' => $base + 28, 'fid' => $fid, 'tid' => $base, 'position' => 28,
+            'first' => 0, 'authorid' => 3, 'author' => 'labthird', 'subject' => 'Unselected bystander reply',
+            'message' => 'Disposable bystander fixture.', 'premsg' => '', 'bestanswer' => 0, 'dateline' => 1577836400]);
+        $replies = (int)DB::result_first('SELECT COUNT(*) FROM %t WHERE tid = %d AND first = 0', [$table, $base]);
+        DB::update('forum_thread', ['replies' => $replies, 'maxposition' => 30, 'lastpost' => 1577836800,
+            'lastposter' => 'labmember'], ['tid' => $base]);
+    }
+    echo '{}';
+} elseif ($arguments[1] === 'observe-exact-modcp-recycle') {
+    $fid = (int)$arguments[2];
+    $tables = [];
+    foreach ([0 => 'forum_post', 1 => 'forum_post_1', 2 => 'forum_post_2'] as $slot => $table) {
+        $values = rows('SELECT pid, tid, fid, authorid, first, invisible FROM %t WHERE pid BETWEEN 12101 AND 12230 ORDER BY pid',
+            $table, ['pid', 'tid', 'fid', 'authorid', 'first', 'invisible']);
+        $tables[] = ['tableId' => (string)$slot, 'posts' => $values];
+    }
+    $threads = rows('SELECT tid, fid, posttableid, replies, displayorder, authorid FROM %t WHERE tid IN (12100,12200) ORDER BY tid',
+        'forum_thread', ['tid', 'fid', 'posttableid', 'replies', 'displayorder', 'authorid']);
+    $credit = rows('SELECT uid, extcredits1, extcredits2, extcredits3, extcredits4, extcredits5, extcredits6, extcredits7, extcredits8 FROM %t WHERE uid IN (1,2,3) ORDER BY uid',
+        'common_member_count', ['uid','extcredits1','extcredits2','extcredits3','extcredits4','extcredits5','extcredits6','extcredits7','extcredits8']);
+    $recycle = (int)DB::result_first('SELECT recyclebin FROM %t WHERE fid = '.intval($fid), ['forum_forum']);
+    echo json_encode(['recycle' => $recycle, 'tables' => $tables, 'threads' => $threads, 'credit' => $credit], JSON_THROW_ON_ERROR);
 } elseif ($arguments[1] === 'recycle-native-authored-post-fixture') {
     DB::update('forum_post', ['invisible' => -5], ['pid' => 12102, 'authorid' => 2]);
     echo '{}';
