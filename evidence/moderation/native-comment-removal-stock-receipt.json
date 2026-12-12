@@ -1,0 +1,1088 @@
+{
+  "archiveSHA256": "585376cb9659ad0350dd92cce2965f7f4e676f3575a7eec444c62a8d4785d2df",
+  "discuzCommit": "e5ccfa4cb134981ed7de1f7c0cd8f455224e213c",
+  "replaySHA256": {
+    "replay.sh": "3b88fc854f98770a3d2146adad5afe9cb1a4ba341f9e4c02f0245c19d675a0e6",
+    "moderator-comment.stock.sha256": "d3d6ec8a84e29b6ae8e916c906e1c187753fbda8ff58b0ed91f5960106cd4591",
+    "poke-ignore-fixture.php": "a0b7d84698263f1b9ce6c7db319f9816affc8e53d8b56b34935faece5cf20f26",
+    "account-cleanup-stock.mjs": "5df76e32562a32408b98e972055934a6d48473096c449f8538dfdbcf4bfc4074",
+    "native-moderator-comment-installed.mjs": "a87fcb5a977e5406a2c6b880b1d58cc59e498316b0340e7617d4f703aa3dd889"
+  },
+  "plain": {
+    "runs": [
+      {
+        "cache": "sql-only",
+        "guardEnabled": false,
+        "appAttempts": 0,
+        "sdkRequests": 30
+      },
+      {
+        "cache": "redis",
+        "guardEnabled": true,
+        "appAttempts": 0,
+        "sdkRequests": 30
+      }
+    ],
+    "sameTraceAndResultsInBothRuns": {
+      "trace": [
+        {
+          "actor": "3",
+          "method": "GET",
+          "route": "/forum.php?mod=misc&action=commentmore&tid=14900&pid=14902&page=1&inajax=1",
+          "effect": false,
+          "status": 200,
+          "contentType": "text/xml; charset=utf-8"
+        },
+        {
+          "actor": "3",
+          "method": "GET",
+          "route": "/forum.php?mod=misc&action=commentmore&tid=14900&pid=14902&page=2&inajax=1",
+          "effect": false,
+          "status": 200,
+          "contentType": "text/xml; charset=utf-8"
+        },
+        {
+          "actor": "3",
+          "method": "GET",
+          "route": "/forum.php?mod=viewthread&tid=14900",
+          "effect": false,
+          "status": 200,
+          "contentType": "text/html; charset=utf-8"
+        },
+        {
+          "actor": "3",
+          "method": "GET",
+          "route": "/forum.php?mod=misc&action=commentmore&tid=14900&pid=14902&page=1&inajax=1",
+          "effect": false,
+          "status": 200,
+          "contentType": "text/xml; charset=utf-8"
+        },
+        {
+          "actor": "3",
+          "method": "GET",
+          "route": "/forum.php?mod=misc&action=commentmore&tid=14900&pid=14902&page=2&inajax=1",
+          "effect": false,
+          "status": 200,
+          "contentType": "text/xml; charset=utf-8"
+        },
+        {
+          "actor": "1",
+          "method": "GET",
+          "route": "/forum.php?mod=viewthread&tid=14900",
+          "effect": false,
+          "status": 200,
+          "contentType": "text/html; charset=utf-8"
+        },
+        {
+          "actor": "1",
+          "method": "GET",
+          "route": "/forum.php?mod=misc&action=commentmore&tid=14900&pid=14902&page=1&inajax=1",
+          "effect": false,
+          "status": 200,
+          "contentType": "text/xml; charset=utf-8"
+        },
+        {
+          "actor": "1",
+          "method": "GET",
+          "route": "/forum.php?mod=misc&action=commentmore&tid=14900&pid=14902&page=2&inajax=1",
+          "effect": false,
+          "status": 200,
+          "contentType": "text/xml; charset=utf-8"
+        },
+        {
+          "actor": "1",
+          "method": "GET",
+          "route": "/forum.php?mod=topicadmin&action=delcomment&fid=2&tid=14900&handlekey=mods&infloat=yes&nopost=yes&topiclist%5B%5D=9001&inajax=1",
+          "effect": false,
+          "status": 200,
+          "contentType": "text/xml; charset=utf-8"
+        },
+        {
+          "actor": "1",
+          "method": "GET",
+          "route": "/forum.php?mod=viewthread&tid=14900",
+          "effect": false,
+          "status": 200,
+          "contentType": "text/html; charset=utf-8"
+        },
+        {
+          "actor": "1",
+          "method": "GET",
+          "route": "/forum.php?mod=misc&action=commentmore&tid=14900&pid=14902&page=1&inajax=1",
+          "effect": false,
+          "status": 200,
+          "contentType": "text/xml; charset=utf-8"
+        },
+        {
+          "actor": "1",
+          "method": "GET",
+          "route": "/forum.php?mod=misc&action=commentmore&tid=14900&pid=14902&page=2&inajax=1",
+          "effect": false,
+          "status": 200,
+          "contentType": "text/xml; charset=utf-8"
+        },
+        {
+          "actor": "1",
+          "method": "GET",
+          "route": "/forum.php?mod=topicadmin&action=delcomment&fid=2&tid=14900&handlekey=mods&infloat=yes&nopost=yes&topiclist%5B%5D=9001&inajax=1",
+          "effect": false,
+          "status": 200,
+          "contentType": "text/xml; charset=utf-8"
+        },
+        {
+          "actor": "1",
+          "method": "GET",
+          "route": "/forum.php?mod=viewthread&tid=14900",
+          "effect": false,
+          "status": 200,
+          "contentType": "text/html; charset=utf-8"
+        },
+        {
+          "actor": "1",
+          "method": "GET",
+          "route": "/forum.php?mod=misc&action=commentmore&tid=14900&pid=14902&page=1&inajax=1",
+          "effect": false,
+          "status": 200,
+          "contentType": "text/xml; charset=utf-8"
+        },
+        {
+          "actor": "1",
+          "method": "GET",
+          "route": "/forum.php?mod=misc&action=commentmore&tid=14900&pid=14902&page=2&inajax=1",
+          "effect": false,
+          "status": 200,
+          "contentType": "text/xml; charset=utf-8"
+        },
+        {
+          "actor": "1",
+          "method": "GET",
+          "route": "/forum.php?mod=topicadmin&action=delcomment&fid=2&tid=14900&handlekey=mods&infloat=yes&nopost=yes&topiclist%5B%5D=9001&inajax=1",
+          "effect": false,
+          "status": 200,
+          "contentType": "text/xml; charset=utf-8"
+        },
+        {
+          "actor": "1",
+          "method": "POST",
+          "route": "/forum.php?mod=topicadmin&action=delcomment&modsubmit=yes&infloat=yes&modclick=yes&inajax=1",
+          "effect": true,
+          "status": 200,
+          "contentType": "text/xml; charset=utf-8"
+        },
+        {
+          "actor": "1",
+          "method": "GET",
+          "route": "/forum.php?mod=viewthread&tid=14900",
+          "effect": false,
+          "status": 200,
+          "contentType": "text/html; charset=utf-8"
+        },
+        {
+          "actor": "1",
+          "method": "GET",
+          "route": "/forum.php?mod=misc&action=commentmore&tid=14900&pid=14902&page=1&inajax=1",
+          "effect": false,
+          "status": 200,
+          "contentType": "text/xml; charset=utf-8"
+        },
+        {
+          "actor": "3",
+          "method": "GET",
+          "route": "/forum.php?mod=misc&action=commentmore&tid=14900&pid=14902&page=1&inajax=1",
+          "effect": false,
+          "status": 200,
+          "contentType": "text/xml; charset=utf-8"
+        },
+        {
+          "actor": "3",
+          "method": "GET",
+          "route": "/forum.php?mod=misc&action=commentmore&tid=14900&pid=14903&page=1&inajax=1",
+          "effect": false,
+          "status": 200,
+          "contentType": "text/xml; charset=utf-8"
+        },
+        {
+          "actor": "1",
+          "method": "GET",
+          "route": "/forum.php?mod=viewthread&tid=14900",
+          "effect": false,
+          "status": 200,
+          "contentType": "text/html; charset=utf-8"
+        },
+        {
+          "actor": "1",
+          "method": "GET",
+          "route": "/forum.php?mod=misc&action=commentmore&tid=14900&pid=14903&page=1&inajax=1",
+          "effect": false,
+          "status": 200,
+          "contentType": "text/xml; charset=utf-8"
+        },
+        {
+          "actor": "1",
+          "method": "GET",
+          "route": "/forum.php?mod=topicadmin&action=delcomment&fid=2&tid=14900&handlekey=mods&infloat=yes&nopost=yes&topiclist%5B%5D=9004&inajax=1",
+          "effect": false,
+          "status": 200,
+          "contentType": "text/xml; charset=utf-8"
+        },
+        {
+          "actor": "3",
+          "method": "GET",
+          "route": "/forum.php?mod=misc&action=commentmore&tid=14900&pid=14903&page=1&inajax=1",
+          "effect": false,
+          "status": 200,
+          "contentType": "text/xml; charset=utf-8"
+        },
+        {
+          "actor": "1",
+          "method": "GET",
+          "route": "/forum.php?mod=viewthread&tid=14900",
+          "effect": false,
+          "status": 200,
+          "contentType": "text/html; charset=utf-8"
+        },
+        {
+          "actor": "1",
+          "method": "GET",
+          "route": "/forum.php?mod=misc&action=commentmore&tid=14900&pid=14903&page=1&inajax=1",
+          "effect": false,
+          "status": 200,
+          "contentType": "text/xml; charset=utf-8"
+        },
+        {
+          "actor": "1",
+          "method": "GET",
+          "route": "/forum.php?mod=viewthread&tid=14900",
+          "effect": false,
+          "status": 200,
+          "contentType": "text/html; charset=utf-8"
+        },
+        {
+          "actor": "1",
+          "method": "GET",
+          "route": "/forum.php?mod=misc&action=commentmore&tid=14900&pid=14903&page=1&inajax=1",
+          "effect": false,
+          "status": 200,
+          "contentType": "text/xml; charset=utf-8"
+        }
+      ],
+      "postCount": 1,
+      "appRequests": 0,
+      "verification": {
+        "kind": "post-comment-removal",
+        "postId": "14902",
+        "commentId": "9001"
+      },
+      "before": {
+        "comments": [
+          {
+            "id": "9001",
+            "tid": 14900,
+            "pid": 14902,
+            "author": "labmember",
+            "authorid": 2,
+            "score": 0,
+            "rpid": 0,
+            "comment": "Disposable old comment 1"
+          },
+          {
+            "id": "9002",
+            "tid": 14900,
+            "pid": 14902,
+            "author": "labfounder",
+            "authorid": 1,
+            "score": 0,
+            "rpid": 0,
+            "comment": "Disposable old comment 2"
+          },
+          {
+            "id": "9003",
+            "tid": 14900,
+            "pid": 14902,
+            "author": "labfounder",
+            "authorid": 1,
+            "score": 0,
+            "rpid": 0,
+            "comment": "Disposable old comment 3"
+          },
+          {
+            "id": "9004",
+            "tid": 14900,
+            "pid": 14903,
+            "author": "labmember",
+            "authorid": 2,
+            "score": 0,
+            "rpid": 0,
+            "comment": "Disposable sibling comment"
+          }
+        ],
+        "posts": [
+          {
+            "pid": 14901,
+            "authorid": 3,
+            "comment": 0,
+            "invisible": 0,
+            "message": "Disposable comment opener"
+          },
+          {
+            "pid": 14902,
+            "authorid": 3,
+            "comment": 1,
+            "invisible": 0,
+            "message": "Disposable commented reply"
+          },
+          {
+            "pid": 14903,
+            "authorid": 2,
+            "comment": 1,
+            "invisible": 0,
+            "message": "Disposable untouched reply"
+          }
+        ],
+        "thread": [
+          {
+            "tid": 14900,
+            "replies": 2,
+            "comments": 4
+          }
+        ],
+        "notices": [],
+        "credits": [
+          {
+            "uid": 1,
+            "extcredits1": 0,
+            "extcredits2": 2,
+            "posts": 0
+          },
+          {
+            "uid": 2,
+            "extcredits1": 0,
+            "extcredits2": 2,
+            "posts": 0
+          },
+          {
+            "uid": 3,
+            "extcredits1": 0,
+            "extcredits2": 2,
+            "posts": 0
+          }
+        ]
+      },
+      "after": {
+        "comments": [
+          {
+            "id": "9002",
+            "tid": 14900,
+            "pid": 14902,
+            "author": "labfounder",
+            "authorid": 1,
+            "score": 0,
+            "rpid": 0,
+            "comment": "Disposable old comment 2"
+          },
+          {
+            "id": "9003",
+            "tid": 14900,
+            "pid": 14902,
+            "author": "labfounder",
+            "authorid": 1,
+            "score": 0,
+            "rpid": 0,
+            "comment": "Disposable old comment 3"
+          },
+          {
+            "id": "9004",
+            "tid": 14900,
+            "pid": 14903,
+            "author": "labmember",
+            "authorid": 2,
+            "score": 0,
+            "rpid": 0,
+            "comment": "Disposable sibling comment"
+          }
+        ],
+        "posts": [
+          {
+            "pid": 14901,
+            "authorid": 3,
+            "comment": 0,
+            "invisible": 0,
+            "message": "Disposable comment opener"
+          },
+          {
+            "pid": 14902,
+            "authorid": 3,
+            "comment": 1,
+            "invisible": 0,
+            "message": "Disposable commented reply"
+          },
+          {
+            "pid": 14903,
+            "authorid": 2,
+            "comment": 1,
+            "invisible": 0,
+            "message": "Disposable untouched reply"
+          }
+        ],
+        "thread": [
+          {
+            "tid": 14900,
+            "replies": 2,
+            "comments": 3
+          }
+        ],
+        "notices": [],
+        "credits": [
+          {
+            "uid": 1,
+            "extcredits1": 0,
+            "extcredits2": 2,
+            "posts": 0
+          },
+          {
+            "uid": 2,
+            "extcredits1": 0,
+            "extcredits2": 1,
+            "posts": 0
+          },
+          {
+            "uid": 3,
+            "extcredits1": 0,
+            "extcredits2": 2,
+            "posts": 0
+          }
+        ]
+      },
+      "guestBefore": {
+        "comments": [
+          {
+            "id": "9002",
+            "tid": 14900,
+            "pid": 14902,
+            "author": "labfounder",
+            "authorid": 1,
+            "score": 0,
+            "rpid": 0,
+            "comment": "Disposable old comment 2"
+          },
+          {
+            "id": "9003",
+            "tid": 14900,
+            "pid": 14902,
+            "author": "labfounder",
+            "authorid": 1,
+            "score": 0,
+            "rpid": 0,
+            "comment": "Disposable old comment 3"
+          },
+          {
+            "id": "9004",
+            "tid": 14900,
+            "pid": 14903,
+            "author": "labmember",
+            "authorid": 2,
+            "score": 0,
+            "rpid": 0,
+            "comment": "Disposable sibling comment"
+          },
+          {
+            "id": "9005",
+            "tid": 14900,
+            "pid": 14903,
+            "author": "",
+            "authorid": 0,
+            "score": 0,
+            "rpid": 0,
+            "comment": "Disposable guest bystander"
+          }
+        ],
+        "posts": [
+          {
+            "pid": 14901,
+            "authorid": 3,
+            "comment": 0,
+            "invisible": 0,
+            "message": "Disposable comment opener"
+          },
+          {
+            "pid": 14902,
+            "authorid": 3,
+            "comment": 1,
+            "invisible": 0,
+            "message": "Disposable commented reply"
+          },
+          {
+            "pid": 14903,
+            "authorid": 2,
+            "comment": 1,
+            "invisible": 0,
+            "message": "Disposable untouched reply"
+          }
+        ],
+        "thread": [
+          {
+            "tid": 14900,
+            "replies": 2,
+            "comments": 4
+          }
+        ],
+        "notices": [],
+        "credits": [
+          {
+            "uid": 1,
+            "extcredits1": 0,
+            "extcredits2": 2,
+            "posts": 0
+          },
+          {
+            "uid": 2,
+            "extcredits1": 0,
+            "extcredits2": 1,
+            "posts": 0
+          },
+          {
+            "uid": 3,
+            "extcredits1": 0,
+            "extcredits2": 2,
+            "posts": 0
+          }
+        ]
+      },
+      "guestAfter": {
+        "comments": [
+          {
+            "id": "9002",
+            "tid": 14900,
+            "pid": 14902,
+            "author": "labfounder",
+            "authorid": 1,
+            "score": 0,
+            "rpid": 0,
+            "comment": "Disposable old comment 2"
+          },
+          {
+            "id": "9003",
+            "tid": 14900,
+            "pid": 14902,
+            "author": "labfounder",
+            "authorid": 1,
+            "score": 0,
+            "rpid": 0,
+            "comment": "Disposable old comment 3"
+          },
+          {
+            "id": "9004",
+            "tid": 14900,
+            "pid": 14903,
+            "author": "labmember",
+            "authorid": 2,
+            "score": 0,
+            "rpid": 0,
+            "comment": "Disposable sibling comment"
+          },
+          {
+            "id": "9005",
+            "tid": 14900,
+            "pid": 14903,
+            "author": "",
+            "authorid": 0,
+            "score": 0,
+            "rpid": 0,
+            "comment": "Disposable guest bystander"
+          }
+        ],
+        "posts": [
+          {
+            "pid": 14901,
+            "authorid": 3,
+            "comment": 0,
+            "invisible": 0,
+            "message": "Disposable comment opener"
+          },
+          {
+            "pid": 14902,
+            "authorid": 3,
+            "comment": 1,
+            "invisible": 0,
+            "message": "Disposable commented reply"
+          },
+          {
+            "pid": 14903,
+            "authorid": 2,
+            "comment": 1,
+            "invisible": 0,
+            "message": "Disposable untouched reply"
+          }
+        ],
+        "thread": [
+          {
+            "tid": 14900,
+            "replies": 2,
+            "comments": 4
+          }
+        ],
+        "notices": [],
+        "credits": [
+          {
+            "uid": 1,
+            "extcredits1": 0,
+            "extcredits2": 2,
+            "posts": 0
+          },
+          {
+            "uid": 2,
+            "extcredits1": 0,
+            "extcredits2": 1,
+            "posts": 0
+          },
+          {
+            "uid": 3,
+            "extcredits1": 0,
+            "extcredits2": 2,
+            "posts": 0
+          }
+        ]
+      },
+      "observer": {
+        "survivorIds": [
+          "9003",
+          "9002"
+        ],
+        "pages": 1
+      }
+    }
+  },
+  "scored": {
+    "runs": [
+      {
+        "cache": "sql-only",
+        "guardEnabled": false,
+        "appAttempts": 0,
+        "sdkRequests": 22
+      },
+      {
+        "cache": "redis",
+        "guardEnabled": true,
+        "appAttempts": 0,
+        "sdkRequests": 22
+      }
+    ],
+    "sameTraceAndResultsInBothRuns": {
+      "trace": [
+        {
+          "actor": "3",
+          "method": "GET",
+          "route": "/forum.php?mod=misc&action=commentmore&tid=14900&pid=14902&page=1&inajax=1",
+          "effect": false,
+          "status": 200,
+          "contentType": "text/xml; charset=utf-8"
+        },
+        {
+          "actor": "3",
+          "method": "GET",
+          "route": "/forum.php?mod=misc&action=commentmore&tid=14900&pid=14902&page=2&inajax=1",
+          "effect": false,
+          "status": 200,
+          "contentType": "text/xml; charset=utf-8"
+        },
+        {
+          "actor": "3",
+          "method": "GET",
+          "route": "/forum.php?mod=viewthread&tid=14900",
+          "effect": false,
+          "status": 200,
+          "contentType": "text/html; charset=utf-8"
+        },
+        {
+          "actor": "3",
+          "method": "GET",
+          "route": "/forum.php?mod=misc&action=commentmore&tid=14900&pid=14902&page=1&inajax=1",
+          "effect": false,
+          "status": 200,
+          "contentType": "text/xml; charset=utf-8"
+        },
+        {
+          "actor": "3",
+          "method": "GET",
+          "route": "/forum.php?mod=misc&action=commentmore&tid=14900&pid=14902&page=2&inajax=1",
+          "effect": false,
+          "status": 200,
+          "contentType": "text/xml; charset=utf-8"
+        },
+        {
+          "actor": "1",
+          "method": "GET",
+          "route": "/forum.php?mod=viewthread&tid=14900",
+          "effect": false,
+          "status": 200,
+          "contentType": "text/html; charset=utf-8"
+        },
+        {
+          "actor": "1",
+          "method": "GET",
+          "route": "/forum.php?mod=misc&action=commentmore&tid=14900&pid=14902&page=1&inajax=1",
+          "effect": false,
+          "status": 200,
+          "contentType": "text/xml; charset=utf-8"
+        },
+        {
+          "actor": "1",
+          "method": "GET",
+          "route": "/forum.php?mod=misc&action=commentmore&tid=14900&pid=14902&page=2&inajax=1",
+          "effect": false,
+          "status": 200,
+          "contentType": "text/xml; charset=utf-8"
+        },
+        {
+          "actor": "1",
+          "method": "GET",
+          "route": "/forum.php?mod=topicadmin&action=delcomment&fid=2&tid=14900&handlekey=mods&infloat=yes&nopost=yes&topiclist%5B%5D=9001&inajax=1",
+          "effect": false,
+          "status": 200,
+          "contentType": "text/xml; charset=utf-8"
+        },
+        {
+          "actor": "1",
+          "method": "GET",
+          "route": "/forum.php?mod=viewthread&tid=14900",
+          "effect": false,
+          "status": 200,
+          "contentType": "text/html; charset=utf-8"
+        },
+        {
+          "actor": "1",
+          "method": "GET",
+          "route": "/forum.php?mod=misc&action=commentmore&tid=14900&pid=14902&page=1&inajax=1",
+          "effect": false,
+          "status": 200,
+          "contentType": "text/xml; charset=utf-8"
+        },
+        {
+          "actor": "1",
+          "method": "GET",
+          "route": "/forum.php?mod=misc&action=commentmore&tid=14900&pid=14902&page=2&inajax=1",
+          "effect": false,
+          "status": 200,
+          "contentType": "text/xml; charset=utf-8"
+        },
+        {
+          "actor": "1",
+          "method": "GET",
+          "route": "/forum.php?mod=topicadmin&action=delcomment&fid=2&tid=14900&handlekey=mods&infloat=yes&nopost=yes&topiclist%5B%5D=9001&inajax=1",
+          "effect": false,
+          "status": 200,
+          "contentType": "text/xml; charset=utf-8"
+        },
+        {
+          "actor": "1",
+          "method": "GET",
+          "route": "/forum.php?mod=viewthread&tid=14900",
+          "effect": false,
+          "status": 200,
+          "contentType": "text/html; charset=utf-8"
+        },
+        {
+          "actor": "1",
+          "method": "GET",
+          "route": "/forum.php?mod=misc&action=commentmore&tid=14900&pid=14902&page=1&inajax=1",
+          "effect": false,
+          "status": 200,
+          "contentType": "text/xml; charset=utf-8"
+        },
+        {
+          "actor": "1",
+          "method": "GET",
+          "route": "/forum.php?mod=misc&action=commentmore&tid=14900&pid=14902&page=2&inajax=1",
+          "effect": false,
+          "status": 200,
+          "contentType": "text/xml; charset=utf-8"
+        },
+        {
+          "actor": "1",
+          "method": "GET",
+          "route": "/forum.php?mod=topicadmin&action=delcomment&fid=2&tid=14900&handlekey=mods&infloat=yes&nopost=yes&topiclist%5B%5D=9001&inajax=1",
+          "effect": false,
+          "status": 200,
+          "contentType": "text/xml; charset=utf-8"
+        },
+        {
+          "actor": "1",
+          "method": "POST",
+          "route": "/forum.php?mod=topicadmin&action=delcomment&modsubmit=yes&infloat=yes&modclick=yes&inajax=1",
+          "effect": true,
+          "status": 200,
+          "contentType": "text/xml; charset=utf-8"
+        },
+        {
+          "actor": "1",
+          "method": "GET",
+          "route": "/forum.php?mod=viewthread&tid=14900",
+          "effect": false,
+          "status": 200,
+          "contentType": "text/html; charset=utf-8"
+        },
+        {
+          "actor": "1",
+          "method": "GET",
+          "route": "/forum.php?mod=misc&action=commentmore&tid=14900&pid=14902&page=1&inajax=1",
+          "effect": false,
+          "status": 200,
+          "contentType": "text/xml; charset=utf-8"
+        },
+        {
+          "actor": "3",
+          "method": "GET",
+          "route": "/forum.php?mod=misc&action=commentmore&tid=14900&pid=14902&page=1&inajax=1",
+          "effect": false,
+          "status": 200,
+          "contentType": "text/xml; charset=utf-8"
+        },
+        {
+          "actor": "3",
+          "method": "GET",
+          "route": "/forum.php?mod=misc&action=commentmore&tid=14900&pid=14903&page=1&inajax=1",
+          "effect": false,
+          "status": 200,
+          "contentType": "text/xml; charset=utf-8"
+        }
+      ],
+      "postCount": 1,
+      "appRequests": 0,
+      "verification": {
+        "kind": "post-comment-removal",
+        "postId": "14902",
+        "commentId": "9001"
+      },
+      "sentinel": {
+        "id": "9006",
+        "tid": 14900,
+        "pid": 14902,
+        "author": "",
+        "authorid": -1,
+        "score": 0,
+        "rpid": 0,
+        "comment": "Clarity: <i>3.0</i> "
+      },
+      "displayedBefore": [
+        {
+          "name": "Clarity",
+          "score": 3
+        }
+      ],
+      "displayedAfter": [
+        {
+          "name": "Clarity",
+          "score": 3
+        }
+      ],
+      "before": {
+        "comments": [
+          {
+            "id": "9001",
+            "tid": 14900,
+            "pid": 14902,
+            "author": "labmember",
+            "authorid": 2,
+            "score": 1,
+            "rpid": 0,
+            "comment": "Clarity: <i>4</i> <br />Disposable old comment 1"
+          },
+          {
+            "id": "9002",
+            "tid": 14900,
+            "pid": 14902,
+            "author": "labfounder",
+            "authorid": 1,
+            "score": 1,
+            "rpid": 0,
+            "comment": "Clarity: <i>2</i> <br />Disposable old comment 2"
+          },
+          {
+            "id": "9003",
+            "tid": 14900,
+            "pid": 14902,
+            "author": "labfounder",
+            "authorid": 1,
+            "score": 0,
+            "rpid": 0,
+            "comment": "Disposable old comment 3"
+          },
+          {
+            "id": "9004",
+            "tid": 14900,
+            "pid": 14903,
+            "author": "labmember",
+            "authorid": 2,
+            "score": 0,
+            "rpid": 0,
+            "comment": "Disposable sibling comment"
+          },
+          {
+            "id": "9006",
+            "tid": 14900,
+            "pid": 14902,
+            "author": "",
+            "authorid": -1,
+            "score": 0,
+            "rpid": 0,
+            "comment": "Clarity: <i>3.0</i> "
+          }
+        ],
+        "posts": [
+          {
+            "pid": 14901,
+            "authorid": 3,
+            "comment": 0,
+            "invisible": 0,
+            "message": "Disposable comment opener"
+          },
+          {
+            "pid": 14902,
+            "authorid": 3,
+            "comment": 1,
+            "invisible": 0,
+            "message": "Disposable commented reply"
+          },
+          {
+            "pid": 14903,
+            "authorid": 2,
+            "comment": 1,
+            "invisible": 0,
+            "message": "Disposable untouched reply"
+          }
+        ],
+        "thread": [
+          {
+            "tid": 14900,
+            "replies": 2,
+            "comments": 4
+          }
+        ],
+        "notices": [],
+        "credits": [
+          {
+            "uid": 1,
+            "extcredits1": 0,
+            "extcredits2": 2,
+            "posts": 0
+          },
+          {
+            "uid": 2,
+            "extcredits1": 0,
+            "extcredits2": 2,
+            "posts": 0
+          },
+          {
+            "uid": 3,
+            "extcredits1": 0,
+            "extcredits2": 2,
+            "posts": 0
+          }
+        ]
+      },
+      "after": {
+        "comments": [
+          {
+            "id": "9002",
+            "tid": 14900,
+            "pid": 14902,
+            "author": "labfounder",
+            "authorid": 1,
+            "score": 1,
+            "rpid": 0,
+            "comment": "Clarity: <i>2</i> <br />Disposable old comment 2"
+          },
+          {
+            "id": "9003",
+            "tid": 14900,
+            "pid": 14902,
+            "author": "labfounder",
+            "authorid": 1,
+            "score": 0,
+            "rpid": 0,
+            "comment": "Disposable old comment 3"
+          },
+          {
+            "id": "9004",
+            "tid": 14900,
+            "pid": 14903,
+            "author": "labmember",
+            "authorid": 2,
+            "score": 0,
+            "rpid": 0,
+            "comment": "Disposable sibling comment"
+          },
+          {
+            "id": "9006",
+            "tid": 14900,
+            "pid": 14902,
+            "author": "",
+            "authorid": -1,
+            "score": 0,
+            "rpid": 0,
+            "comment": "Clarity: <i>3.0</i> "
+          }
+        ],
+        "posts": [
+          {
+            "pid": 14901,
+            "authorid": 3,
+            "comment": 0,
+            "invisible": 0,
+            "message": "Disposable comment opener"
+          },
+          {
+            "pid": 14902,
+            "authorid": 3,
+            "comment": 1,
+            "invisible": 0,
+            "message": "Disposable commented reply"
+          },
+          {
+            "pid": 14903,
+            "authorid": 2,
+            "comment": 1,
+            "invisible": 0,
+            "message": "Disposable untouched reply"
+          }
+        ],
+        "thread": [
+          {
+            "tid": 14900,
+            "replies": 2,
+            "comments": 3
+          }
+        ],
+        "notices": [],
+        "credits": [
+          {
+            "uid": 1,
+            "extcredits1": 0,
+            "extcredits2": 2,
+            "posts": 0
+          },
+          {
+            "uid": 2,
+            "extcredits1": 0,
+            "extcredits2": 1,
+            "posts": 0
+          },
+          {
+            "uid": 3,
+            "extcredits1": 0,
+            "extcredits2": 2,
+            "posts": 0
+          }
+        ]
+      }
+    }
+  },
+  "installedRegressions": {
+    "sdk": "strict NodeNext, ES2023, types: [], noEmit",
+    "activity": 61,
+    "moderation": 110,
+    "members": 10,
+    "node": "v26.0.0",
+    "npm": "11.12.1"
+  }
+}

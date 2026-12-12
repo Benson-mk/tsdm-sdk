@@ -1,6 +1,6 @@
 import { unsupportedV4 } from "../v4-selection.js";
 import { answer, id, responseIssue, string } from "../activity-protocol.js";
-import type { ActivityClientOptions } from "../activity-client.js";
+import type { ModerationClientOptions } from "./types.js";
 import {
   noticeHost,
   numericId,
@@ -16,7 +16,7 @@ export const jsonWrite = (url: string) => query(url, { tsdmapp: "json" });
 export const validId = (value: unknown): value is string =>
   typeof value === "string" && /^[1-9]\d{0,17}$/.test(value);
 
-export function moderationHost(options: ActivityClientOptions) {
+export function moderationHost(options: ModerationClientOptions) {
   const { origin, session, current } = noticeHost({
     origin: options.origin,
     session: () => options.session(),
@@ -35,6 +35,7 @@ export function moderationHost(options: ActivityClientOptions) {
     owner: NoticeSession,
     effect = false,
     body?: string,
+    referer?: string,
   ) {
     if (!current(owner)) return { kind: "session-changed" } as const;
     let response;
@@ -42,13 +43,14 @@ export function moderationHost(options: ActivityClientOptions) {
       response = await options.transport.request(
         url,
         body === undefined
-          ? { method: "GET", fresh: true, effect, session: owner }
+          ? { method: "GET", fresh: true, effect, session: owner, ...(referer && { referer }) }
           : {
               method: "POST",
               fresh: true,
               effect: true,
               session: owner,
               body,
+              ...(referer && { referer }),
             },
       );
     } catch {
@@ -64,8 +66,9 @@ export function moderationHost(options: ActivityClientOptions) {
     owner: NoticeSession,
     effect = false,
     body?: string,
+    referer?: string,
   ) {
-    const result = await request(url, owner, effect, body);
+    const result = await request(url, owner, effect, body, referer);
     if (result.kind !== "response") return result;
     const { response } = result;
     if (response.url !== url || response.redirect !== "none")
@@ -91,7 +94,7 @@ export function moderationHost(options: ActivityClientOptions) {
         code: string(data.message_key) || "forum-refusal",
       } as const;
     }
-    return { kind: "answer", ...parsed } as const;
+    return { kind: "answer", contentType: response.contentType, ...parsed } as const;
   }
   return { origin, session, current, exchange, request };
 }

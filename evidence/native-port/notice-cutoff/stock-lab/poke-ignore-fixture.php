@@ -704,6 +704,19 @@ if ($arguments[1] === 'enable-pm') {
         DB::insert('forum_postcomment', ['id' => 9000 + $index, 'tid' => $tid, 'pid' => 14902, 'authorid' => 1,
             'author' => 'labfounder', 'comment' => 'Disposable old comment '.$index, 'dateline' => $time + $index]);
     }
+    if (in_array($arguments[2] ?? '', ['moderator-removal', 'moderator-removal-scores'], true)) {
+        DB::update('forum_postcomment', ['authorid' => 2, 'author' => 'labmember'], ['id' => 9001]);
+        DB::insert('forum_postcomment', ['id' => 9004, 'tid' => $tid, 'pid' => 14903, 'authorid' => 2,
+            'author' => 'labmember', 'comment' => 'Disposable sibling comment', 'dateline' => $time + 4]);
+        DB::update('forum_post', ['comment' => 1], ['pid' => 14903]);
+        DB::update('forum_thread', ['comments' => 4], ['tid' => $tid]);
+        if ($arguments[2] === 'moderator-removal-scores') {
+            DB::update('forum_postcomment', ['score' => 1, 'comment' => 'Clarity: <i>4</i> <br />Disposable old comment 1'], ['id' => 9001]);
+            DB::update('forum_postcomment', ['score' => 1, 'comment' => 'Clarity: <i>2</i> <br />Disposable old comment 2'], ['id' => 9002]);
+            DB::insert('forum_postcomment', ['id' => 9006, 'tid' => $tid, 'pid' => 14902, 'authorid' => -1,
+                'author' => '', 'comment' => 'Clarity: <i>3.0</i> ', 'dateline' => $time + 5]);
+        }
+    }
     echo json_encode(['fid' => $fid, 'group' => $group], JSON_THROW_ON_ERROR);
 } elseif ($arguments[1] === 'drop-native-post-comment-parent') {
     $parent = table_forum_postcomment::t()->fetch(9001);
@@ -712,6 +725,12 @@ if ($arguments[1] === 'enable-pm') {
     }
     table_forum_postcomment::t()->delete(9001);
     echo json_encode(['removed' => '9001'], JSON_THROW_ON_ERROR);
+} elseif ($arguments[1] === 'seed-native-moderator-comment-guest') {
+    DB::insert('forum_postcomment', ['id' => 9005, 'tid' => 14900, 'pid' => 14903, 'authorid' => 0,
+        'author' => '', 'comment' => 'Disposable guest bystander', 'dateline' => TIMESTAMP - 10]);
+    DB::query('UPDATE %t SET comments = comments + 1 WHERE tid = 14900', ['forum_thread']);
+    table_forum_postcache::t()->delete(14903);
+    echo json_encode(['id' => 9005], JSON_THROW_ON_ERROR);
 } elseif ($arguments[1] === 'observe-native-post-comment') {
     $comments = rows('SELECT id, tid, pid, author, authorid, score, rpid, dateline, comment FROM %t WHERE tid = 14900 ORDER BY id',
         'forum_postcomment', ['tid','pid','authorid','score','rpid','dateline']);

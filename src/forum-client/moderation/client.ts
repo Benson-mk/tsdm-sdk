@@ -3,6 +3,8 @@ import { id, record, rows, string } from "../activity-protocol.js";
 import { attr, descendants, label } from "../html.js";
 import { directOffer, qualifySplit, readPosterIp } from "./permissions.js";
 import { moderationReceipt } from "./receipts.js";
+import { reviewNativeCommentRemoval, submitNativeCommentRemoval } from "./native-comment-removal.js";
+import type { NativeReadOptions } from "../types.js";
 import type { NoticeSession } from "../notice-transport.js";
 import {
   moderationBody,
@@ -113,17 +115,29 @@ export function createModerationClient(options: ModerationClientOptions) {
       return { kind: "invalid-response" } as const;
     return { kind: "thread-types" as const, forumId, required, choices };
   }
-  const offers = new WeakMap<
-    ModerationForm,
-    { owner: NoticeSession; offer: OfferedModeration }
-  >();
+  type CommentReview = Extract<Awaited<ReturnType<typeof reviewNativeCommentRemoval>>, { kind: "native-comment-removal" }>;
+  const offers = new WeakMap<ModerationForm, {
+    owner: NoticeSession;
+    offer: OfferedModeration;
+    review?: CommentReview;
+  }>();
+  const commentSubmissions = new Set<string>();
   async function prepareModeration(
     intent: ModerationTarget,
+    { representation }: NativeReadOptions = {},
   ): Promise<ModerationPreparation> {
-    const target = selectTarget(intent);
+    const nativeOnly = representation === "native";
+    const target = selectTarget(intent, nativeOnly);
     if (!target) return { kind: "invalid-input" };
     const owner = host.session();
     if (!owner) return { kind: "refused", code: "login" };
+    if (nativeOnly) {
+      if (target.operation !== "delcomment") return { kind: "unsupported" };
+      const review = await reviewNativeCommentRemoval(host, owner, target);
+      if (review.kind !== "native-comment-removal") return review;
+      offers.set(review.offer.form, { owner, offer: review.offer, review });
+      return { kind: "moderation-form", form: review.offer.form };
+    }
     if (target.operation === "repair" || target.operation === "deleteattach") {
       const offer = await directOffer(host, owner, target);
       if ("kind" in offer) return offer;
@@ -215,11 +229,24 @@ export function createModerationClient(options: ModerationClientOptions) {
     const stored = offers.get(form);
     if (!stored) return { kind: "invalid-input" };
     if (approved !== true) return { kind: "not-confirmed" };
-    const { offer, owner } = stored;
+    const { offer, owner, review } = stored;
     if (!host.current(owner)) return { kind: "session-changed" };
     const body = moderationBody(offer, values);
     if (body === null) return { kind: "invalid-input" };
     offers.delete(form);
+    if (review) {
+      // A checked, disabled browser control describes a forum-enforced choice.
+      if (form.fields.some(field => field.name === "sendreasonpm" && field.required))
+        body.delete("sendreasonpm");
+      const key = `${form.target.threadIds[0]}:${form.target.postId}`;
+      if (commentSubmissions.has(key)) return { kind: "refused", code: "moderation-submission-in-progress" };
+      commentSubmissions.add(key);
+      try {
+        return await submitNativeCommentRemoval(host, owner, review, body);
+      } finally {
+        commentSubmissions.delete(key);
+      }
+    }
     const destination = body.get("copyto") ?? body.get("moveto");
     if (destination !== null) {
       if (

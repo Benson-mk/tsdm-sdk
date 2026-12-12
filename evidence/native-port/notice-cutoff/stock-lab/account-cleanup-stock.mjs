@@ -1,3 +1,4 @@
+import { nativeModeratorCommentInstalled } from "./native-moderator-comment-installed.mjs";
 import { nativePostCommentInstalled } from "./native-post-comment-installed.mjs";
 import { nativeNestedCommentResearch } from "./native-nested-comment-research.mjs";
 import { nativeMentionsInstalled } from "./native-mentions-installed.mjs";
@@ -42,6 +43,9 @@ export async function accountCleanupBaseline({ origin, founder, member, observer
   if (process.env.TSDM_NATIVE_STOCK_MODCP_EXACT_RECYCLE === "1") return modcpExactRecycleInstalled({ origin, founder, credentials, state });
   if (process.env.TSDM_NATIVE_STOCK_MODCP_POST_BIN === "1") return modcpPostBinInstalled({ founder, credentials, state });
   if (process.env.TSDM_NATIVE_STOCK_MODCP_THREAD_BIN === "1") return modcpThreadBinInstalled({ founder, credentials, state });
+  if (process.env.TSDM_NATIVE_STOCK_MODERATOR_COMMENT === "1") {
+    return nativeModeratorCommentInstalled({ origin, founder, observer, state });
+  }
   if (process.env.TSDM_NATIVE_STOCK_POST_COMMENT === "1") {
     if (process.env.TSDM_NATIVE_STOCK_NESTED_COMMENT === "1") {
       return nativeNestedCommentResearch({ origin, member, observer, state });

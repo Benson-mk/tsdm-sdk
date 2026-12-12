@@ -76,6 +76,12 @@ if [ -n "${TSDM_NATIVE_ACP_RESEARCH_PROFILE:-}" ]; then
     test "${TSDM_NATIVE_ACP_SDK_SESSION:-0}" = 1
     (cd "$TSDM_DISCUZ_UPSTREAM" && shasum -a 256 -c "$lab/member-profile-reset.stock.sha256") >&2
 fi
+if [ "${TSDM_NATIVE_STOCK_MODERATOR_COMMENT:-0}" = 1 ]; then
+    test "${TSDM_NATIVE_STOCK_ACCOUNT_CLEANUP:-0}" = 1
+    test "${TSDM_NATIVE_ACCOUNT_CLEANUP_PATCH:-0}" = 0
+    export TSDM_NATIVE_ACCOUNT_CLEANUP_PATCH=0
+    (cd "$TSDM_DISCUZ_UPSTREAM" && shasum -a 256 -c "$lab/moderator-comment.stock.sha256") >&2
+fi
 if [ "${TSDM_NATIVE_STOCK_POST_COMMENT:-0}" = 1 ]; then
     test "${TSDM_NATIVE_STOCK_ACCOUNT_CLEANUP:-0}" = 1
     (cd "$TSDM_DISCUZ_UPSTREAM" && shasum -a 256 -c "$lab/post-comment.stock.sha256") >&2
@@ -199,6 +205,7 @@ cp "$lab/consumer.mjs" "$lab/races.mjs" "$lab/notice-page-cases.mjs" "$lab/follo
 cp "$lab/member-clean-sdk-cases.mjs" "$lab/member-others-sdk-cases.mjs" "$lab/member-others-combined-cases.mjs" .
 cp "$lab/member-groups-live-cases.mjs" "$lab/member-restrictions-live-cases.mjs" "$lab/member-avatar-live-cases.mjs" "$lab/member-postcomments-live-cases.mjs" "$lab/member-credit-set-cases.mjs" "$lab/admin-reports-live-cases.mjs" "$lab/member-credit-reward-cases.mjs" "$lab/member-authored-posts-live-cases.mjs" .
 cp "$lab/native-post-comment-installed.mjs" "$lab/native-nested-comment-research.mjs" "$lab/native-report-roundtrip-installed.mjs" "$lab/native-single-rating-installed.mjs" "$lab/modcp-exact-recycle-installed.mjs" "$lab/modcp-post-bin-installed.mjs" "$lab/modcp-thread-bin-installed.mjs" "$lab/modcp-reports-installed.mjs" "$lab/modcp-authored-thread-installed.mjs" "$lab/modcp-pending-thread-installed.mjs" "$lab/modcp-pending-reply-installed.mjs" "$lab/modcp-registration-installed.mjs" "$lab/modcp-split-reply-installed.mjs" .
+cp "$lab/native-moderator-comment-installed.mjs" .
 cp "$lab/member-unarchive-research.mjs" .
 cp "$lab/native-mentions-installed.mjs" .
 npm install --offline --ignore-scripts --engine-strict --no-audit --no-fund --cache "$consumer/npm-cache" "$archive" >&2

@@ -82,6 +82,7 @@ const financialActions = ["removereward", "refund"];
 
 export function selectTarget(
   target: ModerationTarget,
+  nativeOnly = false,
 ): ModerationTarget | null {
   if (
     !target ||
@@ -103,7 +104,7 @@ export function selectTarget(
       ? !validId(target.attachmentId)
       : target.attachmentId !== undefined) ||
     (target.page !== undefined &&
-      (!["repair", "deleteattach"].includes(target.operation) ||
+      (!["repair", "deleteattach"].includes(target.operation) && !(nativeOnly && target.operation === "delcomment") ||
         !Number.isSafeInteger(target.page) ||
         target.page < 1)) ||
     (target.splitPages !== undefined &&
@@ -133,23 +134,25 @@ export function selectTarget(
     }),
   });
 }
-export function moderationWindow(origin: string, target: ModerationTarget) {
+export function moderationWindow(origin: string, target: ModerationTarget, nativeOnly = false) {
   const { operation, forumId: fid, postId: pid, commentId, undo } = target;
   const tid = target.threadIds[0]!;
   const info = descriptor(operation);
-  if (operation === "delcomment")
-    return jsonWrite(
-      forum(origin, {
-        mod: "topicadmin",
-        action: operation,
-        tid,
-        handlekey: "mods",
-        infloat: "yes",
-        nopost: "yes",
-        "topiclist[]": commentId!,
-        inajax: "1",
-      }),
-    );
+  if (operation === "delcomment") {
+    const url = forum(origin, {
+      mod: "topicadmin",
+      action: operation,
+      ...(nativeOnly && { fid }),
+      tid,
+      handlekey: "mods",
+      infloat: "yes",
+      nopost: "yes",
+      "topiclist[]": commentId!,
+      ...(nativeOnly && target.page && { page: String(target.page) }),
+      inajax: "1",
+    });
+    return nativeOnly ? url : jsonWrite(url);
+  }
   if (operation === "removerate")
     return jsonWrite(
       forum(origin, {
@@ -196,6 +199,7 @@ function submissionURL(
   source: string,
   target: ModerationTarget,
   structured: boolean,
+  nativeOnly: boolean,
 ) {
   const { group } = descriptor(target.operation);
   const rating = target.operation === "removerate";
@@ -219,7 +223,7 @@ function submissionURL(
     return null;
   return query(native.href, {
     inajax: "1",
-    tsdmapp: "json",
+    ...(!nativeOnly && { tsdmapp: "json" }),
     ...(structured && { tsdmv: "4" }),
   });
 }
@@ -491,8 +495,9 @@ function finish(
   fields: ModerationField[],
   context: string[],
   structured: boolean,
+  nativeOnly = false,
 ) {
-  const url = submissionURL(action, source, target, structured);
+  const url = submissionURL(action, source, target, structured, nativeOnly);
   const fixed = fixedFields(raw, source, target);
   if (!url || !fixed) return null;
   const { group, fields: expected } = descriptor(target.operation);
@@ -640,6 +645,7 @@ export function nativeForm(
   doc: Node,
   source: string,
   target: ModerationTarget,
+  nativeOnly = false,
 ) {
   const { group, fields: expected } = descriptor(target.operation);
   const name = group
@@ -709,6 +715,7 @@ export function nativeForm(
     fields,
     context,
     false,
+    nativeOnly,
   );
 }
 export function moderationBody(

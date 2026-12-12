@@ -46,6 +46,12 @@ Before requesting a v4 dialog, the client reads plugin `status` in the current m
 
 `acknowledged` means an operation-specific forum reply recognized for the request. Independently inspect the relevant thread, reply, board or records for current state before reporting it to others. `refused`, `redrawn` and `uncertain` require separate handling. A lost, redirected or unqualified reply can follow a completed action. Reconcile by reading current state and never automatically resubmit.
 
+## Remove a post comment through the native forum
+
+Prepare `delcomment` with `{ representation: "native" }` and an exact `forumId`, one `threadIds` entry, `postId` and `commentId`. The optional `page` locates the post in the thread. The SDK scans the comment pages independently, so the selected comment can be on a later page. Review the selected comment, its author and the offered reason and notification controls before submitting the original form with approval.
+
+The SDK refreshes the same post, list and form before the one approved POST. The transport forwards the request’s optional same-origin `referer` with the moderator’s ordinary session. Stock score cleanup can affect other comments by guests, so `guest-comment-bystander` refuses dispatch when such a row is present. `post-comment-removal` verification requires the selected ID absent and the other reviewed comment IDs and authors still present in the fresh list. Stock may change counts, credits, notifications and score summaries separately. An uncertain response requires a new review before another write.
+
 ## Direct Python requests
 
 Use one authenticated `requests.Session` with retries disabled. Query the exact thread or board and verify the current moderator, target and relevant permission. Match the displayed form to the operation and the selected targets. Keep only the action's reviewed controls from its current form. For an attachment, review the bound attachment and form hash on its exact edit page. Neither authentication cookies nor form hash values belong in shared evidence.

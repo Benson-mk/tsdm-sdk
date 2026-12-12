@@ -68,7 +68,8 @@ function commentRow(row: Element, source: URL, target: CommentTarget, page: numb
   const deletes = elements(footer).filter(node => node.tagName === "a" && !hiddenInMarkup(node) &&
     /^\s*modaction\('delcomment',/.test(attr(node, "onclick")));
   const deletionId = deletes[0] && /^\s*modaction\('delcomment',\s*([1-9]\d*)\)\s*;?\s*$/.exec(attr(deletes[0], "onclick"))?.[1];
-  if (deletes.length && (deletes.length !== 1 || !deletionId || (replyId && deletionId !== replyId))) return null;
+  if (deletes.length && (deletes.length !== 1 || !deletionId || (replyId && deletionId !== replyId) ||
+    attr(deletes[0]!, "href") !== "javascript:;" || !visibleLabel(deletes[0]))) return null;
   const id = replyId ?? deletionId;
   const exactTime = one(elements(footer).filter(node => node.tagName === "span" && !hiddenInMarkup(node) && attr(node, "title")));
   const time = exactTime ? attr(exactTime, "title") : children(footer).filter(node => !element(node)).map(text).join("")

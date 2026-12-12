@@ -1,6 +1,13 @@
-import type { ActivityClientOptions } from "../activity-client.js";
+import type { ActivityClientOptions, ActivityRequest } from "../activity-client.js";
 
-export type ModerationClientOptions = ActivityClientOptions;
+export interface ModerationClientOptions extends Omit<ActivityClientOptions, "transport"> {
+  transport: {
+    request(
+      url: string,
+      request: ActivityRequest & { readonly referer?: string },
+    ): ReturnType<ActivityClientOptions["transport"]["request"]>;
+  };
+}
 import type { ModerationOperation } from "./operations.js";
 export type { ModerationOperation } from "./operations.js";
 export interface ModerationTarget {
@@ -56,7 +63,12 @@ export type ModerationEffect =
   | ModerationFailure
   | { kind: "not-confirmed" }
   | { kind: "uncertain" | "redrawn"; target: ModerationTarget }
-  | { kind: "acknowledged"; target: ModerationTarget; code: string };
+  | {
+      kind: "acknowledged";
+      target: ModerationTarget;
+      code: string;
+      verification?: Readonly<{ kind: "post-comment-removal"; postId: string; commentId: string }>;
+    };
 
 export interface ModerationPostTarget {
   readonly forumId: string;
