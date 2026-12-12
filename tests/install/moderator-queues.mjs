@@ -704,7 +704,7 @@ const binRoute = (kind) => ({
 const nativeBin = (
   kind,
   ids,
-  { clear = false, next = false, fid = "10" } = {},
+  { clear = false, next = false, fid = "10", filtered = false } = {},
 ) => {
   const { action } = binRoute(kind);
   return `<script>var discuz_uid = '31';</script><ul class="tb"><li class="a"><a href="forum.php?mod=modcp&amp;action=${action}&amp;fid=${fid}">Bin</a></li></ul>
@@ -714,11 +714,11 @@ const nativeBin = (
   ${
     ids.length
       ? `<form method="post" id="moderate" action="forum.php?mod=modcp&amp;fid=${fid}&amp;action=${action}">
-  <input type="hidden" name="formhash" value="abcdef12"><input type="hidden" name="oldop" value="list"><input type="hidden" name="dosubmit" value="submit">
+  <input type="hidden" name="formhash" value="abcdef12"><input type="hidden" name="oldop" value="${filtered ? "search" : "list"}"><input type="hidden" name="dosubmit" value="submit">
   ${kind === "posts" ? `<input type="hidden" name="posttableid" value="0">` : ""}
-  <table>${ids.map((id) => `<tr><td><input type="checkbox" name="moderate[]" value="${id}"></td><td><a href="forum.php?mod=redirect&amp;goto=findpost&amp;ptid=801&amp;pid=${id}">fixture ${id}</a></td></tr>`).join("")}</table>
+  <table>${ids.map((id) => `<tr><td><input type="checkbox" name="moderate[]" value="${id}"></td><td><a href="${kind === "threads" ? `forum.php?mod=viewthread&amp;tid=${id}` : `forum.php?mod=redirect&amp;goto=findpost&amp;ptid=801&amp;pid=${id}`}">fixture ${id}</a></td><td><a href="home.php?mod=space&amp;uid=39">Fixture author</a></td></tr>`).join("")}</table>
   <button onclick="modthreads('restore')">Restore</button>${clear ? `<button onclick="modthreads('delete')">Delete</button>` : ""}</form>`
-      : `<p class="emp">No results</p>`
+      : `<p class="emp">${kind === "threads" ? "No related threads found" : "No results"}</p>`
   }
   ${next ? `<a class="nxt" href="forum.php?mod=modcp&amp;action=${action}&amp;fid=${fid}&amp;page=2">Next</a>` : ""}`;
 };
@@ -745,10 +745,12 @@ for (const [kind, selected] of [
     ]);
   const { client, calls } = controlled([
     nativeBin(kind, [selected]),
-    nativeBin(kind, [selected]),
+    nativeBin(kind, [selected], { filtered: kind === "threads" }),
+    ...(kind === "threads" ? [nativeBin(kind, [selected])] : []),
     nativeBin(kind, []),
     nativeBin(kind, []),
     nativeBin(kind, [selected], { clear: true }),
+    ...(kind === "threads" ? [nativeBin(kind, [selected], { clear: true })] : []),
     nativeBin(kind, []),
     nativeBin(kind, []),
   ]);
@@ -814,7 +816,8 @@ for (const [kind, selected] of [
         remainingIds: [],
         unknownIds: [],
       },
-      [read, search, apply("restore"), read, read, apply("delete"), read],
+      [read, search, ...(kind === "threads" ? [read] : []), apply("restore"), read, read,
+        ...(kind === "threads" ? [read] : []), apply("delete"), read],
     ],
   );
 }

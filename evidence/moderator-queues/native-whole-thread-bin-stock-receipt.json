@@ -1,0 +1,554 @@
+{
+  "archiveSHA256": "d95232ec50f9ade632fd15b1846693160aecaec7d8b49349fbe0f13e0315855b",
+  "discuzCommit": "e5ccfa4cb134981ed7de1f7c0cd8f455224e213c",
+  "inputSHA256": {
+    "evidence/moderator-queues/native-whole-thread-bin-stock.md": "317025105e0a98b8603a9e9d9dba2415209295a579a7e7e2db007d43497e1d6b",
+    "docs/moderator-queues.md": "2a578dd44913413f9c48e4e4664aab6d99e227fd58fb1f61cc9e633754e7484f",
+    "src/forum-client/moderator-panel/recycle.ts": "711d5dc677cf5497453debe8bbbbd728a3790ede5fdcdff11772883aea338856",
+    "tests/install/moderator-queues.mjs": "9387c9db60b76cf453677fcdc6d9aa9cd97e72162844d88205e490545c1a99c4",
+    "evidence/native-port/notice-cutoff/stock-lab/account-cleanup-stock.mjs": "d2a904cce3b1c14c21960afb7b255d11e1e4b93e35a8b4d408fd14c4a3593e4b",
+    "evidence/native-port/notice-cutoff/stock-lab/poke-ignore-fixture.php": "44defba6c9ab8436406c7051e0998979f628f8697fc91d2090e12af1c985c20e",
+    "evidence/native-port/notice-cutoff/stock-lab/replay.sh": "35d8fb90983413ec5b30d991affaa02148b05199b62a10bde7d426ee6195a23f",
+    "evidence/native-port/notice-cutoff/stock-lab/modcp-thread-bin.stock.sha256": "61cea53f4e8b1cadc6f1c47aa2ff2062fa05fd7f93eb63f0ddb12f7dfddcf255",
+    "evidence/native-port/notice-cutoff/stock-lab/modcp-thread-bin-installed.mjs": "cd0e938ba1670eff82829a984c1c875e4b4f90d3a340f3973f2ddd99e4e4aa81"
+  },
+  "checks": {
+    "node": "v26.0.0",
+    "moderatorQueueAndGuideResults": 41,
+    "nativeSearchAndDeletionResults": 46,
+    "installedPackageCheck": "passed",
+    "stockPostBinRegression": {
+      "cache": "sql-only",
+      "sdkRequests": 20,
+      "appAttempts": 0
+    }
+  },
+  "stock": [
+    {
+      "cache": "sql-only",
+      "sdkRequestCount": 16,
+      "appAttempts": 0,
+      "staleWriteRefused": true,
+      "discardedPurgeResponse": true,
+      "restore": {
+        "kind": "completed",
+        "confirmedIds": [
+          "12100"
+        ],
+        "remainingIds": [],
+        "unknownIds": []
+      },
+      "purge": {
+        "kind": "completed",
+        "confirmedIds": [
+          "12200"
+        ],
+        "remainingIds": [],
+        "unknownIds": []
+      },
+      "restoredPosts": [
+        12101,
+        12102,
+        12103,
+        12104,
+        12105,
+        12106,
+        12107,
+        12108,
+        12109,
+        12110,
+        12111,
+        12112,
+        12113,
+        12114,
+        12115,
+        12116,
+        12117,
+        12118,
+        12119,
+        12120,
+        12121,
+        12122,
+        12128,
+        12130
+      ],
+      "purgedPosts": [
+        12201,
+        12202,
+        12203,
+        12204,
+        12228,
+        12230
+      ],
+      "unselectedThread": 12300,
+      "threadsBefore": [
+        {
+          "tid": 12100,
+          "fid": 2,
+          "posttableid": 0,
+          "replies": 23,
+          "displayorder": -1,
+          "authorid": 3
+        },
+        {
+          "tid": 12200,
+          "fid": 2,
+          "posttableid": 1,
+          "replies": 5,
+          "displayorder": -1,
+          "authorid": 3
+        },
+        {
+          "tid": 12300,
+          "fid": 2,
+          "posttableid": 0,
+          "replies": 0,
+          "displayorder": -1,
+          "authorid": 3
+        }
+      ],
+      "threadsAfter": [
+        {
+          "tid": 12100,
+          "fid": 2,
+          "posttableid": 0,
+          "replies": 23,
+          "displayorder": 0,
+          "authorid": 3
+        },
+        {
+          "tid": 12300,
+          "fid": 2,
+          "posttableid": 0,
+          "replies": 0,
+          "displayorder": -1,
+          "authorid": 3
+        }
+      ],
+      "membersBefore": [
+        {
+          "uid": 1,
+          "extcredits2": 2,
+          "posts": 0,
+          "threads": 0
+        },
+        {
+          "uid": 2,
+          "extcredits2": 2,
+          "posts": 0,
+          "threads": 0
+        },
+        {
+          "uid": 3,
+          "extcredits2": 2,
+          "posts": 0,
+          "threads": 0
+        }
+      ],
+      "membersAfterRestore": [
+        {
+          "uid": 1,
+          "extcredits2": 2,
+          "posts": 0,
+          "threads": 0
+        },
+        {
+          "uid": 2,
+          "extcredits2": 24,
+          "posts": 22,
+          "threads": 0
+        },
+        {
+          "uid": 3,
+          "extcredits2": 5,
+          "posts": 2,
+          "threads": 1
+        }
+      ],
+      "membersAfterPurge": [
+        {
+          "uid": 1,
+          "extcredits2": 2,
+          "posts": 0,
+          "threads": 0
+        },
+        {
+          "uid": 2,
+          "extcredits2": 24,
+          "posts": 22,
+          "threads": 0
+        },
+        {
+          "uid": 3,
+          "extcredits2": 5,
+          "posts": 2,
+          "threads": 1
+        }
+      ],
+      "trace": [
+        {
+          "path": "/forum.php",
+          "query": {
+            "mod": "modcp",
+            "action": "home"
+          },
+          "status": 200,
+          "method": "GET",
+          "effect": false,
+          "dispatch": null
+        },
+        {
+          "path": "/forum.php",
+          "query": {
+            "mod": "modcp",
+            "action": "login"
+          },
+          "status": 302,
+          "method": "POST",
+          "effect": true,
+          "dispatch": null
+        },
+        {
+          "path": "/forum.php",
+          "query": {
+            "mod": "modcp",
+            "action": "home"
+          },
+          "status": 200,
+          "method": "GET",
+          "effect": false,
+          "dispatch": null
+        },
+        {
+          "path": "/forum.php",
+          "query": {
+            "mod": "modcp",
+            "action": "recyclebin",
+            "fid": "2"
+          },
+          "status": 200,
+          "method": "GET",
+          "effect": false,
+          "dispatch": null
+        },
+        {
+          "path": "/forum.php",
+          "query": {
+            "mod": "modcp",
+            "action": "recyclebin",
+            "fid": "2",
+            "page": "2"
+          },
+          "status": 200,
+          "method": "GET",
+          "effect": false,
+          "dispatch": null
+        },
+        {
+          "path": "/forum.php",
+          "query": {
+            "mod": "modcp",
+            "action": "recyclebin",
+            "fid": "2"
+          },
+          "status": 200,
+          "method": "GET",
+          "effect": false,
+          "dispatch": null
+        },
+        {
+          "path": "/forum.php",
+          "query": {
+            "mod": "modcp",
+            "action": "recyclebin",
+            "fid": "2"
+          },
+          "status": 200,
+          "method": "GET",
+          "effect": false,
+          "dispatch": null
+        },
+        {
+          "path": "/forum.php",
+          "query": {
+            "mod": "modcp",
+            "action": "recyclebin",
+            "op": "search"
+          },
+          "status": 200,
+          "method": "POST",
+          "effect": true,
+          "dispatch": null
+        },
+        {
+          "path": "/forum.php",
+          "query": {
+            "mod": "modcp",
+            "action": "recyclebin",
+            "fid": "2"
+          },
+          "status": 200,
+          "method": "GET",
+          "effect": false,
+          "dispatch": null
+        },
+        {
+          "path": "/forum.php",
+          "query": {
+            "mod": "modcp",
+            "action": "recyclebin",
+            "fid": "2",
+            "page": "2"
+          },
+          "status": 200,
+          "method": "GET",
+          "effect": false,
+          "dispatch": null
+        },
+        {
+          "path": "/forum.php",
+          "query": {
+            "mod": "modcp",
+            "action": "recyclebin",
+            "fid": "2",
+            "page": "1"
+          },
+          "status": 200,
+          "method": "POST",
+          "effect": true,
+          "dispatch": {
+            "id": "12100",
+            "op": "restore"
+          }
+        },
+        {
+          "path": "/forum.php",
+          "query": {
+            "mod": "modcp",
+            "action": "recyclebin",
+            "fid": "2"
+          },
+          "status": 200,
+          "method": "GET",
+          "effect": false,
+          "dispatch": null
+        },
+        {
+          "path": "/forum.php",
+          "query": {
+            "mod": "modcp",
+            "action": "recyclebin",
+            "fid": "2"
+          },
+          "status": 200,
+          "method": "GET",
+          "effect": false,
+          "dispatch": null
+        },
+        {
+          "path": "/forum.php",
+          "query": {
+            "mod": "modcp",
+            "action": "recyclebin",
+            "fid": "2"
+          },
+          "status": 200,
+          "method": "GET",
+          "effect": false,
+          "dispatch": null
+        },
+        {
+          "path": "/forum.php",
+          "query": {
+            "mod": "modcp",
+            "action": "recyclebin",
+            "fid": "2",
+            "page": "1"
+          },
+          "status": 200,
+          "method": "POST",
+          "effect": true,
+          "dispatch": {
+            "id": "12200",
+            "op": "delete"
+          }
+        },
+        {
+          "path": "/forum.php",
+          "query": {
+            "mod": "modcp",
+            "action": "recyclebin",
+            "fid": "2"
+          },
+          "status": 200,
+          "method": "GET",
+          "effect": false,
+          "dispatch": null
+        }
+      ]
+    },
+    {
+      "cache": "redis",
+      "sdkRequestCount": 16,
+      "appAttempts": 0,
+      "staleWriteRefused": true,
+      "discardedPurgeResponse": true,
+      "restore": {
+        "kind": "completed",
+        "confirmedIds": [
+          "12100"
+        ],
+        "remainingIds": [],
+        "unknownIds": []
+      },
+      "purge": {
+        "kind": "completed",
+        "confirmedIds": [
+          "12200"
+        ],
+        "remainingIds": [],
+        "unknownIds": []
+      },
+      "restoredPosts": [
+        12101,
+        12102,
+        12103,
+        12104,
+        12105,
+        12106,
+        12107,
+        12108,
+        12109,
+        12110,
+        12111,
+        12112,
+        12113,
+        12114,
+        12115,
+        12116,
+        12117,
+        12118,
+        12119,
+        12120,
+        12121,
+        12122,
+        12128,
+        12130
+      ],
+      "purgedPosts": [
+        12201,
+        12202,
+        12203,
+        12204,
+        12228,
+        12230
+      ],
+      "unselectedThread": 12300,
+      "threadsBefore": [
+        {
+          "tid": 12100,
+          "fid": 2,
+          "posttableid": 0,
+          "replies": 23,
+          "displayorder": -1,
+          "authorid": 3
+        },
+        {
+          "tid": 12200,
+          "fid": 2,
+          "posttableid": 1,
+          "replies": 5,
+          "displayorder": -1,
+          "authorid": 3
+        },
+        {
+          "tid": 12300,
+          "fid": 2,
+          "posttableid": 0,
+          "replies": 0,
+          "displayorder": -1,
+          "authorid": 3
+        }
+      ],
+      "threadsAfter": [
+        {
+          "tid": 12100,
+          "fid": 2,
+          "posttableid": 0,
+          "replies": 23,
+          "displayorder": 0,
+          "authorid": 3
+        },
+        {
+          "tid": 12300,
+          "fid": 2,
+          "posttableid": 0,
+          "replies": 0,
+          "displayorder": -1,
+          "authorid": 3
+        }
+      ],
+      "membersBefore": [
+        {
+          "uid": 1,
+          "extcredits2": 2,
+          "posts": 0,
+          "threads": 0
+        },
+        {
+          "uid": 2,
+          "extcredits2": 2,
+          "posts": 0,
+          "threads": 0
+        },
+        {
+          "uid": 3,
+          "extcredits2": 2,
+          "posts": 0,
+          "threads": 0
+        }
+      ],
+      "membersAfterRestore": [
+        {
+          "uid": 1,
+          "extcredits2": 2,
+          "posts": 0,
+          "threads": 0
+        },
+        {
+          "uid": 2,
+          "extcredits2": 24,
+          "posts": 22,
+          "threads": 0
+        },
+        {
+          "uid": 3,
+          "extcredits2": 5,
+          "posts": 2,
+          "threads": 1
+        }
+      ],
+      "membersAfterPurge": [
+        {
+          "uid": 1,
+          "extcredits2": 2,
+          "posts": 0,
+          "threads": 0
+        },
+        {
+          "uid": 2,
+          "extcredits2": 24,
+          "posts": 22,
+          "threads": 0
+        },
+        {
+          "uid": 3,
+          "extcredits2": 5,
+          "posts": 2,
+          "threads": 1
+        }
+      ],
+      "sameNativeRequestTraceAsSQL": true
+    }
+  ]
+}

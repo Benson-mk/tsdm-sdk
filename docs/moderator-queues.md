@@ -26,6 +26,12 @@ Use `readSearch(kind, forumId, { representation: "native" })` for ordinary ModCP
 
 `search` sends one confirmed GET to the ordinary route. It changes temporary server-side search state. For replies with more pages, use `readSearchResults` with a page number the forum has offered on a previously seen page for that search. Threads share one slot. Posts have separate slots per board and post table. The SDK invalidates local handles when a search may replace their slot and checks the returned filters, count and page on continuation. Another session or browser tab can replace the server slot with the same visible evidence. On stock Discuz, the thread-type choice can disappear from the page 2 form even when the stored result remains valid.
 
+### Native whole-thread bin
+
+Use `readRecycleBin("threads", forumId, pageNumber, "native")` to open the exact board’s thread bin with its native viewer identity. The SDK qualifies the visible thread and author links and any next-page control. It follows the same fresh selection and readback flow as the explicit post archive bin.
+
+Review the whole-thread effect before confirming. Stock restore returns the thread and its posts to ordinary visibility and can award posting credits. Stock purge deletes the thread and its posts. Verify moderation outcomes from the scoped bin and use separate evidence for visibility, storage, and credits.
+
 ### Native post archive bins
 
 To read a specific post table, call `readRecycleBin("posts", forumId, pageNumber, "native", postTableId)`. Use `"0"` for the base table or an ID the forum offers. The returned `page.postTableId` identifies the qualified table, including an empty bin. The SDK keeps this table in every direct list request, confirmed `searchRecycleBin` POST, and restore or purge form. Follow `page.hasNext` for unfiltered pagination.

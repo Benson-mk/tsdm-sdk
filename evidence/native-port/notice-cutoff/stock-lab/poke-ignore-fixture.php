@@ -259,6 +259,34 @@ if ($arguments[1] === 'enable-pm') {
             'lastposter' => 'labmember'], ['tid' => $base]);
     }
     echo '{}';
+} elseif ($arguments[1] === 'seed-native-modcp-thread-bin') {
+    require_once libfile('function/cache');
+    table_common_setting::t()->update_setting('topicperpage', 2);
+    updatecache('setting');
+    $fid = (int)$arguments[2];
+    DB::update('forum_thread', ['displayorder' => -1, 'subject' => 'Disposable restore-target thread'], ['tid' => 12100]);
+    DB::update('forum_thread', ['displayorder' => -1, 'lastpost' => 1577836900], ['tid' => 12200]);
+    DB::update('forum_post', ['invisible' => -1], ['tid' => 12100]);
+    DB::update('forum_post_1', ['invisible' => -1], ['tid' => 12200]);
+    DB::insert('forum_thread', ['tid' => 12300, 'fid' => $fid, 'posttableid' => 0, 'authorid' => 3,
+        'author' => 'labthird', 'subject' => 'Disposable unrelated recycled thread', 'dateline' => 1577837000,
+        'lastpost' => 1577837000, 'displayorder' => -1]);
+    DB::insert('forum_post', ['pid' => 12301, 'fid' => $fid, 'tid' => 12300, 'position' => 1, 'first' => 1, 'authorid' => 3,
+        'author' => 'labthird', 'subject' => 'Disposable bystander', 'message' => 'Disposable bystander opener.',
+        'premsg' => '', 'bestanswer' => 0, 'dateline' => 1577837000, 'invisible' => -1]);
+    echo '{}';
+} elseif (in_array($arguments[1], ['hide-native-modcp-thread-bin-target', 'return-native-modcp-thread-bin-target'], true)) {
+    $flag = $arguments[1] === 'hide-native-modcp-thread-bin-target' ? -2 : -1;
+    DB::update('forum_thread', ['displayorder' => $flag], ['tid' => 12300]);
+    echo '{}';
+} elseif ($arguments[1] === 'observe-native-modcp-thread-bin') {
+    $threads = rows('SELECT tid, fid, posttableid, replies, displayorder, authorid FROM %t WHERE tid IN (12100,12200,12300) ORDER BY tid',
+        'forum_thread', ['tid','fid','posttableid','replies','displayorder','authorid']);
+    $postFields = ['pid','tid','fid','authorid','first','invisible'];
+    $base = rows('SELECT pid, tid, fid, authorid, first, invisible FROM %t WHERE tid IN (12100,12200,12300) ORDER BY pid', 'forum_post', $postFields);
+    $split = rows('SELECT pid, tid, fid, authorid, first, invisible FROM %t WHERE tid IN (12100,12200,12300) ORDER BY pid', 'forum_post_1', $postFields);
+    $credit = rows('SELECT uid, extcredits2, posts, threads FROM %t WHERE uid IN (1,2,3) ORDER BY uid', 'common_member_count', ['uid','extcredits2','posts','threads']);
+    echo json_encode(['threads' => $threads, 'posts' => [...$base, ...$split], 'credit' => $credit], JSON_THROW_ON_ERROR);
 } elseif ($arguments[1] === 'seed-native-modcp-post-bin') {
     require_once libfile('function/cache');
     table_common_setting::t()->update_setting('topicperpage', 2);
