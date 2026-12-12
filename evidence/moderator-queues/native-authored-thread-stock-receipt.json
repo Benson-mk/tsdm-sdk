@@ -1,0 +1,1450 @@
+{
+  "archiveSHA256": "2989b1140d6f25ace8fea8d3aeef2282f632af9e65c0158047e06fbd88690bc6",
+  "discuzCommit": "e5ccfa4cb134981ed7de1f7c0cd8f455224e213c",
+  "replaySHA256": {
+    "replay.sh": "f1b859b585bfb856a1ff3319d162290215c59c89ec474c25fe810eda0fabfc1d",
+    "modcp-authored-thread.stock.sha256": "6732f92e48488da8df5cc50b6f6e71e72f231bd892b6d61ba6fe29534feed9ac",
+    "modcp-authored-thread-installed.mjs": "7ec19ea87d3c0100f961a4b6a93dcaa8939c79c94c6fa34eb4c26df4790f1701",
+    "poke-ignore-fixture.php": "8b2698e917932a1a43431bb8df6b6dc6780a509d990f82d59b8eba062bce50a8",
+    "account-cleanup-stock.mjs": "309683477d750ab5ee25b6455777b64370aa56edb76fa64367521024eb690cb4"
+  },
+  "nativeReplyRegression": {
+    "cache": "sql-only",
+    "appAttempts": 0,
+    "requests": 28,
+    "observations": [
+      [
+        {
+          "postId": "12102",
+          "threadId": "12100",
+          "forumId": "2",
+          "subject": "Disposable authored posts 0",
+          "role": "reply",
+          "state": "recycled"
+        }
+      ],
+      [
+        {
+          "postId": "12202",
+          "threadId": "12200",
+          "forumId": "2",
+          "subject": "Disposable authored posts 1",
+          "role": "reply",
+          "state": "recycled"
+        }
+      ]
+    ]
+  },
+  "stock": {
+    "sql-only": {
+      "requests": [
+        {
+          "caller": "sdk",
+          "method": "GET",
+          "route": "/forum.php?mod=modcp&action=home",
+          "status": 200,
+          "effect": false,
+          "dispatch": null
+        },
+        {
+          "caller": "sdk",
+          "method": "POST",
+          "route": "/forum.php?mod=modcp&action=login",
+          "status": 302,
+          "effect": true,
+          "dispatch": null
+        },
+        {
+          "caller": "sdk",
+          "method": "GET",
+          "route": "/forum.php?mod=modcp&action=home",
+          "status": 200,
+          "effect": false,
+          "dispatch": null
+        },
+        {
+          "caller": "sdk",
+          "method": "GET",
+          "route": "/forum.php?mod=modcp&action=recyclebin&fid=2",
+          "status": 200,
+          "effect": false,
+          "dispatch": null
+        },
+        {
+          "caller": "sdk",
+          "method": "GET",
+          "route": "/forum.php?mod=modcp&action=thread&op=post&fid=2",
+          "status": 200,
+          "effect": false,
+          "dispatch": null
+        },
+        {
+          "caller": "sdk",
+          "method": "GET",
+          "route": "/forum.php?mod=modcp&action=thread&op=post&do=search&searchsubmit=true&fid=2&posttableid=1&threadoption=1&users=labthird&starttime=2019-12-30&endtime=2020-01-01",
+          "status": 200,
+          "effect": true,
+          "dispatch": null
+        },
+        {
+          "caller": "sdk",
+          "method": "GET",
+          "route": "/forum.php?mod=redirect&goto=findpost&pid=12201&ptid=12200",
+          "status": 301,
+          "effect": false,
+          "dispatch": null
+        },
+        {
+          "caller": "sdk",
+          "method": "GET",
+          "route": "/forum.php?mod=viewthread&tid=12200&page=1",
+          "status": 200,
+          "effect": false,
+          "dispatch": null
+        },
+        {
+          "caller": "sdk",
+          "method": "GET",
+          "route": "/forum.php?mod=redirect&goto=findpost&pid=12201&ptid=12200",
+          "status": 301,
+          "effect": false,
+          "dispatch": null
+        },
+        {
+          "caller": "sdk",
+          "method": "GET",
+          "route": "/forum.php?mod=viewthread&tid=12200&page=1",
+          "status": 200,
+          "effect": false,
+          "dispatch": null
+        },
+        {
+          "caller": "sdk",
+          "method": "GET",
+          "route": "/forum.php?mod=modcp&action=thread&op=post&fid=2&do=list&posttableid=1&page=1",
+          "status": 200,
+          "effect": false,
+          "dispatch": null
+        },
+        {
+          "caller": "sdk",
+          "method": "POST",
+          "route": "/forum.php?mod=modcp&action=thread&op=post",
+          "status": 200,
+          "effect": true,
+          "dispatch": {
+            "tid": 12200,
+            "pid": 12201,
+            "threadTable": "0",
+            "postTable": "1"
+          }
+        },
+        {
+          "caller": "sdk",
+          "method": "GET",
+          "route": "/forum.php?mod=viewthread&tid=12200",
+          "status": 404,
+          "effect": false,
+          "dispatch": null
+        },
+        {
+          "caller": "sdk",
+          "method": "GET",
+          "route": "/forum.php?mod=redirect&goto=findpost&pid=12201&ptid=12200",
+          "status": 301,
+          "effect": false,
+          "dispatch": null
+        },
+        {
+          "caller": "sdk",
+          "method": "GET",
+          "route": "/forum.php?mod=modcp&action=recyclebin&fid=2",
+          "status": 200,
+          "effect": false,
+          "dispatch": null
+        },
+        {
+          "caller": "sdk",
+          "method": "GET",
+          "route": "/forum.php?mod=modcp&action=recyclebin&fid=2",
+          "status": 200,
+          "effect": false,
+          "dispatch": null
+        },
+        {
+          "caller": "sdk",
+          "method": "GET",
+          "route": "/forum.php?mod=modcp&action=thread&op=post&fid=2",
+          "status": 200,
+          "effect": false,
+          "dispatch": null
+        },
+        {
+          "caller": "sdk",
+          "method": "GET",
+          "route": "/forum.php?mod=modcp&action=thread&op=post&do=search&searchsubmit=true&fid=2&posttableid=0&threadoption=1&users=labthird&starttime=2019-12-30&endtime=2020-01-01",
+          "status": 200,
+          "effect": true,
+          "dispatch": null
+        },
+        {
+          "caller": "stock-form-control",
+          "method": "POST",
+          "route": "/forum.php?mod=modcp&action=thread&op=post",
+          "status": 200,
+          "effect": true,
+          "dispatch": {
+            "tid": 12100,
+            "pid": 12101,
+            "threadTable": "1",
+            "postTable": "0"
+          }
+        },
+        {
+          "caller": "sdk",
+          "method": "GET",
+          "route": "/forum.php?mod=modcp&action=recyclebin&fid=2",
+          "status": 200,
+          "effect": false,
+          "dispatch": null
+        }
+      ],
+      "appAttempts": 0,
+      "selectedBoard": "2",
+      "primaryResult": {
+        "kind": "completed",
+        "observations": [
+          {
+            "postId": "12201",
+            "threadId": "12200",
+            "forumId": "2",
+            "subject": "Disposable authored posts 1",
+            "role": "opening-post",
+            "state": "recycled"
+          }
+        ],
+        "confirmedIds": [
+          "12201"
+        ],
+        "remainingIds": [],
+        "unknownIds": []
+      },
+      "archivedSearch": {
+        "kind": "uncertain"
+      },
+      "stockArchivedFormStatus": 200,
+      "independentVisible": {
+        "before": [
+          {
+            "tid": 12200,
+            "status": 200,
+            "opener": true,
+            "hops": [
+              {
+                "route": "/forum.php?mod=viewthread&tid=12200",
+                "status": 302
+              }
+            ]
+          },
+          {
+            "tid": 12100,
+            "status": 200,
+            "opener": true,
+            "hops": [
+              {
+                "route": "/forum.php?mod=viewthread&tid=12100",
+                "status": 302
+              }
+            ]
+          },
+          {
+            "tid": 12300,
+            "status": 200,
+            "opener": true,
+            "hops": []
+          }
+        ],
+        "primary": {
+          "tid": 12200,
+          "status": 404,
+          "opener": false,
+          "hops": []
+        },
+        "final": [
+          {
+            "tid": 12100,
+            "status": 200,
+            "opener": false,
+            "hops": []
+          },
+          {
+            "tid": 12300,
+            "status": 200,
+            "opener": true,
+            "hops": []
+          }
+        ]
+      },
+      "wholeThreadBin": {
+        "afterPrimary": [
+          [
+            "12200",
+            "3"
+          ]
+        ],
+        "afterArchive": [
+          [
+            "12200",
+            "3"
+          ]
+        ]
+      },
+      "sdkRequests": 19,
+      "stockControlRequests": 1,
+      "threads": {
+        "baseline": [
+          {
+            "table": "0",
+            "tid": 12200,
+            "fid": 2,
+            "posttableid": 1,
+            "displayorder": 0,
+            "digest": 0,
+            "moderated": 0,
+            "authorid": 3
+          },
+          {
+            "table": "0",
+            "tid": 12300,
+            "fid": 2,
+            "posttableid": 0,
+            "displayorder": 0,
+            "digest": 0,
+            "moderated": 0,
+            "authorid": 3
+          },
+          {
+            "table": "1",
+            "tid": 12100,
+            "fid": 2,
+            "posttableid": 0,
+            "displayorder": 0,
+            "digest": 0,
+            "moderated": 0,
+            "authorid": 3
+          }
+        ],
+        "afterPrimary": [
+          {
+            "table": "0",
+            "tid": 12200,
+            "fid": 2,
+            "posttableid": 1,
+            "displayorder": -1,
+            "digest": 0,
+            "moderated": 1,
+            "authorid": 3
+          },
+          {
+            "table": "0",
+            "tid": 12300,
+            "fid": 2,
+            "posttableid": 0,
+            "displayorder": 0,
+            "digest": 0,
+            "moderated": 0,
+            "authorid": 3
+          },
+          {
+            "table": "1",
+            "tid": 12100,
+            "fid": 2,
+            "posttableid": 0,
+            "displayorder": 0,
+            "digest": 0,
+            "moderated": 0,
+            "authorid": 3
+          }
+        ],
+        "afterArchive": [
+          {
+            "table": "0",
+            "tid": 12200,
+            "fid": 2,
+            "posttableid": 1,
+            "displayorder": -1,
+            "digest": 0,
+            "moderated": 1,
+            "authorid": 3
+          },
+          {
+            "table": "0",
+            "tid": 12300,
+            "fid": 2,
+            "posttableid": 0,
+            "displayorder": 0,
+            "digest": 0,
+            "moderated": 0,
+            "authorid": 3
+          },
+          {
+            "table": "1",
+            "tid": 12100,
+            "fid": 2,
+            "posttableid": 0,
+            "displayorder": 0,
+            "digest": 0,
+            "moderated": 0,
+            "authorid": 3
+          }
+        ]
+      },
+      "postStates": [
+        {
+          "pid": 12101,
+          "tid": 12100,
+          "table": "0",
+          "first": 1,
+          "authorid": 3,
+          "before": 0,
+          "afterPrimary": 0,
+          "afterArchive": -1
+        },
+        {
+          "pid": 12102,
+          "tid": 12100,
+          "table": "0",
+          "first": 0,
+          "authorid": 2,
+          "before": -5,
+          "afterPrimary": -5,
+          "afterArchive": -1
+        },
+        {
+          "pid": 12103,
+          "tid": 12100,
+          "table": "0",
+          "first": 0,
+          "authorid": 2,
+          "before": 0,
+          "afterPrimary": 0,
+          "afterArchive": -1
+        },
+        {
+          "pid": 12104,
+          "tid": 12100,
+          "table": "0",
+          "first": 0,
+          "authorid": 2,
+          "before": 0,
+          "afterPrimary": 0,
+          "afterArchive": -1
+        },
+        {
+          "pid": 12105,
+          "tid": 12100,
+          "table": "0",
+          "first": 0,
+          "authorid": 2,
+          "before": 0,
+          "afterPrimary": 0,
+          "afterArchive": -1
+        },
+        {
+          "pid": 12106,
+          "tid": 12100,
+          "table": "0",
+          "first": 0,
+          "authorid": 2,
+          "before": 0,
+          "afterPrimary": 0,
+          "afterArchive": -1
+        },
+        {
+          "pid": 12107,
+          "tid": 12100,
+          "table": "0",
+          "first": 0,
+          "authorid": 2,
+          "before": 0,
+          "afterPrimary": 0,
+          "afterArchive": -1
+        },
+        {
+          "pid": 12108,
+          "tid": 12100,
+          "table": "0",
+          "first": 0,
+          "authorid": 2,
+          "before": 0,
+          "afterPrimary": 0,
+          "afterArchive": -1
+        },
+        {
+          "pid": 12109,
+          "tid": 12100,
+          "table": "0",
+          "first": 0,
+          "authorid": 2,
+          "before": 0,
+          "afterPrimary": 0,
+          "afterArchive": -1
+        },
+        {
+          "pid": 12110,
+          "tid": 12100,
+          "table": "0",
+          "first": 0,
+          "authorid": 2,
+          "before": 0,
+          "afterPrimary": 0,
+          "afterArchive": -1
+        },
+        {
+          "pid": 12111,
+          "tid": 12100,
+          "table": "0",
+          "first": 0,
+          "authorid": 2,
+          "before": 0,
+          "afterPrimary": 0,
+          "afterArchive": -1
+        },
+        {
+          "pid": 12112,
+          "tid": 12100,
+          "table": "0",
+          "first": 0,
+          "authorid": 2,
+          "before": 0,
+          "afterPrimary": 0,
+          "afterArchive": -1
+        },
+        {
+          "pid": 12113,
+          "tid": 12100,
+          "table": "0",
+          "first": 0,
+          "authorid": 2,
+          "before": 0,
+          "afterPrimary": 0,
+          "afterArchive": -1
+        },
+        {
+          "pid": 12114,
+          "tid": 12100,
+          "table": "0",
+          "first": 0,
+          "authorid": 2,
+          "before": 0,
+          "afterPrimary": 0,
+          "afterArchive": -1
+        },
+        {
+          "pid": 12115,
+          "tid": 12100,
+          "table": "0",
+          "first": 0,
+          "authorid": 2,
+          "before": 0,
+          "afterPrimary": 0,
+          "afterArchive": -1
+        },
+        {
+          "pid": 12116,
+          "tid": 12100,
+          "table": "0",
+          "first": 0,
+          "authorid": 2,
+          "before": 0,
+          "afterPrimary": 0,
+          "afterArchive": -1
+        },
+        {
+          "pid": 12117,
+          "tid": 12100,
+          "table": "0",
+          "first": 0,
+          "authorid": 2,
+          "before": 0,
+          "afterPrimary": 0,
+          "afterArchive": -1
+        },
+        {
+          "pid": 12118,
+          "tid": 12100,
+          "table": "0",
+          "first": 0,
+          "authorid": 2,
+          "before": 0,
+          "afterPrimary": 0,
+          "afterArchive": -1
+        },
+        {
+          "pid": 12119,
+          "tid": 12100,
+          "table": "0",
+          "first": 0,
+          "authorid": 2,
+          "before": 0,
+          "afterPrimary": 0,
+          "afterArchive": -1
+        },
+        {
+          "pid": 12120,
+          "tid": 12100,
+          "table": "0",
+          "first": 0,
+          "authorid": 2,
+          "before": 0,
+          "afterPrimary": 0,
+          "afterArchive": -1
+        },
+        {
+          "pid": 12121,
+          "tid": 12100,
+          "table": "0",
+          "first": 0,
+          "authorid": 2,
+          "before": 0,
+          "afterPrimary": 0,
+          "afterArchive": -1
+        },
+        {
+          "pid": 12122,
+          "tid": 12100,
+          "table": "0",
+          "first": 0,
+          "authorid": 2,
+          "before": 0,
+          "afterPrimary": 0,
+          "afterArchive": -1
+        },
+        {
+          "pid": 12128,
+          "tid": 12100,
+          "table": "0",
+          "first": 0,
+          "authorid": 3,
+          "before": 0,
+          "afterPrimary": 0,
+          "afterArchive": -1
+        },
+        {
+          "pid": 12130,
+          "tid": 12100,
+          "table": "0",
+          "first": 0,
+          "authorid": 2,
+          "before": 0,
+          "afterPrimary": 0,
+          "afterArchive": -1
+        },
+        {
+          "pid": 12301,
+          "tid": 12300,
+          "table": "0",
+          "first": 1,
+          "authorid": 3,
+          "before": 0,
+          "afterPrimary": 0,
+          "afterArchive": 0
+        },
+        {
+          "pid": 12201,
+          "tid": 12200,
+          "table": "1",
+          "first": 1,
+          "authorid": 3,
+          "before": 0,
+          "afterPrimary": -1,
+          "afterArchive": -1
+        },
+        {
+          "pid": 12202,
+          "tid": 12200,
+          "table": "1",
+          "first": 0,
+          "authorid": 2,
+          "before": -5,
+          "afterPrimary": -1,
+          "afterArchive": -1
+        },
+        {
+          "pid": 12203,
+          "tid": 12200,
+          "table": "1",
+          "first": 0,
+          "authorid": 2,
+          "before": 0,
+          "afterPrimary": -1,
+          "afterArchive": -1
+        },
+        {
+          "pid": 12204,
+          "tid": 12200,
+          "table": "1",
+          "first": 0,
+          "authorid": 2,
+          "before": 0,
+          "afterPrimary": -1,
+          "afterArchive": -1
+        },
+        {
+          "pid": 12228,
+          "tid": 12200,
+          "table": "1",
+          "first": 0,
+          "authorid": 3,
+          "before": 0,
+          "afterPrimary": -1,
+          "afterArchive": -1
+        },
+        {
+          "pid": 12230,
+          "tid": 12200,
+          "table": "1",
+          "first": 0,
+          "authorid": 2,
+          "before": 0,
+          "afterPrimary": -1,
+          "afterArchive": -1
+        }
+      ],
+      "removedPosts": [],
+      "balancesAndCounters": [
+        {
+          "uid": 1,
+          "extcredits1": 0,
+          "extcredits2": 2,
+          "posts": 0,
+          "threads": 0
+        },
+        {
+          "uid": 2,
+          "extcredits1": 0,
+          "extcredits2": 2,
+          "posts": 0,
+          "threads": 0
+        },
+        {
+          "uid": 3,
+          "extcredits1": 0,
+          "extcredits2": 2,
+          "posts": 0,
+          "threads": 0
+        }
+      ],
+      "recycleBeforeAndAfter": [
+        1,
+        1,
+        1
+      ]
+    },
+    "redis": {
+      "requests": [
+        {
+          "caller": "sdk",
+          "method": "GET",
+          "route": "/forum.php?mod=modcp&action=home",
+          "status": 200,
+          "effect": false,
+          "dispatch": null
+        },
+        {
+          "caller": "sdk",
+          "method": "POST",
+          "route": "/forum.php?mod=modcp&action=login",
+          "status": 302,
+          "effect": true,
+          "dispatch": null
+        },
+        {
+          "caller": "sdk",
+          "method": "GET",
+          "route": "/forum.php?mod=modcp&action=home",
+          "status": 200,
+          "effect": false,
+          "dispatch": null
+        },
+        {
+          "caller": "sdk",
+          "method": "GET",
+          "route": "/forum.php?mod=modcp&action=recyclebin&fid=2",
+          "status": 200,
+          "effect": false,
+          "dispatch": null
+        },
+        {
+          "caller": "sdk",
+          "method": "GET",
+          "route": "/forum.php?mod=modcp&action=thread&op=post&fid=2",
+          "status": 200,
+          "effect": false,
+          "dispatch": null
+        },
+        {
+          "caller": "sdk",
+          "method": "GET",
+          "route": "/forum.php?mod=modcp&action=thread&op=post&do=search&searchsubmit=true&fid=2&posttableid=1&threadoption=1&users=labthird&starttime=2019-12-30&endtime=2020-01-01",
+          "status": 200,
+          "effect": true,
+          "dispatch": null
+        },
+        {
+          "caller": "sdk",
+          "method": "GET",
+          "route": "/forum.php?mod=redirect&goto=findpost&pid=12201&ptid=12200",
+          "status": 301,
+          "effect": false,
+          "dispatch": null
+        },
+        {
+          "caller": "sdk",
+          "method": "GET",
+          "route": "/forum.php?mod=viewthread&tid=12200&page=1",
+          "status": 200,
+          "effect": false,
+          "dispatch": null
+        },
+        {
+          "caller": "sdk",
+          "method": "GET",
+          "route": "/forum.php?mod=redirect&goto=findpost&pid=12201&ptid=12200",
+          "status": 301,
+          "effect": false,
+          "dispatch": null
+        },
+        {
+          "caller": "sdk",
+          "method": "GET",
+          "route": "/forum.php?mod=viewthread&tid=12200&page=1",
+          "status": 200,
+          "effect": false,
+          "dispatch": null
+        },
+        {
+          "caller": "sdk",
+          "method": "GET",
+          "route": "/forum.php?mod=modcp&action=thread&op=post&fid=2&do=list&posttableid=1&page=1",
+          "status": 200,
+          "effect": false,
+          "dispatch": null
+        },
+        {
+          "caller": "sdk",
+          "method": "POST",
+          "route": "/forum.php?mod=modcp&action=thread&op=post",
+          "status": 200,
+          "effect": true,
+          "dispatch": {
+            "tid": 12200,
+            "pid": 12201,
+            "threadTable": "0",
+            "postTable": "1"
+          }
+        },
+        {
+          "caller": "sdk",
+          "method": "GET",
+          "route": "/forum.php?mod=viewthread&tid=12200",
+          "status": 404,
+          "effect": false,
+          "dispatch": null
+        },
+        {
+          "caller": "sdk",
+          "method": "GET",
+          "route": "/forum.php?mod=redirect&goto=findpost&pid=12201&ptid=12200",
+          "status": 301,
+          "effect": false,
+          "dispatch": null
+        },
+        {
+          "caller": "sdk",
+          "method": "GET",
+          "route": "/forum.php?mod=modcp&action=recyclebin&fid=2",
+          "status": 200,
+          "effect": false,
+          "dispatch": null
+        },
+        {
+          "caller": "sdk",
+          "method": "GET",
+          "route": "/forum.php?mod=modcp&action=recyclebin&fid=2",
+          "status": 200,
+          "effect": false,
+          "dispatch": null
+        },
+        {
+          "caller": "sdk",
+          "method": "GET",
+          "route": "/forum.php?mod=modcp&action=thread&op=post&fid=2",
+          "status": 200,
+          "effect": false,
+          "dispatch": null
+        },
+        {
+          "caller": "sdk",
+          "method": "GET",
+          "route": "/forum.php?mod=modcp&action=thread&op=post&do=search&searchsubmit=true&fid=2&posttableid=0&threadoption=1&users=labthird&starttime=2019-12-30&endtime=2020-01-01",
+          "status": 200,
+          "effect": true,
+          "dispatch": null
+        },
+        {
+          "caller": "stock-form-control",
+          "method": "POST",
+          "route": "/forum.php?mod=modcp&action=thread&op=post",
+          "status": 200,
+          "effect": true,
+          "dispatch": {
+            "tid": 12100,
+            "pid": 12101,
+            "threadTable": "1",
+            "postTable": "0"
+          }
+        },
+        {
+          "caller": "sdk",
+          "method": "GET",
+          "route": "/forum.php?mod=modcp&action=recyclebin&fid=2",
+          "status": 200,
+          "effect": false,
+          "dispatch": null
+        }
+      ],
+      "appAttempts": 0,
+      "selectedBoard": "2",
+      "primaryResult": {
+        "kind": "completed",
+        "observations": [
+          {
+            "postId": "12201",
+            "threadId": "12200",
+            "forumId": "2",
+            "subject": "Disposable authored posts 1",
+            "role": "opening-post",
+            "state": "recycled"
+          }
+        ],
+        "confirmedIds": [
+          "12201"
+        ],
+        "remainingIds": [],
+        "unknownIds": []
+      },
+      "archivedSearch": {
+        "kind": "uncertain"
+      },
+      "stockArchivedFormStatus": 200,
+      "independentVisible": {
+        "before": [
+          {
+            "tid": 12200,
+            "status": 200,
+            "opener": true,
+            "hops": [
+              {
+                "route": "/forum.php?mod=viewthread&tid=12200",
+                "status": 302
+              }
+            ]
+          },
+          {
+            "tid": 12100,
+            "status": 200,
+            "opener": true,
+            "hops": [
+              {
+                "route": "/forum.php?mod=viewthread&tid=12100",
+                "status": 302
+              }
+            ]
+          },
+          {
+            "tid": 12300,
+            "status": 200,
+            "opener": true,
+            "hops": []
+          }
+        ],
+        "primary": {
+          "tid": 12200,
+          "status": 404,
+          "opener": false,
+          "hops": []
+        },
+        "final": [
+          {
+            "tid": 12100,
+            "status": 404,
+            "opener": false,
+            "hops": []
+          },
+          {
+            "tid": 12300,
+            "status": 200,
+            "opener": true,
+            "hops": []
+          }
+        ]
+      },
+      "wholeThreadBin": {
+        "afterPrimary": [
+          [
+            "12200",
+            "3"
+          ]
+        ],
+        "afterArchive": [
+          [
+            "12200",
+            "3"
+          ]
+        ]
+      },
+      "sdkRequests": 19,
+      "stockControlRequests": 1,
+      "threads": {
+        "baseline": [
+          {
+            "table": "0",
+            "tid": 12200,
+            "fid": 2,
+            "posttableid": 1,
+            "displayorder": 0,
+            "digest": 0,
+            "moderated": 0,
+            "authorid": 3
+          },
+          {
+            "table": "0",
+            "tid": 12300,
+            "fid": 2,
+            "posttableid": 0,
+            "displayorder": 0,
+            "digest": 0,
+            "moderated": 0,
+            "authorid": 3
+          },
+          {
+            "table": "1",
+            "tid": 12100,
+            "fid": 2,
+            "posttableid": 0,
+            "displayorder": 0,
+            "digest": 0,
+            "moderated": 0,
+            "authorid": 3
+          }
+        ],
+        "afterPrimary": [
+          {
+            "table": "0",
+            "tid": 12200,
+            "fid": 2,
+            "posttableid": 1,
+            "displayorder": -1,
+            "digest": 0,
+            "moderated": 1,
+            "authorid": 3
+          },
+          {
+            "table": "0",
+            "tid": 12300,
+            "fid": 2,
+            "posttableid": 0,
+            "displayorder": 0,
+            "digest": 0,
+            "moderated": 0,
+            "authorid": 3
+          },
+          {
+            "table": "1",
+            "tid": 12100,
+            "fid": 2,
+            "posttableid": 0,
+            "displayorder": 0,
+            "digest": 0,
+            "moderated": 0,
+            "authorid": 3
+          }
+        ],
+        "afterArchive": [
+          {
+            "table": "0",
+            "tid": 12200,
+            "fid": 2,
+            "posttableid": 1,
+            "displayorder": -1,
+            "digest": 0,
+            "moderated": 1,
+            "authorid": 3
+          },
+          {
+            "table": "0",
+            "tid": 12300,
+            "fid": 2,
+            "posttableid": 0,
+            "displayorder": 0,
+            "digest": 0,
+            "moderated": 0,
+            "authorid": 3
+          },
+          {
+            "table": "1",
+            "tid": 12100,
+            "fid": 2,
+            "posttableid": 0,
+            "displayorder": 0,
+            "digest": 0,
+            "moderated": 0,
+            "authorid": 3
+          }
+        ]
+      },
+      "postStates": [
+        {
+          "pid": 12101,
+          "tid": 12100,
+          "table": "0",
+          "first": 1,
+          "authorid": 3,
+          "before": 0,
+          "afterPrimary": 0,
+          "afterArchive": -1
+        },
+        {
+          "pid": 12102,
+          "tid": 12100,
+          "table": "0",
+          "first": 0,
+          "authorid": 2,
+          "before": -5,
+          "afterPrimary": -5,
+          "afterArchive": -1
+        },
+        {
+          "pid": 12103,
+          "tid": 12100,
+          "table": "0",
+          "first": 0,
+          "authorid": 2,
+          "before": 0,
+          "afterPrimary": 0,
+          "afterArchive": -1
+        },
+        {
+          "pid": 12104,
+          "tid": 12100,
+          "table": "0",
+          "first": 0,
+          "authorid": 2,
+          "before": 0,
+          "afterPrimary": 0,
+          "afterArchive": -1
+        },
+        {
+          "pid": 12105,
+          "tid": 12100,
+          "table": "0",
+          "first": 0,
+          "authorid": 2,
+          "before": 0,
+          "afterPrimary": 0,
+          "afterArchive": -1
+        },
+        {
+          "pid": 12106,
+          "tid": 12100,
+          "table": "0",
+          "first": 0,
+          "authorid": 2,
+          "before": 0,
+          "afterPrimary": 0,
+          "afterArchive": -1
+        },
+        {
+          "pid": 12107,
+          "tid": 12100,
+          "table": "0",
+          "first": 0,
+          "authorid": 2,
+          "before": 0,
+          "afterPrimary": 0,
+          "afterArchive": -1
+        },
+        {
+          "pid": 12108,
+          "tid": 12100,
+          "table": "0",
+          "first": 0,
+          "authorid": 2,
+          "before": 0,
+          "afterPrimary": 0,
+          "afterArchive": -1
+        },
+        {
+          "pid": 12109,
+          "tid": 12100,
+          "table": "0",
+          "first": 0,
+          "authorid": 2,
+          "before": 0,
+          "afterPrimary": 0,
+          "afterArchive": -1
+        },
+        {
+          "pid": 12110,
+          "tid": 12100,
+          "table": "0",
+          "first": 0,
+          "authorid": 2,
+          "before": 0,
+          "afterPrimary": 0,
+          "afterArchive": -1
+        },
+        {
+          "pid": 12111,
+          "tid": 12100,
+          "table": "0",
+          "first": 0,
+          "authorid": 2,
+          "before": 0,
+          "afterPrimary": 0,
+          "afterArchive": -1
+        },
+        {
+          "pid": 12112,
+          "tid": 12100,
+          "table": "0",
+          "first": 0,
+          "authorid": 2,
+          "before": 0,
+          "afterPrimary": 0,
+          "afterArchive": -1
+        },
+        {
+          "pid": 12113,
+          "tid": 12100,
+          "table": "0",
+          "first": 0,
+          "authorid": 2,
+          "before": 0,
+          "afterPrimary": 0,
+          "afterArchive": -1
+        },
+        {
+          "pid": 12114,
+          "tid": 12100,
+          "table": "0",
+          "first": 0,
+          "authorid": 2,
+          "before": 0,
+          "afterPrimary": 0,
+          "afterArchive": -1
+        },
+        {
+          "pid": 12115,
+          "tid": 12100,
+          "table": "0",
+          "first": 0,
+          "authorid": 2,
+          "before": 0,
+          "afterPrimary": 0,
+          "afterArchive": -1
+        },
+        {
+          "pid": 12116,
+          "tid": 12100,
+          "table": "0",
+          "first": 0,
+          "authorid": 2,
+          "before": 0,
+          "afterPrimary": 0,
+          "afterArchive": -1
+        },
+        {
+          "pid": 12117,
+          "tid": 12100,
+          "table": "0",
+          "first": 0,
+          "authorid": 2,
+          "before": 0,
+          "afterPrimary": 0,
+          "afterArchive": -1
+        },
+        {
+          "pid": 12118,
+          "tid": 12100,
+          "table": "0",
+          "first": 0,
+          "authorid": 2,
+          "before": 0,
+          "afterPrimary": 0,
+          "afterArchive": -1
+        },
+        {
+          "pid": 12119,
+          "tid": 12100,
+          "table": "0",
+          "first": 0,
+          "authorid": 2,
+          "before": 0,
+          "afterPrimary": 0,
+          "afterArchive": -1
+        },
+        {
+          "pid": 12120,
+          "tid": 12100,
+          "table": "0",
+          "first": 0,
+          "authorid": 2,
+          "before": 0,
+          "afterPrimary": 0,
+          "afterArchive": -1
+        },
+        {
+          "pid": 12121,
+          "tid": 12100,
+          "table": "0",
+          "first": 0,
+          "authorid": 2,
+          "before": 0,
+          "afterPrimary": 0,
+          "afterArchive": -1
+        },
+        {
+          "pid": 12122,
+          "tid": 12100,
+          "table": "0",
+          "first": 0,
+          "authorid": 2,
+          "before": 0,
+          "afterPrimary": 0,
+          "afterArchive": -1
+        },
+        {
+          "pid": 12128,
+          "tid": 12100,
+          "table": "0",
+          "first": 0,
+          "authorid": 3,
+          "before": 0,
+          "afterPrimary": 0,
+          "afterArchive": -1
+        },
+        {
+          "pid": 12130,
+          "tid": 12100,
+          "table": "0",
+          "first": 0,
+          "authorid": 2,
+          "before": 0,
+          "afterPrimary": 0,
+          "afterArchive": -1
+        },
+        {
+          "pid": 12301,
+          "tid": 12300,
+          "table": "0",
+          "first": 1,
+          "authorid": 3,
+          "before": 0,
+          "afterPrimary": 0,
+          "afterArchive": 0
+        },
+        {
+          "pid": 12201,
+          "tid": 12200,
+          "table": "1",
+          "first": 1,
+          "authorid": 3,
+          "before": 0,
+          "afterPrimary": -1,
+          "afterArchive": -1
+        },
+        {
+          "pid": 12202,
+          "tid": 12200,
+          "table": "1",
+          "first": 0,
+          "authorid": 2,
+          "before": -5,
+          "afterPrimary": -1,
+          "afterArchive": -1
+        },
+        {
+          "pid": 12203,
+          "tid": 12200,
+          "table": "1",
+          "first": 0,
+          "authorid": 2,
+          "before": 0,
+          "afterPrimary": -1,
+          "afterArchive": -1
+        },
+        {
+          "pid": 12204,
+          "tid": 12200,
+          "table": "1",
+          "first": 0,
+          "authorid": 2,
+          "before": 0,
+          "afterPrimary": -1,
+          "afterArchive": -1
+        },
+        {
+          "pid": 12228,
+          "tid": 12200,
+          "table": "1",
+          "first": 0,
+          "authorid": 3,
+          "before": 0,
+          "afterPrimary": -1,
+          "afterArchive": -1
+        },
+        {
+          "pid": 12230,
+          "tid": 12200,
+          "table": "1",
+          "first": 0,
+          "authorid": 2,
+          "before": 0,
+          "afterPrimary": -1,
+          "afterArchive": -1
+        }
+      ],
+      "removedPosts": [],
+      "balancesAndCounters": [
+        {
+          "uid": 1,
+          "extcredits1": 0,
+          "extcredits2": 2,
+          "posts": 0,
+          "threads": 0
+        },
+        {
+          "uid": 2,
+          "extcredits1": 0,
+          "extcredits2": 2,
+          "posts": 0,
+          "threads": 0
+        },
+        {
+          "uid": 3,
+          "extcredits1": 0,
+          "extcredits2": 2,
+          "posts": 0,
+          "threads": 0
+        }
+      ],
+      "recycleBeforeAndAfter": [
+        1,
+        1,
+        1
+      ]
+    }
+  }
+}

@@ -259,6 +259,46 @@ if ($arguments[1] === 'enable-pm') {
             'lastposter' => 'labmember'], ['tid' => $base]);
     }
     echo '{}';
+} elseif ($arguments[1] === 'seed-native-authored-thread-placement') {
+    require_once libfile('function/cache');
+    $fid = (int)$arguments[2];
+    DB::query('CREATE TABLE %t LIKE %t', ['forum_thread_1', 'forum_thread']);
+    table_forum_thread::t()->move_thread_by_tid([12100], 0, 1);
+    table_forum_thread::t()->clear_cache(12100);
+    $tableids = table_forum_thread::t()->fetch_thread_table_ids();
+    $info = [0 => ['memo' => 'Primary threads'], 1 => ['memo' => 'Archive', 'displayname' => 'Disposable archive']];
+    table_common_setting::t()->update_batch(['threadtableids' => $tableids, 'threadtable_info' => $info]);
+    savecache('threadtableids', $tableids);
+    savecache('threadtable_info', $info);
+    updatecache('setting');
+    DB::update('forum_post', ['invisible' => -5], ['pid' => 12102]);
+    DB::update('forum_post_1', ['invisible' => -5], ['pid' => 12202]);
+    DB::insert('forum_thread', ['tid' => 12300, 'fid' => $fid, 'posttableid' => 0, 'authorid' => 3,
+        'author' => 'labthird', 'subject' => 'Unselected live thread', 'dateline' => 1577836400, 'lastpost' => 1577836400]);
+    DB::insert('forum_post', ['pid' => 12301, 'fid' => $fid, 'tid' => 12300, 'position' => 1, 'first' => 1,
+        'authorid' => 3, 'author' => 'labthird', 'subject' => 'Unselected live thread', 'message' => 'Disposable bystander opener.',
+        'premsg' => '', 'bestanswer' => 0, 'dateline' => 1577836400]);
+    echo '{}';
+} elseif ($arguments[1] === 'clear-native-authored-thread-cache') {
+    table_forum_thread::t()->clear_cache(12100);
+    echo '{}';
+} elseif ($arguments[1] === 'observe-native-authored-thread-placement') {
+    $fid = (int)$arguments[2];
+    $threads = $posts = [];
+    foreach ([0 => 'forum_thread', 1 => 'forum_thread_1'] as $slot => $table) {
+        $values = rows('SELECT tid, fid, posttableid, displayorder, digest, moderated, authorid FROM %t WHERE tid IN (12100,12200,12300) ORDER BY tid',
+            $table, ['tid','fid','posttableid','displayorder','digest','moderated','authorid']);
+        foreach ($values as $row) $threads[] = ['table' => (string)$slot, ...$row];
+    }
+    foreach ([0 => 'forum_post', 1 => 'forum_post_1'] as $slot => $table) {
+        $values = rows('SELECT pid, tid, fid, authorid, first, invisible FROM %t WHERE tid IN (12100,12200,12300) ORDER BY pid',
+            $table, ['pid','tid','fid','authorid','first','invisible']);
+        foreach ($values as $row) $posts[] = ['table' => (string)$slot, ...$row];
+    }
+    $credit = rows('SELECT uid, extcredits1, extcredits2, posts, threads FROM %t WHERE uid IN (1,2,3) ORDER BY uid',
+        'common_member_count', ['uid','extcredits1','extcredits2','posts','threads']);
+    $recycle = (int)DB::result_first('SELECT recyclebin FROM %t WHERE fid = '.intval($fid), ['forum_forum']);
+    echo json_encode(['threads' => $threads, 'posts' => $posts, 'credit' => $credit, 'recycle' => $recycle], JSON_THROW_ON_ERROR);
 } elseif ($arguments[1] === 'seed-native-modcp-thread-bin') {
     require_once libfile('function/cache');
     table_common_setting::t()->update_setting('topicperpage', 2);

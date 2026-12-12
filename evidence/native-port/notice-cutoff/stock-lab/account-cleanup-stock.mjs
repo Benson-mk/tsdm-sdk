@@ -1,3 +1,4 @@
+import { modcpAuthoredThreadInstalled } from "./modcp-authored-thread-installed.mjs";
 import { modcpReportsInstalled } from "./modcp-reports-installed.mjs";
 import { modcpThreadBinInstalled } from "./modcp-thread-bin-installed.mjs";
 import { modcpPostBinInstalled } from "./modcp-post-bin-installed.mjs";
@@ -30,6 +31,9 @@ export async function accountCleanupBaseline({ origin, founder, member, observer
   if (process.env.TSDM_NATIVE_STOCK_MODCP_THREAD_BIN === "1") return modcpThreadBinInstalled({ founder, credentials, state });
   if (process.env.TSDM_NATIVE_STOCK_MODCP_REPORTS === "1") {
     return modcpReportsInstalled({ origin, founder, member, observer, credentials, state, checkHeader });
+  }
+  if (process.env.TSDM_NATIVE_STOCK_MODCP_AUTHORED_THREAD === "1") {
+    return modcpAuthoredThreadInstalled({ origin, founder, member, credentials, state });
   }
   const trace = [], snapshots = {};
   function actionName(url) {
