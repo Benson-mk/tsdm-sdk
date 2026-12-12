@@ -1,0 +1,145 @@
+{
+  "stock": {
+    "discuzCommit": "e5ccfa4cb134981ed7de1f7c0cd8f455224e213c",
+    "editBefore": {
+      "status": 200,
+      "action": "forum.php?mod=post&action=edit&extra=&editsubmit=yes",
+      "method": "post",
+      "encoding": "multipart/form-data",
+      "submitter": [
+        "editsubmit",
+        "true"
+      ],
+      "controls": [
+        {
+          "name": "formhash",
+          "type": "hidden",
+          "value": "<redacted>"
+        },
+        {
+          "name": "posttime",
+          "type": "hidden",
+          "value": "1797055933"
+        },
+        {
+          "name": "delattachop",
+          "type": "hidden",
+          "value": "0"
+        },
+        {
+          "name": "wysiwyg",
+          "type": "hidden",
+          "value": "1"
+        },
+        {
+          "name": "fid",
+          "type": "hidden",
+          "value": "2"
+        },
+        {
+          "name": "tid",
+          "type": "hidden",
+          "value": "18005"
+        },
+        {
+          "name": "pid",
+          "type": "hidden",
+          "value": "18105"
+        },
+        {
+          "name": "page",
+          "type": "hidden",
+          "value": "1"
+        },
+        {
+          "name": "special",
+          "type": "hidden",
+          "value": "5"
+        },
+        {
+          "name": "subject",
+          "type": "text",
+          "value": "Disposable debate 18005"
+        },
+        {
+          "name": "affirmpoint",
+          "type": "textarea",
+          "value": "Original affirmative 18005"
+        },
+        {
+          "name": "negapoint",
+          "type": "textarea",
+          "value": "Original negative 18005"
+        },
+        {
+          "name": "endtime",
+          "type": "text",
+          "value": "2026-12-19 06:12"
+        },
+        {
+          "name": "umpire",
+          "type": "text",
+          "value": "labfounder"
+        },
+        {
+          "name": "message",
+          "type": "textarea",
+          "value": "Original opening 18005"
+        },
+        {
+          "name": "parseurloff",
+          "type": "checkbox",
+          "value": "1"
+        },
+        {
+          "name": "save",
+          "type": "hidden",
+          "value": ""
+        }
+      ]
+    },
+    "submit": {
+      "action": "/forum.php?mod=post&action=edit&extra=&editsubmit=yes",
+      "encoding": "multipart/form-data",
+      "changed": {
+        "affirmpoint": "Revised affirmative position for the disposable debate",
+        "endtime": "2026-12-21 06:12",
+        "umpire": "labobserver"
+      },
+      "status": 301,
+      "location": "forum.php?mod=viewthread&tid=18005&page=1&extra=#pid18105",
+      "notice": null
+    }
+  },
+  "appReference": {
+    "commit": "b071aa4ec93502458f0988ff2a5febff811a62e7",
+    "fields": [
+      {
+        "name": "affirmpoint",
+        "type": "textarea",
+        "value": "It\\'s \"q\" a\\\\b & <x> 正方"
+      },
+      {
+        "name": "negapoint",
+        "type": "textarea",
+        "value": "反方觀點"
+      },
+      {
+        "name": "endtime",
+        "type": "text",
+        "value": "2026-12-01 10:00"
+      },
+      {
+        "name": "umpire",
+        "type": "text",
+        "value": ""
+      }
+    ],
+    "refusal": "debate_endtime_invalid",
+    "fixtures": {
+      "post_v16_edit_debate.json": "3350ba40fe53970c11ab5a57c6fce163cf6a8195f197834742514a02fddb0cb8",
+      "result_debate_refused.json": "5a16eb9c0ecfb2bdcb144510f8caec68899d760f331ba77c8a8c3bd8e945925c"
+    }
+  },
+  "refusalHTML": "<div class=\"alert_error\" id=\"messagetext\"><p>Sorry, the debate end time you set is earlier than the current time</p></div>"
+}

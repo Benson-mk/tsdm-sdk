@@ -1,0 +1,853 @@
+{
+  "candidateSHA256": "31a142d9ff60c881976df6214019989d907685ce4dbdd44b4c745c4a1994af2f",
+  "replaySHA256": "60bbf3f74638ac2e2aea85aa5adc8d677f86db72b59c79d5bcd186c89560e0b9",
+  "fixtureSHA256": "c2fce4e5d0b2d33fdad6c61bf32bacd44b98b9177d4a6e3c318f98b312aeb89e",
+  "stockCommit": "e5ccfa4cb134981ed7de1f7c0cd8f455224e213c",
+  "offlineAppReference": {
+    "commit": "b071aa4ec93502458f0988ff2a5febff811a62e7",
+    "fixtures": {
+      "post_v16_edit_debate.json": "3350ba40fe53970c11ab5a57c6fce163cf6a8195f197834742514a02fddb0cb8",
+      "result_debate_refused.json": "5a16eb9c0ecfb2bdcb144510f8caec68899d760f331ba77c8a8c3bd8e945925c"
+    }
+  },
+  "replay": "node evidence/special-threads/debate-edit/replay.mjs dist/tsdm-sdk-0.2.1.tgz",
+  "cases": [
+    {
+      "name": "owner sees the four offered controls",
+      "nativeTrace": {
+        "appAttempts": 0,
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/forum.php",
+            "mod": "viewthread",
+            "action": null,
+            "response": 200
+          },
+          {
+            "method": "GET",
+            "path": "/forum.php",
+            "mod": "post",
+            "action": "edit",
+            "response": 200
+          }
+        ]
+      },
+      "publicParity": {
+        "kind": "post-form",
+        "checked": [
+          "opening target",
+          "four controls",
+          "quote, backslash and entities",
+          "present blank umpire"
+        ]
+      }
+    },
+    {
+      "name": "different viewer",
+      "nativeTrace": {
+        "appAttempts": 0,
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/forum.php",
+            "mod": "viewthread",
+            "action": null,
+            "response": 200
+          }
+        ]
+      },
+      "publicParity": {
+        "kind": "session-changed",
+        "checked": [
+          "no edit established"
+        ]
+      }
+    },
+    {
+      "name": "different author",
+      "nativeTrace": {
+        "appAttempts": 0,
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/forum.php",
+            "mod": "viewthread",
+            "action": null,
+            "response": 200
+          }
+        ]
+      },
+      "publicParity": {
+        "kind": "browser-handoff",
+        "checked": [
+          "no edit established"
+        ]
+      }
+    },
+    {
+      "name": "matching post ID on a reply",
+      "nativeTrace": {
+        "appAttempts": 0,
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/forum.php",
+            "mod": "viewthread",
+            "action": null,
+            "response": 200
+          }
+        ]
+      },
+      "publicParity": {
+        "kind": "browser-handoff",
+        "checked": [
+          "no edit established"
+        ]
+      }
+    },
+    {
+      "name": "mismatched opening post",
+      "nativeTrace": {
+        "appAttempts": 0,
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/forum.php",
+            "mod": "viewthread",
+            "action": null,
+            "response": 200
+          }
+        ]
+      },
+      "publicParity": {
+        "kind": "browser-handoff",
+        "checked": [
+          "no edit established"
+        ]
+      }
+    },
+    {
+      "name": "mismatched board edit link",
+      "nativeTrace": {
+        "appAttempts": 0,
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/forum.php",
+            "mod": "viewthread",
+            "action": null,
+            "response": 200
+          }
+        ]
+      },
+      "publicParity": {
+        "kind": "browser-handoff",
+        "checked": [
+          "no edit established"
+        ]
+      }
+    },
+    {
+      "name": "different viewer on editor",
+      "nativeTrace": {
+        "appAttempts": 0,
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/forum.php",
+            "mod": "viewthread",
+            "action": null,
+            "response": 200
+          },
+          {
+            "method": "GET",
+            "path": "/forum.php",
+            "mod": "post",
+            "action": "edit",
+            "response": 200
+          }
+        ]
+      },
+      "publicParity": {
+        "kind": "session-changed",
+        "checked": [
+          "no edit established"
+        ]
+      }
+    },
+    {
+      "name": "mismatched hidden opening post",
+      "nativeTrace": {
+        "appAttempts": 0,
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/forum.php",
+            "mod": "viewthread",
+            "action": null,
+            "response": 200
+          },
+          {
+            "method": "GET",
+            "path": "/forum.php",
+            "mod": "post",
+            "action": "edit",
+            "response": 200
+          }
+        ]
+      },
+      "publicParity": {
+        "kind": "browser-handoff",
+        "checked": [
+          "no edit established"
+        ]
+      }
+    },
+    {
+      "name": "absent umpire control",
+      "nativeTrace": {
+        "appAttempts": 0,
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/forum.php",
+            "mod": "viewthread",
+            "action": null,
+            "response": 200
+          },
+          {
+            "method": "GET",
+            "path": "/forum.php",
+            "mod": "post",
+            "action": "edit",
+            "response": 200
+          }
+        ]
+      },
+      "publicParity": {
+        "kind": "browser-handoff",
+        "checked": [
+          "no edit established"
+        ]
+      }
+    },
+    {
+      "name": "ambiguous umpire control",
+      "nativeTrace": {
+        "appAttempts": 0,
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/forum.php",
+            "mod": "viewthread",
+            "action": null,
+            "response": 200
+          },
+          {
+            "method": "GET",
+            "path": "/forum.php",
+            "mod": "post",
+            "action": "edit",
+            "response": 200
+          }
+        ]
+      },
+      "publicParity": {
+        "kind": "browser-handoff",
+        "checked": [
+          "no edit established"
+        ]
+      }
+    },
+    {
+      "name": "unqualified submission action",
+      "nativeTrace": {
+        "appAttempts": 0,
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/forum.php",
+            "mod": "viewthread",
+            "action": null,
+            "response": 200
+          },
+          {
+            "method": "GET",
+            "path": "/forum.php",
+            "mod": "post",
+            "action": "edit",
+            "response": 200
+          }
+        ]
+      },
+      "publicParity": {
+        "kind": "browser-handoff",
+        "checked": [
+          "no edit established"
+        ]
+      }
+    },
+    {
+      "name": "approved edit persists all four selected fields",
+      "nativeTrace": {
+        "appAttempts": 0,
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/forum.php",
+            "mod": "viewthread",
+            "action": null,
+            "response": 200
+          },
+          {
+            "method": "GET",
+            "path": "/forum.php",
+            "mod": "post",
+            "action": "edit",
+            "response": 200
+          },
+          {
+            "method": "GET",
+            "path": "/forum.php",
+            "mod": "viewthread",
+            "action": null,
+            "response": 200
+          },
+          {
+            "method": "GET",
+            "path": "/forum.php",
+            "mod": "post",
+            "action": "edit",
+            "response": 200
+          },
+          {
+            "method": "POST",
+            "path": "/forum.php",
+            "mod": "post",
+            "action": "edit",
+            "response": 301
+          },
+          {
+            "method": "GET",
+            "path": "/forum.php",
+            "mod": "viewthread",
+            "action": null,
+            "response": 200
+          },
+          {
+            "method": "GET",
+            "path": "/forum.php",
+            "mod": "post",
+            "action": "edit",
+            "response": 200
+          }
+        ]
+      },
+      "publicParity": {
+        "kind": "edited",
+        "checked": [
+          "single approved multipart edit",
+          "preserved common controls",
+          "exact opening and all fields independently read back"
+        ]
+      }
+    },
+    {
+      "name": "forum refusal matches the pinned deadline error",
+      "nativeTrace": {
+        "appAttempts": 0,
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/forum.php",
+            "mod": "viewthread",
+            "action": null,
+            "response": 200
+          },
+          {
+            "method": "GET",
+            "path": "/forum.php",
+            "mod": "post",
+            "action": "edit",
+            "response": 200
+          },
+          {
+            "method": "GET",
+            "path": "/forum.php",
+            "mod": "viewthread",
+            "action": null,
+            "response": 200
+          },
+          {
+            "method": "GET",
+            "path": "/forum.php",
+            "mod": "post",
+            "action": "edit",
+            "response": 200
+          },
+          {
+            "method": "POST",
+            "path": "/forum.php",
+            "mod": "post",
+            "action": "edit",
+            "response": 200
+          }
+        ]
+      },
+      "publicParity": {
+        "kind": "refused",
+        "reason": "debate_endtime_invalid",
+        "checked": [
+          "past deadline reached forum",
+          "single submission",
+          "no success claim or retry"
+        ]
+      }
+    },
+    {
+      "name": "an explicitly blank umpire clears the offered name",
+      "nativeTrace": {
+        "appAttempts": 0,
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/forum.php",
+            "mod": "viewthread",
+            "action": null,
+            "response": 200
+          },
+          {
+            "method": "GET",
+            "path": "/forum.php",
+            "mod": "post",
+            "action": "edit",
+            "response": 200
+          },
+          {
+            "method": "GET",
+            "path": "/forum.php",
+            "mod": "viewthread",
+            "action": null,
+            "response": 200
+          },
+          {
+            "method": "GET",
+            "path": "/forum.php",
+            "mod": "post",
+            "action": "edit",
+            "response": 200
+          },
+          {
+            "method": "POST",
+            "path": "/forum.php",
+            "mod": "post",
+            "action": "edit",
+            "response": 301
+          },
+          {
+            "method": "GET",
+            "path": "/forum.php",
+            "mod": "viewthread",
+            "action": null,
+            "response": 200
+          },
+          {
+            "method": "GET",
+            "path": "/forum.php",
+            "mod": "post",
+            "action": "edit",
+            "response": 200
+          }
+        ]
+      },
+      "publicParity": {
+        "kind": "edited",
+        "duplicate": "invalid-input"
+      }
+    },
+    {
+      "name": "a lost response consumes approval and does not submit twice",
+      "nativeTrace": {
+        "appAttempts": 0,
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/forum.php",
+            "mod": "viewthread",
+            "action": null,
+            "response": 200
+          },
+          {
+            "method": "GET",
+            "path": "/forum.php",
+            "mod": "post",
+            "action": "edit",
+            "response": 200
+          },
+          {
+            "method": "GET",
+            "path": "/forum.php",
+            "mod": "viewthread",
+            "action": null,
+            "response": 200
+          },
+          {
+            "method": "GET",
+            "path": "/forum.php",
+            "mod": "post",
+            "action": "edit",
+            "response": 200
+          },
+          {
+            "method": "POST",
+            "path": "/forum.php",
+            "mod": "post",
+            "action": "edit",
+            "response": "lost"
+          }
+        ]
+      },
+      "publicParity": {
+        "kind": "uncertain",
+        "duplicate": "invalid-input"
+      }
+    },
+    {
+      "name": "a redirect to a different post proves no edit",
+      "nativeTrace": {
+        "appAttempts": 0,
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/forum.php",
+            "mod": "viewthread",
+            "action": null,
+            "response": 200
+          },
+          {
+            "method": "GET",
+            "path": "/forum.php",
+            "mod": "post",
+            "action": "edit",
+            "response": 200
+          },
+          {
+            "method": "GET",
+            "path": "/forum.php",
+            "mod": "viewthread",
+            "action": null,
+            "response": 200
+          },
+          {
+            "method": "GET",
+            "path": "/forum.php",
+            "mod": "post",
+            "action": "edit",
+            "response": 200
+          },
+          {
+            "method": "POST",
+            "path": "/forum.php",
+            "mod": "post",
+            "action": "edit",
+            "response": 301
+          }
+        ]
+      },
+      "publicParity": {
+        "kind": "uncertain",
+        "duplicate": "invalid-input"
+      }
+    },
+    {
+      "name": "matching redirect with mismatched stored values is uncertain",
+      "nativeTrace": {
+        "appAttempts": 0,
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/forum.php",
+            "mod": "viewthread",
+            "action": null,
+            "response": 200
+          },
+          {
+            "method": "GET",
+            "path": "/forum.php",
+            "mod": "post",
+            "action": "edit",
+            "response": 200
+          },
+          {
+            "method": "GET",
+            "path": "/forum.php",
+            "mod": "viewthread",
+            "action": null,
+            "response": 200
+          },
+          {
+            "method": "GET",
+            "path": "/forum.php",
+            "mod": "post",
+            "action": "edit",
+            "response": 200
+          },
+          {
+            "method": "POST",
+            "path": "/forum.php",
+            "mod": "post",
+            "action": "edit",
+            "response": 301
+          },
+          {
+            "method": "GET",
+            "path": "/forum.php",
+            "mod": "viewthread",
+            "action": null,
+            "response": 200
+          },
+          {
+            "method": "GET",
+            "path": "/forum.php",
+            "mod": "post",
+            "action": "edit",
+            "response": 200
+          }
+        ]
+      },
+      "publicParity": {
+        "kind": "uncertain",
+        "duplicate": "invalid-input"
+      }
+    },
+    {
+      "name": "a missing control during approval prevents a write",
+      "nativeTrace": {
+        "appAttempts": 0,
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/forum.php",
+            "mod": "viewthread",
+            "action": null,
+            "response": 200
+          },
+          {
+            "method": "GET",
+            "path": "/forum.php",
+            "mod": "post",
+            "action": "edit",
+            "response": 200
+          },
+          {
+            "method": "GET",
+            "path": "/forum.php",
+            "mod": "viewthread",
+            "action": null,
+            "response": 200
+          },
+          {
+            "method": "GET",
+            "path": "/forum.php",
+            "mod": "post",
+            "action": "edit",
+            "response": 200
+          }
+        ]
+      },
+      "publicParity": {
+        "kind": "conflict",
+        "duplicate": "invalid-input"
+      }
+    },
+    {
+      "name": "the forum account changes before approval",
+      "nativeTrace": {
+        "appAttempts": 0,
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/forum.php",
+            "mod": "viewthread",
+            "action": null,
+            "response": 200
+          },
+          {
+            "method": "GET",
+            "path": "/forum.php",
+            "mod": "post",
+            "action": "edit",
+            "response": 200
+          },
+          {
+            "method": "GET",
+            "path": "/forum.php",
+            "mod": "viewthread",
+            "action": null,
+            "response": 200
+          }
+        ]
+      },
+      "publicParity": {
+        "kind": "session-changed",
+        "duplicate": "invalid-input"
+      }
+    }
+  ],
+  "red": {
+    "baselineSHA256": "796db038b06268a3899b96de3817d9f86f99ba6b14f38487a67a0c1687738c68",
+    "checks": [
+      "ordinary baseline editor attempted TSDMApp on its first request",
+      "advisor-approved special-thread open method absent from baseline",
+      "open-only candidate could not submit",
+      "pre-refusal candidate returned uncertain for the pinned deadline error",
+      "stock rendering red before decoding PHP escaping"
+    ],
+    "preStockEscapingSHA256": "b53bfaa7a8b68beaa80f3d2bdfa8f4f334f1e407a10ef732da0ddd07c6516f14"
+  },
+  "stockReplay": {
+    "candidateSHA256": "31a142d9ff60c881976df6214019989d907685ce4dbdd44b4c745c4a1994af2f",
+    "labCaseSHA256": "5529edfad3c0f6221e903acc7cfab1d34bfab1baaf4072e67d1f9b0f3fde12d2",
+    "labPinsSHA256": "e823b144303fe8a9098a0f4e3ea847af386370c152bfb5d585b5b6f320ee628c",
+    "consumerPatchSHA256": "c8deb31fd3ee33a6e4a7e74c57ba7ffd1c3493ee7a47553c5be9ba86172e86dd",
+    "receiptSHA256": "10c4acd434943139f5b946c89874902612a9ef15287fb79be0a310798cb47da0",
+    "nativeTrace": {
+      "appAttempts": 0,
+      "requests": [
+        {
+          "method": "GET",
+          "path": "/forum.php",
+          "mod": "viewthread",
+          "action": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/forum.php",
+          "mod": "post",
+          "action": "edit",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/forum.php",
+          "mod": "viewthread",
+          "action": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/forum.php",
+          "mod": "post",
+          "action": "edit",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/forum.php",
+          "mod": "post",
+          "action": "edit",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/forum.php",
+          "mod": "viewthread",
+          "action": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/forum.php",
+          "mod": "post",
+          "action": "edit",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/forum.php",
+          "mod": "viewthread",
+          "action": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/forum.php",
+          "mod": "post",
+          "action": "edit",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/forum.php",
+          "mod": "post",
+          "action": "edit",
+          "status": 301
+        },
+        {
+          "method": "GET",
+          "path": "/forum.php",
+          "mod": "viewthread",
+          "action": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/forum.php",
+          "mod": "post",
+          "action": "edit",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/forum.php",
+          "mod": "viewthread",
+          "action": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/forum.php",
+          "mod": "post",
+          "action": "edit",
+          "status": 200
+        }
+      ]
+    },
+    "publicParity": {
+      "opened": "post-form",
+      "refused": {
+        "kind": "refused",
+        "reason": "debate_endtime_invalid"
+      },
+      "accepted": "edited",
+      "reopened": "post-form",
+      "checked": [
+        "exact opener",
+        "literal quote, backslash, and entity-sensitive text",
+        "blank umpire persisted",
+        "deadline refusal left the target unchanged",
+        "independent SQL agreed with the editor readback",
+        "opening post and bystander survived"
+      ]
+    }
+  },
+  "regressions": {
+    "posts": {
+      "cases": 57,
+      "baselineMatched": true,
+      "receiptSHA256": "1f4f9cd6a53481fd01ab1bf2146e7760331611e2a36785f0ae45507ea6d03361"
+    },
+    "special": {
+      "cases": 56,
+      "baselineMatched": true,
+      "receiptSHA256": "5ee6b0300909f9daad76100a757566070df061f02f2e652e811fc6ff065faa72"
+    },
+    "activity": {
+      "cases": 61,
+      "baselineMatched": true,
+      "receiptSHA256": "fa8100c65d5f4f1087e8bfb0bc3178daca9c2134c147a29f99fa1a87f0975528"
+    }
+  }
+}

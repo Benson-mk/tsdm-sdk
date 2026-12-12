@@ -56,6 +56,14 @@ export async function voteForSide(
 
 `already-voted` records the forum’s duplicate-vote response. `refused` can carry the forum’s code and message, for example `reward_cant_operate`. A lost or mismatched reply returns `uncertain` after one dispatch. A fresh thread read may show a recorded vote, application state or the exact best answer. An unsupported participation form hands off to the thread or supplied debate reply editor before dispatch.
 
+## Edit an existing debate
+
+Pass the opening post ID to `openSpecialThreadEdit({ threadType: "debate", boardId, threadId, postId })`. A `post-form` exposes the debate’s `affirmpoint`, `negapoint`, `endtime` and `umpire`. An empty `umpire` in the qualified form is an offered blank value. An incomplete or unsupported editor returns `browser-handoff`.
+
+Present the current settings and proposed changes to the owner. On approval, call `editSpecialThread(form, changes)` on the same client with only the fields to change. Use `YYYY-MM-DD HH:mm` in the member’s forum time zone for a deadline. Pass `umpire: ""` to clear the umpire. The SDK carries forward the opening post and the other qualified controls. A stale form returns `conflict` before dispatch.
+
+The edit journey uses ordinary native forum HTTPS requests. For its multipart POST, set the HTTP `Content-Type` header to the request’s `contentType` and send the supplied string `body` verbatim. Preserve `referer`, return `Location` as `location` on a redirect, and keep the transport from following redirects or retrying this POST. `edited` identifies the opening post after a fresh read confirms the values under the same account. The recognised deadline refusal returns `refused` with `reason: "debate_endtime_invalid"`. An `uncertain` result means the change may already have taken effect. Read the current editor state before asking the owner to approve another edit.
+
 ## Direct HTTP preparation
 
 Set `FORUM_ORIGIN` to the forum origin and `FORUM_COOKIE` to the authenticated cookie header value. Set `READ_PATH` to the relative editor or thread path below, without a leading slash. Run either direct example with `APPROVE_SPECIAL` unset to capture the wire form. Inspect the viewer UID, board, thread, opening or selected reply, permission flags, and exact form destination. When the structured form is unavailable, open the native editor or thread under that account.

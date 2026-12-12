@@ -22,6 +22,15 @@ export type {
   SpecialActionResult,
   SpecialActionTarget,
 } from "./participation.js";
+import { createSpecialThreadEditor } from "./debate-edit.js";
+export type {
+  DebateEditFields,
+  SpecialThreadEditForm,
+  SpecialThreadEditInput,
+  SpecialThreadEditPreparation,
+  SpecialThreadEditResult,
+  SpecialThreadEditTarget,
+} from "./types.js";
 import { specialEditorExtension } from "./creation.js";
 import type { SpecialThreadKind, SpecialThreadSettings } from "./types.js";
 
@@ -114,6 +123,7 @@ export function createSpecialThreadClient(options: SpecialThreadClientOptions) {
   }
   return {
     ...createSpecialParticipation(options, editorOptions),
+    ...createSpecialThreadEditor(editorOptions),
     openSpecialThread,
     createSpecialThread,
     refreshSpecialVerification,

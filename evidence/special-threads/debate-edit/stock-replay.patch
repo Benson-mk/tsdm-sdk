@@ -1,0 +1,117 @@
+--- case.mjs
++++ case.mjs
+@@ -0,0 +1 @@
++import { createSpecialThreadClient } from "tsdm-sdk";
+@@ -189,6 +190,36 @@
+-  const target = new URL(form.action, forum.origin);
+-  assert.equal(target.origin, forum.origin);
+-  assert.equal(target.pathname, "/forum.php");
+-  assert.equal(target.searchParams.get("mod"), "post");
+-  assert.equal(target.searchParams.get("action"), "edit");
+-  assert.equal(target.searchParams.get("editsubmit"), "yes");
++  const selectedTarget = { threadType: "debate", boardId: String(fid), threadId: String(tid), postId: String(pid) };
++  const scope = { memberId: String(setup.owner.uid), continuity: "stock-disposable" };
++  const attempts = [];
++  observed.sdkAttempts = attempts;
++  let forbidden = false;
++  const sdk = createSpecialThreadClient({ origin: forum.origin, session: () => scope, transport: {
++    async request(raw, request) {
++      const url = new URL(raw);
++      const attempt = { method: request.method, path: url.pathname, mod: url.searchParams.get("mod"), action: url.searchParams.get("action") };
++      attempts.push(attempt);
++      if (url.origin !== forum.origin || url.pathname !== "/forum.php" ||
++          !["viewthread", "post"].includes(attempt.mod) || [...url.searchParams.keys()].some((key) => /tsdm|app|nodoc/i.test(key))) {
++        forbidden = true;
++        throw new Error("Blocked non-native request");
++      }
++      if (request.method === "POST") {
++        assert.equal(request.effect, true);
++        assert.match(request.contentType, /^multipart\/form-data; boundary=/);
++      }
++      const response = await owner.request(raw, { method: request.method, body: request.body, referer: request.referer,
++        ...(request.contentType && { headers: { "content-type": request.contentType } }), });
++      attempt.status = response.status;
++      return { url: raw, redirect: "none", status: response.status, contentType: response.headers["content-type"] ?? "", body: response.body, location: response.headers.location };
++    },
++  } });
++  observed.before = await sdk.openSpecialThreadEdit(selectedTarget);
++  assert.equal(observed.before.kind, "post-form");
++  assert.deepEqual(observed.before.form.debate, Object.fromEntries(["affirmpoint", "negapoint", "endtime", "umpire"].map(name => [name, values[name]])));
++  observed.refused = await sdk.editSpecialThread(observed.before.form, { endtime: "2020-01-01 10:00" });
++  assert.deepEqual(observed.refused, { kind: "refused", reason: "debate_endtime_invalid" });
++  const unaffected = fixture("/fixture/fixture.php", "inspect");
++  assert.deepEqual(unaffected.target, setup.target);
++  assert.deepEqual(unaffected.bystander, setup.bystander);
++  assert.equal(attempts.filter(row => row.method === "POST").length, 1);
++  const second = await sdk.openSpecialThreadEdit(selectedTarget);
++  assert.equal(second.kind, "post-form");
+@@ -197 +228,2 @@
+-    affirmpoint: "Revised affirmative position for the disposable debate",
++    affirmpoint: `It's "q" a\u005Cb & <x> &quot; 正方`,
++    negapoint: `Negative \u005C '</textarea>'`,
+@@ -199 +231 @@
+-    umpire: setup.observer,
++    umpire: "",
+@@ -201,19 +233,4 @@
+-  const fields = form.controls.map(({ name, value }) => [name, Object.hasOwn(changes, name) ? changes[name] : value]);
+-  assert.equal(fields.filter(([name]) => Object.hasOwn(changes, name)).length, 3);
+-  assert.deepEqual(form.submitter, ["editsubmit", "true"]);
+-  fields.push(form.submitter);
+-  const multipart = form.encoding === "multipart/form-data";
+-  const boundary = `tsdm-stock-${randomBytes(12).toString("hex")}`;
+-  const payload = multipart
+-    ? fields.map(([name, value]) => `--${boundary}\r\nContent-Disposition: form-data; name="${name}"\r\n\r\n${value}\r\n`).join("") + `--${boundary}--\r\n`
+-    : new URLSearchParams(fields).toString();
+-  observed.submit = { action: target.pathname + target.search, encoding: form.encoding ?? "application/x-www-form-urlencoded", changed: changes };
+-  const response = await owner.request(target.href, {
+-    method: "POST", body: payload, referer: edit.href,
+-    headers: multipart ? { "content-type": `multipart/form-data; boundary=${boundary}` } : undefined,
+-  });
+-  const ack = parse(response.body);
+-  const notice = withId(ack, "messagetext");
+-  Object.assign(observed.submit, { status: response.status, location: response.headers.location ?? null, notice: notice ? text(notice) : null });
+-
+-  // Always collect separate SQL and HTTP observations before deciding what the receipt means.
++  observed.edited = await sdk.editSpecialThread(second.form, changes);
++  observed.reopened = await sdk.openSpecialThreadEdit(selectedTarget);
++  assert.equal(forbidden, false);
++  assert.equal(attempts.filter(row => row.method === "POST").length, 2);
+@@ -222,25 +239,5 @@
+-  const guest = tracedSession("fresh guest");
+-  const publicPage = await guest.request(publicPath);
+-  observed.threadAfter = projection(publicPage.body, setup).read;
+-  const reopened = getEditor((await owner.request(edit.href)).body);
+-  observed.editAfter = reopened.controls ? editableFields(reopened) : reopened;
+-
+-  assert.equal(observed.submit.status, 301);
+-  assert.ok(observed.submit.location);
+-  const destination = new URL(observed.submit.location, forum.origin);
+-  assert.equal(destination.origin, forum.origin);
+-  assert.equal(destination.pathname, "/forum.php");
+-  assert.equal(destination.searchParams.get("mod"), "viewthread");
+-  assert.equal(destination.searchParams.get("tid"), String(tid));
+-  assert.equal(destination.searchParams.get("page"), "1");
+-  assert.equal(destination.hash, `#pid${pid}`);
+-  assert.equal(publicPage.status, 200);
+-  assert.equal(observed.threadBefore.opening, values.message);
+-  assert.equal(observed.threadAfter.opening, values.message);
+-  assert.ok(observed.threadAfter.positions.includes(changes.affirmpoint));
+-  assert.ok(observed.threadAfter.positions.includes(values.negapoint));
+-  assert.ok(!observed.threadAfter.positions.includes(values.affirmpoint));
+-  assert.ok(observed.threadAfter.deadline.includes(changes.umpire));
+-  assert.ok(observed.threadAfter.deadline.includes(changes.endtime));
+-  assert.deepEqual(observed.editAfter, { ...values, ...changes });
+-  assert.deepEqual(after.target, { ...setup.target, debate: { ...setup.target.debate, ...changes, endtime: typeof setup.target.debate.endtime === "string" ? String(changedSeconds) : changedSeconds } });
++  assert.equal(observed.edited.kind, "edited");
++  assert.equal(observed.edited.post.threadId, String(tid));
++  assert.equal(observed.edited.post.postId, String(pid));
++  assert.equal(observed.reopened.kind, "post-form");
++  assert.deepEqual(observed.reopened.form.debate, changes);
+@@ -248 +245,6 @@
+-  assert.equal(trace.filter(operation => operation.method === "POST" && operation.mod === "post").length, 1);
++  assert.deepEqual(after.target.posts, setup.target.posts);
++  assert.deepEqual(after.target, { ...setup.target, debate: { ...setup.target.debate, ...changes,
++    affirmpoint: changes.affirmpoint.replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("<", "&lt;").replaceAll(">", "&gt;"),
++    negapoint: changes.negapoint.replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("<", "&lt;").replaceAll(">", "&gt;"),
++    endtime: typeof setup.target.debate.endtime === "string" ? String(changedSeconds) : changedSeconds,
++  } });

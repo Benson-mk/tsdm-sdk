@@ -185,7 +185,7 @@ export function nativeEditor(
   };
 }
 
-export function nativeNeedsBrowser(doc: Node) {
+export function nativeNeedsBrowser(doc: Node, permittedSpecial?: string) {
   const form = editorForm(doc);
   return (
     !form ||
@@ -202,7 +202,8 @@ export function nativeNeedsBrowser(doc: Node) {
               .join(""),
           )) ||
         (["special", "specialextra", "sortid"].includes(attr(node, "name")) &&
-          !["", "0"].includes(attr(node, "value"))),
+          !["", "0"].includes(attr(node, "value")) &&
+          !(attr(node, "name") === "special" && attr(node, "value") === permittedSpecial)),
     ).length > 0
   );
 }

@@ -12,7 +12,11 @@ import type {
 export type PostVerification = ReplyVerification;
 export type PostVerificationPrompt = ReplyVerificationPrompt;
 export type PostVerificationCheck = ReplyVerificationCheck;
-export type PostRequest = NoticeRequest & { readonly referer?: string };
+export type PostRequest = NoticeRequest & {
+  readonly referer?: string;
+  /** When supplied, send this Content-Type with the string body verbatim. */
+  readonly contentType?: string;
+};
 export interface PostClientOptions extends Omit<
   NoticeClientOptions,
   "transport"
