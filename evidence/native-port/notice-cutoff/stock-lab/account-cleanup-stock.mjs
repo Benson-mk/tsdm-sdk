@@ -1,4 +1,5 @@
 import { nativePostCommentInstalled } from "./native-post-comment-installed.mjs";
+import { nativeNestedCommentResearch } from "./native-nested-comment-research.mjs";
 import { nativeReportRoundtripInstalled } from "./native-report-roundtrip-installed.mjs";
 import { nativeSingleRatingInstalled } from "./native-single-rating-installed.mjs";
 import { modcpSplitReplyInstalled } from "./modcp-split-reply-installed.mjs";
@@ -38,6 +39,9 @@ export async function accountCleanupBaseline({ origin, founder, member, observer
   if (process.env.TSDM_NATIVE_STOCK_MODCP_POST_BIN === "1") return modcpPostBinInstalled({ founder, credentials, state });
   if (process.env.TSDM_NATIVE_STOCK_MODCP_THREAD_BIN === "1") return modcpThreadBinInstalled({ founder, credentials, state });
   if (process.env.TSDM_NATIVE_STOCK_POST_COMMENT === "1") {
+    if (process.env.TSDM_NATIVE_STOCK_NESTED_COMMENT === "1") {
+      return nativeNestedCommentResearch({ origin, member, observer, state });
+    }
     return nativePostCommentInstalled({ origin, founder, member, observer, state });
   }
   if (process.env.TSDM_NATIVE_STOCK_REPORT_ROUNDTRIP === "1") {

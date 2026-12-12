@@ -668,8 +668,9 @@ if ($arguments[1] === 'enable-pm') {
     $settings = table_common_setting::t();
     $group = (int)DB::result_first('SELECT groupid FROM %t WHERE uid = 2', ['common_member']);
     $groupCredit = (int)DB::result_first('SELECT creditshigher FROM %t WHERE groupid = %d', ['common_usergroup', $group]);
+    $commentItems = ($arguments[2] ?? '') === 'nested' ? '' : '0'.chr(0).chr(0).chr(0)."Clarity\nDetail\nContext";
     $settings->update_batch(['allowpostcomment' => [1], 'commentnumber' => 2, 'commentfirstpost' => 1, 'commentpostself' => 0,
-        'commentitem' => '0'.chr(0).chr(0).chr(0)."Clarity\nDetail\nContext", 'floodctrl' => 0, 'creditsformula' => (string)$groupCredit]);
+        'commentitem' => $commentItems, 'floodctrl' => 0, 'creditsformula' => (string)$groupCredit]);
     DB::update('common_usergroup_field', ['allowcommentpost' => 3, 'allowcommentitem' => 1], ['groupid' => $group]);
     updatecache(['setting','usergroups']);
     $fid = (int)DB::result_first("SELECT fid FROM %t WHERE type = 'forum' AND status = 1 ORDER BY fid LIMIT 1", ['forum_forum']);
@@ -692,6 +693,13 @@ if ($arguments[1] === 'enable-pm') {
             'author' => 'labfounder', 'comment' => 'Disposable old comment '.$index, 'dateline' => $time + $index]);
     }
     echo json_encode(['fid' => $fid, 'group' => $group], JSON_THROW_ON_ERROR);
+} elseif ($arguments[1] === 'drop-native-post-comment-parent') {
+    $parent = table_forum_postcomment::t()->fetch(9001);
+    if (!$parent || (int)$parent['pid'] !== 14902 || (int)$parent['tid'] !== 14900 || (int)$parent['authorid'] !== 1) {
+        throw new RuntimeException('The expected disposable parent was not present');
+    }
+    table_forum_postcomment::t()->delete(9001);
+    echo json_encode(['removed' => '9001'], JSON_THROW_ON_ERROR);
 } elseif ($arguments[1] === 'observe-native-post-comment') {
     $comments = rows('SELECT id, tid, pid, author, authorid, score, rpid, dateline, comment FROM %t WHERE tid = 14900 ORDER BY id',
         'forum_postcomment', ['tid','pid','authorid','score','rpid','dateline']);
