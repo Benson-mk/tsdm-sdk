@@ -1,0 +1,487 @@
+{
+  "archiveSHA256": "2ad6f973852ad9537d128517f8a8b4ae437402fcb53eca3c586d027d66c148d3",
+  "discuzCommit": "e5ccfa4cb134981ed7de1f7c0cd8f455224e213c",
+  "replaySHA256": {
+    "replay.sh": "d3c786d7289a11aac139c83a3c470677d3b227a591d554f120099612b4d4604a",
+    "friends.stock.sha256": "1c0f03192b2a67606ca36f9be667c8596ed6a758c6ef7ae02de5cc98c54da07f",
+    "poke-ignore-fixture.php": "4bbbee05f9a466a64a3147986dde341c94849e46b1235a9dc5e9f0c64126e36e",
+    "account-cleanup-stock.mjs": "018a64d66d7c706d250ec5e1b5f7a9d27d0a14850456d5af1847899e42e7b9fa",
+    "native-friends-installed.mjs": "d4261debe8ed1436abb2a24c4a2e2df93107ff51656b80694391b9f8bc23ec0f"
+  },
+  "runs": [
+    {
+      "cache": "sql-only",
+      "guardEnabled": false,
+      "appAttempts": 0,
+      "sdkRequests": 30
+    },
+    {
+      "cache": "redis",
+      "guardEnabled": true,
+      "appAttempts": 0,
+      "sdkRequests": 30
+    }
+  ],
+  "sameTraceAndStatesInBothRuns": {
+    "trace": [
+      {
+        "viewer": "2",
+        "path": "/home.php?mod=space&do=friend&uid=2&group=2",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "viewer": "3",
+        "path": "/home.php?mod=space&do=friend&uid=3&group=3",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "viewer": "3",
+        "path": "/home.php?mod=spacecp",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "viewer": "2",
+        "path": "/home.php?mod=spacecp",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "viewer": "2",
+        "path": "/home.php?mod=spacecp&ac=friend&op=add&uid=3&handlekey=addfriendhk_3&inajax=1",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "viewer": "3",
+        "path": "/home.php?mod=spacecp",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "viewer": "3",
+        "path": "/home.php?mod=spacecp&ac=friend&op=add&uid=2&from=notice&infloat=yes&handlekey=afr_2&inajax=1",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "viewer": "2",
+        "path": "/home.php?mod=spacecp",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "viewer": "2",
+        "path": "/home.php?mod=spacecp&ac=friend&op=add&uid=3&handlekey=addfriendhk_3&inajax=1",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "viewer": "2",
+        "path": "/home.php?mod=spacecp",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "viewer": "2",
+        "path": "/home.php?mod=spacecp&ac=friend&op=add&uid=3&inajax=1",
+        "method": "POST",
+        "status": 200
+      },
+      {
+        "viewer": "2",
+        "path": "/home.php?mod=spacecp",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "viewer": "2",
+        "path": "/home.php?mod=spacecp",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "viewer": "2",
+        "path": "/home.php?mod=spacecp&ac=friend&op=add&uid=3&handlekey=addfriendhk_3&inajax=1",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "viewer": "3",
+        "path": "/home.php?mod=space&do=notice&view=interactive&type=friend",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "viewer": "3",
+        "path": "/home.php?mod=spacecp",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "viewer": "3",
+        "path": "/home.php?mod=spacecp&ac=friend&op=add&uid=2&from=notice&infloat=yes&handlekey=afr_2&inajax=1",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "viewer": "3",
+        "path": "/home.php?mod=spacecp",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "viewer": "3",
+        "path": "/home.php?mod=spacecp&ac=friend&op=add&uid=2&from=notice&infloat=yes&handlekey=afr_2&inajax=1",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "viewer": "3",
+        "path": "/home.php?mod=spacecp",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "viewer": "3",
+        "path": "/home.php?mod=spacecp&ac=friend&op=add&uid=2&inajax=1",
+        "method": "POST",
+        "status": 200
+      },
+      {
+        "viewer": "3",
+        "path": "/home.php?mod=spacecp",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "viewer": "2",
+        "path": "/home.php?mod=space&do=friend&uid=2&group=2",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "viewer": "3",
+        "path": "/home.php?mod=space&do=friend&uid=3&group=3",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "viewer": "2",
+        "path": "/home.php?mod=space&do=friend&uid=2&group=2",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "viewer": "2",
+        "path": "/home.php?mod=space&do=friend&uid=2&group=1",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "viewer": "3",
+        "path": "/home.php?mod=space&do=friend&uid=3&group=1",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "viewer": "3",
+        "path": "/home.php?mod=spacecp",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "viewer": "3",
+        "path": "/home.php?mod=spacecp&ac=friend&op=add&uid=2&from=notice&infloat=yes&handlekey=afr_2&inajax=1",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "viewer": "2",
+        "path": "/home.php?mod=space&do=notice&view=interactive&type=friend",
+        "method": "GET",
+        "status": 200
+      }
+    ],
+    "postCount": 2,
+    "appAttempts": 0,
+    "before": {
+      "edges": [
+        {
+          "uid": 1,
+          "fuid": 2,
+          "fusername": "labmember",
+          "gid": 1
+        },
+        {
+          "uid": 1,
+          "fuid": 3,
+          "fusername": "labthird",
+          "gid": 1
+        },
+        {
+          "uid": 2,
+          "fuid": 1,
+          "fusername": "labfounder",
+          "gid": 1
+        },
+        {
+          "uid": 3,
+          "fuid": 1,
+          "fusername": "labfounder",
+          "gid": 1
+        }
+      ],
+      "pending": [],
+      "counts": [
+        {
+          "uid": 1,
+          "friends": 2
+        },
+        {
+          "uid": 2,
+          "friends": 1
+        },
+        {
+          "uid": 3,
+          "friends": 1
+        }
+      ],
+      "notices": []
+    },
+    "pending": {
+      "edges": [
+        {
+          "uid": 1,
+          "fuid": 2,
+          "fusername": "labmember",
+          "gid": 1
+        },
+        {
+          "uid": 1,
+          "fuid": 3,
+          "fusername": "labthird",
+          "gid": 1
+        },
+        {
+          "uid": 2,
+          "fuid": 1,
+          "fusername": "labfounder",
+          "gid": 1
+        },
+        {
+          "uid": 3,
+          "fuid": 1,
+          "fusername": "labfounder",
+          "gid": 1
+        }
+      ],
+      "pending": [
+        {
+          "uid": 3,
+          "fuid": 2,
+          "fusername": "labmember",
+          "gid": 2,
+          "note": "Disposable friend request"
+        }
+      ],
+      "counts": [
+        {
+          "uid": 1,
+          "friends": 2
+        },
+        {
+          "uid": 2,
+          "friends": 1
+        },
+        {
+          "uid": 3,
+          "friends": 1
+        }
+      ],
+      "notices": [
+        {
+          "id": "1",
+          "uid": 3,
+          "authorid": 2,
+          "new": 1,
+          "from_id": 2,
+          "from_idtype": "friendrequest"
+        }
+      ]
+    },
+    "after": {
+      "edges": [
+        {
+          "uid": 1,
+          "fuid": 2,
+          "fusername": "labmember",
+          "gid": 1
+        },
+        {
+          "uid": 1,
+          "fuid": 3,
+          "fusername": "labthird",
+          "gid": 1
+        },
+        {
+          "uid": 2,
+          "fuid": 1,
+          "fusername": "labfounder",
+          "gid": 1
+        },
+        {
+          "uid": 2,
+          "fuid": 3,
+          "fusername": "labthird",
+          "gid": 2
+        },
+        {
+          "uid": 3,
+          "fuid": 1,
+          "fusername": "labfounder",
+          "gid": 1
+        },
+        {
+          "uid": 3,
+          "fuid": 2,
+          "fusername": "labmember",
+          "gid": 3
+        }
+      ],
+      "pending": [],
+      "counts": [
+        {
+          "uid": 1,
+          "friends": 2
+        },
+        {
+          "uid": 2,
+          "friends": 2
+        },
+        {
+          "uid": 3,
+          "friends": 2
+        }
+      ],
+      "notices": [
+        {
+          "id": "1",
+          "uid": 3,
+          "authorid": 2,
+          "new": 0,
+          "from_id": 2,
+          "from_idtype": "friendrequest"
+        },
+        {
+          "id": "2",
+          "uid": 2,
+          "authorid": 3,
+          "new": 1,
+          "from_id": 0,
+          "from_idtype": ""
+        }
+      ]
+    },
+    "approvalPath": "/home.php?mod=spacecp&ac=friend&op=add&uid=2&from=notice",
+    "observedFollowControl": true,
+    "refusedMismatchedGroup": true,
+    "independentGroups": {
+      "sender": [
+        {
+          "id": "3",
+          "name": "labthird",
+          "groupId": "2"
+        }
+      ],
+      "recipient": [
+        {
+          "id": "2",
+          "name": "labmember",
+          "groupId": "3"
+        }
+      ]
+    },
+    "afterNotice": {
+      "edges": [
+        {
+          "uid": 1,
+          "fuid": 2,
+          "fusername": "labmember",
+          "gid": 1
+        },
+        {
+          "uid": 1,
+          "fuid": 3,
+          "fusername": "labthird",
+          "gid": 1
+        },
+        {
+          "uid": 2,
+          "fuid": 1,
+          "fusername": "labfounder",
+          "gid": 1
+        },
+        {
+          "uid": 2,
+          "fuid": 3,
+          "fusername": "labthird",
+          "gid": 2
+        },
+        {
+          "uid": 3,
+          "fuid": 1,
+          "fusername": "labfounder",
+          "gid": 1
+        },
+        {
+          "uid": 3,
+          "fuid": 2,
+          "fusername": "labmember",
+          "gid": 3
+        }
+      ],
+      "pending": [],
+      "counts": [
+        {
+          "uid": 1,
+          "friends": 2
+        },
+        {
+          "uid": 2,
+          "friends": 2
+        },
+        {
+          "uid": 3,
+          "friends": 2
+        }
+      ],
+      "notices": [
+        {
+          "id": "1",
+          "uid": 3,
+          "authorid": 2,
+          "new": 0,
+          "from_id": 2,
+          "from_idtype": "friendrequest"
+        },
+        {
+          "id": "2",
+          "uid": 2,
+          "authorid": 3,
+          "new": 0,
+          "from_id": 0,
+          "from_idtype": ""
+        }
+      ]
+    }
+  },
+  "installedRegressions": {
+    "sdk": "strict NodeNext, ES2023, types: [], noEmit",
+    "memberCases": 10,
+    "node": "v26.0.0",
+    "npm": "11.12.1"
+  }
+}

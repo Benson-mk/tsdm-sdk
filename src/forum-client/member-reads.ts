@@ -18,7 +18,7 @@ import {
   nativeProfileHeading,
   structuredProfile,
 } from "./member-profile.js";
-import { attr, byId, descendants, hasClass, label } from "./html.js";
+import { attr, byId, descendants, hasClass, label, visibleLabel } from "./html.js";
 
 import type { MemberProfile } from "./member-profile-types.js";
 import type { NativeReadOptions } from "./types.js";
@@ -207,6 +207,7 @@ function friendsFromPage(
   url: URL,
   page: number,
   view: Received,
+  nativeOnly = false,
 ): FriendListResult | null {
   const { context, payload, doc } = view;
   const expected = "accountId" in query ? query.accountId : null;
@@ -282,7 +283,28 @@ function friendsFromPage(
   );
   const next = nativeNext(doc, url, page);
   const zero = /当前共有\s*0\s*个好友|當前共有\s*0\s*個好友/.test(label(doc));
-  if ((!lists.length && !zero) || next === undefined) return null;
+  const menu =
+    query.scope === "own"
+      ? first(doc, (node) => hasClass(node, "buddy_group"))
+      : undefined;
+  const selectedGroup = nativeOnly && query.scope === "own" ? query.groupId : undefined;
+  if (selectedGroup !== undefined) {
+    const active = menu && descendants(menu, (node) =>
+      node.tagName === "a" && Boolean(visibleLabel(node)) &&
+      node.parentNode !== null && hasClass(node.parentNode, "a"),
+    ).flatMap((node) => {
+      const params = target(attr(node, "href"), url.href, "/home.php", "space")?.searchParams;
+      if (!params || params.get("do") !== "friend" ||
+          (params.get("view") ?? "me") !== "me" ||
+          (params.has("uid") && params.get("uid") !== owner)) return [];
+      return [params.get("group")];
+    });
+    if (active?.length !== 1 || active[0] !== selectedGroup) return null;
+  }
+  const content = nativeOnly && byId(doc, "ct");
+  const stockEmpty = content && descendants(content, (node) =>
+    hasClass(node, "emp") && visibleLabel(node) === "No related user list").length === 1;
+  if ((!lists.length && !zero && !stockEmpty) || next === undefined) return null;
   const members: FriendEntry[] = [];
   for (const list of lists)
     for (const row of descendants(
@@ -291,12 +313,11 @@ function friendsFromPage(
     )) {
       if (
         query.scope === "own" &&
-        first(
-          row,
-          (node) =>
-            node.tagName === "a" &&
-            /[?&]op=add(?:&|$)/.test(attr(node, "href")),
-        )
+        first(row, (node) => {
+          if (node.tagName !== "a") return false;
+          const action = target(attr(node, "href"), url.href, "/home.php", "spacecp")?.searchParams;
+          return action?.get("ac") === "friend" && action.get("op") === "add";
+        })
       )
         continue;
       if (query.scope === "own" && zero) continue;
@@ -324,7 +345,10 @@ function friendsFromPage(
           )?.searchParams.get("uid"),
           username: label(link) || attr(link, "title"),
         });
-      if (member) members.push(member);
+      if (member) members.push({
+        ...member,
+        ...(selectedGroup !== undefined && { groupId: selectedGroup }),
+      });
       else if (
         query.scope === "visitors" &&
         /匿名|anonymous/i.test(label(heading))
@@ -332,10 +356,6 @@ function friendsFromPage(
         members.push({ id: null, name: "Anonymous" });
       else return null;
     }
-  const menu =
-    query.scope === "own"
-      ? first(doc, (node) => hasClass(node, "buddy_group"))
-      : undefined;
   const groups = menu
     ? descendants(menu, (node) => node.tagName === "a").flatMap((node) => {
         const group = target(
@@ -441,8 +461,12 @@ function favoritesFromPage(
 
 export function createMemberReads(origin: string, transport: ForumTransport) {
   return {
-    async readFriends(query: FriendQuery): Promise<FriendListResult> {
+    async readFriends(
+      query: FriendQuery,
+      { representation }: NativeReadOptions = {},
+    ): Promise<FriendListResult> {
       const url = new URL("/home.php?mod=space&do=friend", origin);
+      const nativeOnly = representation === "native";
       const page = query.page ?? 1;
       const owner =
         query.scope === "own"
@@ -472,7 +496,8 @@ export function createMemberReads(origin: string, transport: ForumTransport) {
         url,
         transport,
         "accountId" in query ? query.accountId : undefined,
-        (view) => friendsFromPage(query, url, page, view),
+        (view) => friendsFromPage(query, url, page, view, nativeOnly),
+        nativeOnly,
       );
     },
     async readFavorites(

@@ -663,6 +663,32 @@ if ($arguments[1] === 'enable-pm') {
     unset($row);
     $notices = rows('SELECT id, uid FROM %t WHERE uid IN (1, 2, 3) ORDER BY id', 'home_notification', ['uid']);
     echo json_encode(['rows' => $counts, 'logs' => $logs, 'notices' => $notices], JSON_THROW_ON_ERROR);
+} elseif ($arguments[1] === 'seed-native-stock-friends') {
+    require_once libfile('function/cache');
+    require_once libfile('function/friend');
+    table_common_setting::t()->update_batch(['friendstatus' => 1, 'friendgroupnum' => 4]);
+    $members = rows('SELECT uid, username, groupid FROM %t WHERE uid IN (1, 2, 3) ORDER BY uid', 'common_member', ['uid','groupid']);
+    $names = array_column($members, 'username', 'uid');
+    foreach ($members as $member) {
+        DB::update('common_usergroup_field', ['allowfriend' => 1, 'maxfriendnum' => 20], ['groupid' => $member['groupid']]);
+        DB::update('common_member_field_home', ['allowasfriend' => 1], ['uid' => $member['uid']]);
+    }
+    foreach ([[1,2], [1,3], [2,1], [3,1]] as [$uid, $fuid]) {
+        DB::insert('home_friend', ['uid' => $uid, 'fuid' => $fuid,
+            'fusername' => $names[$fuid], 'gid' => 1, 'dateline' => TIMESTAMP - 60]);
+    }
+    foreach ([1, 2, 3] as $uid) friend_cache($uid);
+    updatecache(['setting','usergroups']);
+    echo '{}';
+} elseif ($arguments[1] === 'observe-native-stock-friends') {
+    $edges = rows('SELECT uid, fuid, fusername, gid FROM %t WHERE uid IN (1, 2, 3) ORDER BY uid, fuid',
+        'home_friend', ['uid','fuid','gid']);
+    $pending = rows('SELECT uid, fuid, fusername, gid, note FROM %t WHERE uid IN (1, 2, 3) ORDER BY uid, fuid',
+        'home_friend_request', ['uid','fuid','gid']);
+    $counts = rows('SELECT uid, friends FROM %t WHERE uid IN (1, 2, 3) ORDER BY uid', 'common_member_count', ['uid','friends']);
+    $notices = rows("SELECT id, uid, authorid, `new`, from_id, from_idtype FROM %t WHERE `type` = 'friend' AND uid IN (1, 2, 3) ORDER BY id",
+        'home_notification', ['uid','authorid','new','from_id']);
+    echo json_encode(compact('edges','pending','counts','notices'), JSON_THROW_ON_ERROR);
 } elseif ($arguments[1] === 'seed-native-stock-favorites') {
     require_once libfile('function/cache');
     table_common_setting::t()->update_setting('favoritestatus', 1);

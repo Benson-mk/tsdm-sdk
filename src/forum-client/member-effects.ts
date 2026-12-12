@@ -1,4 +1,5 @@
 import type { HostResponse } from "../index.js";
+import type { NativeReadOptions } from "./types.js";
 import { token } from "./account-forms.js";
 import { positive, record, target } from "./discovery/shared.js";
 import {
@@ -36,14 +37,18 @@ function friendRefusal(
   key: unknown,
   message: string,
 ): MemberEffectResult | null {
+  const caption = message.trim();
   if (
     key === "waiting_for_the_other_test" ||
-    /正在等待[验证驗證]/.test(message)
+    caption === "Waiting for verification" ||
+    /正在等待[验证驗證]/.test(caption)
   )
     return { kind: "pending" };
   if (
-    (key === "friends_add" && /已经|已經/.test(message)) ||
-    /你們已成為好友|你们已成为好友/.test(message)
+    key === "you_have_friends" ||
+    caption === "You have become friends" ||
+    (key === "friends_add" && /已经|已經/.test(caption)) ||
+    /你們已成為好友|你们已成为好友/.test(caption)
   )
     return { kind: "already-friends" };
   if (
@@ -96,7 +101,11 @@ function structuredFriendForm(
   };
 }
 
-function readyFriendForm(form: CheckedForm, action: Action): boolean {
+function readyFriendForm(
+  form: CheckedForm,
+  action: Action,
+  native: boolean,
+): boolean {
   const { fields } = form;
   const approving = action.mode === "approve";
   const submit = approving ? "add2submit" : "addsubmit";
@@ -114,8 +123,13 @@ function readyFriendForm(form: CheckedForm, action: Action): boolean {
     fields.get(submit) !== "true" ||
     !token(fields.get("formhash")) ||
     !token(fields.get("handlekey")) ||
+    (native &&
+      fields.get("handlekey") !== action.dialog.searchParams.get("handlekey")) ||
     !form.groups.includes(group) ||
-    (approving && !["", "notice"].includes(fields.get("from") ?? ""))
+    (approving &&
+      (native
+        ? fields.get("from") !== "notice"
+        : !["", "notice"].includes(fields.get("from") ?? "")))
   )
     return false;
   fields.set("gid", group);
@@ -127,10 +141,11 @@ function friendResult(
   response: HostResponse,
   action: Action,
   form: CheckedForm,
+  native: boolean,
 ): MemberEffectResult {
   if (response.status === 429) return { kind: "limited" };
   const payload = parseReadPayload(response);
-  if (payload && positive(payload.uid) !== action.accountId) return uncertain;
+  if (payload && (native || positive(payload.uid) !== action.accountId)) return uncertain;
   if (response.status !== 200) return uncertain;
   const approving = action.mode === "approve";
   const outcome = { kind: approving ? "approved" : "request-sent" } as const;
@@ -161,13 +176,20 @@ function friendResult(
   const html = ajaxText(response, payload);
   const receipt = nativeReceipt(html, form.fields.get("handlekey")!);
   if (receipt) {
+    const message = receipt.message.trim();
+    const username = receipt.fields.get("username");
     if (
       approving &&
       receipt.fields.get("uid") === action.id &&
-      /成[為为]好友/.test(receipt.message)
+      ((username && message === `You have become friends with ${username}`) ||
+        /成[為为]好友/.test(message))
     )
       return outcome;
-    if (!approving && /好友[请求請求]+已[发發]送/.test(receipt.message))
+    if (
+      !approving &&
+      (message === "Friend request has been sent, please wait for the other party to verify" ||
+        /好友[请求請求]+已[发發]送/.test(message))
+    )
       return outcome;
     return uncertain;
   }
@@ -175,14 +197,17 @@ function friendResult(
 }
 
 export function createFriendEffects(host: MemberSession) {
-  async function change(action: Action): Promise<MemberEffectResult> {
+  async function change(
+    action: Action,
+    native: boolean,
+  ): Promise<MemberEffectResult> {
     const continuity = host.session();
     if (!continuity) return { kind: "stale" };
-    const before = await host.identity(action.accountId, continuity);
+    const before = await host.identity(action.accountId, continuity, native);
     if (before.kind !== "status" && before.kind !== "native-status")
       return before;
     const dialog = action.dialog;
-    dialog.searchParams.set("tsdmapp", "json");
+    if (!native) dialog.searchParams.set("tsdmapp", "json");
     if (
       before.kind === "status" &&
       before.switches.v4 &&
@@ -195,7 +220,15 @@ export function createFriendEffects(host: MemberSession) {
       }))
         dialog.searchParams.set(key, value);
     }
-    let response = await host.request(dialog, continuity);
+    const referer = native
+      ? new URL(
+          action.mode === "approve"
+            ? "/home.php?mod=space&do=notice&view=interactive&type=friend"
+            : "/home.php?mod=spacecp",
+          host.origin,
+        ).href
+      : undefined;
+    let response = await host.request(dialog, continuity, undefined, false, referer);
     if ("kind" in response) return response;
     const payload = parseReadPayload(response);
     if (payload?.login === 1 || response.status === 401)
@@ -207,7 +240,7 @@ export function createFriendEffects(host: MemberSession) {
       return { kind: "stale" };
     if (response.status === 429) return { kind: "limited" };
     if (response.status === 403) return refused;
-    if (response.status !== 200) return { kind: "unavailable" };
+    if (response.status !== 200 || (native && payload)) return { kind: "unavailable" };
     const known = friendRefusal(
       payload?.message_key,
       String(payload?.message ?? dialogMessage(ajaxText(response, payload))),
@@ -227,26 +260,27 @@ export function createFriendEffects(host: MemberSession) {
     if (
       !form ||
       (form.structured && positive(payload?.uid) !== action.accountId) ||
-      !readyFriendForm(form, action)
+      !readyFriendForm(form, action, native)
     )
       return invalid;
-    const verified = await host.identity(action.accountId, continuity);
+    const verified = await host.identity(action.accountId, continuity, native);
     if (verified.kind !== "status" && verified.kind !== "native-status")
       return verified;
     form.url.searchParams.set("inajax", "1");
-    form.url.searchParams.set("tsdmapp", "json");
+    if (!native) form.url.searchParams.set("tsdmapp", "json");
     if (form.structured) form.url.searchParams.set("tsdmv", "4");
-    response = await host.request(form.url, continuity, form.fields, true);
+    response = await host.request(form.url, continuity, form.fields, true, referer);
     if ("kind" in response) return uncertain;
-    const after = await host.identity(action.accountId, continuity);
+    const after = await host.identity(action.accountId, continuity, native);
     if (after.kind !== "status" && after.kind !== "native-status")
       return uncertain;
-    return friendResult(response, action, form);
+    return friendResult(response, action, form, native);
   }
 
   return {
     async sendFriendRequest(
       input: SendFriendRequest,
+      { representation }: NativeReadOptions = {},
     ): Promise<MemberEffectResult> {
       const id = positive(input.memberId);
       if (
@@ -261,10 +295,11 @@ export function createFriendEffects(host: MemberSession) {
         `/home.php?${new URLSearchParams({ ...route, handlekey: `addfriendhk_${id}`, inajax: "1" })}`,
         host.origin,
       );
-      return change({ ...input, id, mode: "add", dialog, route });
+      return change({ ...input, id, mode: "add", dialog, route }, representation === "native");
     },
     async approveFriendRequest(
       input: ApproveFriendRequest,
+      { representation }: NativeReadOptions = {},
     ): Promise<MemberEffectResult> {
       const notice = target(
         input.noticeURL,
@@ -294,7 +329,7 @@ export function createFriendEffects(host: MemberSession) {
         `/home.php?${new URLSearchParams({ ...route, from: "notice", infloat: "yes", handlekey: `afr_${id}`, inajax: "1" })}`,
         host.origin,
       );
-      return change({ ...input, id, mode: "approve", dialog, route });
+      return change({ ...input, id, mode: "approve", dialog, route }, representation === "native");
     },
   };
 }

@@ -27,6 +27,7 @@ export interface MemberSession {
     continuity: string,
     body?: URLSearchParams,
     effect?: boolean,
+    referer?: string,
   ): Promise<HostResponse | MemberFailure>;
 }
 export interface CheckedForm {

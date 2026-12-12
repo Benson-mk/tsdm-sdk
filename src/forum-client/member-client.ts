@@ -92,9 +92,10 @@ export interface MemberClient {
     accountId: string,
     options?: NativeReadOptions,
   ): Promise<MemberFailure | NativeMentions>;
-  sendFriendRequest(input: SendFriendRequest): Promise<MemberEffectResult>;
+  sendFriendRequest(input: SendFriendRequest, options?: NativeReadOptions): Promise<MemberEffectResult>;
   approveFriendRequest(
     input: ApproveFriendRequest,
+    options?: NativeReadOptions,
   ): Promise<MemberEffectResult>;
   addFavorite(input: AddFavorite, options?: NativeReadOptions): Promise<FavoriteEffectResult>;
   removeFavorite(input: RemoveFavorite, options?: NativeReadOptions): Promise<FavoriteEffectResult>;
@@ -130,10 +131,16 @@ export function createMemberClient(options: MemberClientOptions): MemberClient {
     continuity: string,
     body?: URLSearchParams,
     effect = false,
+    referer?: string,
   ): Promise<HostResponse | MemberFailure> {
     if (session() !== continuity) return stale;
     try {
-      const common = { fresh: true as const, session: continuity, effect };
+      const common = {
+        fresh: true as const,
+        session: continuity,
+        effect,
+        ...(referer && { headers: { Referer: referer } }),
+      };
       const response = await transport.request(
         url.href,
         body
