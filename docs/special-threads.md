@@ -80,6 +80,14 @@ When `form.activity.canSubmit` is true, call `editSpecialThread(form, { place: "
 
 The transport uses the same multipart metadata as debate editing. The SDK returns `refused` with `reason: "activity_sort_please"` for the recognized stock category notice. A fresh owner read must confirm the displayed terms and image before the SDK returns `edited`. The stock editor formats times to minute precision and the write reparses them, so even an unrelated edit can discard stored seconds.
 
+## Edit an existing bounty
+
+Call `openSpecialThreadEdit({ threadType: "bounty", boardId, threadId, postId })` with the opening post’s IDs. The form’s `bounty` reports the current price and viewer-specific terms. An `open` bounty offers a text `rewardprice` control. A `readonly` bounty has no amount control, and a `resolved` bounty may carry its negative price in a hidden control. A `null` balance or credit identifier means the native responses did not establish that value. A maximum of `0` means the forum offered no group maximum.
+
+Show the amount and terms to the viewer before approval. On an editable owner form, call `editSpecialThread(form, { rewardprice })` to submit the selected integer. Pass `rewardprice: ""` to validate a blank amount. When the served form contains the stock blank-amount validator, the SDK returns `invalid-input` with `reason: "reward_credits_please"` before sending a request. Other blank inputs return generic `invalid-input`. The same native multipart transport rules apply as for debate edits. A successful `edited` result includes the fresh `bounty` terms with the stored price. A balance shown in those terms is an observation from the reopened editor. A separate ledger read is needed to attribute a debit to the submission.
+
+The stock edit server returns `reward_credits_fall` for a decrease and `reward_credits_invalid` for a nonpositive amount. The desktop editor blocks an empty amount before submission. A blank value sent directly to the stock edit handler follows its nonpositive-amount branch. The App’s server-side `reward_credits_please` reason has no stock native edit response equivalent.
+
 ## Direct HTTP preparation
 
 Set `FORUM_ORIGIN` to the forum origin and `FORUM_COOKIE` to the authenticated cookie header value. Set `READ_PATH` to the relative editor or thread path below, without a leading slash. Run either direct example with `APPROVE_SPECIAL` unset to capture the wire form. Inspect the viewer UID, board, thread, opening or selected reply, permission flags, and exact form destination. When the structured form is unavailable, open the native editor or thread under that account.

@@ -30,7 +30,7 @@ function only(url: URL, names: readonly string[]) {
   );
 }
 
-function postChrome(node: Element, post: Element) {
+export function postChrome(node: Element, post: Element) {
   for (
     let parent: Node | null = node;
     parent && element(parent);
@@ -43,7 +43,11 @@ function postChrome(node: Element, post: Element) {
   return false;
 }
 
-export function openingPost(doc: Node, source: string, target: Opening) {
+export function openingPost(
+  doc: Node,
+  source: string,
+  target: Opening,
+): { post: Element; authorId: string; editURL: string | null } | null {
   if (resultThread(sameOrigin(canonical(doc), source)) !== target.threadId)
     return null;
   const lists = descendants(doc, (node) => attr(node, "id") === "postlist");
@@ -96,7 +100,7 @@ export function openingPost(doc: Node, source: string, target: Opening) {
     return null;
   const authorId = positive(author.searchParams.get("uid"));
   if (!authorId) return null;
-  return { authorId, editURL: openingEditorURL(post, source, target) };
+  return { post, authorId, editURL: openingEditorURL(post, source, target) };
 }
 
 function openingEditorURL(post: Element, source: string, target: Opening) {

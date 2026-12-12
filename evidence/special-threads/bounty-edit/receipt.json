@@ -1,0 +1,1038 @@
+{
+  "candidateSHA256": "3fbaa42dfce813d44e0acf066b6fa292e825069eb4f3795b2ec22a63b59a3f3b",
+  "fixtureSHA256": "d720fd1c380c164b67922250ef869d23e48076b00911be84678796eb2efc55d6",
+  "replaySHA256": "d140eab7e03db3199c32d9171d4490d6e0ac11c2cff6777ff8408861515fc1dd",
+  "appCommit": "b071aa4ec93502458f0988ff2a5febff811a62e7",
+  "stockCommit": "e5ccfa4cb134981ed7de1f7c0cd8f455224e213c",
+  "appPins": {
+    "post_v16_edit_reward_open.json": "0c064bf7b89b8e915f3caa743c2d3f2ed2f5036d990b25cfcec88037d3abecd9",
+    "post_v16_edit_reward_readonly.json": "d3c1b6a79bf7c683fd1be1a408f249b894ac316b2b08914a48d8e2f963e95456",
+    "post_v16_edit_reward_resolved.json": "a41674efc4168800830f15c4144dfc997118124f63f44dcdd3b3598475c654f6",
+    "result_reward_fall.json": "ad82e34d26a62bac8d93bf757dcf52f162e485553c7d63e04e7c1cad6f86097d",
+    "result_reward_refused.json": "8570d5f42074c03bde91cab8b28538a37b53037a1701e289ecb74babc3c45bce"
+  },
+  "stockPins": {
+    "upload/template/default/forum/post_reward.php": "dacb9425ce80545ba561b77fc42745729d925fc8a7cf027787d1abf2cb1e120f",
+    "upload/template/default/forum/viewthread_reward.php": "8ffb755d75e8053f7ce90a58910ff05c941f926846e96d5cdda142f04f2a942e",
+    "upload/source/app/forum/extend/extend_thread_reward.php": "48643d0adbb052559f3af41ff8113e18d598fbf25074efb9abe9899db18ee83c",
+    "upload/source/app/forum/child/post/editpost.php": "3753bc69b5426ff14e2b21ad25033dac99768df0b2ff201cc84f810107c135d1",
+    "upload/source/i18n/EN/lang_message.php": "266bde52ccdf5458064d253b0962bb5d9c499a50f100e6601b946b81535943b8",
+    "upload/source/i18n/EN/forum/lang_template.php": "aeb3ec7ba9ab4b96e069db7331f958bbba9febb4a115676255378d173b692aaa",
+    "upload/static/js/forum_post.js": "69847a53ad63b25f4a6e426848906d107636dedaf3b6947b251b6b9383f029d3",
+    "upload/template/default/forum/post.php": "2ae5c3d8e1bd119cbf0cccd1aef7c84674b24a86fa2b6b5dfec50399229dd3fd"
+  },
+  "replay": "node evidence/special-threads/bounty-edit/replay.mjs dist/tsdm-sdk-0.2.1.tgz",
+  "cases": [
+    {
+      "name": "open bounty opening",
+      "nativeTrace": {
+        "appAttempts": 0,
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/forum.php",
+            "mod": "viewthread",
+            "action": null,
+            "response": 200
+          },
+          {
+            "method": "GET",
+            "path": "/forum.php",
+            "mod": "post",
+            "action": "edit",
+            "response": 200
+          }
+        ]
+      },
+      "publicParity": {
+        "kind": "post-form",
+        "terms": {
+          "min": 1,
+          "max": 0,
+          "tax": 0.2,
+          "price": 3,
+          "expirationDays": 30,
+          "state": "open",
+          "credit": {
+            "id": null,
+            "title": "天使币",
+            "unit": ""
+          },
+          "have": 835,
+          "rewardprice": {
+            "type": "text",
+            "value": "3"
+          }
+        },
+        "offeredByViewer": "31",
+        "author": "31",
+        "creditIdParity": "unknown"
+      }
+    },
+    {
+      "name": "readonly bounty opening",
+      "nativeTrace": {
+        "appAttempts": 0,
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/forum.php",
+            "mod": "viewthread",
+            "action": null,
+            "response": 200
+          },
+          {
+            "method": "GET",
+            "path": "/forum.php",
+            "mod": "post",
+            "action": "edit",
+            "response": 200
+          }
+        ]
+      },
+      "publicParity": {
+        "kind": "post-form",
+        "terms": {
+          "min": 1,
+          "max": 0,
+          "tax": 0.2,
+          "price": 3,
+          "expirationDays": 30,
+          "state": "readonly",
+          "credit": {
+            "id": null,
+            "title": "天使币",
+            "unit": ""
+          },
+          "have": null
+        },
+        "offeredByViewer": "31",
+        "author": "30",
+        "creditIdParity": "unknown"
+      }
+    },
+    {
+      "name": "resolved bounty opening",
+      "nativeTrace": {
+        "appAttempts": 0,
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/forum.php",
+            "mod": "viewthread",
+            "action": null,
+            "response": 200
+          },
+          {
+            "method": "GET",
+            "path": "/forum.php",
+            "mod": "post",
+            "action": "edit",
+            "response": 200
+          }
+        ]
+      },
+      "publicParity": {
+        "kind": "post-form",
+        "terms": {
+          "min": 1,
+          "max": 0,
+          "tax": 0.2,
+          "price": -1,
+          "expirationDays": 30,
+          "state": "resolved",
+          "credit": {
+            "id": null,
+            "title": "天使币",
+            "unit": null
+          },
+          "have": null,
+          "rewardprice": {
+            "type": "hidden",
+            "value": "-1"
+          }
+        },
+        "offeredByViewer": "31",
+        "author": "31",
+        "creditIdParity": "unknown"
+      }
+    },
+    {
+      "name": "unknown balance remains unknown",
+      "nativeTrace": {
+        "appAttempts": 0,
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/forum.php",
+            "mod": "viewthread",
+            "action": null,
+            "response": 200
+          },
+          {
+            "method": "GET",
+            "path": "/forum.php",
+            "mod": "post",
+            "action": "edit",
+            "response": 200
+          }
+        ]
+      },
+      "publicParity": {
+        "kind": "post-form",
+        "have": null
+      }
+    },
+    {
+      "name": "open amount and visible credit terms agree with the native editor",
+      "nativeTrace": {
+        "appAttempts": 0,
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/forum.php",
+            "mod": "viewthread",
+            "action": null,
+            "response": 200
+          },
+          {
+            "method": "GET",
+            "path": "/forum.php",
+            "mod": "post",
+            "action": "edit",
+            "response": 200
+          }
+        ]
+      },
+      "publicParity": {
+        "kind": "post-form",
+        "terms": {
+          "min": 1,
+          "max": 9,
+          "tax": 0.2,
+          "price": 3,
+          "expirationDays": 30,
+          "state": "open",
+          "credit": {
+            "id": null,
+            "title": "天使币",
+            "unit": "¢"
+          },
+          "have": 0,
+          "rewardprice": {
+            "type": "text",
+            "value": "3"
+          }
+        }
+      }
+    },
+    {
+      "name": "body lookalike cannot compete with the forum bounty badge",
+      "nativeTrace": {
+        "appAttempts": 0,
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/forum.php",
+            "mod": "viewthread",
+            "action": null,
+            "response": 200
+          },
+          {
+            "method": "GET",
+            "path": "/forum.php",
+            "mod": "post",
+            "action": "edit",
+            "response": 200
+          }
+        ]
+      },
+      "publicParity": {
+        "kind": "post-form",
+        "terms": {
+          "min": 1,
+          "max": 0,
+          "tax": 0.2,
+          "price": 3,
+          "expirationDays": 30,
+          "state": "open",
+          "credit": {
+            "id": null,
+            "title": "天使币",
+            "unit": ""
+          },
+          "have": 835,
+          "rewardprice": {
+            "type": "text",
+            "value": "3"
+          }
+        }
+      }
+    },
+    {
+      "name": "qualified blank amount is rejected before dispatch",
+      "nativeTrace": {
+        "appAttempts": 0,
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/forum.php",
+            "mod": "viewthread",
+            "action": null,
+            "response": 200
+          },
+          {
+            "method": "GET",
+            "path": "/forum.php",
+            "mod": "post",
+            "action": "edit",
+            "response": 200
+          }
+        ]
+      },
+      "publicParity": {
+        "kind": "invalid-input",
+        "reason": "reward_credits_please",
+        "appParity": {
+          "expectedReason": "reward_credits_please",
+          "source": "native-form-validation"
+        }
+      }
+    },
+    {
+      "name": "unqualified blank amount has no specific reason",
+      "nativeTrace": {
+        "appAttempts": 0,
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/forum.php",
+            "mod": "viewthread",
+            "action": null,
+            "response": 200
+          },
+          {
+            "method": "GET",
+            "path": "/forum.php",
+            "mod": "post",
+            "action": "edit",
+            "response": 200
+          }
+        ]
+      },
+      "publicParity": {
+        "kind": "invalid-input"
+      }
+    },
+    {
+      "name": "approved increase with independent readback and no balance evidence",
+      "nativeTrace": {
+        "appAttempts": 0,
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/forum.php",
+            "mod": "viewthread",
+            "action": null,
+            "response": 200
+          },
+          {
+            "method": "GET",
+            "path": "/forum.php",
+            "mod": "post",
+            "action": "edit",
+            "response": 200
+          },
+          {
+            "method": "GET",
+            "path": "/forum.php",
+            "mod": "viewthread",
+            "action": null,
+            "response": 200
+          },
+          {
+            "method": "GET",
+            "path": "/forum.php",
+            "mod": "post",
+            "action": "edit",
+            "response": 200
+          },
+          {
+            "method": "POST",
+            "path": "/forum.php",
+            "mod": "post",
+            "action": "edit",
+            "response": 301
+          },
+          {
+            "method": "GET",
+            "path": "/forum.php",
+            "mod": "viewthread",
+            "action": null,
+            "response": 200
+          },
+          {
+            "method": "GET",
+            "path": "/forum.php",
+            "mod": "post",
+            "action": "edit",
+            "response": 200
+          }
+        ]
+      },
+      "publicParity": {
+        "kind": "edited",
+        "post": {
+          "threadId": "9600030",
+          "postId": "9700030",
+          "url": "https://bounty.example.invalid/forum.php?mod=redirect&goto=findpost&ptid=9600030&pid=9700030"
+        },
+        "bounty": {
+          "min": 1,
+          "max": 0,
+          "tax": 0.2,
+          "price": 5,
+          "expirationDays": 30,
+          "state": "open",
+          "credit": {
+            "id": null,
+            "title": "天使币",
+            "unit": ""
+          },
+          "have": null,
+          "rewardprice": {
+            "type": "text",
+            "value": "5"
+          }
+        },
+        "ledgerEvidence": "unknown"
+      }
+    },
+    {
+      "name": "decrease returns the pinned refusal",
+      "nativeTrace": {
+        "appAttempts": 0,
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/forum.php",
+            "mod": "viewthread",
+            "action": null,
+            "response": 200
+          },
+          {
+            "method": "GET",
+            "path": "/forum.php",
+            "mod": "post",
+            "action": "edit",
+            "response": 200
+          },
+          {
+            "method": "GET",
+            "path": "/forum.php",
+            "mod": "viewthread",
+            "action": null,
+            "response": 200
+          },
+          {
+            "method": "GET",
+            "path": "/forum.php",
+            "mod": "post",
+            "action": "edit",
+            "response": 200
+          },
+          {
+            "method": "POST",
+            "path": "/forum.php",
+            "mod": "post",
+            "action": "edit",
+            "response": 200
+          }
+        ]
+      },
+      "publicParity": {
+        "kind": "refused",
+        "reason": "reward_credits_fall",
+        "ledgerEvidence": "unknown"
+      }
+    },
+    {
+      "name": "stock nonpositive edit is distinct from the pinned empty amount refusal",
+      "nativeTrace": {
+        "appAttempts": 0,
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/forum.php",
+            "mod": "viewthread",
+            "action": null,
+            "response": 200
+          },
+          {
+            "method": "GET",
+            "path": "/forum.php",
+            "mod": "post",
+            "action": "edit",
+            "response": 200
+          },
+          {
+            "method": "GET",
+            "path": "/forum.php",
+            "mod": "viewthread",
+            "action": null,
+            "response": 200
+          },
+          {
+            "method": "GET",
+            "path": "/forum.php",
+            "mod": "post",
+            "action": "edit",
+            "response": 200
+          },
+          {
+            "method": "POST",
+            "path": "/forum.php",
+            "mod": "post",
+            "action": "edit",
+            "response": 200
+          }
+        ]
+      },
+      "publicParity": {
+        "kind": "refused",
+        "reason": "reward_credits_invalid",
+        "ledgerEvidence": "unknown",
+        "appParity": {
+          "expectedReason": "reward_credits_please",
+          "outcome": "open"
+        }
+      }
+    },
+    {
+      "name": "ordinary post rejection after the bounty hook leaves debit uncertain",
+      "nativeTrace": {
+        "appAttempts": 0,
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/forum.php",
+            "mod": "viewthread",
+            "action": null,
+            "response": 200
+          },
+          {
+            "method": "GET",
+            "path": "/forum.php",
+            "mod": "post",
+            "action": "edit",
+            "response": 200
+          },
+          {
+            "method": "GET",
+            "path": "/forum.php",
+            "mod": "viewthread",
+            "action": null,
+            "response": 200
+          },
+          {
+            "method": "GET",
+            "path": "/forum.php",
+            "mod": "post",
+            "action": "edit",
+            "response": 200
+          },
+          {
+            "method": "POST",
+            "path": "/forum.php",
+            "mod": "post",
+            "action": "edit",
+            "response": 200
+          }
+        ]
+      },
+      "publicParity": {
+        "kind": "uncertain",
+        "ledgerEvidence": "unknown"
+      }
+    },
+    {
+      "name": "lost response prevents another submission",
+      "nativeTrace": {
+        "appAttempts": 0,
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/forum.php",
+            "mod": "viewthread",
+            "action": null,
+            "response": 200
+          },
+          {
+            "method": "GET",
+            "path": "/forum.php",
+            "mod": "post",
+            "action": "edit",
+            "response": 200
+          },
+          {
+            "method": "GET",
+            "path": "/forum.php",
+            "mod": "viewthread",
+            "action": null,
+            "response": 200
+          },
+          {
+            "method": "GET",
+            "path": "/forum.php",
+            "mod": "post",
+            "action": "edit",
+            "response": 200
+          },
+          {
+            "method": "POST",
+            "path": "/forum.php",
+            "mod": "post",
+            "action": "edit",
+            "response": "lost"
+          }
+        ]
+      },
+      "publicParity": {
+        "kind": "uncertain",
+        "ledgerEvidence": "unknown"
+      }
+    },
+    {
+      "name": "credit terms changed before dispatch",
+      "nativeTrace": {
+        "appAttempts": 0,
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/forum.php",
+            "mod": "viewthread",
+            "action": null,
+            "response": 200
+          },
+          {
+            "method": "GET",
+            "path": "/forum.php",
+            "mod": "post",
+            "action": "edit",
+            "response": 200
+          },
+          {
+            "method": "GET",
+            "path": "/forum.php",
+            "mod": "viewthread",
+            "action": null,
+            "response": 200
+          },
+          {
+            "method": "GET",
+            "path": "/forum.php",
+            "mod": "post",
+            "action": "edit",
+            "response": 200
+          }
+        ]
+      },
+      "publicParity": {
+        "kind": "conflict",
+        "ledgerEvidence": "unknown"
+      }
+    },
+    {
+      "name": "matching acknowledgement alone cannot establish an edit",
+      "nativeTrace": {
+        "appAttempts": 0,
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/forum.php",
+            "mod": "viewthread",
+            "action": null,
+            "response": 200
+          },
+          {
+            "method": "GET",
+            "path": "/forum.php",
+            "mod": "post",
+            "action": "edit",
+            "response": 200
+          },
+          {
+            "method": "GET",
+            "path": "/forum.php",
+            "mod": "viewthread",
+            "action": null,
+            "response": 200
+          },
+          {
+            "method": "GET",
+            "path": "/forum.php",
+            "mod": "post",
+            "action": "edit",
+            "response": 200
+          },
+          {
+            "method": "POST",
+            "path": "/forum.php",
+            "mod": "post",
+            "action": "edit",
+            "response": 301
+          },
+          {
+            "method": "GET",
+            "path": "/forum.php",
+            "mod": "viewthread",
+            "action": null,
+            "response": 200
+          },
+          {
+            "method": "GET",
+            "path": "/forum.php",
+            "mod": "post",
+            "action": "edit",
+            "response": 200
+          }
+        ]
+      },
+      "publicParity": {
+        "kind": "uncertain",
+        "ledgerEvidence": "unknown"
+      }
+    },
+    {
+      "name": "mismatched redirect cannot establish an edit",
+      "nativeTrace": {
+        "appAttempts": 0,
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/forum.php",
+            "mod": "viewthread",
+            "action": null,
+            "response": 200
+          },
+          {
+            "method": "GET",
+            "path": "/forum.php",
+            "mod": "post",
+            "action": "edit",
+            "response": 200
+          },
+          {
+            "method": "GET",
+            "path": "/forum.php",
+            "mod": "viewthread",
+            "action": null,
+            "response": 200
+          },
+          {
+            "method": "GET",
+            "path": "/forum.php",
+            "mod": "post",
+            "action": "edit",
+            "response": 200
+          },
+          {
+            "method": "POST",
+            "path": "/forum.php",
+            "mod": "post",
+            "action": "edit",
+            "response": 301
+          }
+        ]
+      },
+      "publicParity": {
+        "kind": "uncertain",
+        "ledgerEvidence": "unknown"
+      }
+    },
+    {
+      "name": "exact range refusal agrees with returned bounds",
+      "nativeTrace": {
+        "appAttempts": 0,
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/forum.php",
+            "mod": "viewthread",
+            "action": null,
+            "response": 200
+          },
+          {
+            "method": "GET",
+            "path": "/forum.php",
+            "mod": "post",
+            "action": "edit",
+            "response": 200
+          },
+          {
+            "method": "GET",
+            "path": "/forum.php",
+            "mod": "viewthread",
+            "action": null,
+            "response": 200
+          },
+          {
+            "method": "GET",
+            "path": "/forum.php",
+            "mod": "post",
+            "action": "edit",
+            "response": 200
+          },
+          {
+            "method": "POST",
+            "path": "/forum.php",
+            "mod": "post",
+            "action": "edit",
+            "response": 200
+          }
+        ]
+      },
+      "publicParity": {
+        "kind": "refused",
+        "reason": "reward_credits_between",
+        "ledgerEvidence": "unknown"
+      }
+    },
+    {
+      "name": "range refusal with different bounds stays uncertain",
+      "nativeTrace": {
+        "appAttempts": 0,
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/forum.php",
+            "mod": "viewthread",
+            "action": null,
+            "response": 200
+          },
+          {
+            "method": "GET",
+            "path": "/forum.php",
+            "mod": "post",
+            "action": "edit",
+            "response": 200
+          },
+          {
+            "method": "GET",
+            "path": "/forum.php",
+            "mod": "viewthread",
+            "action": null,
+            "response": 200
+          },
+          {
+            "method": "GET",
+            "path": "/forum.php",
+            "mod": "post",
+            "action": "edit",
+            "response": 200
+          },
+          {
+            "method": "POST",
+            "path": "/forum.php",
+            "mod": "post",
+            "action": "edit",
+            "response": 200
+          }
+        ]
+      },
+      "publicParity": {
+        "kind": "uncertain",
+        "ledgerEvidence": "unknown"
+      }
+    },
+    {
+      "name": "range wording for an in-range amount stays uncertain",
+      "nativeTrace": {
+        "appAttempts": 0,
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/forum.php",
+            "mod": "viewthread",
+            "action": null,
+            "response": 200
+          },
+          {
+            "method": "GET",
+            "path": "/forum.php",
+            "mod": "post",
+            "action": "edit",
+            "response": 200
+          },
+          {
+            "method": "GET",
+            "path": "/forum.php",
+            "mod": "viewthread",
+            "action": null,
+            "response": 200
+          },
+          {
+            "method": "GET",
+            "path": "/forum.php",
+            "mod": "post",
+            "action": "edit",
+            "response": 200
+          },
+          {
+            "method": "POST",
+            "path": "/forum.php",
+            "mod": "post",
+            "action": "edit",
+            "response": 200
+          }
+        ]
+      },
+      "publicParity": {
+        "kind": "uncertain",
+        "ledgerEvidence": "unknown"
+      }
+    },
+    {
+      "name": "exact shortage refusal for an in-range increase",
+      "nativeTrace": {
+        "appAttempts": 0,
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/forum.php",
+            "mod": "viewthread",
+            "action": null,
+            "response": 200
+          },
+          {
+            "method": "GET",
+            "path": "/forum.php",
+            "mod": "post",
+            "action": "edit",
+            "response": 200
+          },
+          {
+            "method": "GET",
+            "path": "/forum.php",
+            "mod": "viewthread",
+            "action": null,
+            "response": 200
+          },
+          {
+            "method": "GET",
+            "path": "/forum.php",
+            "mod": "post",
+            "action": "edit",
+            "response": 200
+          },
+          {
+            "method": "POST",
+            "path": "/forum.php",
+            "mod": "post",
+            "action": "edit",
+            "response": 200
+          }
+        ]
+      },
+      "publicParity": {
+        "kind": "refused",
+        "reason": "reward_credits_shortage",
+        "ledgerEvidence": "unknown"
+      }
+    },
+    {
+      "name": "shortage wording outside a native error stays uncertain",
+      "nativeTrace": {
+        "appAttempts": 0,
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/forum.php",
+            "mod": "viewthread",
+            "action": null,
+            "response": 200
+          },
+          {
+            "method": "GET",
+            "path": "/forum.php",
+            "mod": "post",
+            "action": "edit",
+            "response": 200
+          },
+          {
+            "method": "GET",
+            "path": "/forum.php",
+            "mod": "viewthread",
+            "action": null,
+            "response": 200
+          },
+          {
+            "method": "GET",
+            "path": "/forum.php",
+            "mod": "post",
+            "action": "edit",
+            "response": 200
+          },
+          {
+            "method": "POST",
+            "path": "/forum.php",
+            "mod": "post",
+            "action": "edit",
+            "response": 200
+          }
+        ]
+      },
+      "publicParity": {
+        "kind": "uncertain",
+        "ledgerEvidence": "unknown"
+      }
+    },
+    {
+      "name": "duplicate post IDs make the redirect ambiguous",
+      "nativeTrace": {
+        "appAttempts": 0,
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/forum.php",
+            "mod": "viewthread",
+            "action": null,
+            "response": 200
+          },
+          {
+            "method": "GET",
+            "path": "/forum.php",
+            "mod": "post",
+            "action": "edit",
+            "response": 200
+          },
+          {
+            "method": "GET",
+            "path": "/forum.php",
+            "mod": "viewthread",
+            "action": null,
+            "response": 200
+          },
+          {
+            "method": "GET",
+            "path": "/forum.php",
+            "mod": "post",
+            "action": "edit",
+            "response": 200
+          },
+          {
+            "method": "POST",
+            "path": "/forum.php",
+            "mod": "post",
+            "action": "edit",
+            "response": 301
+          }
+        ]
+      },
+      "publicParity": {
+        "kind": "uncertain",
+        "ledgerEvidence": "unknown"
+      }
+    }
+  ]
+}

@@ -51,7 +51,9 @@ export interface DebateEditFields {
   readonly endtime: string;
   readonly umpire: string;
 }
-export interface SpecialThreadEditTarget<Kind extends "debate" | "poll" | "activity" = "debate" | "poll" | "activity"> {
+export interface SpecialThreadEditTarget<
+  Kind extends "debate" | "poll" | "activity" | "bounty" = "debate" | "poll" | "activity" | "bounty",
+> {
   readonly threadType: Kind;
   readonly boardId: string;
   readonly threadId: string;
@@ -82,7 +84,7 @@ export interface PollEditForm {
   readonly target: SpecialThreadEditTarget<"poll">;
   readonly poll: PollEditFields;
 }
-export type SpecialThreadEditForm = DebateEditForm | PollEditForm | ActivityEditForm;
+export type SpecialThreadEditForm = DebateEditForm | PollEditForm | ActivityEditForm | BountyEditForm;
 export type SpecialThreadEditPreparation<Form extends SpecialThreadEditForm = SpecialThreadEditForm> =
   | { kind: "post-form"; form: Form }
   | Exclude<PostOpenResult, { kind: "post-form" }>;
@@ -93,15 +95,25 @@ export interface PollEditInput {
   readonly resultsAfterVoting?: boolean;
   readonly publicVoters?: boolean;
 }
-export type SpecialThreadEditInput = DebateEditInput | PollEditInput | ActivityEditInput;
+export type SpecialThreadEditInput = DebateEditInput | PollEditInput | ActivityEditInput | BountyEditInput;
 export type SpecialThreadEditResult =
-  | { kind: "edited"; post: WrittenPost }
-  | { kind: "refused"; reason?: "debate_endtime_invalid" | "activity_sort_please" }
+  | { kind: "edited"; post: WrittenPost; bounty?: BountyEditFields }
+  | {
+      kind: "refused";
+      reason?:
+        | "debate_endtime_invalid"
+        | "activity_sort_please"
+        | "reward_credits_fall"
+        | "reward_credits_invalid"
+        | "reward_credits_between"
+        | "reward_credits_shortage";
+    }
   | {
       kind: "unsupported";
       reason: "unqualified-expiration" | "unqualified-poll-fields" | "unqualified-activity-fields";
     }
-  | { kind: "invalid-input" | "session-changed" | "conflict" | "uncertain" };
+  | { kind: "invalid-input"; reason?: "reward_credits_please" }
+  | { kind: "session-changed" | "conflict" | "uncertain" };
 
 export interface ActivityEditControl {
   readonly value: string;
@@ -165,4 +177,38 @@ export interface ActivityEditInput {
   readonly expiresAt?: string;
   readonly requiredProfileFields?: readonly string[];
   readonly credit?: number;
+}
+
+export type BountyEditTarget = SpecialThreadEditTarget<"bounty">;
+interface BountyEditTerms {
+  readonly price: number;
+  readonly credit: Readonly<{
+    id: number | null;
+    title: string;
+    unit: string | null;
+  }>;
+  readonly min: number;
+  readonly max: number;
+  readonly tax: number;
+  readonly have: number | null;
+  readonly expirationDays: number | null;
+}
+export type BountyEditFields = BountyEditTerms &
+  (
+    | {
+        readonly state: "open";
+        readonly rewardprice: Readonly<{ type: "text"; value: string }>;
+      }
+    | { readonly state: "readonly" }
+    | {
+        readonly state: "resolved";
+        readonly rewardprice: Readonly<{ type: "hidden"; value: string }>;
+      }
+  );
+export interface BountyEditForm {
+  readonly target: BountyEditTarget;
+  readonly bounty: BountyEditFields;
+}
+export interface BountyEditInput {
+  readonly rewardprice: number | "";
 }

@@ -65,6 +65,22 @@ export async function readOwnedSpecialEdit<
   return state ? ({ kind: "qualified", state, editURL } as const) : handoff;
 }
 
+export function matchesSpecialEditTarget(
+  candidate: { threadId: string; destination: URL },
+  target: SpecialThreadEditTarget,
+) {
+  const { threadId, postId } = target;
+  const { hash, searchParams } = candidate.destination;
+  const postIds = searchParams.getAll("pid");
+  return (
+    candidate.threadId === threadId &&
+    postIds.length <= 1 &&
+    (postIds.length === 0 || postIds[0] === postId) &&
+    (!hash || hash === `#pid${postId}`) &&
+    (postIds.length === 1 || !!hash)
+  );
+}
+
 export async function submitOwnedSpecialEdit(
   options: PostClientOptions,
   host: NoticeHost,
@@ -105,19 +121,13 @@ export async function submitOwnedSpecialEdit(
   }
   // A special edit hook can change storage before a later validation fails.
   const result = writeOutcome(response, editor.url, session.memberId);
-  if (result.kind !== "candidate") return { kind: "uncertain" };
-  const { threadId, postId } = target;
-  const queryPost = result.destination.searchParams.getAll("pid");
-  const hash = result.destination.hash;
   if (
-    result.threadId !== threadId ||
-    queryPost.length > 1 ||
-    (queryPost.length === 1 && queryPost[0] !== postId) ||
-    (hash && hash !== `#pid${postId}`) ||
-    (!queryPost.length && !hash) ||
+    result.kind !== "candidate" ||
+    !matchesSpecialEditTarget(result, target) ||
     !(await confirms())
   )
     return { kind: "uncertain" };
+  const { threadId, postId } = target;
   return {
     kind: "edited",
     post: {

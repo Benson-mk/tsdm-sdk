@@ -1,0 +1,29 @@
+{
+  "base": "fd1dd45",
+  "candidateSHA256": "eaf453c551b3bf2a4ac432b845185dd78479a0af108cb47628cae48143141f09",
+  "fixtureSHA256": "d720fd1c380c164b67922250ef869d23e48076b00911be84678796eb2efc55d6",
+  "replaySHA256": "d140eab7e03db3199c32d9171d4490d6e0ac11c2cff6777ff8408861515fc1dd",
+  "replay": "TSDM_BOUNTY_CASE=\"$caseFilter\" node evidence/special-threads/bounty-edit/replay.mjs \"$baseArchive\"",
+  "failedAssertions": [
+    {
+      "caseFilter": "open amount and visible credit terms",
+      "failure": "Expected values to be strictly equal:\n+ actual - expected\n\n+ 'browser-handoff'\n- 'post-form'"
+    },
+    {
+      "caseFilter": "body lookalike",
+      "failure": "Expected values to be strictly equal:\n+ actual - expected\n\n+ 'browser-handoff'\n- 'post-form'"
+    },
+    {
+      "caseFilter": "exact range refusal",
+      "failure": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   kind: 'uncertain'\n-   kind: 'refused',\n-   reason: 'reward_credits_between'\n  }"
+    },
+    {
+      "caseFilter": "exact shortage refusal",
+      "failure": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   kind: 'uncertain'\n-   kind: 'refused',\n-   reason: 'reward_credits_shortage'\n  }"
+    },
+    {
+      "caseFilter": "duplicate post IDs",
+      "failure": "duplicate post IDs make the redirect ambiguous unexpected wire request\n+ actual - expected\n\n  [\n    'GET',\n+   'https://bounty.example.invalid/forum.php?mod=viewthread&tid=9600030'\n-   'https://bounty.example.invalidundefined'\n  ]: attempted a viewthread GET after the ambiguous redirect"
+    }
+  ]
+}

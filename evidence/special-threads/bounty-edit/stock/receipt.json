@@ -1,0 +1,788 @@
+{
+  "candidateSHA256": "3fbaa42dfce813d44e0acf066b6fa292e825069eb4f3795b2ec22a63b59a3f3b",
+  "fixtureSHA256": "d720fd1c380c164b67922250ef869d23e48076b00911be84678796eb2efc55d6",
+  "harnessSHA256": {
+    "case.mjs": "3b6ae5a402405adfa587f451899adebd4180784a22ffcdf61188c96399b8cf77",
+    "compose.yaml": "7b5eb241f6077c2cac87a49c67219a9eabeb224c89903d05076f0a0a73c67045",
+    "configure.php": "06b73fd88e75750130a29f884194f9b5a075e852cd0f0ae0daa941fdf1406503",
+    "fixture.php": "e1b02e58a0a9ba2ff14c0f77cc61ec7fe820247d4ad1aba0851a9948e1f126f1",
+    "https.mjs": "7f48b99975c2271e7187ff578ed15bd783ca72322e9588cb4f8630898efcabfd",
+    "loopback.php": "e1cdd6e4845ffdd776f1d24a16c1ccdc0d9754957bff696f393154b83ec35a20",
+    "replay.sh": "dcc123c0dc06f7191aaae28b87074c41787826ff47af67c898c1ee1bbc73b0a3",
+    "stock.sha256": "cf7fd55cc3b4c6e9164a583808657835b189bdcdae3c5028aeb13f3ca722d184"
+  },
+  "replay": "sh evidence/special-threads/bounty-edit/stock/replay.sh \"$archive\" \"$output\"",
+  "nativeTrace": {
+    "tls": "loopback with certificate verification",
+    "appAttempts": 0,
+    "requests": [
+      {
+        "viewer": "2",
+        "method": "GET",
+        "path": "/forum.php",
+        "mod": "viewthread",
+        "action": null,
+        "status": 200
+      },
+      {
+        "viewer": "2",
+        "method": "GET",
+        "path": "/forum.php",
+        "mod": "post",
+        "action": "edit",
+        "status": 200
+      },
+      {
+        "viewer": "1",
+        "method": "GET",
+        "path": "/forum.php",
+        "mod": "viewthread",
+        "action": null,
+        "status": 200
+      },
+      {
+        "viewer": "1",
+        "method": "GET",
+        "path": "/forum.php",
+        "mod": "post",
+        "action": "edit",
+        "status": 200
+      },
+      {
+        "viewer": "2",
+        "method": "GET",
+        "path": "/forum.php",
+        "mod": "viewthread",
+        "action": null,
+        "status": 200
+      },
+      {
+        "viewer": "2",
+        "method": "GET",
+        "path": "/forum.php",
+        "mod": "post",
+        "action": "edit",
+        "status": 200
+      },
+      {
+        "viewer": "2",
+        "method": "GET",
+        "path": "/forum.php",
+        "mod": "viewthread",
+        "action": null,
+        "status": 200
+      },
+      {
+        "viewer": "2",
+        "method": "GET",
+        "path": "/forum.php",
+        "mod": "post",
+        "action": "edit",
+        "status": 200
+      },
+      {
+        "viewer": "2",
+        "method": "GET",
+        "path": "/forum.php",
+        "mod": "viewthread",
+        "action": null,
+        "status": 200
+      },
+      {
+        "viewer": "2",
+        "method": "GET",
+        "path": "/forum.php",
+        "mod": "post",
+        "action": "edit",
+        "status": 200
+      },
+      {
+        "viewer": "2",
+        "method": "POST",
+        "path": "/forum.php",
+        "mod": "post",
+        "action": "edit",
+        "status": 200
+      },
+      {
+        "viewer": "2",
+        "method": "GET",
+        "path": "/forum.php",
+        "mod": "viewthread",
+        "action": null,
+        "status": 200
+      },
+      {
+        "viewer": "2",
+        "method": "GET",
+        "path": "/forum.php",
+        "mod": "post",
+        "action": "edit",
+        "status": 200
+      },
+      {
+        "viewer": "2",
+        "method": "GET",
+        "path": "/forum.php",
+        "mod": "viewthread",
+        "action": null,
+        "status": 200
+      },
+      {
+        "viewer": "2",
+        "method": "GET",
+        "path": "/forum.php",
+        "mod": "post",
+        "action": "edit",
+        "status": 200
+      },
+      {
+        "viewer": "2",
+        "method": "POST",
+        "path": "/forum.php",
+        "mod": "post",
+        "action": "edit",
+        "status": 200
+      },
+      {
+        "viewer": "2",
+        "method": "GET",
+        "path": "/forum.php",
+        "mod": "viewthread",
+        "action": null,
+        "status": 200
+      },
+      {
+        "viewer": "2",
+        "method": "GET",
+        "path": "/forum.php",
+        "mod": "post",
+        "action": "edit",
+        "status": 200
+      },
+      {
+        "viewer": "2",
+        "method": "GET",
+        "path": "/forum.php",
+        "mod": "viewthread",
+        "action": null,
+        "status": 200
+      },
+      {
+        "viewer": "2",
+        "method": "GET",
+        "path": "/forum.php",
+        "mod": "post",
+        "action": "edit",
+        "status": 200
+      },
+      {
+        "viewer": "2",
+        "method": "POST",
+        "path": "/forum.php",
+        "mod": "post",
+        "action": "edit",
+        "status": 200
+      },
+      {
+        "viewer": "2",
+        "method": "GET",
+        "path": "/forum.php",
+        "mod": "viewthread",
+        "action": null,
+        "status": 200
+      },
+      {
+        "viewer": "2",
+        "method": "GET",
+        "path": "/forum.php",
+        "mod": "post",
+        "action": "edit",
+        "status": 200
+      },
+      {
+        "viewer": "2",
+        "method": "GET",
+        "path": "/forum.php",
+        "mod": "viewthread",
+        "action": null,
+        "status": 200
+      },
+      {
+        "viewer": "2",
+        "method": "GET",
+        "path": "/forum.php",
+        "mod": "post",
+        "action": "edit",
+        "status": 200
+      },
+      {
+        "viewer": "2",
+        "method": "POST",
+        "path": "/forum.php",
+        "mod": "post",
+        "action": "edit",
+        "status": 200
+      },
+      {
+        "viewer": "2",
+        "method": "GET",
+        "path": "/forum.php",
+        "mod": "viewthread",
+        "action": null,
+        "status": 200
+      },
+      {
+        "viewer": "2",
+        "method": "GET",
+        "path": "/forum.php",
+        "mod": "post",
+        "action": "edit",
+        "status": 200
+      },
+      {
+        "viewer": "2",
+        "method": "GET",
+        "path": "/forum.php",
+        "mod": "viewthread",
+        "action": null,
+        "status": 200
+      },
+      {
+        "viewer": "2",
+        "method": "GET",
+        "path": "/forum.php",
+        "mod": "post",
+        "action": "edit",
+        "status": 200
+      },
+      {
+        "viewer": "2",
+        "method": "POST",
+        "path": "/forum.php",
+        "mod": "post",
+        "action": "edit",
+        "status": 301
+      },
+      {
+        "viewer": "2",
+        "method": "GET",
+        "path": "/forum.php",
+        "mod": "viewthread",
+        "action": null,
+        "status": 200
+      },
+      {
+        "viewer": "2",
+        "method": "GET",
+        "path": "/forum.php",
+        "mod": "post",
+        "action": "edit",
+        "status": 200
+      }
+    ],
+    "setup": [
+      {
+        "actor": "installer",
+        "method": "POST",
+        "path": "/install/index.php",
+        "mod": null,
+        "action": null,
+        "status": 200
+      },
+      {
+        "actor": "installer",
+        "method": "GET",
+        "path": "/install/index.php",
+        "mod": null,
+        "action": null,
+        "status": 200
+      },
+      {
+        "actor": "installer",
+        "method": "GET",
+        "path": "/misc.php",
+        "mod": "initsys",
+        "action": null,
+        "status": 200
+      },
+      {
+        "actor": "installer",
+        "method": "GET",
+        "path": "/install/index.php",
+        "mod": null,
+        "action": null,
+        "status": 200
+      },
+      {
+        "actor": "labmember",
+        "method": "GET",
+        "path": "/member.php",
+        "mod": "logging",
+        "action": "login",
+        "status": 200
+      },
+      {
+        "actor": "labmember",
+        "method": "POST",
+        "path": "/member.php",
+        "mod": "logging",
+        "action": "login",
+        "status": 200
+      },
+      {
+        "actor": "labfounder",
+        "method": "GET",
+        "path": "/member.php",
+        "mod": "logging",
+        "action": "login",
+        "status": 200
+      },
+      {
+        "actor": "labfounder",
+        "method": "POST",
+        "path": "/member.php",
+        "mod": "logging",
+        "action": "login",
+        "status": 200
+      },
+      {
+        "actor": "labmember",
+        "method": "GET",
+        "path": "/forum.php",
+        "mod": "viewthread",
+        "action": null,
+        "status": 200
+      },
+      {
+        "actor": "labmember",
+        "method": "GET",
+        "path": "/forum.php",
+        "mod": "post",
+        "action": "edit",
+        "status": 200
+      },
+      {
+        "actor": "labfounder",
+        "method": "GET",
+        "path": "/forum.php",
+        "mod": "viewthread",
+        "action": null,
+        "status": 200
+      },
+      {
+        "actor": "labfounder",
+        "method": "GET",
+        "path": "/forum.php",
+        "mod": "post",
+        "action": "edit",
+        "status": 200
+      },
+      {
+        "actor": "labmember",
+        "method": "GET",
+        "path": "/forum.php",
+        "mod": "viewthread",
+        "action": null,
+        "status": 200
+      },
+      {
+        "actor": "labmember",
+        "method": "GET",
+        "path": "/forum.php",
+        "mod": "post",
+        "action": "edit",
+        "status": 200
+      },
+      {
+        "actor": "labmember",
+        "method": "GET",
+        "path": "/forum.php",
+        "mod": "viewthread",
+        "action": null,
+        "status": 200
+      },
+      {
+        "actor": "labmember",
+        "method": "GET",
+        "path": "/forum.php",
+        "mod": "post",
+        "action": "edit",
+        "status": 200
+      },
+      {
+        "actor": "labmember",
+        "method": "GET",
+        "path": "/forum.php",
+        "mod": "viewthread",
+        "action": null,
+        "status": 200
+      },
+      {
+        "actor": "labmember",
+        "method": "GET",
+        "path": "/forum.php",
+        "mod": "post",
+        "action": "edit",
+        "status": 200
+      },
+      {
+        "actor": "labmember",
+        "method": "POST",
+        "path": "/forum.php",
+        "mod": "post",
+        "action": "edit",
+        "status": 200
+      },
+      {
+        "actor": "labmember",
+        "method": "GET",
+        "path": "/forum.php",
+        "mod": "viewthread",
+        "action": null,
+        "status": 200
+      },
+      {
+        "actor": "labmember",
+        "method": "GET",
+        "path": "/forum.php",
+        "mod": "post",
+        "action": "edit",
+        "status": 200
+      },
+      {
+        "actor": "labmember",
+        "method": "GET",
+        "path": "/forum.php",
+        "mod": "viewthread",
+        "action": null,
+        "status": 200
+      },
+      {
+        "actor": "labmember",
+        "method": "GET",
+        "path": "/forum.php",
+        "mod": "post",
+        "action": "edit",
+        "status": 200
+      },
+      {
+        "actor": "labmember",
+        "method": "POST",
+        "path": "/forum.php",
+        "mod": "post",
+        "action": "edit",
+        "status": 200
+      },
+      {
+        "actor": "labmember",
+        "method": "GET",
+        "path": "/forum.php",
+        "mod": "viewthread",
+        "action": null,
+        "status": 200
+      },
+      {
+        "actor": "labmember",
+        "method": "GET",
+        "path": "/forum.php",
+        "mod": "post",
+        "action": "edit",
+        "status": 200
+      },
+      {
+        "actor": "labmember",
+        "method": "GET",
+        "path": "/forum.php",
+        "mod": "viewthread",
+        "action": null,
+        "status": 200
+      },
+      {
+        "actor": "labmember",
+        "method": "GET",
+        "path": "/forum.php",
+        "mod": "post",
+        "action": "edit",
+        "status": 200
+      },
+      {
+        "actor": "labmember",
+        "method": "POST",
+        "path": "/forum.php",
+        "mod": "post",
+        "action": "edit",
+        "status": 200
+      },
+      {
+        "actor": "labmember",
+        "method": "GET",
+        "path": "/forum.php",
+        "mod": "viewthread",
+        "action": null,
+        "status": 200
+      },
+      {
+        "actor": "labmember",
+        "method": "GET",
+        "path": "/forum.php",
+        "mod": "post",
+        "action": "edit",
+        "status": 200
+      },
+      {
+        "actor": "labmember",
+        "method": "GET",
+        "path": "/forum.php",
+        "mod": "viewthread",
+        "action": null,
+        "status": 200
+      },
+      {
+        "actor": "labmember",
+        "method": "GET",
+        "path": "/forum.php",
+        "mod": "post",
+        "action": "edit",
+        "status": 200
+      },
+      {
+        "actor": "labmember",
+        "method": "POST",
+        "path": "/forum.php",
+        "mod": "post",
+        "action": "edit",
+        "status": 200
+      },
+      {
+        "actor": "labmember",
+        "method": "GET",
+        "path": "/forum.php",
+        "mod": "viewthread",
+        "action": null,
+        "status": 200
+      },
+      {
+        "actor": "labmember",
+        "method": "GET",
+        "path": "/forum.php",
+        "mod": "post",
+        "action": "edit",
+        "status": 200
+      },
+      {
+        "actor": "labmember",
+        "method": "GET",
+        "path": "/forum.php",
+        "mod": "viewthread",
+        "action": null,
+        "status": 200
+      },
+      {
+        "actor": "labmember",
+        "method": "GET",
+        "path": "/forum.php",
+        "mod": "post",
+        "action": "edit",
+        "status": 200
+      },
+      {
+        "actor": "labmember",
+        "method": "POST",
+        "path": "/forum.php",
+        "mod": "post",
+        "action": "edit",
+        "status": 301
+      },
+      {
+        "actor": "labmember",
+        "method": "GET",
+        "path": "/forum.php",
+        "mod": "viewthread",
+        "action": null,
+        "status": 200
+      },
+      {
+        "actor": "labmember",
+        "method": "GET",
+        "path": "/forum.php",
+        "mod": "post",
+        "action": "edit",
+        "status": 200
+      }
+    ]
+  },
+  "publicParity": {
+    "open": {
+      "kind": "post-form",
+      "form": {
+        "target": {
+          "threadType": "bounty",
+          "boardId": "2",
+          "threadId": "18005",
+          "postId": "18105"
+        },
+        "bounty": {
+          "min": 1,
+          "max": 1000,
+          "tax": 0.2,
+          "price": 3,
+          "expirationDays": 30,
+          "state": "open",
+          "credit": {
+            "id": null,
+            "title": "Fixture Credits",
+            "unit": "pts"
+          },
+          "have": 837,
+          "rewardprice": {
+            "type": "text",
+            "value": "3"
+          }
+        }
+      }
+    },
+    "readonly": {
+      "kind": "post-form",
+      "form": {
+        "target": {
+          "threadType": "bounty",
+          "boardId": "2",
+          "threadId": "18005",
+          "postId": "18105"
+        },
+        "bounty": {
+          "min": 1,
+          "max": 0,
+          "tax": 0.2,
+          "price": 3,
+          "expirationDays": 30,
+          "state": "readonly",
+          "credit": {
+            "id": null,
+            "title": "Fixture Credits",
+            "unit": "pts"
+          },
+          "have": null
+        }
+      }
+    },
+    "resolved": {
+      "kind": "post-form",
+      "form": {
+        "target": {
+          "threadType": "bounty",
+          "boardId": "2",
+          "threadId": "18006",
+          "postId": "18106"
+        },
+        "bounty": {
+          "min": 1,
+          "max": 1000,
+          "tax": 0.2,
+          "price": -1,
+          "expirationDays": 30,
+          "state": "resolved",
+          "credit": {
+            "id": null,
+            "title": "Fixture Credits",
+            "unit": null
+          },
+          "have": null,
+          "rewardprice": {
+            "type": "hidden",
+            "value": "-1"
+          }
+        }
+      }
+    },
+    "blankAmount": {
+      "kind": "invalid-input",
+      "reason": "reward_credits_please"
+    },
+    "blankAmountAdditionalRequests": 0,
+    "serverRefusals": {
+      "decrease": {
+        "price": 2,
+        "result": {
+          "kind": "refused",
+          "reason": "reward_credits_fall"
+        },
+        "storageUnchanged": {
+          "threadsAndPosts": true,
+          "balance": true,
+          "ledger": true
+        }
+      },
+      "nonpositive": {
+        "price": 0,
+        "result": {
+          "kind": "refused",
+          "reason": "reward_credits_invalid"
+        },
+        "storageUnchanged": {
+          "threadsAndPosts": true,
+          "balance": true,
+          "ledger": true
+        }
+      },
+      "outOfRange": {
+        "price": 1001,
+        "result": {
+          "kind": "refused",
+          "reason": "reward_credits_between"
+        },
+        "storageUnchanged": {
+          "threadsAndPosts": true,
+          "balance": true,
+          "ledger": true
+        }
+      },
+      "shortage": {
+        "price": 900,
+        "result": {
+          "kind": "refused",
+          "reason": "reward_credits_shortage"
+        },
+        "storageUnchanged": {
+          "threadsAndPosts": true,
+          "balance": true,
+          "ledger": true
+        }
+      }
+    },
+    "accepted": {
+      "kind": "edited",
+      "post": {
+        "threadId": "18005",
+        "postId": "18105",
+        "url": "/forum.php?mod=redirect&goto=findpost&ptid=18005&pid=18105"
+      },
+      "bounty": {
+        "min": 1,
+        "max": 1000,
+        "tax": 0.2,
+        "price": 5,
+        "expirationDays": 30,
+        "state": "open",
+        "credit": {
+          "id": null,
+          "title": "Fixture Credits",
+          "unit": "pts"
+        },
+        "have": 834,
+        "rewardprice": {
+          "type": "text",
+          "value": "5"
+        }
+      }
+    },
+    "acceptedCreditAttribution": "unknown in SDK result",
+    "acceptedStorage": {
+      "amount": 5,
+      "balanceBefore": 837,
+      "balanceAfter": 834,
+      "bystanderUnchanged": true
+    }
+  }
+}
