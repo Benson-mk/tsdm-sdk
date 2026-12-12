@@ -48,11 +48,16 @@ export interface ModeratorQueueItem {
   readonly authorId: string | null;
   readonly actions: readonly ModeratorQueueAction[];
 }
+export interface ModeratorQueueReadOptions extends NativeReadOptions {
+  /** Select a post table explicitly for a native reply queue. */
+  postTableId?: string;
+}
 export interface ModeratorQueuePage {
   readonly kind: ModeratorQueueKind;
   readonly forumId: string;
   readonly number: number;
   readonly hasNext: boolean;
+  readonly postTableId?: string;
   readonly items: readonly ModeratorQueueItem[];
 }
 export type ModeratorQueueResult =
@@ -231,7 +236,7 @@ export interface ModeratorPanelClient extends ModeratorSettings {
     kind: ModeratorQueueKind,
     forumId?: string,
     number?: number,
-    options?: NativeReadOptions,
+    options?: ModeratorQueueReadOptions,
   ): Promise<ModeratorQueueResult>;
   moderateQueue(
     page: ModeratorQueuePage,

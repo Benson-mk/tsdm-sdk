@@ -18,6 +18,22 @@ import { noticeHost } from "../notice-transport.js";
 import type { HostResponse } from "../types.js";
 
 export type PanelFields = Record<string, string>;
+
+export const postTableId = (value: unknown): value is string =>
+  typeof value === "string" && /^(?:0|[1-9]\d*)$/.test(value) && Number.isSafeInteger(Number(value));
+
+export function offeredPostTable(form: Element, table: string) {
+  const menus = descendants(form, (node) => attr(node, "name") === "posttableid");
+  if (!menus.length) return table === "0";
+  const menu = menus[0]!;
+  if (menus.length !== 1 || menu.tagName !== "select" || controlDisabled(menu)) return false;
+  const options = descendants(menu, (node) => node.tagName === "option");
+  const selected = options.filter((option) => option.attrs.some(({ name }) => name === "selected"));
+  const values = options.map((option) => attr(option, "value"));
+  return selected.length === 1 && attr(selected[0]!, "value") === table &&
+    !controlDisabled(selected[0]!) && values.every(postTableId) && new Set(values).size === values.length;
+}
+
 export function panelRoute(origin: string, fields: PanelFields) {
   const url = new URL("/forum.php", origin);
   url.search = new URLSearchParams({ mod: "modcp", ...fields }).toString();

@@ -172,6 +172,8 @@ Open `readQueue("threads", boardId, page, { representation: "native" })` for pen
 
 The SDK refreshes the same queue page and compares the selected row before opening its native confirmation. It checks the offered form and sends one approved POST, then rereads the queue from page 1 up to the reviewed page number. A completed outcome means the known forum receipt and the observed queue agree that the item left the pending scope. Publication can be checked in a separate ordinary thread view.
 
+For an offered reply archive, call `readQueue("replies", boardId, page, { representation: "native", postTableId: "1" })` with its exact table ID. The returned `postTableId` carries the table for later page reads. The SDK qualifies the offered selector and keeps that table through row refresh, the confirmation and the pending-list readback, including when a stock pager omits it.
+
 ## Native report resolution
 
 Open `readReports("0", 1, { representation: "native" })` to find the offered boards. Pass a listed board ID, the page number, and the same options to read its pending reports. Native pages show the offered credit currency and exact values when the form includes them.

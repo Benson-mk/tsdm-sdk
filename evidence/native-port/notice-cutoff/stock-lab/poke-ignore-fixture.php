@@ -305,6 +305,49 @@ if ($arguments[1] === 'enable-pm') {
     $ucenter = [];
     foreach (range(4, 8) as $uid) if (uc_get_user($uid, 1)) $ucenter[] = (string)$uid;
     echo json_encode(['members' => $members, 'validations' => $validations, 'related' => $related, 'ucenter' => $ucenter], JSON_THROW_ON_ERROR);
+} elseif ($arguments[1] === 'seed-native-modcp-split-reply') {
+    require_once libfile('function/cache');
+    $fid = (int)$arguments[2];
+    foreach (['forum_post_1', 'forum_post_2'] as $table) DB::query('CREATE TABLE %t LIKE %t', [$table, 'forum_post']);
+    $info = [0 => ['memo' => 'Base'], 1 => ['memo' => 'Split'], 2 => ['memo' => 'Empty']];
+    table_common_setting::t()->update_batch(['posttableids' => [0,1,2], 'posttable_info' => $info]);
+    savecache('posttableids', [0,1,2]);
+    savecache('posttable_info', $info);
+    updatecache('setting');
+    DB::query('INSERT INTO %t SELECT * FROM %t WHERE tid = 14300', ['forum_post_1', 'forum_post']);
+    DB::delete('forum_post', ['tid' => 14300]);
+    DB::update('forum_thread', ['posttableid' => 1, 'maxposition' => 14], ['tid' => 14300]);
+    table_forum_thread::t()->clear_cache(14300);
+    $time = (int)DB::result_first('SELECT dateline FROM %t WHERE tid = 14300', ['forum_thread']);
+    foreach (range(5, 14) as $position) {
+        $pid = 14300 + $position;
+        $dateline = $time + $position;
+        DB::insert('forum_post_1', ['pid' => $pid, 'fid' => $fid, 'tid' => 14300, 'position' => $position,
+            'first' => 0, 'authorid' => 2, 'author' => 'labmember', 'subject' => 'Disposable split reply',
+            'message' => 'Disposable split pending '.$pid, 'premsg' => '', 'bestanswer' => 0,
+            'dateline' => $dateline, 'invisible' => -2]);
+        DB::insert('forum_post_moderate', ['id' => $pid, 'status' => 0, 'dateline' => $dateline]);
+    }
+    DB::insert('forum_thread', ['tid' => 14500, 'fid' => $fid, 'posttableid' => 0, 'authorid' => 3,
+        'author' => 'labthird', 'subject' => 'Disposable unselected base parent', 'dateline' => $time,
+        'lastpost' => $time + 1, 'lastposter' => 'labthird', 'maxposition' => 2]);
+    foreach ([1 => 0, 2 => -2] as $position => $invisible) {
+        DB::insert('forum_post', ['pid' => 14500 + $position, 'fid' => $fid, 'tid' => 14500, 'position' => $position,
+            'first' => $position === 1 ? 1 : 0, 'authorid' => 3, 'author' => 'labthird',
+            'subject' => 'Disposable base subject', 'message' => 'Disposable base post '.$position,
+            'premsg' => '', 'bestanswer' => 0, 'dateline' => $time + $position, 'invisible' => $invisible]);
+    }
+    DB::insert('forum_post_moderate', ['id' => 14502, 'status' => 0, 'dateline' => $time + 2]);
+    echo '{}';
+} elseif ($arguments[1] === 'observe-native-modcp-split-reply') {
+    $base = rows('SELECT pid, tid, invisible, message, dateline, authorid FROM %t WHERE tid = 14500 ORDER BY pid',
+        'forum_post', ['pid','tid','invisible','dateline','authorid']);
+    $split = rows('SELECT pid, tid, invisible, message, dateline, authorid FROM %t WHERE tid = 14300 ORDER BY pid',
+        'forum_post_1', ['pid','tid','invisible','dateline','authorid']);
+    $pending = rows('SELECT id, status FROM %t WHERE id BETWEEN 14303 AND 14502 ORDER BY id', 'forum_post_moderate', ['status']);
+    $threads = rows('SELECT tid, posttableid, replies, lastpost, lastposter FROM %t WHERE tid = 14300',
+        'forum_thread', ['tid','posttableid','replies','lastpost']);
+    echo json_encode(['base' => $base, 'split' => $split, 'pending' => $pending, 'thread' => $threads[0]], JSON_THROW_ON_ERROR);
 } elseif ($arguments[1] === 'seed-native-modcp-pending-reply') {
     $fid = (int)DB::result_first("SELECT fid FROM %t WHERE type = 'forum' AND status = 1 ORDER BY fid LIMIT 1", ['forum_forum']);
     if (!$fid) throw new RuntimeException('The stock fixture has no forum board');

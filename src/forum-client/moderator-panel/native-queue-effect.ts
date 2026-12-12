@@ -7,6 +7,7 @@ interface Selection {
   forumId: string;
   id: string;
   decision: ModeratorQueueAction;
+  postTableId?: string;
 }
 
 const has = (node: Element, name: string) => node.attrs.some((item) => item.name === name);
@@ -20,8 +21,9 @@ export function offeredQueueDialog(link: Element, source: URL, selected: Selecti
   if (!target || !suppliedKeys(target, ["fid", "posttableid", "moderate[]", "modact", "filter", "dosubmit"])) return null;
   const args = target.searchParams;
   const table = args.get("posttableid") || "0";
+  const expectedTable = selected.postTableId ?? "0";
   if (args.get("moderate[]") !== id || args.get("modact") !== decision || args.get("filter") !== "0" ||
-    args.get("dosubmit") !== "1" || (args.get("fid") ?? forumId) !== forumId || table !== "0") return null;
+    args.get("dosubmit") !== "1" || (args.get("fid") ?? forumId) !== forumId || table !== expectedTable) return null;
   return addQuery(target, {
     ...(kind !== "members" && { fid: forumId }),
     infloat: "yes", handlekey: "mods", inajax: "1", ajaxtarget: "fwin_content_mods",
@@ -32,7 +34,7 @@ function offeredFields(form: Element, selected: Selection) {
   const fields = hidden(form, ["formhash", "filter", "modact", "modsubmit", "handlekey", "moderate[]", "posttableid"]);
   if (!fields || !formhash(fields.formhash) || fields.filter !== "0" || fields.modact !== selected.decision ||
     fields.modsubmit !== "1" || fields.handlekey !== "mods" || fields["moderate[]"] !== selected.id ||
-    (selected.kind === "replies" ? fields.posttableid !== "0" : fields.posttableid !== undefined)) return null;
+    (selected.kind === "replies" ? fields.posttableid !== (selected.postTableId ?? "0") : fields.posttableid !== undefined)) return null;
   const optional = selected.kind === "members"
     ? ["sendemail"]
     : selected.decision === "delete" ? ["banuser", "userdelpost", "crimerecord"] : [];

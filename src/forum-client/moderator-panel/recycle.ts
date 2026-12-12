@@ -45,6 +45,8 @@ import {
   panelDestination,
   panelRefusal,
   panelRoute,
+  offeredPostTable,
+  postTableId,
   positive,
   validSelection,
   type PanelContext,
@@ -94,20 +96,6 @@ interface BinData extends Omit<BinBinding, "owner" | "nativeOnly"> {
 }
 const digits = (value: unknown): value is string =>
   typeof value === "string" && /^\d+$/.test(value);
-const postTableId = (value: unknown): value is string =>
-  digits(value) && /^(?:0|[1-9]\d*)$/.test(value) && Number.isSafeInteger(Number(value));
-
-function offeredPostTable(form: Element, table: string) {
-  const menus = descendants(form, (node) => attr(node, "name") === "posttableid");
-  if (!menus.length) return table === "0";
-  const menu = menus[0]!;
-  if (menus.length !== 1 || menu.tagName !== "select" || controlDisabled(menu)) return false;
-  const options = descendants(menu, (node) => node.tagName === "option");
-  const selected = options.filter((option) => option.attrs.some(({ name }) => name === "selected"));
-  const values = options.map((option) => attr(option, "value"));
-  return selected.length === 1 && attr(selected[0]!, "value") === table &&
-    !controlDisabled(selected[0]!) && values.every(postTableId) && new Set(values).size === values.length;
-}
 
 function scopedBinItem(kind: ModeratorRecycleBinKind, row: Element, rowId: string, url: URL): ModeratorRecycleItem | null {
   const target: Record<string, string> = kind === "threads"

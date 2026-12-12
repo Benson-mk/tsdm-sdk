@@ -656,6 +656,7 @@ export type {
   ModeratorQueueKind,
   ModeratorQueueOutcome,
   ModeratorQueuePage,
+  ModeratorQueueReadOptions,
   ModeratorQueueResult,
   ModeratorRecycleBinKind,
   ModeratorRecycleBinPage,

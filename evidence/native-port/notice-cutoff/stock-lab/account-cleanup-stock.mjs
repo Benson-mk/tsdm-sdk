@@ -1,3 +1,4 @@
+import { modcpSplitReplyInstalled } from "./modcp-split-reply-installed.mjs";
 import { modcpRegistrationInstalled } from "./modcp-registration-installed.mjs";
 import { modcpPendingReplyInstalled } from "./modcp-pending-reply-installed.mjs";
 import { modcpPendingThreadInstalled } from "./modcp-pending-thread-installed.mjs";
@@ -46,6 +47,9 @@ export async function accountCleanupBaseline({ origin, founder, member, observer
   }
   if (process.env.TSDM_NATIVE_STOCK_MODCP_REGISTRATION === "1") {
     return modcpRegistrationInstalled({ origin, founder, observer, credentials, state, loginApplicant });
+  }
+  if (process.env.TSDM_NATIVE_STOCK_MODCP_SPLIT_REPLY === "1") {
+    return modcpSplitReplyInstalled({ origin, founder, observer, credentials, state });
   }
   const trace = [], snapshots = {};
   function actionName(url) {
