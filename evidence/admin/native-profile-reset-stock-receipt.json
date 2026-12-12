@@ -1,0 +1,193 @@
+{
+  "archiveSHA256": "04f833cd8212b5473adbd41158a1880e49ffee81444d4f53211bac085d3b12f1",
+  "discuzCommit": "e5ccfa4cb134981ed7de1f7c0cd8f455224e213c",
+  "inputSHA256": {
+    "evidence/admin/native-profile-readback.md": "c675e656cb4f1818324c0f45e322f8dfda8f082a4334c9b4f65ea35114ae19ab",
+    "evidence/native-port/notice-cutoff/stock-lab/account-cleanup-stock.mjs": "682f8402cd8be63ab73a1cc14f8dcca63465acde98b6c19c8c6b5d2c494d7269",
+    "evidence/native-port/notice-cutoff/stock-lab/poke-ignore-fixture.php": "6ee0c9a71ba6acef7eef080481bb332e715f38452874ef57a924d93ffe909159",
+    "evidence/native-port/notice-cutoff/stock-lab/replay.sh": "0bbc7eb44e2d086e8d5c8bd3484bc54cc8ac68e5ef8a3d96f42042f1800aab62",
+    "evidence/native-port/notice-cutoff/stock-lab/member-profile-reset.stock.sha256": "84bda1c9e63ff90f2585a47261fe253c96f5b380fb02b98bc0f332e4a9619136"
+  },
+  "replays": [
+    {
+      "cache": "sql-only",
+      "appAttempts": 0,
+      "sdkRequestCount": 17,
+      "directRequests": [
+        {
+          "method": "GET",
+          "path": "/admin.php",
+          "action": "members",
+          "operation": "ban",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/admin.php",
+          "action": "members",
+          "operation": "ban",
+          "status": 503
+        }
+      ],
+      "mode": "stock",
+      "databaseError": true,
+      "successReceipt": false,
+      "targetProfileAfter": null,
+      "targetForumFieldsAfter": {
+        "uid": 2,
+        "customstatus": "Disposable status",
+        "sightml": "Disposable signature"
+      },
+      "targetHomeFieldsAfter": {
+        "uid": 2,
+        "spacename": "labmember's Space",
+        "spacedescription": "Disposable description"
+      },
+      "existingBystanderAndBothRestrictionStatesPreserved": true,
+      "newRestrictionHistoryEntry": {
+        "uid": 2,
+        "operatorid": 1,
+        "action": 10,
+        "reason": "Disposable native profile reset"
+      }
+    },
+    {
+      "cache": "redis",
+      "appAttempts": 0,
+      "sdkRequestCount": 17,
+      "directRequests": [
+        {
+          "method": "GET",
+          "path": "/admin.php",
+          "action": "members",
+          "operation": "ban",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/admin.php",
+          "action": "members",
+          "operation": "ban",
+          "status": 503
+        }
+      ],
+      "mode": "stock",
+      "databaseError": true,
+      "successReceipt": false,
+      "targetProfileAfter": null,
+      "targetForumFieldsAfter": {
+        "uid": 2,
+        "customstatus": "Disposable status",
+        "sightml": "Disposable signature"
+      },
+      "targetHomeFieldsAfter": {
+        "uid": 2,
+        "spacename": "labmember's Space",
+        "spacedescription": "Disposable description"
+      },
+      "existingBystanderAndBothRestrictionStatesPreserved": true,
+      "newRestrictionHistoryEntry": {
+        "uid": 2,
+        "operatorid": 1,
+        "action": 10,
+        "reason": "Disposable native profile reset"
+      }
+    },
+    {
+      "cache": "sql-only",
+      "appAttempts": 0,
+      "sdkRequestCount": 17,
+      "directRequests": [
+        {
+          "method": "GET",
+          "path": "/admin.php",
+          "action": "members",
+          "operation": "ban",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/admin.php",
+          "action": "members",
+          "operation": "ban",
+          "status": 200
+        }
+      ],
+      "mode": "default",
+      "databaseError": false,
+      "successReceipt": true,
+      "targetProfileAfter": {
+        "uid": 2,
+        "realname": "",
+        "bio": "",
+        "field1": "",
+        "fields": "{}"
+      },
+      "targetForumFieldsAfter": {
+        "uid": 2,
+        "customstatus": "",
+        "sightml": ""
+      },
+      "targetHomeFieldsAfter": {
+        "uid": 2,
+        "spacename": "",
+        "spacedescription": ""
+      },
+      "existingBystanderAndBothRestrictionStatesPreserved": true,
+      "newRestrictionHistoryEntry": {
+        "uid": 2,
+        "operatorid": 1,
+        "action": 10,
+        "reason": "Disposable native profile reset"
+      }
+    },
+    {
+      "cache": "redis",
+      "appAttempts": 0,
+      "sdkRequestCount": 17,
+      "directRequests": [
+        {
+          "method": "GET",
+          "path": "/admin.php",
+          "action": "members",
+          "operation": "ban",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/admin.php",
+          "action": "members",
+          "operation": "ban",
+          "status": 200
+        }
+      ],
+      "mode": "default",
+      "databaseError": false,
+      "successReceipt": true,
+      "targetProfileAfter": {
+        "uid": 2,
+        "realname": "",
+        "bio": "",
+        "field1": "",
+        "fields": "{}"
+      },
+      "targetForumFieldsAfter": {
+        "uid": 2,
+        "customstatus": "",
+        "sightml": ""
+      },
+      "targetHomeFieldsAfter": {
+        "uid": 2,
+        "spacename": "",
+        "spacedescription": ""
+      },
+      "existingBystanderAndBothRestrictionStatesPreserved": true,
+      "newRestrictionHistoryEntry": {
+        "uid": 2,
+        "operatorid": 1,
+        "action": 10,
+        "reason": "Disposable native profile reset"
+      }
+    }
+  ]
+}

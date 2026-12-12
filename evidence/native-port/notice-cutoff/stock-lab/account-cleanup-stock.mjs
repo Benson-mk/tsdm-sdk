@@ -87,6 +87,7 @@ export async function accountCleanupBaseline({ origin, founder, member, observer
   let executeSdkAvatar;
   const avatarMode = process.env.TSDM_NATIVE_ACP_SDK_AVATAR;
   let executeSdkRestrictions;
+  let observeSdkProfileRestriction;
   const restrictionsCase = process.env.TSDM_NATIVE_ACP_SDK_RESTRICTIONS === "1";
   let executeSdkCreditSet;
   const rewardCase = process.env.TSDM_NATIVE_ACP_SDK_CREDIT_REWARD === "1";
@@ -390,6 +391,7 @@ export async function accountCleanupBaseline({ origin, founder, member, observer
     if (authoredPostsCase) executeSdkAuthoredPosts = () => exerciseStockAuthoredPosts({ panel, access: grant, state, requests: () => sdkTrace });
     if (avatarMode !== undefined) executeSdkAvatar = () => exerciseStockMemberAvatar({ panel, access: grant, state, observer,
       requests: () => sdkTrace, mode: avatarMode });
+    observeSdkProfileRestriction = () => panel.readNativeAdminMemberRestriction(grant, "2");
     if (restrictionsCase) executeSdkRestrictions = () => exerciseStockMemberRestrictions({ panel, access: grant, state,
       requests: () => sdkTrace, alter: value => { restrictionsAlteration = value; } });
     if (reportCase) {
@@ -472,6 +474,64 @@ export async function accountCleanupBaseline({ origin, founder, member, observer
   }
 
   const banPath = "/admin.php?action=members&operation=ban&uid=2";
+  const profileMode = process.env.TSDM_NATIVE_ACP_RESEARCH_PROFILE;
+  if (profileMode) {
+    assert.ok(["stock", "default"].includes(profileMode));
+    state("seed-stock-profile-reset", profileMode);
+    const before = state("observe-stock-profile-reset");
+    const memberBefore = await observeSdkProfileRestriction();
+    assert.equal(memberBefore.kind, "native-admin-member-restriction");
+    assert.equal(memberBefore.ban, "");
+    assert.ok(memberBefore.cleanupOffers.find(item => item.value === "profile"));
+    assert.equal(before.profiles.length, 2);
+    assert.equal(before.forum.length, 2);
+    assert.equal(before.home.length, 2);
+    const offered = await admin(banPath);
+    const form = findForm(offered.body, form => Boolean(input(form, "clear[profile]")));
+    assert.ok(form);
+    assert.equal(attribute(input(form, "username"), "value"), "labmember");
+    assert.equal(attribute(input(form, "clear[profile]"), "value"), "profile");
+    const fields = hidden(form);
+    fields.set("uid", "2");
+    fields.set("username", "labmember");
+    fields.set("bannew", "");
+    fields.set("banexpirynew", "0");
+    fields.set("reason", "Disposable native profile reset");
+    fields.set("clear[profile]", "profile");
+    fields.set("bansubmit", "true");
+    const url = action(form, "ban");
+    const response = await founder.request(url.href, { method: "POST", body: fields.toString() });
+    trace.push({ method: "POST", path: url.pathname, action: actionName(url), operation: "ban", status: response.status });
+    const after = state("observe-stock-profile-reset");
+    const memberAfter = await observeSdkProfileRestriction();
+    const receipt = /User profile updated successfully/.test(response.body);
+    const databaseError = /database error|SQL error/i.test(response.body);
+    const jsonError = /CONSTRAINT.*(?:fields|profile)|fields.*default value/i.test(response.body);
+    assert.equal(memberAfter.kind, "native-admin-member-restriction");
+    assert.equal(memberAfter.ban, "");
+    assert.deepEqual(after.members, before.members);
+    assert.deepEqual(after.history, [...before.history, { uid: 2, operatorid: 1, action: 10, reason: "Disposable native profile reset" }]);
+    assert.deepEqual(after.profiles.find(row => row.uid === 3), before.profiles.find(row => row.uid === 3));
+    const profile = after.profiles.find(row => row.uid === 2) ?? null;
+    assert.deepEqual(after.forum[1], before.forum[1]);
+    assert.deepEqual(after.home[1], before.home[1]);
+    if (profileMode === "stock") {
+      assert.equal(response.status, 503);
+      assert.equal(databaseError, true);
+      assert.equal(receipt, false);
+      assert.equal(profile, null);
+      assert.deepEqual(after.forum[0], before.forum[0]);
+      assert.deepEqual(after.home[0], before.home[0]);
+    } else {
+      assert.equal(response.status, 200);
+      assert.equal(receipt, true);
+      assert.deepEqual(profile, { uid: 2, realname: "", bio: "", field1: "", fields: "{}" });
+      assert.deepEqual(after.forum[0], { uid: 2, customstatus: "", sightml: "" });
+      assert.deepEqual(after.home[0], { uid: 2, spacename: "", spacedescription: "" });
+    }
+    await finishAdminSession();
+    return { trace, sdkTrace, sdkSessionState, profileResetResearch: { mode: profileMode, before, after, profile, receipt, databaseError, jsonError } };
+  }
   const multiple = executeSdkDeletion && process.env.TSDM_NATIVE_ACP_SDK_DELETE_MULTIPLE === "1";
   const subjects = scenario === "deletion-two-subjects" || multiple ? [2, 3] : [2];
   const expected = (before, selected = subjects) => before.notices.filter(row => !selected.includes(row.uid) && !selected.includes(row.authorid));

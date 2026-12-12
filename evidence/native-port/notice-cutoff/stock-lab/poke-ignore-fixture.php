@@ -53,6 +53,33 @@ if ($arguments[1] === 'enable-pm') {
     table_common_setting::t()->update_setting('avatarmethod', 2);
     updatecache('setting');
     echo '{}';
+} elseif ($arguments[1] === 'seed-stock-profile-reset') {
+    if ($arguments[2] === 'default') {
+        DB::query("ALTER TABLE %t ALTER COLUMN fields SET DEFAULT '{}'", ['common_member_profile']);
+    }
+    foreach ([2, 3] as $uid) {
+        $fields = ['realname' => 'Disposable display', 'bio' => 'Disposable bio', 'field1' => 'Disposable hidden value',
+            'fields' => json_encode(['disposable' => $uid], JSON_THROW_ON_ERROR)];
+        if (DB::result_first('SELECT uid FROM %t WHERE uid = %d', ['common_member_profile', $uid])) {
+            DB::update('common_member_profile', $fields, ['uid' => $uid]);
+        } else {
+            DB::insert('common_member_profile', ['uid' => $uid] + $fields);
+        }
+        DB::update('common_member_field_forum', ['customstatus' => 'Disposable status', 'sightml' => 'Disposable signature'], ['uid' => $uid]);
+        DB::update('common_member_field_home', ['spacename' => $uid === 2 ? "labmember's Space" : 'Disposable bystander space',
+            'spacedescription' => 'Disposable description'], ['uid' => $uid]);
+        table_common_member_profile::t()->clear_cache($uid);
+        table_common_member_field_forum::t()->clear_cache($uid);
+        table_common_member_field_home::t()->clear_cache($uid);
+    }
+    echo '{}';
+} elseif ($arguments[1] === 'observe-stock-profile-reset') {
+    $profiles = rows('SELECT uid, realname, bio, field1, fields FROM %t WHERE uid IN (2, 3) ORDER BY uid', 'common_member_profile', ['uid']);
+    $forum = rows('SELECT uid, customstatus, sightml FROM %t WHERE uid IN (2, 3) ORDER BY uid', 'common_member_field_forum', ['uid']);
+    $home = rows('SELECT uid, spacename, spacedescription FROM %t WHERE uid IN (2, 3) ORDER BY uid', 'common_member_field_home', ['uid']);
+    $members = rows('SELECT uid, status, adminid, groupid FROM %t WHERE uid IN (2, 3) ORDER BY uid', 'common_member', ['uid','status','adminid','groupid']);
+    $history = rows('SELECT uid, operatorid, action, reason FROM %t WHERE uid IN (2, 3) ORDER BY cid', 'common_member_crime', ['uid','operatorid','action']);
+    echo json_encode(['profiles' => $profiles, 'forum' => $forum, 'home' => $home, 'members' => $members, 'history' => $history], JSON_THROW_ON_ERROR);
 } elseif (in_array($arguments[1], ['seed-native-postcomments', 'drift-native-postcomments'], true)) {
     $seed = $arguments[1] === 'seed-native-postcomments';
     for ($index = 0; $index < ($seed ? 43 : 1); $index++) {

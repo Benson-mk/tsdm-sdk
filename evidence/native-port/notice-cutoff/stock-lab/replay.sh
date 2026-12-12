@@ -62,6 +62,11 @@ if [ "${TSDM_NATIVE_ACP_SDK_REPORTS:-0}" = 1 ]; then
     test "${TSDM_NATIVE_ACP_SDK_SESSION:-0}" = 1
     (cd "$TSDM_DISCUZ_UPSTREAM" && shasum -a 256 -c "$lab/admin-reports.stock.sha256") >&2
 fi
+if [ -n "${TSDM_NATIVE_ACP_RESEARCH_PROFILE:-}" ]; then
+    test "${TSDM_NATIVE_STOCK_ACCOUNT_CLEANUP:-0}" = 1
+    test "${TSDM_NATIVE_ACP_SDK_SESSION:-0}" = 1
+    (cd "$TSDM_DISCUZ_UPSTREAM" && shasum -a 256 -c "$lab/member-profile-reset.stock.sha256") >&2
+fi
 if [ "${TSDM_NATIVE_STOCK_MODCP_EXACT_RECYCLE:-0}" = 1 ]; then
     test "${TSDM_NATIVE_STOCK_ACCOUNT_CLEANUP:-0}" = 1
     (cd "$TSDM_DISCUZ_UPSTREAM" && shasum -a 256 -c "$lab/modcp-exact-recycle.stock.sha256") >&2
