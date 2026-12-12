@@ -259,6 +259,42 @@ if ($arguments[1] === 'enable-pm') {
             'lastposter' => 'labmember'], ['tid' => $base]);
     }
     echo '{}';
+} elseif ($arguments[1] === 'seed-native-modcp-pending-reply') {
+    $fid = (int)DB::result_first("SELECT fid FROM %t WHERE type = 'forum' AND status = 1 ORDER BY fid LIMIT 1", ['forum_forum']);
+    if (!$fid) throw new RuntimeException('The stock fixture has no forum board');
+    $tid = 14300;
+    $time = TIMESTAMP - 60;
+    $title = 'Disposable pending reply parent';
+    DB::insert('forum_thread', ['tid' => $tid, 'fid' => $fid, 'posttableid' => 0, 'authorid' => 3,
+        'author' => 'labthird', 'subject' => $title, 'dateline' => $time, 'lastpost' => $time + 2, 'lastposter' => 'labthird',
+        'displayorder' => 0, 'maxposition' => 4, 'replies' => 1]);
+    $posts = [
+        [1, 3, 0, 'Disposable reply fixture opener'],
+        [2, 3, 0, 'Disposable visible sibling'],
+        [3, 2, -2, 'Disposable exact pending reply'],
+        [4, 2, -2, 'Disposable unselected pending reply'],
+    ];
+    foreach ($posts as [$position, $uid, $invisible, $message]) {
+        $pid = $tid + $position;
+        DB::insert('forum_post', ['pid' => $pid, 'fid' => $fid, 'tid' => $tid, 'position' => $position,
+            'first' => $position === 1 ? 1 : 0, 'authorid' => $uid, 'author' => $uid === 2 ? 'labmember' : 'labthird',
+            'subject' => $title, 'message' => $message, 'premsg' => '', 'bestanswer' => 0,
+            'dateline' => $time + $position, 'invisible' => $invisible]);
+        if ($invisible === -2) DB::insert('forum_post_moderate', ['id' => $pid, 'status' => 0, 'dateline' => $time + $position]);
+    }
+    echo json_encode(['fid' => $fid], JSON_THROW_ON_ERROR);
+} elseif ($arguments[1] === 'change-native-modcp-pending-reply') {
+    DB::update('forum_post', ['message' => $arguments[2]], ['pid' => 14303]);
+    table_forum_post::t()->clear_cache(14303);
+    echo '{}';
+} elseif ($arguments[1] === 'observe-native-modcp-pending-reply') {
+    $threads = rows('SELECT tid, fid, displayorder, replies, lastpost, lastposter FROM %t WHERE tid = 14300',
+        'forum_thread', ['tid','fid','displayorder','replies','lastpost']);
+    $posts = rows('SELECT pid, tid, invisible, message, dateline, authorid FROM %t WHERE tid = 14300 ORDER BY pid',
+        'forum_post', ['pid','tid','invisible','dateline','authorid']);
+    $pending = rows('SELECT id, status FROM %t WHERE id IN (14303,14304) ORDER BY dateline DESC',
+        'forum_post_moderate', ['status']);
+    echo json_encode(['threads' => $threads, 'posts' => $posts, 'pending' => $pending], JSON_THROW_ON_ERROR);
 } elseif ($arguments[1] === 'seed-native-modcp-pending-thread') {
     require_once libfile('function/cache');
     $fid = (int)DB::result_first("SELECT fid FROM %t WHERE type = 'forum' AND status = 1 ORDER BY fid LIMIT 1", ['forum_forum']);

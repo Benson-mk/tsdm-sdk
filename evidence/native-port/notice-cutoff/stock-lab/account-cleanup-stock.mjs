@@ -1,3 +1,4 @@
+import { modcpPendingReplyInstalled } from "./modcp-pending-reply-installed.mjs";
 import { modcpPendingThreadInstalled } from "./modcp-pending-thread-installed.mjs";
 import { modcpAuthoredThreadInstalled } from "./modcp-authored-thread-installed.mjs";
 import { modcpReportsInstalled } from "./modcp-reports-installed.mjs";
@@ -38,6 +39,9 @@ export async function accountCleanupBaseline({ origin, founder, member, observer
   }
   if (process.env.TSDM_NATIVE_STOCK_MODCP_PENDING_THREAD === "1") {
     return modcpPendingThreadInstalled({ origin, founder, observer, credentials, state });
+  }
+  if (process.env.TSDM_NATIVE_STOCK_MODCP_PENDING_REPLY === "1") {
+    return modcpPendingReplyInstalled({ origin, founder, observer, credentials, state });
   }
   const trace = [], snapshots = {};
   function actionName(url) {
