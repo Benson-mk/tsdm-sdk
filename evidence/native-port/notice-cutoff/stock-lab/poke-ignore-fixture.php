@@ -53,6 +53,38 @@ if ($arguments[1] === 'enable-pm') {
     table_common_setting::t()->update_setting('avatarmethod', 2);
     updatecache('setting');
     echo '{}';
+} elseif ($arguments[1] === 'seed-exact-native-unarchive') {
+    require_once libfile('function/cache');
+    table_common_member_archive::t()->check_table();
+    table_common_setting::t()->update_setting('membersplit', 1);
+    updatecache('setting');
+    $tables = ['common_member', 'common_member_count', 'common_member_status', 'common_member_profile', 'common_member_field_home', 'common_member_field_forum'];
+    if (!DB::result_first('SELECT uid FROM %t WHERE uid = 2', ['common_member_profile'])) {
+        DB::insert('common_member_profile', ['uid' => 2, 'fields' => '{}']);
+    }
+    foreach ($tables as $table) {
+        $archive = $table.'_archive';
+        if ((int)DB::result_first('SELECT COUNT(*) FROM %t WHERE uid = 2', [$table]) !== 1) throw new RuntimeException('Missing seed row for '.$table);
+        DB::query('INSERT INTO %t SELECT * FROM %t WHERE uid = 2', [$archive, $table]);
+        DB::delete($table, ['uid' => 2]);
+        C::t($table)->clear_cache(2);
+    }
+    echo '{}';
+} elseif ($arguments[1] === 'seed-native-unarchive-profile-collision') {
+    DB::query('INSERT INTO %t SELECT * FROM %t WHERE uid = 2', ['common_member_profile', 'common_member_profile_archive']);
+    DB::update('common_member_profile', ['realname' => 'Disposable stale active profile row'], ['uid' => 2]);
+    echo '{}';
+} elseif ($arguments[1] === 'observe-exact-native-unarchive') {
+    $report = [];
+    foreach (['common_member', 'common_member_count', 'common_member_status', 'common_member_profile', 'common_member_field_home', 'common_member_field_forum'] as $name) {
+        foreach (['master' => $name, 'archive' => $name.'_archive'] as $scope => $table) {
+            $report[$name][$scope] = array_map(static function (array $row): array {
+                ksort($row);
+                return ['uid' => (int)$row['uid'], 'sha256' => hash('sha256', json_encode($row, JSON_THROW_ON_ERROR))];
+            }, DB::fetch_all('SELECT * FROM %t WHERE uid IN (2,3) ORDER BY uid', [$table]));
+        }
+    }
+    echo json_encode($report, JSON_THROW_ON_ERROR);
 } elseif ($arguments[1] === 'seed-stock-profile-reset') {
     if ($arguments[2] === 'default') {
         DB::query("ALTER TABLE %t ALTER COLUMN fields SET DEFAULT '{}'", ['common_member_profile']);

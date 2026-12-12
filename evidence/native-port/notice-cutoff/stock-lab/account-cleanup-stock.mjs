@@ -1,3 +1,4 @@
+import { nativeUnarchiveProbe } from "./member-unarchive-research.mjs";
 import { modcpExactRecycleInstalled } from "./modcp-exact-recycle-installed.mjs";
 import { exerciseStockMemberCreditReward, stockCreditRewardRequest } from "./member-credit-reward-cases.mjs";
 import { exerciseStockAdminReportReward, exerciseStockAdminReports, stockReportRequest } from "./admin-reports-live-cases.mjs";
@@ -473,6 +474,12 @@ export async function accountCleanupBaseline({ origin, founder, member, observer
     return { trace, sdkTrace, sdkSessionState, creditSet: { ...creditSet, appAttempts: creditAppAttempts } };
   }
 
+  if (["1", "profile-collision"].includes(process.env.TSDM_NATIVE_ACP_RESEARCH_UNARCHIVE)) {
+    assert.equal(typeof finishAdminSession, "function");
+    const unarchiveResearch = await nativeUnarchiveProbe({ origin, founder, state });
+    await finishAdminSession();
+    return { trace, sdkTrace, sdkSessionState, unarchiveResearch };
+  }
   const banPath = "/admin.php?action=members&operation=ban&uid=2";
   const profileMode = process.env.TSDM_NATIVE_ACP_RESEARCH_PROFILE;
   if (profileMode) {

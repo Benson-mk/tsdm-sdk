@@ -1,0 +1,858 @@
+{
+  "archiveSHA256": "04f833cd8212b5473adbd41158a1880e49ffee81444d4f53211bac085d3b12f1",
+  "discuzCommit": "e5ccfa4cb134981ed7de1f7c0cd8f455224e213c",
+  "inputSHA256": {
+    "evidence/admin/native-unarchive-stock.md": "28aba6d00826a0065b61a1f4d350bc6c2da2bb4089b21ee391bfdedeea540e72",
+    "evidence/native-port/notice-cutoff/stock-lab/account-cleanup-stock.mjs": "b1ae3c0c3a8e9ba0ab1f06bff0cf2b740854c0215d02f978551f4b8c1b7d6a94",
+    "evidence/native-port/notice-cutoff/stock-lab/poke-ignore-fixture.php": "85cc0b58f1bdf50446c31017c7bfac28a1b3d2f5903c492e0f9986830585671d",
+    "evidence/native-port/notice-cutoff/stock-lab/replay.sh": "0de965c69bd8836f41fe20b204620b474e597c823b31117210bebcac00f06605",
+    "evidence/native-port/notice-cutoff/stock-lab/member-unarchive.stock.sha256": "bf21a23a2c980298cdd38a9ac2d2942821d59f8a5fcefb76432df918b527506a",
+    "evidence/native-port/notice-cutoff/stock-lab/member-unarchive-research.mjs": "df3c1b48459f98c540377972db67e50a8a32addf04101d9ce893d790958e94ba"
+  },
+  "replays": [
+    {
+      "cache": "sql-only",
+      "mode": "successful-exact-selection",
+      "appAttempts": 0,
+      "sdkSessionRequests": 13,
+      "directRequests": [
+        {
+          "label": "discover member search",
+          "method": "GET",
+          "query": "?action=members&operation=search",
+          "status": 200
+        },
+        {
+          "label": "read exact UID from master",
+          "method": "GET",
+          "query": "?app=admin&platform=system%3Faction%3Dmembers&operation=search&submit=yes&uid=2&tablename=master",
+          "status": 200
+        },
+        {
+          "label": "read exact UID from archive",
+          "method": "GET",
+          "query": "?app=admin&platform=system%3Faction%3Dmembers&operation=search&submit=yes&uid=2&tablename=archive",
+          "status": 200
+        },
+        {
+          "label": "request exact unarchive confirmation",
+          "method": "POST",
+          "query": "?app=admin&platform=system?action=members&operation=unarchive&uid=2&tablename=archive",
+          "status": 200
+        },
+        {
+          "label": "approve and submit exactly one disposable UID",
+          "method": "POST",
+          "query": "?app=admin&platform=system?action=members&operation=unarchive&submit=yes&confirmed=yes",
+          "status": 200
+        },
+        {
+          "label": "read exact UID from archive",
+          "method": "GET",
+          "query": "?app=admin&platform=system%3Faction%3Dmembers&operation=search&submit=yes&uid=2&tablename=archive",
+          "status": 200
+        },
+        {
+          "label": "read exact UID from master",
+          "method": "GET",
+          "query": "?app=admin&platform=system%3Faction%3Dmembers&operation=search&submit=yes&uid=2&tablename=master",
+          "status": 200
+        }
+      ],
+      "masterTablesCopied": [
+        "common_member",
+        "common_member_count",
+        "common_member_status",
+        "common_member_profile",
+        "common_member_field_home",
+        "common_member_field_forum"
+      ],
+      "before": {
+        "common_member": {
+          "master": [
+            {
+              "uid": 3,
+              "sha256": "bf1b1415e9af95ca94d24827ed21303b5ee0c88c03156522a53c34f711aee10c"
+            }
+          ],
+          "archive": [
+            {
+              "uid": 2,
+              "sha256": "a7b7c97b1350c17ebd0d6beb6a8040453bf779f40edbc7d79149bd133067e0ae"
+            }
+          ]
+        },
+        "common_member_count": {
+          "master": [
+            {
+              "uid": 3,
+              "sha256": "75a3021826bba37553d10fb9a626e50b40413a34588cb70022344da428bcb42e"
+            }
+          ],
+          "archive": [
+            {
+              "uid": 2,
+              "sha256": "a585ee74c821a2455de1c9b1d5bdd0b38f030363ef88fb1d7f651aae854a4382"
+            }
+          ]
+        },
+        "common_member_status": {
+          "master": [
+            {
+              "uid": 3,
+              "sha256": "d29cd4b0c5384540425317d88f2617f2a25eac5718d78c22993f04e6561a82bc"
+            }
+          ],
+          "archive": [
+            {
+              "uid": 2,
+              "sha256": "ad329cf53a7500e44d1f15abf69ebf15b9c0db11b6c9bf4f5f14cea5602b0417"
+            }
+          ]
+        },
+        "common_member_profile": {
+          "master": [
+            {
+              "uid": 3,
+              "sha256": "2103b30218a27689a606a278db1bae9052b8b8d8dabf5ce64a7da8a331330ba0"
+            }
+          ],
+          "archive": [
+            {
+              "uid": 2,
+              "sha256": "0929276283d9764b328689a1a0ec456c0fbd458b878e926694e0f5b7e41d4e1f"
+            }
+          ]
+        },
+        "common_member_field_home": {
+          "master": [
+            {
+              "uid": 3,
+              "sha256": "b23230bc4b87d6f86e8a603b8ae8d14410f656c3641cb2e884bad7d78408c531"
+            }
+          ],
+          "archive": [
+            {
+              "uid": 2,
+              "sha256": "ac6e109ce3a0bdf4dfdfacee4b479213e8c0db586d490cf7bf71ee82a82d1b13"
+            }
+          ]
+        },
+        "common_member_field_forum": {
+          "master": [
+            {
+              "uid": 3,
+              "sha256": "b4f81158e4541889e4347060708fcebd287a3c3636036ff0266d7606daaecfe4"
+            }
+          ],
+          "archive": [
+            {
+              "uid": 2,
+              "sha256": "4dfc1f555b97952efa8bed2a06863039bbe056d18eb848cb1055d3743e4d6c9b"
+            }
+          ]
+        }
+      },
+      "after": {
+        "common_member": {
+          "master": [
+            {
+              "uid": 2,
+              "sha256": "a7b7c97b1350c17ebd0d6beb6a8040453bf779f40edbc7d79149bd133067e0ae"
+            },
+            {
+              "uid": 3,
+              "sha256": "bf1b1415e9af95ca94d24827ed21303b5ee0c88c03156522a53c34f711aee10c"
+            }
+          ],
+          "archive": []
+        },
+        "common_member_count": {
+          "master": [
+            {
+              "uid": 2,
+              "sha256": "a585ee74c821a2455de1c9b1d5bdd0b38f030363ef88fb1d7f651aae854a4382"
+            },
+            {
+              "uid": 3,
+              "sha256": "75a3021826bba37553d10fb9a626e50b40413a34588cb70022344da428bcb42e"
+            }
+          ],
+          "archive": []
+        },
+        "common_member_status": {
+          "master": [
+            {
+              "uid": 2,
+              "sha256": "ad329cf53a7500e44d1f15abf69ebf15b9c0db11b6c9bf4f5f14cea5602b0417"
+            },
+            {
+              "uid": 3,
+              "sha256": "d29cd4b0c5384540425317d88f2617f2a25eac5718d78c22993f04e6561a82bc"
+            }
+          ],
+          "archive": []
+        },
+        "common_member_profile": {
+          "master": [
+            {
+              "uid": 2,
+              "sha256": "0929276283d9764b328689a1a0ec456c0fbd458b878e926694e0f5b7e41d4e1f"
+            },
+            {
+              "uid": 3,
+              "sha256": "2103b30218a27689a606a278db1bae9052b8b8d8dabf5ce64a7da8a331330ba0"
+            }
+          ],
+          "archive": []
+        },
+        "common_member_field_home": {
+          "master": [
+            {
+              "uid": 2,
+              "sha256": "ac6e109ce3a0bdf4dfdfacee4b479213e8c0db586d490cf7bf71ee82a82d1b13"
+            },
+            {
+              "uid": 3,
+              "sha256": "b23230bc4b87d6f86e8a603b8ae8d14410f656c3641cb2e884bad7d78408c531"
+            }
+          ],
+          "archive": []
+        },
+        "common_member_field_forum": {
+          "master": [
+            {
+              "uid": 2,
+              "sha256": "4dfc1f555b97952efa8bed2a06863039bbe056d18eb848cb1055d3743e4d6c9b"
+            },
+            {
+              "uid": 3,
+              "sha256": "b4f81158e4541889e4347060708fcebd287a3c3636036ff0266d7606daaecfe4"
+            }
+          ],
+          "archive": []
+        }
+      }
+    },
+    {
+      "cache": "redis",
+      "mode": "successful-exact-selection",
+      "appAttempts": 0,
+      "sdkSessionRequests": 13,
+      "masterTablesCopied": [
+        "common_member",
+        "common_member_count",
+        "common_member_status",
+        "common_member_profile",
+        "common_member_field_home",
+        "common_member_field_forum"
+      ],
+      "before": {
+        "common_member": {
+          "master": [
+            {
+              "uid": 3,
+              "sha256": "735f086636d78e931b296691cdc81efb1c414fb192537c5e9692e1f434033c2f"
+            }
+          ],
+          "archive": [
+            {
+              "uid": 2,
+              "sha256": "35a4d976df7c6b381131b64a6266d649c1be58d1f62f30692419a67dea7e2c5c"
+            }
+          ]
+        },
+        "common_member_count": {
+          "master": [
+            {
+              "uid": 3,
+              "sha256": "75a3021826bba37553d10fb9a626e50b40413a34588cb70022344da428bcb42e"
+            }
+          ],
+          "archive": [
+            {
+              "uid": 2,
+              "sha256": "a585ee74c821a2455de1c9b1d5bdd0b38f030363ef88fb1d7f651aae854a4382"
+            }
+          ]
+        },
+        "common_member_status": {
+          "master": [
+            {
+              "uid": 3,
+              "sha256": "9ab6015316f1cc8b2c1c2473b4d0081ad4f261843d59103d6298cc2ef8d3fa6c"
+            }
+          ],
+          "archive": [
+            {
+              "uid": 2,
+              "sha256": "cc0d70b163fbc0124a0c312a8195718506e167a44974029c389022bcf73f15c3"
+            }
+          ]
+        },
+        "common_member_profile": {
+          "master": [
+            {
+              "uid": 3,
+              "sha256": "2103b30218a27689a606a278db1bae9052b8b8d8dabf5ce64a7da8a331330ba0"
+            }
+          ],
+          "archive": [
+            {
+              "uid": 2,
+              "sha256": "0929276283d9764b328689a1a0ec456c0fbd458b878e926694e0f5b7e41d4e1f"
+            }
+          ]
+        },
+        "common_member_field_home": {
+          "master": [
+            {
+              "uid": 3,
+              "sha256": "b23230bc4b87d6f86e8a603b8ae8d14410f656c3641cb2e884bad7d78408c531"
+            }
+          ],
+          "archive": [
+            {
+              "uid": 2,
+              "sha256": "ac6e109ce3a0bdf4dfdfacee4b479213e8c0db586d490cf7bf71ee82a82d1b13"
+            }
+          ]
+        },
+        "common_member_field_forum": {
+          "master": [
+            {
+              "uid": 3,
+              "sha256": "b4f81158e4541889e4347060708fcebd287a3c3636036ff0266d7606daaecfe4"
+            }
+          ],
+          "archive": [
+            {
+              "uid": 2,
+              "sha256": "4dfc1f555b97952efa8bed2a06863039bbe056d18eb848cb1055d3743e4d6c9b"
+            }
+          ]
+        }
+      },
+      "after": {
+        "common_member": {
+          "master": [
+            {
+              "uid": 2,
+              "sha256": "35a4d976df7c6b381131b64a6266d649c1be58d1f62f30692419a67dea7e2c5c"
+            },
+            {
+              "uid": 3,
+              "sha256": "735f086636d78e931b296691cdc81efb1c414fb192537c5e9692e1f434033c2f"
+            }
+          ],
+          "archive": []
+        },
+        "common_member_count": {
+          "master": [
+            {
+              "uid": 2,
+              "sha256": "a585ee74c821a2455de1c9b1d5bdd0b38f030363ef88fb1d7f651aae854a4382"
+            },
+            {
+              "uid": 3,
+              "sha256": "75a3021826bba37553d10fb9a626e50b40413a34588cb70022344da428bcb42e"
+            }
+          ],
+          "archive": []
+        },
+        "common_member_status": {
+          "master": [
+            {
+              "uid": 2,
+              "sha256": "cc0d70b163fbc0124a0c312a8195718506e167a44974029c389022bcf73f15c3"
+            },
+            {
+              "uid": 3,
+              "sha256": "9ab6015316f1cc8b2c1c2473b4d0081ad4f261843d59103d6298cc2ef8d3fa6c"
+            }
+          ],
+          "archive": []
+        },
+        "common_member_profile": {
+          "master": [
+            {
+              "uid": 2,
+              "sha256": "0929276283d9764b328689a1a0ec456c0fbd458b878e926694e0f5b7e41d4e1f"
+            },
+            {
+              "uid": 3,
+              "sha256": "2103b30218a27689a606a278db1bae9052b8b8d8dabf5ce64a7da8a331330ba0"
+            }
+          ],
+          "archive": []
+        },
+        "common_member_field_home": {
+          "master": [
+            {
+              "uid": 2,
+              "sha256": "ac6e109ce3a0bdf4dfdfacee4b479213e8c0db586d490cf7bf71ee82a82d1b13"
+            },
+            {
+              "uid": 3,
+              "sha256": "b23230bc4b87d6f86e8a603b8ae8d14410f656c3641cb2e884bad7d78408c531"
+            }
+          ],
+          "archive": []
+        },
+        "common_member_field_forum": {
+          "master": [
+            {
+              "uid": 2,
+              "sha256": "4dfc1f555b97952efa8bed2a06863039bbe056d18eb848cb1055d3743e4d6c9b"
+            },
+            {
+              "uid": 3,
+              "sha256": "b4f81158e4541889e4347060708fcebd287a3c3636036ff0266d7606daaecfe4"
+            }
+          ],
+          "archive": []
+        }
+      },
+      "sameNativeRequestTraceAsSQL": true
+    },
+    {
+      "cache": "sql-only",
+      "mode": "late-profile-collision",
+      "appAttempts": 0,
+      "sdkSessionRequests": 13,
+      "directRequests": [
+        {
+          "label": "discover member search",
+          "method": "GET",
+          "query": "?action=members&operation=search",
+          "status": 200
+        },
+        {
+          "label": "read exact UID from master",
+          "method": "GET",
+          "query": "?app=admin&platform=system%3Faction%3Dmembers&operation=search&submit=yes&uid=2&tablename=master",
+          "status": 200
+        },
+        {
+          "label": "read exact UID from archive",
+          "method": "GET",
+          "query": "?app=admin&platform=system%3Faction%3Dmembers&operation=search&submit=yes&uid=2&tablename=archive",
+          "status": 200
+        },
+        {
+          "label": "request exact unarchive confirmation",
+          "method": "POST",
+          "query": "?app=admin&platform=system?action=members&operation=unarchive&uid=2&tablename=archive",
+          "status": 200
+        },
+        {
+          "label": "approve and submit exactly one disposable UID",
+          "method": "POST",
+          "query": "?app=admin&platform=system?action=members&operation=unarchive&submit=yes&confirmed=yes",
+          "status": 503
+        }
+      ],
+      "masterTablesCopied": [
+        "common_member",
+        "common_member_count",
+        "common_member_status"
+      ],
+      "before": {
+        "common_member": {
+          "master": [
+            {
+              "uid": 3,
+              "sha256": "caa76c5c9742533c85fd6423168301b3a7934cca94390ce0dd50407535d1356f"
+            }
+          ],
+          "archive": [
+            {
+              "uid": 2,
+              "sha256": "ac8dc4ced6f660d9d808fffe989e05d6a1e95fe6981d55df13bf3d58cb9e2b29"
+            }
+          ]
+        },
+        "common_member_count": {
+          "master": [
+            {
+              "uid": 3,
+              "sha256": "75a3021826bba37553d10fb9a626e50b40413a34588cb70022344da428bcb42e"
+            }
+          ],
+          "archive": [
+            {
+              "uid": 2,
+              "sha256": "a585ee74c821a2455de1c9b1d5bdd0b38f030363ef88fb1d7f651aae854a4382"
+            }
+          ]
+        },
+        "common_member_status": {
+          "master": [
+            {
+              "uid": 3,
+              "sha256": "c446facad5cafc0640a6a7eb29ad4c50401c5de957fc8af5d37066d518e7b730"
+            }
+          ],
+          "archive": [
+            {
+              "uid": 2,
+              "sha256": "86468c7bd91c9018de241c1663b3e7f41bf6ff3ff7bb6287cfbb459661203d0a"
+            }
+          ]
+        },
+        "common_member_profile": {
+          "master": [
+            {
+              "uid": 2,
+              "sha256": "c9779a72f81c6160e047feffa1f25bf1871a38a7caa5e8751249b316c72251ac"
+            },
+            {
+              "uid": 3,
+              "sha256": "2103b30218a27689a606a278db1bae9052b8b8d8dabf5ce64a7da8a331330ba0"
+            }
+          ],
+          "archive": [
+            {
+              "uid": 2,
+              "sha256": "0929276283d9764b328689a1a0ec456c0fbd458b878e926694e0f5b7e41d4e1f"
+            }
+          ]
+        },
+        "common_member_field_home": {
+          "master": [
+            {
+              "uid": 3,
+              "sha256": "b23230bc4b87d6f86e8a603b8ae8d14410f656c3641cb2e884bad7d78408c531"
+            }
+          ],
+          "archive": [
+            {
+              "uid": 2,
+              "sha256": "ac6e109ce3a0bdf4dfdfacee4b479213e8c0db586d490cf7bf71ee82a82d1b13"
+            }
+          ]
+        },
+        "common_member_field_forum": {
+          "master": [
+            {
+              "uid": 3,
+              "sha256": "b4f81158e4541889e4347060708fcebd287a3c3636036ff0266d7606daaecfe4"
+            }
+          ],
+          "archive": [
+            {
+              "uid": 2,
+              "sha256": "4dfc1f555b97952efa8bed2a06863039bbe056d18eb848cb1055d3743e4d6c9b"
+            }
+          ]
+        }
+      },
+      "after": {
+        "common_member": {
+          "master": [
+            {
+              "uid": 2,
+              "sha256": "ac8dc4ced6f660d9d808fffe989e05d6a1e95fe6981d55df13bf3d58cb9e2b29"
+            },
+            {
+              "uid": 3,
+              "sha256": "caa76c5c9742533c85fd6423168301b3a7934cca94390ce0dd50407535d1356f"
+            }
+          ],
+          "archive": [
+            {
+              "uid": 2,
+              "sha256": "ac8dc4ced6f660d9d808fffe989e05d6a1e95fe6981d55df13bf3d58cb9e2b29"
+            }
+          ]
+        },
+        "common_member_count": {
+          "master": [
+            {
+              "uid": 2,
+              "sha256": "a585ee74c821a2455de1c9b1d5bdd0b38f030363ef88fb1d7f651aae854a4382"
+            },
+            {
+              "uid": 3,
+              "sha256": "75a3021826bba37553d10fb9a626e50b40413a34588cb70022344da428bcb42e"
+            }
+          ],
+          "archive": [
+            {
+              "uid": 2,
+              "sha256": "a585ee74c821a2455de1c9b1d5bdd0b38f030363ef88fb1d7f651aae854a4382"
+            }
+          ]
+        },
+        "common_member_status": {
+          "master": [
+            {
+              "uid": 2,
+              "sha256": "86468c7bd91c9018de241c1663b3e7f41bf6ff3ff7bb6287cfbb459661203d0a"
+            },
+            {
+              "uid": 3,
+              "sha256": "c446facad5cafc0640a6a7eb29ad4c50401c5de957fc8af5d37066d518e7b730"
+            }
+          ],
+          "archive": [
+            {
+              "uid": 2,
+              "sha256": "86468c7bd91c9018de241c1663b3e7f41bf6ff3ff7bb6287cfbb459661203d0a"
+            }
+          ]
+        },
+        "common_member_profile": {
+          "master": [
+            {
+              "uid": 2,
+              "sha256": "c9779a72f81c6160e047feffa1f25bf1871a38a7caa5e8751249b316c72251ac"
+            },
+            {
+              "uid": 3,
+              "sha256": "2103b30218a27689a606a278db1bae9052b8b8d8dabf5ce64a7da8a331330ba0"
+            }
+          ],
+          "archive": [
+            {
+              "uid": 2,
+              "sha256": "0929276283d9764b328689a1a0ec456c0fbd458b878e926694e0f5b7e41d4e1f"
+            }
+          ]
+        },
+        "common_member_field_home": {
+          "master": [
+            {
+              "uid": 3,
+              "sha256": "b23230bc4b87d6f86e8a603b8ae8d14410f656c3641cb2e884bad7d78408c531"
+            }
+          ],
+          "archive": [
+            {
+              "uid": 2,
+              "sha256": "ac6e109ce3a0bdf4dfdfacee4b479213e8c0db586d490cf7bf71ee82a82d1b13"
+            }
+          ]
+        },
+        "common_member_field_forum": {
+          "master": [
+            {
+              "uid": 3,
+              "sha256": "b4f81158e4541889e4347060708fcebd287a3c3636036ff0266d7606daaecfe4"
+            }
+          ],
+          "archive": [
+            {
+              "uid": 2,
+              "sha256": "4dfc1f555b97952efa8bed2a06863039bbe056d18eb848cb1055d3743e4d6c9b"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "cache": "redis",
+      "mode": "late-profile-collision",
+      "appAttempts": 0,
+      "sdkSessionRequests": 13,
+      "masterTablesCopied": [
+        "common_member",
+        "common_member_count",
+        "common_member_status"
+      ],
+      "before": {
+        "common_member": {
+          "master": [
+            {
+              "uid": 3,
+              "sha256": "2010075e10a6f66a46a0a6ba41623b7541df2b29d8edc2332f4a8129152aeb8d"
+            }
+          ],
+          "archive": [
+            {
+              "uid": 2,
+              "sha256": "2850a925c4f642afd9949d3100dc1698fa3792d2e4d7686ced36dfa207734da4"
+            }
+          ]
+        },
+        "common_member_count": {
+          "master": [
+            {
+              "uid": 3,
+              "sha256": "75a3021826bba37553d10fb9a626e50b40413a34588cb70022344da428bcb42e"
+            }
+          ],
+          "archive": [
+            {
+              "uid": 2,
+              "sha256": "a585ee74c821a2455de1c9b1d5bdd0b38f030363ef88fb1d7f651aae854a4382"
+            }
+          ]
+        },
+        "common_member_status": {
+          "master": [
+            {
+              "uid": 3,
+              "sha256": "78b41e6bb7dc757b9ca1c03a559d9f010a21302e3454c1e73e491c66874959f2"
+            }
+          ],
+          "archive": [
+            {
+              "uid": 2,
+              "sha256": "44730bb576cdf2d71558597dc951f925c5cc9442508834170cee0eac7ca03e4e"
+            }
+          ]
+        },
+        "common_member_profile": {
+          "master": [
+            {
+              "uid": 2,
+              "sha256": "c9779a72f81c6160e047feffa1f25bf1871a38a7caa5e8751249b316c72251ac"
+            },
+            {
+              "uid": 3,
+              "sha256": "2103b30218a27689a606a278db1bae9052b8b8d8dabf5ce64a7da8a331330ba0"
+            }
+          ],
+          "archive": [
+            {
+              "uid": 2,
+              "sha256": "0929276283d9764b328689a1a0ec456c0fbd458b878e926694e0f5b7e41d4e1f"
+            }
+          ]
+        },
+        "common_member_field_home": {
+          "master": [
+            {
+              "uid": 3,
+              "sha256": "b23230bc4b87d6f86e8a603b8ae8d14410f656c3641cb2e884bad7d78408c531"
+            }
+          ],
+          "archive": [
+            {
+              "uid": 2,
+              "sha256": "ac6e109ce3a0bdf4dfdfacee4b479213e8c0db586d490cf7bf71ee82a82d1b13"
+            }
+          ]
+        },
+        "common_member_field_forum": {
+          "master": [
+            {
+              "uid": 3,
+              "sha256": "b4f81158e4541889e4347060708fcebd287a3c3636036ff0266d7606daaecfe4"
+            }
+          ],
+          "archive": [
+            {
+              "uid": 2,
+              "sha256": "4dfc1f555b97952efa8bed2a06863039bbe056d18eb848cb1055d3743e4d6c9b"
+            }
+          ]
+        }
+      },
+      "after": {
+        "common_member": {
+          "master": [
+            {
+              "uid": 2,
+              "sha256": "2850a925c4f642afd9949d3100dc1698fa3792d2e4d7686ced36dfa207734da4"
+            },
+            {
+              "uid": 3,
+              "sha256": "2010075e10a6f66a46a0a6ba41623b7541df2b29d8edc2332f4a8129152aeb8d"
+            }
+          ],
+          "archive": [
+            {
+              "uid": 2,
+              "sha256": "2850a925c4f642afd9949d3100dc1698fa3792d2e4d7686ced36dfa207734da4"
+            }
+          ]
+        },
+        "common_member_count": {
+          "master": [
+            {
+              "uid": 2,
+              "sha256": "a585ee74c821a2455de1c9b1d5bdd0b38f030363ef88fb1d7f651aae854a4382"
+            },
+            {
+              "uid": 3,
+              "sha256": "75a3021826bba37553d10fb9a626e50b40413a34588cb70022344da428bcb42e"
+            }
+          ],
+          "archive": [
+            {
+              "uid": 2,
+              "sha256": "a585ee74c821a2455de1c9b1d5bdd0b38f030363ef88fb1d7f651aae854a4382"
+            }
+          ]
+        },
+        "common_member_status": {
+          "master": [
+            {
+              "uid": 2,
+              "sha256": "44730bb576cdf2d71558597dc951f925c5cc9442508834170cee0eac7ca03e4e"
+            },
+            {
+              "uid": 3,
+              "sha256": "78b41e6bb7dc757b9ca1c03a559d9f010a21302e3454c1e73e491c66874959f2"
+            }
+          ],
+          "archive": [
+            {
+              "uid": 2,
+              "sha256": "44730bb576cdf2d71558597dc951f925c5cc9442508834170cee0eac7ca03e4e"
+            }
+          ]
+        },
+        "common_member_profile": {
+          "master": [
+            {
+              "uid": 2,
+              "sha256": "c9779a72f81c6160e047feffa1f25bf1871a38a7caa5e8751249b316c72251ac"
+            },
+            {
+              "uid": 3,
+              "sha256": "2103b30218a27689a606a278db1bae9052b8b8d8dabf5ce64a7da8a331330ba0"
+            }
+          ],
+          "archive": [
+            {
+              "uid": 2,
+              "sha256": "0929276283d9764b328689a1a0ec456c0fbd458b878e926694e0f5b7e41d4e1f"
+            }
+          ]
+        },
+        "common_member_field_home": {
+          "master": [
+            {
+              "uid": 3,
+              "sha256": "b23230bc4b87d6f86e8a603b8ae8d14410f656c3641cb2e884bad7d78408c531"
+            }
+          ],
+          "archive": [
+            {
+              "uid": 2,
+              "sha256": "ac6e109ce3a0bdf4dfdfacee4b479213e8c0db586d490cf7bf71ee82a82d1b13"
+            }
+          ]
+        },
+        "common_member_field_forum": {
+          "master": [
+            {
+              "uid": 3,
+              "sha256": "b4f81158e4541889e4347060708fcebd287a3c3636036ff0266d7606daaecfe4"
+            }
+          ],
+          "archive": [
+            {
+              "uid": 2,
+              "sha256": "4dfc1f555b97952efa8bed2a06863039bbe056d18eb848cb1055d3743e4d6c9b"
+            }
+          ]
+        }
+      },
+      "sameNativeRequestTraceAsSQL": true
+    }
+  ]
+}

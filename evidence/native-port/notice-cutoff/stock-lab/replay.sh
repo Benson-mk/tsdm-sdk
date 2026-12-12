@@ -62,6 +62,15 @@ if [ "${TSDM_NATIVE_ACP_SDK_REPORTS:-0}" = 1 ]; then
     test "${TSDM_NATIVE_ACP_SDK_SESSION:-0}" = 1
     (cd "$TSDM_DISCUZ_UPSTREAM" && shasum -a 256 -c "$lab/admin-reports.stock.sha256") >&2
 fi
+if [ -n "${TSDM_NATIVE_ACP_RESEARCH_UNARCHIVE:-}" ]; then
+    test "${TSDM_NATIVE_STOCK_ACCOUNT_CLEANUP:-0}" = 1
+    test "${TSDM_NATIVE_ACP_SDK_SESSION:-0}" = 1
+    sdk_root=$(cd "$lab/../../../.." && pwd)
+    TSDM_NATIVE_STOCK_PARSE5=$sdk_root/node_modules/parse5/dist/index.js
+    test -f "$TSDM_NATIVE_STOCK_PARSE5"
+    export TSDM_NATIVE_STOCK_PARSE5
+    (cd "$TSDM_DISCUZ_UPSTREAM" && shasum -a 256 -c "$lab/member-unarchive.stock.sha256") >&2
+fi
 if [ -n "${TSDM_NATIVE_ACP_RESEARCH_PROFILE:-}" ]; then
     test "${TSDM_NATIVE_STOCK_ACCOUNT_CLEANUP:-0}" = 1
     test "${TSDM_NATIVE_ACP_SDK_SESSION:-0}" = 1
@@ -139,6 +148,7 @@ cp "$lab/consumer.mjs" "$lab/races.mjs" "$lab/notice-page-cases.mjs" "$lab/follo
 cp "$lab/member-clean-sdk-cases.mjs" "$lab/member-others-sdk-cases.mjs" "$lab/member-others-combined-cases.mjs" .
 cp "$lab/member-groups-live-cases.mjs" "$lab/member-restrictions-live-cases.mjs" "$lab/member-avatar-live-cases.mjs" "$lab/member-postcomments-live-cases.mjs" "$lab/member-credit-set-cases.mjs" "$lab/admin-reports-live-cases.mjs" "$lab/member-credit-reward-cases.mjs" "$lab/member-authored-posts-live-cases.mjs" .
 cp "$lab/modcp-exact-recycle-installed.mjs" .
+cp "$lab/member-unarchive-research.mjs" .
 npm install --offline --ignore-scripts --engine-strict --no-audit --no-fund --cache "$consumer/npm-cache" "$archive" >&2
 docker compose "$@" -p "$project" up --build --wait -d >&2
 backend=$(docker compose "$@" -p "$project" port forum 8080)
