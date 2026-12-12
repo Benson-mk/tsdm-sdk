@@ -18,6 +18,7 @@ const source = new URL(
   "../tests/install/moderator-queues.mjs",
   import.meta.url,
 );
+const nativeQueueSource = new URL("../tests/install/native-modcp.mjs", import.meta.url);
 const nativeReportsSource = new URL("../tests/install/native-modcp-reports.mjs", import.meta.url);
 const nativeSearchSource = new URL("../tests/install/native-modcp-search.mjs", import.meta.url);
 const digest = (bytes, algorithm = "sha256", encoding = "hex") =>
@@ -103,7 +104,10 @@ try {
   copyFileSync(nativeReportsSource, join(directory, "native-modcp-reports.mjs"));
   const nativeReports = JSON.parse(run(process.execPath, ["native-modcp-reports.mjs"]));
   assert.equal(nativeReports.cases, nativeReports.results.length);
-  for (const { requests } of [...nativeSearch.results, ...nativeReports.results]) {
+  copyFileSync(nativeQueueSource, join(directory, "native-modcp.mjs"));
+  const nativeQueue = JSON.parse(run(process.execPath, ["native-modcp.mjs"]));
+  assert.equal(nativeQueue.cases, nativeQueue.results.length);
+  for (const { requests } of [...nativeSearch.results, ...nativeReports.results, ...nativeQueue.results]) {
     for (const { url } of requests) assert.doesNotMatch(decodeURIComponent(url), /tsdmapp|tsdmform|tsdmv|nodoc/i);
   }
   console.log(
@@ -117,6 +121,8 @@ try {
         nativeSearch,
         nativeReportsConsumerSHA256: digest(readFileSync(nativeReportsSource)),
         nativeReports,
+        nativeQueueConsumerSHA256: digest(readFileSync(nativeQueueSource)),
+        nativeQueue,
         guideSHA256: digest(guide),
         typescript: run(process.execPath, [tsc, "--version"]).trim(),
         results,

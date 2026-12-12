@@ -231,6 +231,7 @@ export interface ModeratorPanelClient extends ModeratorSettings {
     kind: ModeratorQueueKind,
     forumId?: string,
     number?: number,
+    options?: NativeReadOptions,
   ): Promise<ModeratorQueueResult>;
   moderateQueue(
     page: ModeratorQueuePage,

@@ -11,9 +11,11 @@ import type {
   PanelLoginOffer,
   PanelSelectionOutcome,
 } from "./types.js";
+import { nativeQueueAcknowledged, nativeQueueConfirmation, offeredQueueDialog } from "./native-queue-effect.js";
+import type { NativeReadOptions } from "../types.js";
 import type { ActivitySession } from "../activity-client.js";
-import { id, record, string } from "../activity-protocol.js";
-import { attr, descendants, hasClass, label } from "../html.js";
+import { activityURL, id, record, string } from "../activity-protocol.js";
+import { attr, descendants, hasClass, hiddenInMarkup, label, visibleLabel, type Node } from "../html.js";
 import {
   activePanelTab,
   authorLink,
@@ -44,6 +46,8 @@ interface QueueBinding {
   owner: ActivitySession;
   structured: boolean;
   fields: PanelFields | null;
+  nativeOnly: boolean;
+  dialogs: ReadonlyMap<string, URL>;
 }
 const servedFields = ["formhash", "fid", "filter", "posttableid"];
 
@@ -143,10 +147,38 @@ function structuredQueue(
     number: data.page,
     hasNext: data.page < data.pages,
     structured: true,
+    dialogs: new Map<string, URL>(),
   };
 }
 function freezeItem(item: ModeratorQueueItem) {
   return Object.freeze({ ...item, actions: Object.freeze(item.actions) });
+}
+
+function stockQueueScope(doc: Node, url: URL, kind: ModeratorQueueKind, forumId: string, number: number) {
+  const roots = descendants(doc, (node) => hasClass(node, "mdcp") && !hiddenInMarkup(node));
+  if (roots.length !== 1) return null;
+  const root = roots[0]!;
+  const filters = descendants(root, (node) => node.tagName === "select" &&
+    attr(node, "name") === "filter" && !hiddenInMarkup(node));
+  const chosen = filters.length === 1 && descendants(filters[0]!, (node) => node.tagName === "option" &&
+    node.attrs.some(({name}) => name === "selected"));
+  if (!chosen || chosen.length !== 1 || attr(chosen[0]!, "value") !== "0") return null;
+  const pagers = descendants(root, (node) => hasClass(node, "pg") && !hiddenInMarkup(node));
+  if (!pagers.length && number !== 1) return null;
+  let next = false;
+  for (const pager of pagers) {
+    const active = descendants(pager, (node) => node.tagName === "strong" && !hiddenInMarkup(node));
+    if (active.length !== 1 || visibleLabel(active[0]) !== String(number)) return null;
+    for (const link of descendants(pager, (node) => node.tagName === "a" && hasClass(node, "nxt") && !hiddenInMarkup(node))) {
+      const target = panelDestination(attr(link, "href"), url, "moderate", kind);
+      if (!target || target.searchParams.get("page") !== String(number + 1) ||
+        target.searchParams.get("filter") !== "0" || (target.searchParams.get("fid") ?? "0") !== forumId ||
+        (target.searchParams.get("showcensor") ?? "") !== "" ||
+        [...target.searchParams.keys()].some((key) => !["mod", "action", "op", "page", "filter", "fid", "showcensor"].includes(key))) return null;
+      next = true;
+    }
+  }
+  return { root, next };
 }
 
 function nativeQueue(
@@ -155,18 +187,28 @@ function nativeQueue(
   kind: ModeratorQueueKind,
   forumId: string,
   number: number,
+  nativeOnly: boolean,
 ) {
+  const scope = nativeOnly ? stockQueueScope(doc, url, kind, forumId, number) : null;
+  if (nativeOnly && !scope) return null;
+  if (scope) doc = scope.root;
+  const hasNextPage = scope ? scope.next : hasNext(doc);
   if (!activePanelTab(doc, url, "moderate", kind)) return null;
   if (kind !== "members" && selectedForum(doc) !== forumId) return null;
   const forms = panelForms(doc, url, "moderate", kind);
   const bulk = forms.filter((form) => attr(form, "id") === "moderate");
-  if (!bulk.length && offeredEmpty(doc))
+  const empty = scope
+    ? descendants(scope.root, (node) => node.tagName === "p" && hasClass(node, "emp") &&
+        ["Sorry, no matching results found", "抱歉，没有找到匹配结果"].includes(visibleLabel(node))).length === 1
+    : offeredEmpty(doc);
+  if (!bulk.length && empty)
     return {
       fields: null,
       items: [],
       number,
-      hasNext: hasNext(doc),
+      hasNext: hasNextPage,
       structured: false,
+      dialogs: new Map<string, URL>(),
     };
   if (bulk.length !== 1) return null;
   const form = bulk[0]!;
@@ -188,7 +230,18 @@ function nativeQueue(
   const rows = selectedRows(form, (row) =>
     kind === "members" ? row.tagName === "tr" : hasClass(row, "um"),
   );
-  if (!rows) return null;
+  if (!rows || (scope && (!rows.length || rows.some(({id, row}) =>
+    attr(row, "id") !== `pid_${id}` || hiddenInMarkup(row))))) return null;
+  if (scope && kind !== "members") {
+    if ((fields.posttableid || "0") !== "0") return null;
+    for (const { row } of rows) {
+      const links = descendants(row, (node) => node.tagName === "a" && hasClass(node, "xw1") && !hiddenInMarkup(node));
+      const board = links.length === 1 && activityURL(attr(links[0]!, "href"), url);
+      if (!board || board.pathname !== "/forum.php" || board.searchParams.size !== 2 ||
+        board.searchParams.get("mod") !== "forumdisplay" || board.searchParams.get("fid") !== forumId) return null;
+    }
+  }
+  const dialogs = new Map<string, URL>();
   const items = rows.map(({ id, row }) => {
     const author = descendants(row, (node) =>
       kind === "members"
@@ -197,27 +250,31 @@ function nativeQueue(
     )[0];
     const link =
       author && descendants(author, (node) => node.tagName === "a")[0];
-    const actions = decisions.filter((action) =>
-      descendants(row, (node) => node.tagName === "a").some((node) => {
+    const links = descendants(row, (node) => node.tagName === "a");
+    const actions = decisions.filter((action) => {
+      if (scope) {
+        const offers = links.flatMap((link) => offeredQueueDialog(link, url, { kind, forumId, id, decision: action }) ?? []);
+        if (offers.length !== 1) return false;
+        dialogs.set(`${id}:${action}`, offers[0]!);
+        return true;
+      }
+      return links.some((node) => {
         const to = panelDestination(attr(node, "href"), url, "moderate", kind);
-        return (
-          to?.searchParams.get("modact") === action &&
-          to.searchParams.get("moderate[]") === id
-        );
-      }),
-    );
+        return to?.searchParams.get("modact") === action && to.searchParams.get("moderate[]") === id;
+      });
+    });
     return freezeItem({
       id,
-      title: label(descendants(row, (node) => hasClass(node, "xw1"))[0]),
+      title: label(descendants(row, (node) => hasClass(node, "xw1") && (!scope || node.tagName !== "a"))[0]),
       author: label(author),
       authorId: authorLink(link),
-      message: label(
-        descendants(row, (node) => attr(node, "id") === `list_note_${id}`)[0],
-      ),
+      message: scope && kind === "members"
+        ? label(row.childNodes.filter((node) => "tagName" in node && node.tagName === "td")[2])
+        : label(descendants(row, (node) => attr(node, "id") === `list_note_${id}`)[0]),
       actions,
     });
   });
-  return { fields, items, number, hasNext: hasNext(doc), structured: false };
+  return { fields, items, number, hasNext: hasNextPage, structured: false, dialogs };
 }
 
 export function panelQueues(panel: PanelContext) {
@@ -227,9 +284,10 @@ export function panelQueues(panel: PanelContext) {
     forumId: string,
     number: number,
     owner: ActivitySession,
-    structured: boolean,
-    allowFallback = true,
+    mode: "structured" | "html" | "native",
   ): Promise<ModeratorQueueResult> {
+    const structured = mode === "structured";
+    const nativeOnly = mode === "native";
     const url = panelRoute(panel.origin, {
       action: "moderate",
       op: kind,
@@ -238,7 +296,7 @@ export function panelQueues(panel: PanelContext) {
       ...(number > 1 && { page: String(number) }),
       ...(structured && jsonV4Read),
     });
-    const reply = await panel.read(url, owner);
+    const reply = nativeOnly ? await panel.readNative(url, owner) : await panel.read(url, owner);
     if (reply.kind !== "response") return reply;
     const data = reply.parsed.data;
     if (data?.type === "modcp_moderate" && data.allowed === 0)
@@ -246,14 +304,13 @@ export function panelQueues(panel: PanelContext) {
     const found =
       data?.type === "modcp_moderate"
         ? structuredQueue(data, url, owner, kind, forumId)
-        : nativeQueue(reply.parsed.doc, url, kind, forumId, number);
+        : nativeQueue(reply.parsed.doc, url, kind, forumId, number, nativeOnly);
     if (
       !found &&
       structured &&
-      allowFallback &&
       data?.type !== "modcp_moderate"
     )
-      return load(kind, forumId, number, owner, false, false);
+      return load(kind, forumId, number, owner, "html");
     if (!found || found.number !== number) return { kind: "invalid-response" };
     const page = Object.freeze({
       kind,
@@ -266,14 +323,61 @@ export function panelQueues(panel: PanelContext) {
       owner,
       structured: found.structured,
       fields: found.fields,
+      nativeOnly,
+      dialogs: found.dialogs,
     });
     return { kind: "queue", page };
+  }
+  async function submitNative(
+    page: ModeratorQueuePage,
+    bound: QueueBinding,
+    item: ModeratorQueueItem,
+    decision: ModeratorQueueAction,
+    reason: string,
+  ): Promise<ModeratorQueueOutcome> {
+    const itemId = item.id;
+    const key = `${itemId}:${decision}`;
+    const dialog = bound.dialogs.get(key);
+    if (!dialog || /\0/.test(reason)) return { kind: "invalid-input" };
+    const selected = { kind: page.kind, forumId: page.forumId, id: itemId, decision };
+    bindings.delete(page);
+    const refreshed = await load(page.kind, page.forumId, page.number, bound.owner, "native");
+    if (refreshed.kind === "panel-login") return { kind: "refused", code: "panel-login" };
+    if (refreshed.kind !== "queue") return refreshed;
+    const current = refreshed.page.items.find((candidate) => candidate.id === itemId);
+    const currentDialog = bindings.get(refreshed.page)?.dialogs.get(key);
+    if (!current || currentDialog?.href !== dialog.href || current.authorId !== item.authorId ||
+      current.author !== item.author || current.title !== item.title || current.message !== item.message) {
+      return { kind: "refused", code: "queue-item-changed" };
+    }
+    const opened = await panel.read(currentDialog, bound.owner);
+    if (opened.kind === "panel-login") return { kind: "refused", code: "panel-login" };
+    if (opened.kind !== "response") return opened;
+    if (opened.parsed.data !== null || !/^(?:text|application)\/xml\b/i.test(opened.response.contentType))
+      return { kind: "invalid-response" };
+    const offer = nativeQueueConfirmation(opened.parsed.doc, dialog, selected, reason.trim());
+    if (!offer) return { kind: "invalid-response" };
+    const reply = await panel.write(offer.url, bound.owner, offer.fields);
+    if (reply.kind !== "response") return reply;
+    if (reply.parsed.data !== null) return { kind: "uncertain" };
+    const refused = panelRefusal(reply.response, reply.parsed);
+    if (refused) return refused;
+    if (!/^(?:text|application)\/xml\b/i.test(reply.response.contentType) ||
+      !nativeQueueAcknowledged(reply.parsed.doc, offer.url, selected)) return { kind: "uncertain" };
+    for (let number = 1; number <= page.number; number++) {
+      const verified = await load(page.kind, page.forumId, number, bound.owner, "native");
+      if (verified.kind !== "queue") return assessSelection([itemId], [], false);
+      if (verified.page.items.some((item) => item.id === itemId)) return assessSelection([itemId], [itemId], true);
+      if (!verified.page.hasNext) return assessSelection([itemId], [], true);
+    }
+    return assessSelection([itemId], [], false);
   }
   return {
     async readQueue(
       kind: ModeratorQueueKind,
       forumId = "0",
       number = 1,
+      { representation }: NativeReadOptions = {},
     ): Promise<ModeratorQueueResult> {
       if (
         !(["threads", "replies", "members"] as const).includes(kind) ||
@@ -283,9 +387,10 @@ export function panelQueues(panel: PanelContext) {
         return { kind: "invalid-input" };
       const owner = panel.session();
       if (!owner) return { kind: "refused", code: "login" };
+      if (representation === "native") return load(kind, forumId, number, owner, "native");
       const mode = await discoverPanelMode(panel, owner, "moderate");
       return typeof mode === "boolean"
-        ? load(kind, forumId, number, owner, mode)
+        ? load(kind, forumId, number, owner, mode ? "structured" : "html")
         : mode;
     },
     async moderateQueue(
@@ -304,6 +409,7 @@ export function panelQueues(panel: PanelContext) {
         return { kind: "invalid-input" };
       if (!bound.fields || !item.actions.includes(decision))
         return { kind: "refused", code: "queue-action-unavailable" };
+      if (bound.nativeOnly) return submitNative(page, bound, item, decision, reason);
       const members = page.kind === "members";
       const url = panelRoute(panel.origin, {
         action: "moderate",
@@ -383,7 +489,7 @@ export function panelQueues(panel: PanelContext) {
           page.forumId,
           number,
           bound.owner,
-          bound.structured,
+          bound.structured ? "structured" : "html",
         );
         if (after.kind !== "queue") return { kind: "uncertain" };
         if (after.page.items.some((row) => row.id === itemId))

@@ -259,6 +259,40 @@ if ($arguments[1] === 'enable-pm') {
             'lastposter' => 'labmember'], ['tid' => $base]);
     }
     echo '{}';
+} elseif ($arguments[1] === 'seed-native-modcp-pending-thread') {
+    require_once libfile('function/cache');
+    $fid = (int)DB::result_first("SELECT fid FROM %t WHERE type = 'forum' AND status = 1 ORDER BY fid LIMIT 1", ['forum_forum']);
+    if (!$fid) throw new RuntimeException('The stock fixture has no forum board');
+    table_common_setting::t()->update_setting('topicperpage', 10);
+    updatecache('setting');
+    foreach (range(0, 10) as $index) {
+        $tid = 14100 + 10 * $index;
+        $author = $index === 0 ? 'labmember' : 'labthird';
+        $uid = $index === 0 ? 2 : 3;
+        $time = TIMESTAMP - 60 + $index;
+        $title = 'Disposable pending thread '.$tid;
+        DB::insert('forum_thread', ['tid' => $tid, 'fid' => $fid, 'posttableid' => 0, 'authorid' => $uid,
+            'author' => $author, 'subject' => $title, 'dateline' => $time, 'lastpost' => $time, 'lastposter' => $author,
+            'displayorder' => -2, 'maxposition' => 1]);
+        DB::insert('forum_post', ['pid' => $tid + 1, 'fid' => $fid, 'tid' => $tid, 'position' => 1,
+            'first' => 1, 'authorid' => $uid, 'author' => $author, 'subject' => $title,
+            'message' => 'Disposable pending opener '.$tid, 'premsg' => '', 'bestanswer' => 0,
+            'dateline' => $time, 'invisible' => -2]);
+        DB::insert('forum_thread_moderate', ['id' => $tid, 'status' => 0, 'dateline' => $time]);
+    }
+    echo json_encode(['fid' => $fid], JSON_THROW_ON_ERROR);
+} elseif ($arguments[1] === 'change-native-modcp-pending-thread') {
+    DB::update('forum_post', ['message' => $arguments[2]], ['pid' => 14101]);
+    table_forum_post::t()->clear_cache(14101);
+    echo '{}';
+} elseif ($arguments[1] === 'observe-native-modcp-pending-thread') {
+    $threads = rows('SELECT tid, fid, displayorder, moderated, authorid FROM %t WHERE tid BETWEEN 14100 AND 14200 ORDER BY tid',
+        'forum_thread', ['tid','fid','displayorder','moderated','authorid']);
+    $posts = rows('SELECT pid, tid, invisible, message FROM %t WHERE tid BETWEEN 14100 AND 14200 ORDER BY pid',
+        'forum_post', ['pid','tid','invisible']);
+    $pending = rows('SELECT id, status FROM %t WHERE id BETWEEN 14100 AND 14200 ORDER BY dateline DESC',
+        'forum_thread_moderate', ['status']);
+    echo json_encode(['threads' => $threads, 'posts' => $posts, 'pending' => $pending], JSON_THROW_ON_ERROR);
 } elseif ($arguments[1] === 'seed-native-authored-thread-placement') {
     require_once libfile('function/cache');
     $fid = (int)$arguments[2];

@@ -1,0 +1,436 @@
+{
+  "archiveSHA256": "07ad77a111b75337582da0ebfefca9e1ee2761b96447c6faf7dfea11368f3c47",
+  "discuzCommit": "e5ccfa4cb134981ed7de1f7c0cd8f455224e213c",
+  "replaySHA256": {
+    "replay.sh": "0d0ae69f37452b3233c08cefa3412facbf23fb5f50c9d9ca6befcb15aab0825e",
+    "modcp-pending-thread.stock.sha256": "7bddce15c05d1605bd6066e92b090c5aa4278e6aa96bbfe52c2cb96700fb555e",
+    "modcp-pending-thread-installed.mjs": "d556f20b938bf6d804ac62531307bd0721eb7e36843f696698627fd37d1aa108",
+    "poke-ignore-fixture.php": "0fddaa5fca2c6105b9d66ae4e4aac2106d0971905a22d64277f0af2eddc93004",
+    "account-cleanup-stock.mjs": "2c75ffc67e1423e2d80084292763c8b943e87129a5c5f5b1c52416db8751634e"
+  },
+  "baseline": {
+    "archiveSHA256": "2989b1140d6f25ace8fea8d3aeef2282f632af9e65c0158047e06fbd88690bc6",
+    "failedAt": "initial queue read attempted App representation"
+  },
+  "installed": {
+    "nativeQueueCases": 48,
+    "reportsCases": 43,
+    "nativeSearchCases": 46,
+    "moderatorCases": 41,
+    "nativeQueueConsumerSHA256": "fac1168a683a0793c7440e8a7440bbaf3075fef7d9b118094dc04f4265c8e1ad",
+    "packageCheck": "strict NodeNext, ES2023, types: [], noEmit",
+    "nativeReportRegression": {
+      "cache": "sql-only",
+      "appAttempts": 0,
+      "requests": 20
+    }
+  },
+  "stock": {
+    "sql-only": {
+      "requests": [
+        {
+          "method": "GET",
+          "route": "/forum.php?mod=modcp&action=home",
+          "dispatch": null,
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "route": "/forum.php?mod=modcp&action=login",
+          "dispatch": null,
+          "status": 302
+        },
+        {
+          "method": "GET",
+          "route": "/forum.php?mod=modcp&action=home",
+          "dispatch": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "route": "/forum.php?mod=modcp&action=moderate&op=threads&fid=2&filter=0",
+          "dispatch": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "route": "/forum.php?mod=modcp&action=moderate&op=threads&fid=2&filter=0&page=2",
+          "dispatch": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "route": "/forum.php?mod=modcp&action=moderate&op=threads&fid=2&filter=0&page=2",
+          "dispatch": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "route": "/forum.php?mod=modcp&action=moderate&op=threads&fid=2&filter=0&page=2",
+          "dispatch": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "route": "/forum.php?mod=modcp&action=moderate&op=threads&fid=2&filter=0&page=2",
+          "dispatch": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "route": "/forum.php?mod=modcp&action=moderate&op=threads&posttableid=&moderate%5B%5D=14100&modact=validate&filter=0&dosubmit=1&fid=2&infloat=yes&handlekey=mods&inajax=1&ajaxtarget=fwin_content_mods",
+          "dispatch": null,
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "route": "/forum.php?mod=modcp&action=moderate&op=threads&infloat=yes&fid=2&inajax=1",
+          "dispatch": {
+            "id": "14100",
+            "reason": "Disposable moderator approved the exact opener & thread"
+          },
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "route": "/forum.php?mod=modcp&action=moderate&op=threads&fid=2&filter=0",
+          "dispatch": null,
+          "status": 200
+        }
+      ],
+      "appAttempts": 0,
+      "result": {
+        "kind": "completed",
+        "confirmedIds": [
+          "14100"
+        ],
+        "remainingIds": [],
+        "unknownIds": []
+      },
+      "publicBefore": {
+        "status": 404,
+        "opener": false
+      },
+      "publicAfter": {
+        "status": 200,
+        "opener": true
+      },
+      "queue": {
+        "before": [
+          {
+            "id": "14200",
+            "status": 0
+          },
+          {
+            "id": "14190",
+            "status": 0
+          },
+          {
+            "id": "14180",
+            "status": 0
+          },
+          {
+            "id": "14170",
+            "status": 0
+          },
+          {
+            "id": "14160",
+            "status": 0
+          },
+          {
+            "id": "14150",
+            "status": 0
+          },
+          {
+            "id": "14140",
+            "status": 0
+          },
+          {
+            "id": "14130",
+            "status": 0
+          },
+          {
+            "id": "14120",
+            "status": 0
+          },
+          {
+            "id": "14110",
+            "status": 0
+          },
+          {
+            "id": "14100",
+            "status": 0
+          }
+        ],
+        "after": [
+          {
+            "id": "14200",
+            "status": 0
+          },
+          {
+            "id": "14190",
+            "status": 0
+          },
+          {
+            "id": "14180",
+            "status": 0
+          },
+          {
+            "id": "14170",
+            "status": 0
+          },
+          {
+            "id": "14160",
+            "status": 0
+          },
+          {
+            "id": "14150",
+            "status": 0
+          },
+          {
+            "id": "14140",
+            "status": 0
+          },
+          {
+            "id": "14130",
+            "status": 0
+          },
+          {
+            "id": "14120",
+            "status": 0
+          },
+          {
+            "id": "14110",
+            "status": 0
+          }
+        ]
+      },
+      "published": {
+        "thread": {
+          "tid": 14100,
+          "fid": 2,
+          "displayorder": 0,
+          "moderated": 1,
+          "authorid": 2
+        },
+        "opener": {
+          "pid": 14101,
+          "tid": 14100,
+          "invisible": 0,
+          "message": "Changed pending thread content after review"
+        }
+      },
+      "openerBefore": {
+        "pid": 14101,
+        "tid": 14100,
+        "invisible": -2,
+        "message": "Disposable pending opener 14100"
+      },
+      "unselectedThreadsAndPostsPreserved": true,
+      "editedBeforeApproval": "Changed pending thread content after review"
+    },
+    "redis": {
+      "requests": [
+        {
+          "method": "GET",
+          "route": "/forum.php?mod=modcp&action=home",
+          "dispatch": null,
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "route": "/forum.php?mod=modcp&action=login",
+          "dispatch": null,
+          "status": 302
+        },
+        {
+          "method": "GET",
+          "route": "/forum.php?mod=modcp&action=home",
+          "dispatch": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "route": "/forum.php?mod=modcp&action=moderate&op=threads&fid=2&filter=0",
+          "dispatch": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "route": "/forum.php?mod=modcp&action=moderate&op=threads&fid=2&filter=0&page=2",
+          "dispatch": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "route": "/forum.php?mod=modcp&action=moderate&op=threads&fid=2&filter=0&page=2",
+          "dispatch": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "route": "/forum.php?mod=modcp&action=moderate&op=threads&fid=2&filter=0&page=2",
+          "dispatch": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "route": "/forum.php?mod=modcp&action=moderate&op=threads&fid=2&filter=0&page=2",
+          "dispatch": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "route": "/forum.php?mod=modcp&action=moderate&op=threads&posttableid=&moderate%5B%5D=14100&modact=validate&filter=0&dosubmit=1&fid=2&infloat=yes&handlekey=mods&inajax=1&ajaxtarget=fwin_content_mods",
+          "dispatch": null,
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "route": "/forum.php?mod=modcp&action=moderate&op=threads&infloat=yes&fid=2&inajax=1",
+          "dispatch": {
+            "id": "14100",
+            "reason": "Disposable moderator approved the exact opener & thread"
+          },
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "route": "/forum.php?mod=modcp&action=moderate&op=threads&fid=2&filter=0",
+          "dispatch": null,
+          "status": 200
+        }
+      ],
+      "appAttempts": 0,
+      "result": {
+        "kind": "completed",
+        "confirmedIds": [
+          "14100"
+        ],
+        "remainingIds": [],
+        "unknownIds": []
+      },
+      "publicBefore": {
+        "status": 404,
+        "opener": false
+      },
+      "publicAfter": {
+        "status": 200,
+        "opener": true
+      },
+      "queue": {
+        "before": [
+          {
+            "id": "14200",
+            "status": 0
+          },
+          {
+            "id": "14190",
+            "status": 0
+          },
+          {
+            "id": "14180",
+            "status": 0
+          },
+          {
+            "id": "14170",
+            "status": 0
+          },
+          {
+            "id": "14160",
+            "status": 0
+          },
+          {
+            "id": "14150",
+            "status": 0
+          },
+          {
+            "id": "14140",
+            "status": 0
+          },
+          {
+            "id": "14130",
+            "status": 0
+          },
+          {
+            "id": "14120",
+            "status": 0
+          },
+          {
+            "id": "14110",
+            "status": 0
+          },
+          {
+            "id": "14100",
+            "status": 0
+          }
+        ],
+        "after": [
+          {
+            "id": "14200",
+            "status": 0
+          },
+          {
+            "id": "14190",
+            "status": 0
+          },
+          {
+            "id": "14180",
+            "status": 0
+          },
+          {
+            "id": "14170",
+            "status": 0
+          },
+          {
+            "id": "14160",
+            "status": 0
+          },
+          {
+            "id": "14150",
+            "status": 0
+          },
+          {
+            "id": "14140",
+            "status": 0
+          },
+          {
+            "id": "14130",
+            "status": 0
+          },
+          {
+            "id": "14120",
+            "status": 0
+          },
+          {
+            "id": "14110",
+            "status": 0
+          }
+        ]
+      },
+      "published": {
+        "thread": {
+          "tid": 14100,
+          "fid": 2,
+          "displayorder": 0,
+          "moderated": 1,
+          "authorid": 2
+        },
+        "opener": {
+          "pid": 14101,
+          "tid": 14100,
+          "invisible": 0,
+          "message": "Changed pending thread content after review"
+        }
+      },
+      "openerBefore": {
+        "pid": 14101,
+        "tid": 14100,
+        "invisible": -2,
+        "message": "Disposable pending opener 14100"
+      },
+      "unselectedThreadsAndPostsPreserved": true,
+      "editedBeforeApproval": "Changed pending thread content after review"
+    }
+  }
+}
