@@ -1,0 +1,628 @@
+{
+  "archiveSHA256": "5dce2c8299426b81f0a35aafbe17aa60af4b9c4cc5b74c164d7955ecfd6b0df8",
+  "discuzCommit": "e5ccfa4cb134981ed7de1f7c0cd8f455224e213c",
+  "replaySHA256": {
+    "replay.sh": "cbbcd0a64f29c519b6dd36f74ff545082fe161efe585560313bede3ad0d218a9",
+    "favorites.stock.sha256": "27505ddcb35f508b93605c3d91eb7bb5d00da72ad556230c0292a4b13d2cd318",
+    "poke-ignore-fixture.php": "05a0ea0a348543ef993b7cee701bbd11f4d8294d441d0880f845f4abcfea072b",
+    "account-cleanup-stock.mjs": "074245cc980ca7d07f9e50b7dab5be9661fb04fde9d444912bfd3c739c8016f5",
+    "native-favorites-installed.mjs": "b279d3b3bb18dedf5d90fe6b7f3e0093b64d38248e392b457f04483ddb0264bb"
+  },
+  "runs": [
+    {
+      "cache": "sql-only",
+      "guardEnabled": false,
+      "appAttempts": 0,
+      "sdkRequests": 63
+    },
+    {
+      "cache": "redis",
+      "guardEnabled": true,
+      "appAttempts": 0,
+      "sdkRequests": 63
+    }
+  ],
+  "sameTraceAndStatesInBothRuns": {
+    "trace": [
+      {
+        "actor": "independent-owner-reader",
+        "path": "/home.php?mod=space&do=favorite&type=thread",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "actor": "independent-other-member",
+        "path": "/home.php?mod=space&do=favorite&type=thread",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "actor": "owner",
+        "path": "/home.php?mod=spacecp",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "actor": "owner",
+        "path": "/home.php?mod=spacecp&ac=favorite&type=thread&id=15000&infloat=yes&handlekey=k_favorite&inajax=1",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "actor": "owner",
+        "path": "/home.php?mod=spacecp",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "actor": "owner",
+        "path": "/home.php?mod=spacecp&ac=favorite&type=thread&id=15000&spaceuid=0&inajax=1",
+        "method": "POST",
+        "status": 200
+      },
+      {
+        "actor": "owner",
+        "path": "/home.php?mod=spacecp",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "actor": "owner",
+        "path": "/home.php?mod=space&do=favorite&type=thread",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "actor": "independent-owner-reader",
+        "path": "/home.php?mod=space&do=favorite&type=thread",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "actor": "owner",
+        "path": "/home.php?mod=spacecp",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "actor": "owner",
+        "path": "/home.php?mod=spacecp&ac=favorite&type=thread&id=15000&infloat=yes&handlekey=k_favorite&inajax=1",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "actor": "owner",
+        "path": "/home.php?mod=space&do=favorite&type=thread",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "actor": "owner",
+        "path": "/home.php?mod=spacecp",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "actor": "owner",
+        "path": "/home.php?mod=space&do=favorite&type=thread",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "actor": "owner",
+        "path": "/home.php?mod=spacecp",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "actor": "owner",
+        "path": "/home.php?mod=space&do=favorite&type=thread",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "actor": "owner",
+        "path": "/home.php?mod=spacecp&ac=favorite&type=thread&op=delete&favid=3&infloat=yes&handlekey=favdelete&inajax=1",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "actor": "owner",
+        "path": "/home.php?mod=spacecp",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "actor": "owner",
+        "path": "/home.php?mod=spacecp&ac=favorite&op=delete&favid=3&type=thread&inajax=1",
+        "method": "POST",
+        "status": 200
+      },
+      {
+        "actor": "owner",
+        "path": "/home.php?mod=spacecp",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "actor": "owner",
+        "path": "/home.php?mod=space&do=favorite&type=thread",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "actor": "independent-owner-reader",
+        "path": "/home.php?mod=space&do=favorite&type=thread",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "actor": "independent-other-member",
+        "path": "/home.php?mod=space&do=favorite&type=thread",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "actor": "owner",
+        "path": "/home.php?mod=spacecp",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "actor": "owner",
+        "path": "/home.php?mod=space&do=favorite&type=thread",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "actor": "independent-owner-reader",
+        "path": "/home.php?mod=space&do=favorite&type=forum",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "actor": "independent-other-member",
+        "path": "/home.php?mod=space&do=favorite&type=forum",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "actor": "owner",
+        "path": "/home.php?mod=spacecp",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "actor": "owner",
+        "path": "/home.php?mod=spacecp&ac=favorite&type=forum&id=2&infloat=yes&handlekey=k_favorite&inajax=1",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "actor": "owner",
+        "path": "/home.php?mod=spacecp",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "actor": "owner",
+        "path": "/home.php?mod=spacecp&ac=favorite&type=forum&id=2&spaceuid=0&inajax=1",
+        "method": "POST",
+        "status": 200
+      },
+      {
+        "actor": "owner",
+        "path": "/home.php?mod=spacecp",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "actor": "owner",
+        "path": "/home.php?mod=space&do=favorite&type=forum",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "actor": "independent-owner-reader",
+        "path": "/home.php?mod=space&do=favorite&type=forum",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "actor": "owner",
+        "path": "/home.php?mod=spacecp",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "actor": "owner",
+        "path": "/home.php?mod=spacecp&ac=favorite&type=forum&id=2&infloat=yes&handlekey=k_favorite&inajax=1",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "actor": "owner",
+        "path": "/home.php?mod=space&do=favorite&type=forum",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "actor": "owner",
+        "path": "/home.php?mod=spacecp",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "actor": "owner",
+        "path": "/home.php?mod=space&do=favorite&type=forum",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "actor": "owner",
+        "path": "/home.php?mod=spacecp",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "actor": "owner",
+        "path": "/home.php?mod=space&do=favorite&type=forum",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "actor": "owner",
+        "path": "/home.php?mod=spacecp&ac=favorite&type=forum&op=delete&favid=4&infloat=yes&handlekey=favdelete&inajax=1",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "actor": "owner",
+        "path": "/home.php?mod=spacecp",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "actor": "owner",
+        "path": "/home.php?mod=spacecp&ac=favorite&op=delete&favid=4&type=forum&inajax=1",
+        "method": "POST",
+        "status": 200
+      },
+      {
+        "actor": "owner",
+        "path": "/home.php?mod=spacecp",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "actor": "owner",
+        "path": "/home.php?mod=space&do=favorite&type=forum",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "actor": "independent-owner-reader",
+        "path": "/home.php?mod=space&do=favorite&type=forum",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "actor": "independent-other-member",
+        "path": "/home.php?mod=space&do=favorite&type=forum",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "actor": "owner",
+        "path": "/home.php?mod=spacecp",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "actor": "owner",
+        "path": "/home.php?mod=space&do=favorite&type=forum",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "actor": "wrong-viewer",
+        "path": "/home.php?mod=spacecp",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "actor": "owner",
+        "path": "/home.php?mod=spacecp",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "actor": "owner",
+        "path": "/home.php?mod=spacecp&ac=favorite&type=thread&id=15000&infloat=yes&handlekey=k_favorite&inajax=1",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "actor": "owner",
+        "path": "/home.php?mod=spacecp",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "actor": "owner",
+        "path": "/home.php?mod=spacecp&ac=favorite&type=thread&id=15000&spaceuid=0&inajax=1",
+        "method": "POST",
+        "status": 200,
+        "responseLost": true
+      },
+      {
+        "actor": "independent-owner-reader",
+        "path": "/home.php?mod=space&do=favorite&type=thread",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "actor": "owner",
+        "path": "/home.php?mod=spacecp",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "actor": "owner",
+        "path": "/home.php?mod=space&do=favorite&type=thread",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "actor": "owner",
+        "path": "/home.php?mod=spacecp&ac=favorite&type=thread&op=delete&favid=5&infloat=yes&handlekey=favdelete&inajax=1",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "actor": "owner",
+        "path": "/home.php?mod=spacecp",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "actor": "owner",
+        "path": "/home.php?mod=spacecp&ac=favorite&op=delete&favid=5&type=thread&inajax=1",
+        "method": "POST",
+        "status": 200
+      },
+      {
+        "actor": "owner",
+        "path": "/home.php?mod=spacecp",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "actor": "owner",
+        "path": "/home.php?mod=space&do=favorite&type=thread",
+        "method": "GET",
+        "status": 200
+      }
+    ],
+    "postCount": 6,
+    "appAttempts": 0,
+    "initial": {
+      "rows": [
+        {
+          "favid": 1,
+          "uid": 3,
+          "idtype": "tid",
+          "id": "15000",
+          "title": "Disposable native favorite thread",
+          "description": "Independent member favorite"
+        },
+        {
+          "favid": 2,
+          "uid": 3,
+          "idtype": "fid",
+          "id": "2",
+          "title": "Default Forum",
+          "description": "Independent member favorite"
+        }
+      ],
+      "counters": {
+        "thread": 1,
+        "forum": 1
+      }
+    },
+    "runs": [
+      {
+        "kind": "thread",
+        "targetId": "15000",
+        "added": {
+          "kind": "added",
+          "recordId": "3"
+        },
+        "repeated": {
+          "kind": "already-saved",
+          "recordId": "3"
+        },
+        "removed": {
+          "kind": "removed",
+          "recordId": "3"
+        },
+        "stored": {
+          "rows": [
+            {
+              "favid": 1,
+              "uid": 3,
+              "idtype": "tid",
+              "id": "15000",
+              "title": "Disposable native favorite thread",
+              "description": "Independent member favorite"
+            },
+            {
+              "favid": 2,
+              "uid": 3,
+              "idtype": "fid",
+              "id": "2",
+              "title": "Default Forum",
+              "description": "Independent member favorite"
+            },
+            {
+              "favid": 3,
+              "uid": 2,
+              "idtype": "tid",
+              "id": "15000",
+              "title": "Disposable native favorite thread",
+              "description": "Disposable exact thread favourite"
+            }
+          ],
+          "counters": {
+            "thread": 2,
+            "forum": 1
+          }
+        },
+        "after": {
+          "rows": [
+            {
+              "favid": 1,
+              "uid": 3,
+              "idtype": "tid",
+              "id": "15000",
+              "title": "Disposable native favorite thread",
+              "description": "Independent member favorite"
+            },
+            {
+              "favid": 2,
+              "uid": 3,
+              "idtype": "fid",
+              "id": "2",
+              "title": "Default Forum",
+              "description": "Independent member favorite"
+            }
+          ],
+          "counters": {
+            "thread": 1,
+            "forum": 1
+          }
+        }
+      },
+      {
+        "kind": "forum",
+        "targetId": "2",
+        "added": {
+          "kind": "added",
+          "recordId": "4"
+        },
+        "repeated": {
+          "kind": "already-saved",
+          "recordId": "4"
+        },
+        "removed": {
+          "kind": "removed",
+          "recordId": "4"
+        },
+        "stored": {
+          "rows": [
+            {
+              "favid": 1,
+              "uid": 3,
+              "idtype": "tid",
+              "id": "15000",
+              "title": "Disposable native favorite thread",
+              "description": "Independent member favorite"
+            },
+            {
+              "favid": 2,
+              "uid": 3,
+              "idtype": "fid",
+              "id": "2",
+              "title": "Default Forum",
+              "description": "Independent member favorite"
+            },
+            {
+              "favid": 4,
+              "uid": 2,
+              "idtype": "fid",
+              "id": "2",
+              "title": "Default Forum",
+              "description": "Disposable exact forum favourite"
+            }
+          ],
+          "counters": {
+            "thread": 1,
+            "forum": 2
+          }
+        },
+        "after": {
+          "rows": [
+            {
+              "favid": 1,
+              "uid": 3,
+              "idtype": "tid",
+              "id": "15000",
+              "title": "Disposable native favorite thread",
+              "description": "Independent member favorite"
+            },
+            {
+              "favid": 2,
+              "uid": 3,
+              "idtype": "fid",
+              "id": "2",
+              "title": "Default Forum",
+              "description": "Independent member favorite"
+            }
+          ],
+          "counters": {
+            "thread": 1,
+            "forum": 1
+          }
+        }
+      }
+    ],
+    "lostAcknowledgement": {
+      "result": {
+        "kind": "uncertain"
+      },
+      "independentRecord": {
+        "recordId": "5",
+        "targetId": "15000",
+        "title": "Disposable native favorite thread"
+      },
+      "afterLostReply": {
+        "rows": [
+          {
+            "favid": 1,
+            "uid": 3,
+            "idtype": "tid",
+            "id": "15000",
+            "title": "Disposable native favorite thread",
+            "description": "Independent member favorite"
+          },
+          {
+            "favid": 2,
+            "uid": 3,
+            "idtype": "fid",
+            "id": "2",
+            "title": "Default Forum",
+            "description": "Independent member favorite"
+          },
+          {
+            "favid": 5,
+            "uid": 2,
+            "idtype": "tid",
+            "id": "15000",
+            "title": "Disposable native favorite thread",
+            "description": "Disposable exact favourite with an uncertain receipt"
+          }
+        ],
+        "counters": {
+          "thread": 2,
+          "forum": 1
+        }
+      }
+    }
+  },
+  "installedRegressions": {
+    "sdk": "strict NodeNext, ES2023, types: [], noEmit",
+    "memberCases": 10,
+    "node": "v26.0.0",
+    "npm": "11.12.1"
+  }
+}

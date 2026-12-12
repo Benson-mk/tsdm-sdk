@@ -19,6 +19,7 @@ import type {
 } from "./member-client.js";
 import { parseReadPayload } from "./structured-read.js";
 import type { HostResponse } from "../index.js";
+import type { NativeReadOptions } from "./types.js";
 
 type FavoriteAction = AddFavorite | RemoveFavorite;
 const invalid = { kind: "invalid" } as const;
@@ -29,15 +30,24 @@ const stale = { kind: "stale" } as const;
 
 function verdict(payload: Record<string, unknown> | null, html: string) {
   const key = payload?.message_key;
-  const message = String(payload?.message ?? dialogMessage(html));
+  const message = String(payload?.message ?? dialogMessage(html)).trim();
   if (
     key === "favorite_repeat" ||
+    message === "Sorry, you have already favorited, please do not favorite again" ||
     /[您你]已收藏.*[请請]勿重[复複覆]收藏/.test(message)
   )
     return "repeat";
-  if (key === "favorite_does_not_exist" || /指定的收藏不存在/.test(message))
+  if (
+    key === "favorite_does_not_exist" ||
+    message === "Sorry, the specified favorite does not exist" ||
+    /指定的收藏不存在/.test(message)
+  )
     return "missing";
-  if (key === "favorite_status_off" || /收藏功能尚未[开開][启啟]/.test(message))
+  if (
+    key === "favorite_status_off" ||
+    message === "Sorry, the favorite function is not enabled yet" ||
+    /收藏功能尚未[开開][启啟]/.test(message)
+  )
     return "refused";
   return null;
 }
@@ -46,12 +56,13 @@ function receipt(
   response: HostResponse,
   action: FavoriteAction,
   handle: string,
+  native: boolean,
 ) {
   const remove = "recordId" in action;
   const payload = parseReadPayload(response);
   if (
     response.status !== 200 ||
-    (payload && positive(payload.uid) !== action.accountId)
+    (payload && (native || positive(payload.uid) !== action.accountId))
   )
     return uncertain;
   const html = ajaxText(response, payload);
@@ -73,12 +84,18 @@ function receipt(
       return uncertain;
     fields = record(payload.values);
   } else {
-    const native = nativeReceipt(html, handle);
-    if (!native || !(remove ? /操作成功/ : /收藏成功/).test(native.message))
+    const callback = nativeReceipt(html, handle);
+    const expected = remove ? "Operation successful" : "Information favorited successfully";
+    if (
+      !callback ||
+      (callback.message.trim() !== expected &&
+        !(remove ? /操作成功/ : /收藏成功/).test(callback.message))
+    )
       return uncertain;
-    fields = Object.fromEntries(native.fields);
+    fields = Object.fromEntries(callback.fields);
   }
   if (
+    (native && (positive(fields?.id) !== action.targetId || !positive(fields?.favid))) ||
     (fields?.id !== undefined && positive(fields.id) !== action.targetId) ||
     (fields?.favid !== undefined &&
       (!positive(fields.favid) ||
@@ -92,6 +109,7 @@ export function createFavoriteEffects(host: MemberSession) {
   async function locate(
     action: FavoriteTarget,
     continuity: string,
+    native: boolean,
     recordId?: string,
   ) {
     const read = createMemberReads(host.origin, {
@@ -104,7 +122,10 @@ export function createFavoriteEffects(host: MemberSession) {
     const seen = new Set<string>();
     let page = 1;
     while (page <= 20) {
-      const result = await read.readFavorites({ ...action, page });
+      const result = await read.readFavorites(
+        { ...action, page },
+        native ? { representation: "native" } : undefined,
+      );
       if (host.session() !== continuity) return stale;
       if (result.kind !== "favorites")
         return result.kind === "stale" ? stale : unavailable;
@@ -123,7 +144,10 @@ export function createFavoriteEffects(host: MemberSession) {
     return unavailable;
   }
 
-  async function change(action: FavoriteAction): Promise<FavoriteEffectResult> {
+  async function change(
+    action: FavoriteAction,
+    native: boolean,
+  ): Promise<FavoriteEffectResult> {
     const remove = "recordId" in action;
     if (
       !positive(action.accountId) ||
@@ -137,11 +161,11 @@ export function createFavoriteEffects(host: MemberSession) {
     const active = host.session();
     if (!active) return stale;
     const continuity: string = active;
-    const before = await host.identity(action.accountId, continuity);
+    const before = await host.identity(action.accountId, continuity, native);
     if (before.kind !== "status" && before.kind !== "native-status")
       return before;
     if (remove) {
-      const existing = await locate(action, continuity, action.recordId);
+      const existing = await locate(action, continuity, native, action.recordId);
       if (existing.kind === "absent") return { kind: "already-absent" };
       if (existing.kind !== "present") return existing;
       if (existing.item.recordId !== action.recordId) return invalid;
@@ -155,10 +179,14 @@ export function createFavoriteEffects(host: MemberSession) {
       route.op = "delete";
       route.favid = action.recordId;
     } else route.id = action.targetId;
-    const dialog = new URL(
-      `/home.php?${new URLSearchParams({ ...route, infloat: "yes", handlekey: remove ? "favdelete" : "k_favorite", inajax: "1", tsdmapp: "json" })}`,
-      host.origin,
-    );
+    const dialog = new URL("/home.php", host.origin);
+    dialog.search = new URLSearchParams({
+      ...route,
+      infloat: "yes",
+      handlekey: remove ? "favdelete" : "k_favorite",
+      inajax: "1",
+      ...(!native && { tsdmapp: "json" }),
+    }).toString();
     if (
       !remove &&
       before.kind === "status" &&
@@ -179,6 +207,7 @@ export function createFavoriteEffects(host: MemberSession) {
       const readback = await locate(
         action,
         continuity,
+        native,
         remove ? action.recordId : undefined,
       );
       if (remove) {
@@ -209,7 +238,7 @@ export function createFavoriteEffects(host: MemberSession) {
       return stale;
     if (opening.status === 429) return { kind: "limited" };
     if (opening.status === 403) return refused;
-    if (opening.status !== 200) return unavailable;
+    if (opening.status !== 200 || (native && payload)) return unavailable;
     const html = ajaxText(opening, payload);
     const explicit = verdict(payload, html);
     if (explicit === "repeat" && !remove) return verify("repeat");
@@ -254,29 +283,29 @@ export function createFavoriteEffects(host: MemberSession) {
     )
       return invalid;
     if (!remove) form.fields.set("description", action.description ?? "");
-    const verified = await host.identity(action.accountId, continuity);
+    const verified = await host.identity(action.accountId, continuity, native);
     if (verified.kind !== "status" && verified.kind !== "native-status")
       return verified;
     form.url.searchParams.set("inajax", "1");
-    form.url.searchParams.set("tsdmapp", "json");
+    if (!native) form.url.searchParams.set("tsdmapp", "json");
     if (structured) form.url.searchParams.set("tsdmv", "4");
     const sent = await host.request(form.url, continuity, form.fields, true);
     if ("kind" in sent) return uncertain;
-    const after = await host.identity(action.accountId, continuity);
+    const after = await host.identity(action.accountId, continuity, native);
     if (after.kind !== "status" && after.kind !== "native-status")
       return uncertain;
-    const result = receipt(sent, action, handle);
+    const result = receipt(sent, action, handle, native);
     if (result.kind === "accepted") return verify("accepted", result.recordId);
     if (result.kind === "repeat" || result.kind === "missing")
       return verify(result.kind);
     return result;
   }
   return {
-    addFavorite(input: AddFavorite) {
-      return change(input);
+    addFavorite(input: AddFavorite, { representation }: NativeReadOptions = {}) {
+      return change(input, representation === "native");
     },
-    removeFavorite(input: RemoveFavorite) {
-      return change(input);
+    removeFavorite(input: RemoveFavorite, { representation }: NativeReadOptions = {}) {
+      return change(input, representation === "native");
     },
   };
 }

@@ -7,6 +7,7 @@ import {
   invalid,
   positive,
   receive,
+  receiveNative,
   record,
   target,
   type Received,
@@ -20,6 +21,7 @@ import {
 import { attr, byId, descendants, hasClass, label } from "./html.js";
 
 import type { MemberProfile } from "./member-profile-types.js";
+import type { NativeReadOptions } from "./types.js";
 
 export interface MemberIdentity {
   id: string;
@@ -109,6 +111,7 @@ async function readList<T>(
   transport: ForumTransport,
   implicitAccountId: string | undefined,
   decode: (view: Received) => T | DiscoveryFailure | null,
+  nativeOnly = false,
 ): Promise<T | DiscoveryFailure> {
   const relevant = ["do", "uid", "view", "type", "group", "page"];
   const value = (u: URL, key: string) =>
@@ -130,13 +133,10 @@ async function readList<T>(
   };
   const app = new URL(url);
   app.searchParams.set("nodoc", "1");
-  for (const requested of [app, url]) {
-    const response = await receive(
-      requested,
-      transport,
-      requested === app,
-      matches,
-    );
+  for (const requested of nativeOnly ? [url] : [app, url]) {
+    const response = nativeOnly
+      ? await receiveNative(requested, transport, matches)
+      : await receive(requested, transport, requested === app, matches);
     if ("kind" in response) return response;
     const { context, payload, doc } = response;
     if (
@@ -475,7 +475,10 @@ export function createMemberReads(origin: string, transport: ForumTransport) {
         (view) => friendsFromPage(query, url, page, view),
       );
     },
-    async readFavorites(query: FavoriteQuery): Promise<FavoriteListResult> {
+    async readFavorites(
+      query: FavoriteQuery,
+      { representation }: NativeReadOptions = {},
+    ): Promise<FavoriteListResult> {
       const url = new URL("/home.php?mod=space&do=favorite", origin);
       const page = query.page ?? 1;
       if (
@@ -486,8 +489,12 @@ export function createMemberReads(origin: string, transport: ForumTransport) {
         return invalid(url.href, "Use a valid member, favorite kind and page.");
       url.searchParams.set("type", query.kind);
       if (page > 1) url.searchParams.set("page", String(page));
-      return readList(url, transport, query.accountId, (view) =>
-        favoritesFromPage(query, url, page, view),
+      return readList(
+        url,
+        transport,
+        query.accountId,
+        (view) => favoritesFromPage(query, url, page, view),
+        representation === "native",
       );
     },
     lookupMember: (lookup: MemberLookup) => readMember(lookup, false),

@@ -7,6 +7,7 @@ import {
   hasClass,
   label,
   safeURL,
+  visibleLabel,
 } from "./html.js";
 import { accountFrom } from "./read-thread.js";
 import { cleanURL, routeFor } from "./routes.js";
@@ -186,9 +187,11 @@ export function decodeFavorites(
     return fail("The favorite list contains duplicate identities.");
   if (
     !rows.length &&
-    !descendants(container, (n) => hasClass(n, "emp")).some((n) =>
-      /您还没有添加任何收藏|您還沒有添加任何收藏/.test(label(n)),
-    )
+    !descendants(container, (n) => hasClass(n, "emp")).some((n) => {
+      const message = visibleLabel(n);
+      return message === "You haven't added any favorites yet" ||
+        /您还没有添加任何收藏|您還沒有添加任何收藏/.test(message);
+    })
   )
     return fail(
       "The favorite list is incomplete; it has not been treated as empty.",

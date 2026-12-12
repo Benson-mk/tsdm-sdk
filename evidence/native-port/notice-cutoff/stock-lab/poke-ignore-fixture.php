@@ -663,6 +663,37 @@ if ($arguments[1] === 'enable-pm') {
     unset($row);
     $notices = rows('SELECT id, uid FROM %t WHERE uid IN (1, 2, 3) ORDER BY id', 'home_notification', ['uid']);
     echo json_encode(['rows' => $counts, 'logs' => $logs, 'notices' => $notices], JSON_THROW_ON_ERROR);
+} elseif ($arguments[1] === 'seed-native-stock-favorites') {
+    require_once libfile('function/cache');
+    table_common_setting::t()->update_setting('favoritestatus', 1);
+    updatecache('setting');
+    $forum = DB::fetch_first("SELECT fid, name FROM %t WHERE type = 'forum' AND status = 1 ORDER BY fid LIMIT 1", ['forum_forum']);
+    $fid = (int)$forum['fid'];
+    if (!$fid) throw new RuntimeException('The stock fixture has no forum board');
+    $tid = 15000;
+    $subject = 'Disposable native favorite thread';
+    DB::insert('forum_thread', ['tid' => $tid, 'fid' => $fid, 'posttableid' => 0, 'authorid' => 3,
+        'author' => 'labthird', 'subject' => $subject, 'dateline' => TIMESTAMP - 60, 'lastpost' => TIMESTAMP - 60,
+        'lastposter' => 'labthird', 'displayorder' => 0, 'maxposition' => 1, 'favtimes' => 1]);
+    DB::insert('forum_post', ['pid' => 15001, 'fid' => $fid, 'tid' => $tid, 'position' => 1,
+        'first' => 1, 'authorid' => 3, 'author' => 'labthird', 'subject' => $subject,
+        'message' => 'Disposable native favorite thread body', 'dateline' => TIMESTAMP - 60, 'invisible' => 0,
+        'premsg' => '', 'bestanswer' => 0]);
+    DB::update('forum_forum', ['favtimes' => 1], ['fid' => $fid]);
+    foreach ([['tid', $tid, $subject], ['fid', $fid, $forum['name']]] as [$kind, $id, $title]) {
+        DB::insert('home_favorite', ['uid' => 3, 'idtype' => $kind, 'id' => $id,
+            'title' => $title, 'description' => 'Independent member favorite', 'dateline' => TIMESTAMP - 60]);
+    }
+    echo json_encode(compact('fid', 'tid'), JSON_THROW_ON_ERROR);
+} elseif ($arguments[1] === 'observe-native-stock-favorites') {
+    $fid = (int)$arguments[2];
+    $rows = rows('SELECT favid, uid, idtype, id, title, description FROM %t WHERE uid IN (2, 3) ORDER BY favid',
+        'home_favorite', ['favid', 'uid', 'id']);
+    $counters = [
+        'thread' => (int)DB::result_first('SELECT favtimes FROM %t WHERE tid = 15000', ['forum_thread']),
+        'forum' => (int)DB::result_first('SELECT favtimes FROM %t WHERE fid = %d', ['forum_forum', $fid]),
+    ];
+    echo json_encode(compact('rows', 'counters'), JSON_THROW_ON_ERROR);
 } elseif (in_array($arguments[1], ['seed-native-stock-mentions', 'observe-native-stock-mentions'], true)) {
     if ($arguments[1] === 'seed-native-stock-mentions') {
         DB::insert('home_follow', ['uid' => 2, 'username' => 'labmember', 'followuid' => 3,

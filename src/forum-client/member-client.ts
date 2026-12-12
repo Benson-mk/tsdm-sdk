@@ -96,8 +96,8 @@ export interface MemberClient {
   approveFriendRequest(
     input: ApproveFriendRequest,
   ): Promise<MemberEffectResult>;
-  addFavorite(input: AddFavorite): Promise<FavoriteEffectResult>;
-  removeFavorite(input: RemoveFavorite): Promise<FavoriteEffectResult>;
+  addFavorite(input: AddFavorite, options?: NativeReadOptions): Promise<FavoriteEffectResult>;
+  removeFavorite(input: RemoveFavorite, options?: NativeReadOptions): Promise<FavoriteEffectResult>;
 }
 
 function people(value: unknown): MemberIdentity[] | null {

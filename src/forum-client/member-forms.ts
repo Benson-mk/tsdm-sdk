@@ -20,6 +20,7 @@ export interface MemberSession {
   identity(
     accountId: string,
     continuity: string,
+    native?: boolean,
   ): Promise<ActorStatus | MemberFailure>;
   request(
     url: URL,
