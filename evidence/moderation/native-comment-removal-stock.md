@@ -33,7 +33,7 @@ npm run test:install -- "$archive"
 
 - The moderator workflow reuses the native comment-list decoder. It scans every page before and after the write to check exact IDs and survivor authors. Those fresh reads add requests and provide an observed view of the list. An offset-pagination race or unclear callback can yield uncertainty. [Stock list handler][read]
 - The guest-bystander check prefers preserving the unrelated row and requires a fresh preflight. It may refuse selections that the stock form offers. The server still applies its own rules at dispatch. [Stock handler][write]
-- The result verifies removal of the selected record. The lab records separate count, credit, notification and aggregate observations. Score reconciliation, a write-time race with new bystanders, forced moderator notification, the stock final-row removal edge, and deployed behavior remain open. [Stock handler][write]
+- The result verifies removal of the selected record. The lab records separate count, credit, notification and aggregate observations. A subsequent stock replay verifies final-row removal and forced moderator notification. Score reconciliation, a write-time race with new bystanders, and deployed behavior remain open. [Stock handler][write] · [Final-row and notice policy replay](native-final-comment-removal-stock.md)
 
 [form]: https://github.com/DiscuzTeam/DiscuzX/blob/e5ccfa4cb134981ed7de1f7c0cd8f455224e213c/upload/template/default/forum/topicadmin_action.php#L12-L36
 [write]: https://github.com/DiscuzTeam/DiscuzX/blob/e5ccfa4cb134981ed7de1f7c0cd8f455224e213c/upload/source/app/forum/child/topicadmin/delcomment.php#L14-L83

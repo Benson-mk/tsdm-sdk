@@ -704,11 +704,14 @@ if ($arguments[1] === 'enable-pm') {
         DB::insert('forum_postcomment', ['id' => 9000 + $index, 'tid' => $tid, 'pid' => 14902, 'authorid' => 1,
             'author' => 'labfounder', 'comment' => 'Disposable old comment '.$index, 'dateline' => $time + $index]);
     }
-    if (in_array($arguments[2] ?? '', ['moderator-removal', 'moderator-removal-scores'], true)) {
+    if (in_array($arguments[2] ?? '', ['moderator-removal', 'moderator-removal-scores', 'moderator-removal-final'], true)) {
         DB::update('forum_postcomment', ['authorid' => 2, 'author' => 'labmember'], ['id' => 9001]);
         DB::insert('forum_postcomment', ['id' => 9004, 'tid' => $tid, 'pid' => 14903, 'authorid' => 2,
             'author' => 'labmember', 'comment' => 'Disposable sibling comment', 'dateline' => $time + 4]);
         DB::update('forum_post', ['comment' => 1], ['pid' => 14903]);
+        if ($arguments[2] === 'moderator-removal-final') {
+            DB::update('forum_post', ['authorid' => 3, 'author' => 'labthird'], ['pid' => 14903]);
+        }
         DB::update('forum_thread', ['comments' => 4], ['tid' => $tid]);
         if ($arguments[2] === 'moderator-removal-scores') {
             DB::update('forum_postcomment', ['score' => 1, 'comment' => 'Clarity: <i>4</i> <br />Disposable old comment 1'], ['id' => 9001]);
@@ -725,6 +728,16 @@ if ($arguments[1] === 'enable-pm') {
     }
     table_forum_postcomment::t()->delete(9001);
     echo json_encode(['removed' => '9001'], JSON_THROW_ON_ERROR);
+} elseif ($arguments[1] === 'set-native-moderator-comment-policy') {
+    require_once libfile('function/cache');
+    $reasonpm = $arguments[2] ?? '';
+    if (!in_array($reasonpm, ['0', '1', '2', '3'], true)) {
+        throw new RuntimeException('Unexpected fixture notice policy');
+    }
+    $group = (int)DB::result_first('SELECT groupid FROM %t WHERE uid = 1', ['common_member']);
+    DB::update('common_usergroup_field', ['reasonpm' => (int)$reasonpm], ['groupid' => $group]);
+    updatecache('usergroups');
+    echo json_encode(['reasonpm' => (int)$reasonpm], JSON_THROW_ON_ERROR);
 } elseif ($arguments[1] === 'seed-native-moderator-comment-guest') {
     DB::insert('forum_postcomment', ['id' => 9005, 'tid' => 14900, 'pid' => 14903, 'authorid' => 0,
         'author' => '', 'comment' => 'Disposable guest bystander', 'dateline' => TIMESTAMP - 10]);
