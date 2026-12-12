@@ -259,6 +259,52 @@ if ($arguments[1] === 'enable-pm') {
             'lastposter' => 'labmember'], ['tid' => $base]);
     }
     echo '{}';
+} elseif ($arguments[1] === 'seed-native-modcp-registration') {
+    require_once libfile('function/cache');
+    loaducenter();
+    $activeGroup = 10;
+    table_common_setting::t()->update_batch(['regverify' => 2, 'newusergroupid' => $activeGroup]);
+    updatecache('setting');
+    $key = getenv('TSDM_STOCK_MEMBER_KEY');
+    if (!$key) throw new RuntimeException('Missing disposable member key');
+    $candidates = [];
+    foreach (['validate', 'ignore', 'delete', 'freeze', 'bystander'] as $index => $verdict) {
+        $name = 'labapply'.$index;
+        $email = $name.'@example.invalid';
+        $uid = (int)uc_user_register($name, $key, $email);
+        if ($uid !== 4 + $index) throw new RuntimeException('Unexpected registration fixture UID');
+        $group = $verdict === 'freeze' ? $activeGroup : 8;
+        table_common_member::t()->insert_user($uid, $name, md5(random_bytes(24)), $email, '127.0.0.1', $group,
+            ['credits' => array_fill(0, 9, 0), 'emailstatus' => 1, 'profile' => ['fields' => '{}']]);
+        if ($verdict === 'freeze') table_common_member::t()->update($uid, ['freeze' => 2]);
+        DB::insert('common_member_validate', ['uid' => $uid, 'submitdate' => TIMESTAMP - 60 + $index,
+            'submittimes' => 1, 'status' => 0, 'message' => 'Disposable application '.$name, 'remark' => '']);
+        DB::insert('common_member_account', ['uid' => $uid, 'atype' => 1, 'account' => 'fixture-'.$name]);
+        $candidates[] = ['id' => (string)$uid, 'name' => $name, 'verdict' => $verdict];
+    }
+    echo json_encode(['candidates' => $candidates, 'activeGroup' => $activeGroup], JSON_THROW_ON_ERROR);
+} elseif ($arguments[1] === 'change-native-modcp-registration') {
+    $uid = (int)$arguments[2];
+    if ($uid < 4 || $uid > 8) throw new InvalidArgumentException('Out-of-range registration fixture UID');
+    table_common_member_validate::t()->update($uid, ['message' => $arguments[3]]);
+    echo '{}';
+} elseif ($arguments[1] === 'observe-native-modcp-registration') {
+    loaducenter();
+    $members = rows('SELECT uid, username, groupid, adminid, freeze, status FROM %t WHERE uid BETWEEN 4 AND 8 ORDER BY uid',
+        'common_member', ['groupid','adminid','freeze','status']);
+    $validations = rows('SELECT uid, status, admin, moddate, submittimes, message, remark FROM %t WHERE uid BETWEEN 4 AND 8 ORDER BY uid',
+        'common_member_validate', ['status','moddate','submittimes']);
+    foreach ($members as &$member) $member['uid'] = (string)$member['uid'];
+    unset($member);
+    foreach ($validations as &$validation) $validation['uid'] = (string)$validation['uid'];
+    unset($validation);
+    $related = [];
+    foreach (['common_member_status','common_member_count','common_member_profile','common_member_field_forum','common_member_field_home','common_member_account'] as $table) {
+        $related[$table] = array_map('strval', array_column(DB::fetch_all('SELECT uid FROM %t WHERE uid BETWEEN 4 AND 8 ORDER BY uid', [$table]), 'uid'));
+    }
+    $ucenter = [];
+    foreach (range(4, 8) as $uid) if (uc_get_user($uid, 1)) $ucenter[] = (string)$uid;
+    echo json_encode(['members' => $members, 'validations' => $validations, 'related' => $related, 'ucenter' => $ucenter], JSON_THROW_ON_ERROR);
 } elseif ($arguments[1] === 'seed-native-modcp-pending-reply') {
     $fid = (int)DB::result_first("SELECT fid FROM %t WHERE type = 'forum' AND status = 1 ORDER BY fid LIMIT 1", ['forum_forum']);
     if (!$fid) throw new RuntimeException('The stock fixture has no forum board');

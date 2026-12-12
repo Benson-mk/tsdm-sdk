@@ -1,0 +1,1495 @@
+{
+  "archiveSHA256": "e23e66346dbf87c27106b34900664eb2ce49db8780c00605fa08b6a117fb9e18",
+  "discuzCommit": "e5ccfa4cb134981ed7de1f7c0cd8f455224e213c",
+  "accountCleanupPatchEnabled": false,
+  "replaySHA256": {
+    "replay.sh": "24632bd5fbb407ab2948a906654dc9370dc43a3f72c967652f38f7a47f7dbce1",
+    "modcp-registration.stock.sha256": "8f146ac48734300567285380a76c6e920569bebfaf25a32661cf8f136e366322",
+    "modcp-registration-installed.mjs": "2079d51f9420ebe91e7956c00e2663478357a88078dc9aa0687c92aeb30a564f",
+    "poke-ignore-fixture.php": "ee03034c8dcafa2e01c5472dc20089a721aba29208b761f79e95e2ac6dde53e7",
+    "account-cleanup-stock.mjs": "45d936c6f9ce0aecb04c7b52e491082a37a75f2f71d4c30e96aadab416e61de9",
+    "consumer.mjs": "9830a3561e2858977a8a8fbb9eb123abe64fcdf153f5a183780830da3ded3dd8"
+  },
+  "replyDeleteRegression": {
+    "cache": "sql-only",
+    "requests": 13,
+    "appAttempts": 0,
+    "confirmedIds": [
+      "14303"
+    ]
+  },
+  "stock": {
+    "sql-only": {
+      "requests": [
+        {
+          "method": "GET",
+          "route": "/forum.php?mod=modcp&action=home",
+          "dispatch": null,
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "route": "/forum.php?mod=modcp&action=login",
+          "dispatch": null,
+          "status": 302
+        },
+        {
+          "method": "GET",
+          "route": "/forum.php?mod=modcp&action=home",
+          "dispatch": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "route": "/forum.php?mod=modcp&action=moderate&op=members&filter=0",
+          "dispatch": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "route": "/forum.php?mod=modcp&action=moderate&op=members&filter=0",
+          "dispatch": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "route": "/forum.php?mod=modcp&action=moderate&op=members&filter=0",
+          "dispatch": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "route": "/forum.php?mod=modcp&action=moderate&op=members&filter=0",
+          "dispatch": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "route": "/forum.php?mod=modcp&action=moderate&op=members&moderate%5B%5D=4&modact=validate&filter=0&dosubmit=1&infloat=yes&handlekey=mods&inajax=1&ajaxtarget=fwin_content_mods",
+          "dispatch": null,
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "route": "/forum.php?mod=modcp&action=moderate&op=members&infloat=yes&inajax=1",
+          "dispatch": {
+            "id": "4",
+            "verdict": "validate"
+          },
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "route": "/forum.php?mod=modcp&action=moderate&op=members&filter=0",
+          "dispatch": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "route": "/forum.php?mod=modcp&action=moderate&op=members&filter=0",
+          "dispatch": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "route": "/forum.php?mod=modcp&action=moderate&op=members&filter=0",
+          "dispatch": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "route": "/forum.php?mod=modcp&action=moderate&op=members&filter=0",
+          "dispatch": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "route": "/forum.php?mod=modcp&action=moderate&op=members&moderate%5B%5D=5&modact=ignore&filter=0&dosubmit=1&infloat=yes&handlekey=mods&inajax=1&ajaxtarget=fwin_content_mods",
+          "dispatch": null,
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "route": "/forum.php?mod=modcp&action=moderate&op=members&infloat=yes&inajax=1",
+          "dispatch": {
+            "id": "5",
+            "verdict": "ignore"
+          },
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "route": "/forum.php?mod=modcp&action=moderate&op=members&filter=0",
+          "dispatch": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "route": "/forum.php?mod=modcp&action=moderate&op=members&filter=0",
+          "dispatch": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "route": "/forum.php?mod=modcp&action=moderate&op=members&filter=0",
+          "dispatch": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "route": "/forum.php?mod=modcp&action=moderate&op=members&filter=0",
+          "dispatch": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "route": "/forum.php?mod=modcp&action=moderate&op=members&moderate%5B%5D=6&modact=delete&filter=0&dosubmit=1&infloat=yes&handlekey=mods&inajax=1&ajaxtarget=fwin_content_mods",
+          "dispatch": null,
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "route": "/forum.php?mod=modcp&action=moderate&op=members&infloat=yes&inajax=1",
+          "dispatch": {
+            "id": "6",
+            "verdict": "delete"
+          },
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "route": "/forum.php?mod=modcp&action=moderate&op=members&filter=0",
+          "dispatch": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "route": "/forum.php?mod=modcp&action=moderate&op=members&filter=0",
+          "dispatch": null,
+          "status": 200
+        }
+      ],
+      "controls": [
+        {
+          "route": "/forum.php?mod=modcp&action=moderate&op=members&filter=1",
+          "status": 200,
+          "ids": [
+            "5"
+          ]
+        },
+        {
+          "route": "/home.php?mod=spacecp&ac=profile",
+          "status": 200,
+          "signedInUid": "4",
+          "resubmission": false
+        },
+        {
+          "route": "/home.php?mod=spacecp&ac=profile",
+          "status": 200,
+          "signedInUid": "5",
+          "resubmission": true
+        },
+        {
+          "route": "/home.php?mod=space&do=profile&uid=6",
+          "status": 200,
+          "profileMissing": true
+        }
+      ],
+      "appAttempts": 0,
+      "outsiderQueueStatus": 200,
+      "before": {
+        "members": [
+          {
+            "uid": "4",
+            "username": "labapply0",
+            "groupid": 8,
+            "adminid": 0,
+            "freeze": 0,
+            "status": 0
+          },
+          {
+            "uid": "5",
+            "username": "labapply1",
+            "groupid": 8,
+            "adminid": 0,
+            "freeze": 0,
+            "status": 0
+          },
+          {
+            "uid": "6",
+            "username": "labapply2",
+            "groupid": 8,
+            "adminid": 0,
+            "freeze": 0,
+            "status": 0
+          },
+          {
+            "uid": "7",
+            "username": "labapply3",
+            "groupid": 10,
+            "adminid": 0,
+            "freeze": 2,
+            "status": 0
+          },
+          {
+            "uid": "8",
+            "username": "labapply4",
+            "groupid": 8,
+            "adminid": 0,
+            "freeze": 0,
+            "status": 0
+          }
+        ],
+        "validations": [
+          {
+            "uid": "4",
+            "status": 0,
+            "admin": "",
+            "moddate": 0,
+            "submittimes": 1,
+            "message": "Disposable application labapply0",
+            "remark": ""
+          },
+          {
+            "uid": "5",
+            "status": 0,
+            "admin": "",
+            "moddate": 0,
+            "submittimes": 1,
+            "message": "Disposable application labapply1",
+            "remark": ""
+          },
+          {
+            "uid": "6",
+            "status": 0,
+            "admin": "",
+            "moddate": 0,
+            "submittimes": 1,
+            "message": "Disposable application labapply2",
+            "remark": ""
+          },
+          {
+            "uid": "7",
+            "status": 0,
+            "admin": "",
+            "moddate": 0,
+            "submittimes": 1,
+            "message": "Disposable application labapply3",
+            "remark": ""
+          },
+          {
+            "uid": "8",
+            "status": 0,
+            "admin": "",
+            "moddate": 0,
+            "submittimes": 1,
+            "message": "Disposable application labapply4",
+            "remark": ""
+          }
+        ],
+        "related": {
+          "common_member_status": [
+            "4",
+            "5",
+            "6",
+            "7",
+            "8"
+          ],
+          "common_member_count": [
+            "4",
+            "5",
+            "6",
+            "7",
+            "8"
+          ],
+          "common_member_profile": [
+            "4",
+            "5",
+            "6",
+            "7",
+            "8"
+          ],
+          "common_member_field_forum": [
+            "4",
+            "5",
+            "6",
+            "7",
+            "8"
+          ],
+          "common_member_field_home": [
+            "4",
+            "5",
+            "6",
+            "7",
+            "8"
+          ],
+          "common_member_account": [
+            "4",
+            "5",
+            "6",
+            "7",
+            "8"
+          ]
+        },
+        "ucenter": [
+          "4",
+          "5",
+          "6",
+          "7",
+          "8"
+        ]
+      },
+      "afterApprove": {
+        "members": [
+          {
+            "uid": "4",
+            "username": "labapply0",
+            "groupid": 10,
+            "adminid": 0,
+            "freeze": 0,
+            "status": 0
+          },
+          {
+            "uid": "5",
+            "username": "labapply1",
+            "groupid": 8,
+            "adminid": 0,
+            "freeze": 0,
+            "status": 0
+          },
+          {
+            "uid": "6",
+            "username": "labapply2",
+            "groupid": 8,
+            "adminid": 0,
+            "freeze": 0,
+            "status": 0
+          },
+          {
+            "uid": "7",
+            "username": "labapply3",
+            "groupid": 10,
+            "adminid": 0,
+            "freeze": 2,
+            "status": 0
+          },
+          {
+            "uid": "8",
+            "username": "labapply4",
+            "groupid": 8,
+            "adminid": 0,
+            "freeze": 0,
+            "status": 0
+          }
+        ],
+        "validations": [
+          {
+            "uid": "5",
+            "status": 0,
+            "admin": "",
+            "moddate": 0,
+            "submittimes": 1,
+            "message": "Disposable application labapply1",
+            "remark": ""
+          },
+          {
+            "uid": "6",
+            "status": 0,
+            "admin": "",
+            "moddate": 0,
+            "submittimes": 1,
+            "message": "Disposable application labapply2",
+            "remark": ""
+          },
+          {
+            "uid": "7",
+            "status": 0,
+            "admin": "",
+            "moddate": 0,
+            "submittimes": 1,
+            "message": "Disposable application labapply3",
+            "remark": ""
+          },
+          {
+            "uid": "8",
+            "status": 0,
+            "admin": "",
+            "moddate": 0,
+            "submittimes": 1,
+            "message": "Disposable application labapply4",
+            "remark": ""
+          }
+        ],
+        "related": {
+          "common_member_status": [
+            "4",
+            "5",
+            "6",
+            "7",
+            "8"
+          ],
+          "common_member_count": [
+            "4",
+            "5",
+            "6",
+            "7",
+            "8"
+          ],
+          "common_member_profile": [
+            "4",
+            "5",
+            "6",
+            "7",
+            "8"
+          ],
+          "common_member_field_forum": [
+            "4",
+            "5",
+            "6",
+            "7",
+            "8"
+          ],
+          "common_member_field_home": [
+            "4",
+            "5",
+            "6",
+            "7",
+            "8"
+          ],
+          "common_member_account": [
+            "4",
+            "5",
+            "6",
+            "7",
+            "8"
+          ]
+        },
+        "ucenter": [
+          "4",
+          "5",
+          "6",
+          "7",
+          "8"
+        ]
+      },
+      "afterIgnore": {
+        "members": [
+          {
+            "uid": "4",
+            "username": "labapply0",
+            "groupid": 10,
+            "adminid": 0,
+            "freeze": 0,
+            "status": 0
+          },
+          {
+            "uid": "5",
+            "username": "labapply1",
+            "groupid": 8,
+            "adminid": 0,
+            "freeze": 0,
+            "status": 0
+          },
+          {
+            "uid": "6",
+            "username": "labapply2",
+            "groupid": 8,
+            "adminid": 0,
+            "freeze": 0,
+            "status": 0
+          },
+          {
+            "uid": "7",
+            "username": "labapply3",
+            "groupid": 10,
+            "adminid": 0,
+            "freeze": 2,
+            "status": 0
+          },
+          {
+            "uid": "8",
+            "username": "labapply4",
+            "groupid": 8,
+            "adminid": 0,
+            "freeze": 0,
+            "status": 0
+          }
+        ],
+        "validations": [
+          {
+            "uid": "5",
+            "status": 1,
+            "admin": "labfounder",
+            "moddate": 1797037734,
+            "submittimes": 1,
+            "message": "Disposable application labapply1",
+            "remark": "Disposable application review &amp; exact decision"
+          },
+          {
+            "uid": "6",
+            "status": 0,
+            "admin": "",
+            "moddate": 0,
+            "submittimes": 1,
+            "message": "Disposable application labapply2",
+            "remark": ""
+          },
+          {
+            "uid": "7",
+            "status": 0,
+            "admin": "",
+            "moddate": 0,
+            "submittimes": 1,
+            "message": "Disposable application labapply3",
+            "remark": ""
+          },
+          {
+            "uid": "8",
+            "status": 0,
+            "admin": "",
+            "moddate": 0,
+            "submittimes": 1,
+            "message": "Disposable application labapply4",
+            "remark": ""
+          }
+        ],
+        "related": {
+          "common_member_status": [
+            "4",
+            "5",
+            "6",
+            "7",
+            "8"
+          ],
+          "common_member_count": [
+            "4",
+            "5",
+            "6",
+            "7",
+            "8"
+          ],
+          "common_member_profile": [
+            "4",
+            "5",
+            "6",
+            "7",
+            "8"
+          ],
+          "common_member_field_forum": [
+            "4",
+            "5",
+            "6",
+            "7",
+            "8"
+          ],
+          "common_member_field_home": [
+            "4",
+            "5",
+            "6",
+            "7",
+            "8"
+          ],
+          "common_member_account": [
+            "4",
+            "5",
+            "6",
+            "7",
+            "8"
+          ]
+        },
+        "ucenter": [
+          "4",
+          "5",
+          "6",
+          "7",
+          "8"
+        ]
+      },
+      "afterDelete": {
+        "members": [
+          {
+            "uid": "4",
+            "username": "labapply0",
+            "groupid": 10,
+            "adminid": 0,
+            "freeze": 0,
+            "status": 0
+          },
+          {
+            "uid": "5",
+            "username": "labapply1",
+            "groupid": 8,
+            "adminid": 0,
+            "freeze": 0,
+            "status": 0
+          },
+          {
+            "uid": "7",
+            "username": "labapply3",
+            "groupid": 10,
+            "adminid": 0,
+            "freeze": 2,
+            "status": 0
+          },
+          {
+            "uid": "8",
+            "username": "labapply4",
+            "groupid": 8,
+            "adminid": 0,
+            "freeze": 0,
+            "status": 0
+          }
+        ],
+        "validations": [
+          {
+            "uid": "5",
+            "status": 1,
+            "admin": "labfounder",
+            "moddate": 1797037734,
+            "submittimes": 1,
+            "message": "Disposable application labapply1",
+            "remark": "Disposable application review &amp; exact decision"
+          },
+          {
+            "uid": "7",
+            "status": 0,
+            "admin": "",
+            "moddate": 0,
+            "submittimes": 1,
+            "message": "Disposable application labapply3",
+            "remark": ""
+          },
+          {
+            "uid": "8",
+            "status": 0,
+            "admin": "",
+            "moddate": 0,
+            "submittimes": 1,
+            "message": "Disposable application labapply4",
+            "remark": ""
+          }
+        ],
+        "related": {
+          "common_member_status": [
+            "4",
+            "5",
+            "7",
+            "8"
+          ],
+          "common_member_count": [
+            "4",
+            "5",
+            "7",
+            "8"
+          ],
+          "common_member_profile": [
+            "4",
+            "5",
+            "7",
+            "8"
+          ],
+          "common_member_field_forum": [
+            "4",
+            "5",
+            "7",
+            "8"
+          ],
+          "common_member_field_home": [
+            "4",
+            "5",
+            "7",
+            "8"
+          ],
+          "common_member_account": [
+            "4",
+            "5",
+            "7",
+            "8"
+          ]
+        },
+        "ucenter": [
+          "4",
+          "5",
+          "6",
+          "7",
+          "8"
+        ]
+      },
+      "refusedChangedApplication": true,
+      "outcomes": [
+        {
+          "id": "4",
+          "verdict": "validate",
+          "result": {
+            "kind": "completed",
+            "confirmedIds": [
+              "4"
+            ],
+            "remainingIds": [],
+            "unknownIds": []
+          }
+        },
+        {
+          "id": "5",
+          "verdict": "ignore",
+          "result": {
+            "kind": "completed",
+            "confirmedIds": [
+              "5"
+            ],
+            "remainingIds": [],
+            "unknownIds": []
+          }
+        },
+        {
+          "id": "6",
+          "verdict": "delete",
+          "result": {
+            "kind": "completed",
+            "confirmedIds": [
+              "6"
+            ],
+            "remainingIds": [],
+            "unknownIds": []
+          }
+        }
+      ]
+    },
+    "redis": {
+      "requests": [
+        {
+          "method": "GET",
+          "route": "/forum.php?mod=modcp&action=home",
+          "dispatch": null,
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "route": "/forum.php?mod=modcp&action=login",
+          "dispatch": null,
+          "status": 302
+        },
+        {
+          "method": "GET",
+          "route": "/forum.php?mod=modcp&action=home",
+          "dispatch": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "route": "/forum.php?mod=modcp&action=moderate&op=members&filter=0",
+          "dispatch": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "route": "/forum.php?mod=modcp&action=moderate&op=members&filter=0",
+          "dispatch": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "route": "/forum.php?mod=modcp&action=moderate&op=members&filter=0",
+          "dispatch": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "route": "/forum.php?mod=modcp&action=moderate&op=members&filter=0",
+          "dispatch": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "route": "/forum.php?mod=modcp&action=moderate&op=members&moderate%5B%5D=4&modact=validate&filter=0&dosubmit=1&infloat=yes&handlekey=mods&inajax=1&ajaxtarget=fwin_content_mods",
+          "dispatch": null,
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "route": "/forum.php?mod=modcp&action=moderate&op=members&infloat=yes&inajax=1",
+          "dispatch": {
+            "id": "4",
+            "verdict": "validate"
+          },
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "route": "/forum.php?mod=modcp&action=moderate&op=members&filter=0",
+          "dispatch": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "route": "/forum.php?mod=modcp&action=moderate&op=members&filter=0",
+          "dispatch": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "route": "/forum.php?mod=modcp&action=moderate&op=members&filter=0",
+          "dispatch": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "route": "/forum.php?mod=modcp&action=moderate&op=members&filter=0",
+          "dispatch": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "route": "/forum.php?mod=modcp&action=moderate&op=members&moderate%5B%5D=5&modact=ignore&filter=0&dosubmit=1&infloat=yes&handlekey=mods&inajax=1&ajaxtarget=fwin_content_mods",
+          "dispatch": null,
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "route": "/forum.php?mod=modcp&action=moderate&op=members&infloat=yes&inajax=1",
+          "dispatch": {
+            "id": "5",
+            "verdict": "ignore"
+          },
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "route": "/forum.php?mod=modcp&action=moderate&op=members&filter=0",
+          "dispatch": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "route": "/forum.php?mod=modcp&action=moderate&op=members&filter=0",
+          "dispatch": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "route": "/forum.php?mod=modcp&action=moderate&op=members&filter=0",
+          "dispatch": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "route": "/forum.php?mod=modcp&action=moderate&op=members&filter=0",
+          "dispatch": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "route": "/forum.php?mod=modcp&action=moderate&op=members&moderate%5B%5D=6&modact=delete&filter=0&dosubmit=1&infloat=yes&handlekey=mods&inajax=1&ajaxtarget=fwin_content_mods",
+          "dispatch": null,
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "route": "/forum.php?mod=modcp&action=moderate&op=members&infloat=yes&inajax=1",
+          "dispatch": {
+            "id": "6",
+            "verdict": "delete"
+          },
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "route": "/forum.php?mod=modcp&action=moderate&op=members&filter=0",
+          "dispatch": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "route": "/forum.php?mod=modcp&action=moderate&op=members&filter=0",
+          "dispatch": null,
+          "status": 200
+        }
+      ],
+      "controls": [
+        {
+          "route": "/forum.php?mod=modcp&action=moderate&op=members&filter=1",
+          "status": 200,
+          "ids": [
+            "5"
+          ]
+        },
+        {
+          "route": "/home.php?mod=spacecp&ac=profile",
+          "status": 200,
+          "signedInUid": "4",
+          "resubmission": false
+        },
+        {
+          "route": "/home.php?mod=spacecp&ac=profile",
+          "status": 200,
+          "signedInUid": "5",
+          "resubmission": true
+        },
+        {
+          "route": "/home.php?mod=space&do=profile&uid=6",
+          "status": 200,
+          "profileMissing": true
+        }
+      ],
+      "appAttempts": 0,
+      "outsiderQueueStatus": 200,
+      "before": {
+        "members": [
+          {
+            "uid": "4",
+            "username": "labapply0",
+            "groupid": 8,
+            "adminid": 0,
+            "freeze": 0,
+            "status": 0
+          },
+          {
+            "uid": "5",
+            "username": "labapply1",
+            "groupid": 8,
+            "adminid": 0,
+            "freeze": 0,
+            "status": 0
+          },
+          {
+            "uid": "6",
+            "username": "labapply2",
+            "groupid": 8,
+            "adminid": 0,
+            "freeze": 0,
+            "status": 0
+          },
+          {
+            "uid": "7",
+            "username": "labapply3",
+            "groupid": 10,
+            "adminid": 0,
+            "freeze": 2,
+            "status": 0
+          },
+          {
+            "uid": "8",
+            "username": "labapply4",
+            "groupid": 8,
+            "adminid": 0,
+            "freeze": 0,
+            "status": 0
+          }
+        ],
+        "validations": [
+          {
+            "uid": "4",
+            "status": 0,
+            "admin": "",
+            "moddate": 0,
+            "submittimes": 1,
+            "message": "Disposable application labapply0",
+            "remark": ""
+          },
+          {
+            "uid": "5",
+            "status": 0,
+            "admin": "",
+            "moddate": 0,
+            "submittimes": 1,
+            "message": "Disposable application labapply1",
+            "remark": ""
+          },
+          {
+            "uid": "6",
+            "status": 0,
+            "admin": "",
+            "moddate": 0,
+            "submittimes": 1,
+            "message": "Disposable application labapply2",
+            "remark": ""
+          },
+          {
+            "uid": "7",
+            "status": 0,
+            "admin": "",
+            "moddate": 0,
+            "submittimes": 1,
+            "message": "Disposable application labapply3",
+            "remark": ""
+          },
+          {
+            "uid": "8",
+            "status": 0,
+            "admin": "",
+            "moddate": 0,
+            "submittimes": 1,
+            "message": "Disposable application labapply4",
+            "remark": ""
+          }
+        ],
+        "related": {
+          "common_member_status": [
+            "4",
+            "5",
+            "6",
+            "7",
+            "8"
+          ],
+          "common_member_count": [
+            "4",
+            "5",
+            "6",
+            "7",
+            "8"
+          ],
+          "common_member_profile": [
+            "4",
+            "5",
+            "6",
+            "7",
+            "8"
+          ],
+          "common_member_field_forum": [
+            "4",
+            "5",
+            "6",
+            "7",
+            "8"
+          ],
+          "common_member_field_home": [
+            "4",
+            "5",
+            "6",
+            "7",
+            "8"
+          ],
+          "common_member_account": [
+            "4",
+            "5",
+            "6",
+            "7",
+            "8"
+          ]
+        },
+        "ucenter": [
+          "4",
+          "5",
+          "6",
+          "7",
+          "8"
+        ]
+      },
+      "afterApprove": {
+        "members": [
+          {
+            "uid": "4",
+            "username": "labapply0",
+            "groupid": 10,
+            "adminid": 0,
+            "freeze": 0,
+            "status": 0
+          },
+          {
+            "uid": "5",
+            "username": "labapply1",
+            "groupid": 8,
+            "adminid": 0,
+            "freeze": 0,
+            "status": 0
+          },
+          {
+            "uid": "6",
+            "username": "labapply2",
+            "groupid": 8,
+            "adminid": 0,
+            "freeze": 0,
+            "status": 0
+          },
+          {
+            "uid": "7",
+            "username": "labapply3",
+            "groupid": 10,
+            "adminid": 0,
+            "freeze": 2,
+            "status": 0
+          },
+          {
+            "uid": "8",
+            "username": "labapply4",
+            "groupid": 8,
+            "adminid": 0,
+            "freeze": 0,
+            "status": 0
+          }
+        ],
+        "validations": [
+          {
+            "uid": "5",
+            "status": 0,
+            "admin": "",
+            "moddate": 0,
+            "submittimes": 1,
+            "message": "Disposable application labapply1",
+            "remark": ""
+          },
+          {
+            "uid": "6",
+            "status": 0,
+            "admin": "",
+            "moddate": 0,
+            "submittimes": 1,
+            "message": "Disposable application labapply2",
+            "remark": ""
+          },
+          {
+            "uid": "7",
+            "status": 0,
+            "admin": "",
+            "moddate": 0,
+            "submittimes": 1,
+            "message": "Disposable application labapply3",
+            "remark": ""
+          },
+          {
+            "uid": "8",
+            "status": 0,
+            "admin": "",
+            "moddate": 0,
+            "submittimes": 1,
+            "message": "Disposable application labapply4",
+            "remark": ""
+          }
+        ],
+        "related": {
+          "common_member_status": [
+            "4",
+            "5",
+            "6",
+            "7",
+            "8"
+          ],
+          "common_member_count": [
+            "4",
+            "5",
+            "6",
+            "7",
+            "8"
+          ],
+          "common_member_profile": [
+            "4",
+            "5",
+            "6",
+            "7",
+            "8"
+          ],
+          "common_member_field_forum": [
+            "4",
+            "5",
+            "6",
+            "7",
+            "8"
+          ],
+          "common_member_field_home": [
+            "4",
+            "5",
+            "6",
+            "7",
+            "8"
+          ],
+          "common_member_account": [
+            "4",
+            "5",
+            "6",
+            "7",
+            "8"
+          ]
+        },
+        "ucenter": [
+          "4",
+          "5",
+          "6",
+          "7",
+          "8"
+        ]
+      },
+      "afterIgnore": {
+        "members": [
+          {
+            "uid": "4",
+            "username": "labapply0",
+            "groupid": 10,
+            "adminid": 0,
+            "freeze": 0,
+            "status": 0
+          },
+          {
+            "uid": "5",
+            "username": "labapply1",
+            "groupid": 8,
+            "adminid": 0,
+            "freeze": 0,
+            "status": 0
+          },
+          {
+            "uid": "6",
+            "username": "labapply2",
+            "groupid": 8,
+            "adminid": 0,
+            "freeze": 0,
+            "status": 0
+          },
+          {
+            "uid": "7",
+            "username": "labapply3",
+            "groupid": 10,
+            "adminid": 0,
+            "freeze": 2,
+            "status": 0
+          },
+          {
+            "uid": "8",
+            "username": "labapply4",
+            "groupid": 8,
+            "adminid": 0,
+            "freeze": 0,
+            "status": 0
+          }
+        ],
+        "validations": [
+          {
+            "uid": "5",
+            "status": 1,
+            "admin": "labfounder",
+            "moddate": 1797037734,
+            "submittimes": 1,
+            "message": "Disposable application labapply1",
+            "remark": "Disposable application review &amp; exact decision"
+          },
+          {
+            "uid": "6",
+            "status": 0,
+            "admin": "",
+            "moddate": 0,
+            "submittimes": 1,
+            "message": "Disposable application labapply2",
+            "remark": ""
+          },
+          {
+            "uid": "7",
+            "status": 0,
+            "admin": "",
+            "moddate": 0,
+            "submittimes": 1,
+            "message": "Disposable application labapply3",
+            "remark": ""
+          },
+          {
+            "uid": "8",
+            "status": 0,
+            "admin": "",
+            "moddate": 0,
+            "submittimes": 1,
+            "message": "Disposable application labapply4",
+            "remark": ""
+          }
+        ],
+        "related": {
+          "common_member_status": [
+            "4",
+            "5",
+            "6",
+            "7",
+            "8"
+          ],
+          "common_member_count": [
+            "4",
+            "5",
+            "6",
+            "7",
+            "8"
+          ],
+          "common_member_profile": [
+            "4",
+            "5",
+            "6",
+            "7",
+            "8"
+          ],
+          "common_member_field_forum": [
+            "4",
+            "5",
+            "6",
+            "7",
+            "8"
+          ],
+          "common_member_field_home": [
+            "4",
+            "5",
+            "6",
+            "7",
+            "8"
+          ],
+          "common_member_account": [
+            "4",
+            "5",
+            "6",
+            "7",
+            "8"
+          ]
+        },
+        "ucenter": [
+          "4",
+          "5",
+          "6",
+          "7",
+          "8"
+        ]
+      },
+      "afterDelete": {
+        "members": [
+          {
+            "uid": "4",
+            "username": "labapply0",
+            "groupid": 10,
+            "adminid": 0,
+            "freeze": 0,
+            "status": 0
+          },
+          {
+            "uid": "5",
+            "username": "labapply1",
+            "groupid": 8,
+            "adminid": 0,
+            "freeze": 0,
+            "status": 0
+          },
+          {
+            "uid": "7",
+            "username": "labapply3",
+            "groupid": 10,
+            "adminid": 0,
+            "freeze": 2,
+            "status": 0
+          },
+          {
+            "uid": "8",
+            "username": "labapply4",
+            "groupid": 8,
+            "adminid": 0,
+            "freeze": 0,
+            "status": 0
+          }
+        ],
+        "validations": [
+          {
+            "uid": "5",
+            "status": 1,
+            "admin": "labfounder",
+            "moddate": 1797037734,
+            "submittimes": 1,
+            "message": "Disposable application labapply1",
+            "remark": "Disposable application review &amp; exact decision"
+          },
+          {
+            "uid": "7",
+            "status": 0,
+            "admin": "",
+            "moddate": 0,
+            "submittimes": 1,
+            "message": "Disposable application labapply3",
+            "remark": ""
+          },
+          {
+            "uid": "8",
+            "status": 0,
+            "admin": "",
+            "moddate": 0,
+            "submittimes": 1,
+            "message": "Disposable application labapply4",
+            "remark": ""
+          }
+        ],
+        "related": {
+          "common_member_status": [
+            "4",
+            "5",
+            "7",
+            "8"
+          ],
+          "common_member_count": [
+            "4",
+            "5",
+            "7",
+            "8"
+          ],
+          "common_member_profile": [
+            "4",
+            "5",
+            "7",
+            "8"
+          ],
+          "common_member_field_forum": [
+            "4",
+            "5",
+            "7",
+            "8"
+          ],
+          "common_member_field_home": [
+            "4",
+            "5",
+            "7",
+            "8"
+          ],
+          "common_member_account": [
+            "4",
+            "5",
+            "7",
+            "8"
+          ]
+        },
+        "ucenter": [
+          "4",
+          "5",
+          "6",
+          "7",
+          "8"
+        ]
+      },
+      "refusedChangedApplication": true,
+      "outcomes": [
+        {
+          "id": "4",
+          "verdict": "validate",
+          "result": {
+            "kind": "completed",
+            "confirmedIds": [
+              "4"
+            ],
+            "remainingIds": [],
+            "unknownIds": []
+          }
+        },
+        {
+          "id": "5",
+          "verdict": "ignore",
+          "result": {
+            "kind": "completed",
+            "confirmedIds": [
+              "5"
+            ],
+            "remainingIds": [],
+            "unknownIds": []
+          }
+        },
+        {
+          "id": "6",
+          "verdict": "delete",
+          "result": {
+            "kind": "completed",
+            "confirmedIds": [
+              "6"
+            ],
+            "remainingIds": [],
+            "unknownIds": []
+          }
+        }
+      ]
+    }
+  }
+}

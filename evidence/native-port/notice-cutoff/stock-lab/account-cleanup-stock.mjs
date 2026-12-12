@@ -1,3 +1,4 @@
+import { modcpRegistrationInstalled } from "./modcp-registration-installed.mjs";
 import { modcpPendingReplyInstalled } from "./modcp-pending-reply-installed.mjs";
 import { modcpPendingThreadInstalled } from "./modcp-pending-thread-installed.mjs";
 import { modcpAuthoredThreadInstalled } from "./modcp-authored-thread-installed.mjs";
@@ -27,7 +28,7 @@ const tags = (body, name) => [...body.matchAll(new RegExp(`<${name}\\b[^>]*>`, "
 const input = (body, name) => tags(body, "input").find(tag => attribute(tag, "name") === name);
 const findForm = (body, has) => [...body.matchAll(/<form\b[^>]*>[\s\S]*?<\/form>/gi)].map(item => item[0]).find(has);
 
-export async function accountCleanupBaseline({ origin, founder, member, observer, credentials, state, run, client, checkHeader, lab, scenario }) {
+export async function accountCleanupBaseline({ origin, founder, member, observer, credentials, state, run, client, checkHeader, lab, scenario, loginApplicant }) {
   if (process.env.TSDM_NATIVE_STOCK_MODCP_EXACT_RECYCLE === "1") return modcpExactRecycleInstalled({ origin, founder, credentials, state });
   if (process.env.TSDM_NATIVE_STOCK_MODCP_POST_BIN === "1") return modcpPostBinInstalled({ founder, credentials, state });
   if (process.env.TSDM_NATIVE_STOCK_MODCP_THREAD_BIN === "1") return modcpThreadBinInstalled({ founder, credentials, state });
@@ -42,6 +43,9 @@ export async function accountCleanupBaseline({ origin, founder, member, observer
   }
   if (process.env.TSDM_NATIVE_STOCK_MODCP_PENDING_REPLY === "1") {
     return modcpPendingReplyInstalled({ origin, founder, observer, credentials, state });
+  }
+  if (process.env.TSDM_NATIVE_STOCK_MODCP_REGISTRATION === "1") {
+    return modcpRegistrationInstalled({ origin, founder, observer, credentials, state, loginApplicant });
   }
   const trace = [], snapshots = {};
   function actionName(url) {

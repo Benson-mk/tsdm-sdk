@@ -498,6 +498,7 @@ try {
     state("enable-pm");
     const result = await accountCleanupBaseline({ origin: forum.origin, founder: await login(founder), member: await login(member),
       observer: await login({ name: "labthird", key: member.key }), credentials: founder, state, run, client, checkHeader,
+      loginApplicant: name => login({ name, key: member.key }),
       lab: deleteRaceLab(base, compose, project), scenario: process.env.TSDM_NATIVE_ACCOUNT_CLEANUP_CASE ?? "baseline" });
     assert.equal(appAttempts, 0);
     console.log(JSON.stringify({ discuzCommit: "e5ccfa4cb134981ed7de1f7c0cd8f455224e213c", archiveSHA256: createHash("sha256").update(readFileSync(archive)).digest("hex"),
