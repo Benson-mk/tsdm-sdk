@@ -1,0 +1,613 @@
+{
+  "archiveSHA256": "e23e66346dbf87c27106b34900664eb2ce49db8780c00605fa08b6a117fb9e18",
+  "discuzCommit": "e5ccfa4cb134981ed7de1f7c0cd8f455224e213c",
+  "replaySHA256": {
+    "replay.sh": "86f1dd517c56fb91f23521a01c5739781333aab2fdd5a0ead91f7df5e0eda109",
+    "modcp-pending-reply.stock.sha256": "47d0fa3dba89b67494e00099de5bcc0bc818eaba4808ad90b57ba8f9e33a1a5e",
+    "modcp-pending-reply-installed.mjs": "0b449d42c3fafa1a1d048ada595b98be50341ea74e2b2bdd087d59410c4dfdc8",
+    "poke-ignore-fixture.php": "fc2a9fc20da543a7cd11e411ec90893e6b9ccde479436b921dd6be6800b4db63",
+    "account-cleanup-stock.mjs": "2cd0391cc1020fc015bfb256cb7806012c707e166cdaaaf3f631f4fc9cf6fc3e"
+  },
+  "approvalRegression": {
+    "cache": "sql-only",
+    "requests": 11,
+    "appAttempts": 0,
+    "confirmedIds": [
+      "14303"
+    ]
+  },
+  "stock": {
+    "sql-only": {
+      "verdict": "ignore",
+      "requests": [
+        {
+          "method": "GET",
+          "route": "/forum.php?mod=modcp&action=home",
+          "dispatch": null,
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "route": "/forum.php?mod=modcp&action=login",
+          "dispatch": null,
+          "status": 302
+        },
+        {
+          "method": "GET",
+          "route": "/forum.php?mod=modcp&action=home",
+          "dispatch": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "route": "/forum.php?mod=modcp&action=moderate&op=replies&fid=2&filter=0",
+          "dispatch": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "route": "/forum.php?mod=modcp&action=moderate&op=replies&fid=2&filter=0",
+          "dispatch": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "route": "/forum.php?mod=modcp&action=moderate&op=replies&fid=2&filter=0",
+          "dispatch": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "route": "/forum.php?mod=modcp&action=moderate&op=replies&fid=2&filter=0",
+          "dispatch": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "route": "/forum.php?mod=modcp&action=moderate&op=replies&posttableid=0&moderate%5B%5D=14303&modact=ignore&filter=0&dosubmit=1&fid=2&infloat=yes&handlekey=mods&inajax=1&ajaxtarget=fwin_content_mods",
+          "dispatch": null,
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "route": "/forum.php?mod=modcp&action=moderate&op=replies&infloat=yes&fid=2&inajax=1",
+          "dispatch": {
+            "id": "14303",
+            "reason": "Disposable moderator ignored the exact pending reply"
+          },
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "route": "/forum.php?mod=modcp&action=moderate&op=replies&fid=2&filter=0",
+          "dispatch": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "route": "/forum.php?mod=modcp&action=moderate&op=replies&fid=2&filter=0",
+          "dispatch": null,
+          "status": 200
+        }
+      ],
+      "appAttempts": 0,
+      "before": {
+        "threads": [
+          {
+            "tid": 14300,
+            "fid": 2,
+            "displayorder": 0,
+            "replies": 1,
+            "lastpost": 1797037324,
+            "lastposter": "labthird"
+          }
+        ],
+        "posts": [
+          {
+            "pid": 14301,
+            "tid": 14300,
+            "invisible": 0,
+            "message": "Disposable reply fixture opener",
+            "dateline": 1797037323,
+            "authorid": 3
+          },
+          {
+            "pid": 14302,
+            "tid": 14300,
+            "invisible": 0,
+            "message": "Disposable visible sibling",
+            "dateline": 1797037324,
+            "authorid": 3
+          },
+          {
+            "pid": 14303,
+            "tid": 14300,
+            "invisible": -2,
+            "message": "Disposable exact pending reply",
+            "dateline": 1797037325,
+            "authorid": 2
+          },
+          {
+            "pid": 14304,
+            "tid": 14300,
+            "invisible": -2,
+            "message": "Disposable unselected pending reply",
+            "dateline": 1797037326,
+            "authorid": 2
+          }
+        ],
+        "pending": [
+          {
+            "id": "14304",
+            "status": 0
+          },
+          {
+            "id": "14303",
+            "status": 0
+          }
+        ]
+      },
+      "changed": {
+        "threads": [
+          {
+            "tid": 14300,
+            "fid": 2,
+            "displayorder": 0,
+            "replies": 1,
+            "lastpost": 1797037324,
+            "lastposter": "labthird"
+          }
+        ],
+        "posts": [
+          {
+            "pid": 14301,
+            "tid": 14300,
+            "invisible": 0,
+            "message": "Disposable reply fixture opener",
+            "dateline": 1797037323,
+            "authorid": 3
+          },
+          {
+            "pid": 14302,
+            "tid": 14300,
+            "invisible": 0,
+            "message": "Disposable visible sibling",
+            "dateline": 1797037324,
+            "authorid": 3
+          },
+          {
+            "pid": 14303,
+            "tid": 14300,
+            "invisible": -2,
+            "message": "Changed pending reply content after review",
+            "dateline": 1797037325,
+            "authorid": 2
+          },
+          {
+            "pid": 14304,
+            "tid": 14300,
+            "invisible": -2,
+            "message": "Disposable unselected pending reply",
+            "dateline": 1797037326,
+            "authorid": 2
+          }
+        ],
+        "pending": [
+          {
+            "id": "14304",
+            "status": 0
+          },
+          {
+            "id": "14303",
+            "status": 0
+          }
+        ]
+      },
+      "after": {
+        "threads": [
+          {
+            "tid": 14300,
+            "fid": 2,
+            "displayorder": 0,
+            "replies": 1,
+            "lastpost": 1797037324,
+            "lastposter": "labthird"
+          }
+        ],
+        "posts": [
+          {
+            "pid": 14301,
+            "tid": 14300,
+            "invisible": 0,
+            "message": "Disposable reply fixture opener",
+            "dateline": 1797037323,
+            "authorid": 3
+          },
+          {
+            "pid": 14302,
+            "tid": 14300,
+            "invisible": 0,
+            "message": "Disposable visible sibling",
+            "dateline": 1797037324,
+            "authorid": 3
+          },
+          {
+            "pid": 14303,
+            "tid": 14300,
+            "invisible": -3,
+            "message": "Changed pending reply content after review",
+            "dateline": 1797037325,
+            "authorid": 2
+          },
+          {
+            "pid": 14304,
+            "tid": 14300,
+            "invisible": -2,
+            "message": "Disposable unselected pending reply",
+            "dateline": 1797037326,
+            "authorid": 2
+          }
+        ],
+        "pending": [
+          {
+            "id": "14304",
+            "status": 0
+          },
+          {
+            "id": "14303",
+            "status": 1
+          }
+        ]
+      },
+      "result": {
+        "kind": "completed",
+        "confirmedIds": [
+          "14303"
+        ],
+        "remainingIds": [],
+        "unknownIds": []
+      },
+      "publicBefore": {
+        "status": 200,
+        "opener": true,
+        "sibling": true,
+        "reply": false,
+        "originalReply": false,
+        "bystander": false
+      },
+      "publicAfter": {
+        "status": 200,
+        "opener": true,
+        "sibling": true,
+        "reply": false,
+        "originalReply": false,
+        "bystander": false
+      },
+      "ordinaryQueueStatus": 200,
+      "controls": [
+        {
+          "stage": "reject-confirmation",
+          "route": "/forum.php?mod=modcp&action=moderate&op=replies&posttableid=0&moderate%5B%5D=14303&modact=dismiss&filter=0&dosubmit=1&fid=2&infloat=yes&handlekey=mods&inajax=1",
+          "status": 200,
+          "offeredStockChoices": {
+            "Ignore": "ignore",
+            "Reject": "dismiss"
+          },
+          "servedVerdict": "ignore",
+          "heading": "IgnoreReview Reply(1)",
+          "id": "14303"
+        },
+        {
+          "stage": "ignored-list",
+          "route": "/forum.php?mod=modcp&action=moderate&op=replies&fid=2&filter=-3&posttableid=0",
+          "status": 200,
+          "ids": []
+        },
+        {
+          "stage": "ignored-list",
+          "route": "/forum.php?mod=modcp&action=moderate&op=replies&fid=2&filter=-3&posttableid=0",
+          "status": 200,
+          "ids": [
+            "14303"
+          ]
+        }
+      ]
+    },
+    "redis": {
+      "verdict": "ignore",
+      "requests": [
+        {
+          "method": "GET",
+          "route": "/forum.php?mod=modcp&action=home",
+          "dispatch": null,
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "route": "/forum.php?mod=modcp&action=login",
+          "dispatch": null,
+          "status": 302
+        },
+        {
+          "method": "GET",
+          "route": "/forum.php?mod=modcp&action=home",
+          "dispatch": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "route": "/forum.php?mod=modcp&action=moderate&op=replies&fid=2&filter=0",
+          "dispatch": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "route": "/forum.php?mod=modcp&action=moderate&op=replies&fid=2&filter=0",
+          "dispatch": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "route": "/forum.php?mod=modcp&action=moderate&op=replies&fid=2&filter=0",
+          "dispatch": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "route": "/forum.php?mod=modcp&action=moderate&op=replies&fid=2&filter=0",
+          "dispatch": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "route": "/forum.php?mod=modcp&action=moderate&op=replies&posttableid=0&moderate%5B%5D=14303&modact=ignore&filter=0&dosubmit=1&fid=2&infloat=yes&handlekey=mods&inajax=1&ajaxtarget=fwin_content_mods",
+          "dispatch": null,
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "route": "/forum.php?mod=modcp&action=moderate&op=replies&infloat=yes&fid=2&inajax=1",
+          "dispatch": {
+            "id": "14303",
+            "reason": "Disposable moderator ignored the exact pending reply"
+          },
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "route": "/forum.php?mod=modcp&action=moderate&op=replies&fid=2&filter=0",
+          "dispatch": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "route": "/forum.php?mod=modcp&action=moderate&op=replies&fid=2&filter=0",
+          "dispatch": null,
+          "status": 200
+        }
+      ],
+      "appAttempts": 0,
+      "before": {
+        "threads": [
+          {
+            "tid": 14300,
+            "fid": 2,
+            "displayorder": 0,
+            "replies": 1,
+            "lastpost": 1797037324,
+            "lastposter": "labthird"
+          }
+        ],
+        "posts": [
+          {
+            "pid": 14301,
+            "tid": 14300,
+            "invisible": 0,
+            "message": "Disposable reply fixture opener",
+            "dateline": 1797037323,
+            "authorid": 3
+          },
+          {
+            "pid": 14302,
+            "tid": 14300,
+            "invisible": 0,
+            "message": "Disposable visible sibling",
+            "dateline": 1797037324,
+            "authorid": 3
+          },
+          {
+            "pid": 14303,
+            "tid": 14300,
+            "invisible": -2,
+            "message": "Disposable exact pending reply",
+            "dateline": 1797037325,
+            "authorid": 2
+          },
+          {
+            "pid": 14304,
+            "tid": 14300,
+            "invisible": -2,
+            "message": "Disposable unselected pending reply",
+            "dateline": 1797037326,
+            "authorid": 2
+          }
+        ],
+        "pending": [
+          {
+            "id": "14304",
+            "status": 0
+          },
+          {
+            "id": "14303",
+            "status": 0
+          }
+        ]
+      },
+      "changed": {
+        "threads": [
+          {
+            "tid": 14300,
+            "fid": 2,
+            "displayorder": 0,
+            "replies": 1,
+            "lastpost": 1797037324,
+            "lastposter": "labthird"
+          }
+        ],
+        "posts": [
+          {
+            "pid": 14301,
+            "tid": 14300,
+            "invisible": 0,
+            "message": "Disposable reply fixture opener",
+            "dateline": 1797037323,
+            "authorid": 3
+          },
+          {
+            "pid": 14302,
+            "tid": 14300,
+            "invisible": 0,
+            "message": "Disposable visible sibling",
+            "dateline": 1797037324,
+            "authorid": 3
+          },
+          {
+            "pid": 14303,
+            "tid": 14300,
+            "invisible": -2,
+            "message": "Changed pending reply content after review",
+            "dateline": 1797037325,
+            "authorid": 2
+          },
+          {
+            "pid": 14304,
+            "tid": 14300,
+            "invisible": -2,
+            "message": "Disposable unselected pending reply",
+            "dateline": 1797037326,
+            "authorid": 2
+          }
+        ],
+        "pending": [
+          {
+            "id": "14304",
+            "status": 0
+          },
+          {
+            "id": "14303",
+            "status": 0
+          }
+        ]
+      },
+      "after": {
+        "threads": [
+          {
+            "tid": 14300,
+            "fid": 2,
+            "displayorder": 0,
+            "replies": 1,
+            "lastpost": 1797037324,
+            "lastposter": "labthird"
+          }
+        ],
+        "posts": [
+          {
+            "pid": 14301,
+            "tid": 14300,
+            "invisible": 0,
+            "message": "Disposable reply fixture opener",
+            "dateline": 1797037323,
+            "authorid": 3
+          },
+          {
+            "pid": 14302,
+            "tid": 14300,
+            "invisible": 0,
+            "message": "Disposable visible sibling",
+            "dateline": 1797037324,
+            "authorid": 3
+          },
+          {
+            "pid": 14303,
+            "tid": 14300,
+            "invisible": -3,
+            "message": "Changed pending reply content after review",
+            "dateline": 1797037325,
+            "authorid": 2
+          },
+          {
+            "pid": 14304,
+            "tid": 14300,
+            "invisible": -2,
+            "message": "Disposable unselected pending reply",
+            "dateline": 1797037326,
+            "authorid": 2
+          }
+        ],
+        "pending": [
+          {
+            "id": "14304",
+            "status": 0
+          },
+          {
+            "id": "14303",
+            "status": 1
+          }
+        ]
+      },
+      "result": {
+        "kind": "completed",
+        "confirmedIds": [
+          "14303"
+        ],
+        "remainingIds": [],
+        "unknownIds": []
+      },
+      "publicBefore": {
+        "status": 200,
+        "opener": true,
+        "sibling": true,
+        "reply": false,
+        "originalReply": false,
+        "bystander": false
+      },
+      "publicAfter": {
+        "status": 200,
+        "opener": true,
+        "sibling": true,
+        "reply": false,
+        "originalReply": false,
+        "bystander": false
+      },
+      "ordinaryQueueStatus": 200,
+      "controls": [
+        {
+          "stage": "reject-confirmation",
+          "route": "/forum.php?mod=modcp&action=moderate&op=replies&posttableid=0&moderate%5B%5D=14303&modact=dismiss&filter=0&dosubmit=1&fid=2&infloat=yes&handlekey=mods&inajax=1",
+          "status": 200,
+          "offeredStockChoices": {
+            "Ignore": "ignore",
+            "Reject": "dismiss"
+          },
+          "servedVerdict": "ignore",
+          "heading": "IgnoreReview Reply(1)",
+          "id": "14303"
+        },
+        {
+          "stage": "ignored-list",
+          "route": "/forum.php?mod=modcp&action=moderate&op=replies&fid=2&filter=-3&posttableid=0",
+          "status": 200,
+          "ids": []
+        },
+        {
+          "stage": "ignored-list",
+          "route": "/forum.php?mod=modcp&action=moderate&op=replies&fid=2&filter=-3&posttableid=0",
+          "status": 200,
+          "ids": [
+            "14303"
+          ]
+        }
+      ]
+    }
+  }
+}

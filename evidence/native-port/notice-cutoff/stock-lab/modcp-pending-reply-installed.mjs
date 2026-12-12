@@ -9,10 +9,13 @@ const id = "14303";
 const opener = "14301";
 const sibling = "14302";
 const waiting = "14304";
-const reason = "Disposable moderator approved the exact pending reply";
 const modified = "Changed pending reply content after review";
 
 export async function modcpPendingReplyInstalled({ origin, founder, observer, credentials, state }) {
+  const verdict = process.env.TSDM_NATIVE_STOCK_MODCP_REPLY_VERDICT ?? "validate";
+  assert.ok(["validate", "ignore"].includes(verdict), `Unknown native reply verdict ${verdict}`);
+  const reason = verdict === "ignore" ? "Disposable moderator ignored the exact pending reply" :
+    "Disposable moderator approved the exact pending reply";
   const { fid } = state("seed-native-modcp-pending-reply");
   const forumId = String(fid);
   const observe = () => state("observe-native-modcp-pending-reply");
@@ -21,6 +24,7 @@ export async function modcpPendingReplyInstalled({ origin, founder, observer, cr
   let fault;
   let approved = false;
   let appAttempts = 0;
+  let pendingMarkup;
   const panel = createModeratorPanelClient({ origin, session: () => owner, transport: { async request(destination, request) {
     const url = new URL(destination);
     const params = url.searchParams;
@@ -51,7 +55,7 @@ export async function modcpPendingReplyInstalled({ origin, founder, observer, cr
           assert.equal(fields.size, 8);
           assert.match(fields.get("formhash"), /^[a-f0-9]{8}$/);
           assert.deepEqual(Object.fromEntries([...fields].filter(([key]) => key !== "formhash")), {
-            filter: "0", modact: "validate", modsubmit: "1", handlekey: "mods", "moderate[]": id, posttableid: "0", reason,
+            filter: "0", modact: verdict, modsubmit: "1", handlekey: "mods", "moderate[]": id, posttableid: "0", reason,
           });
           approved = false;
           dispatch = { id, reason };
@@ -62,7 +66,7 @@ export async function modcpPendingReplyInstalled({ origin, founder, observer, cr
           assert.equal(params.get("filter"), "0");
           if (dialog) {
             assert.equal(params.get("moderate[]"), id);
-            assert.equal(params.get("modact"), "validate");
+            assert.equal(params.get("modact"), verdict);
             assert.equal(params.get("posttableid"), "0");
             assert.equal(params.get("inajax"), "1");
           } else {
@@ -73,6 +77,7 @@ export async function modcpPendingReplyInstalled({ origin, founder, observer, cr
     } catch (error) { fault = error; throw error; }
     const response = await founder.request(url.href, { method: request.method, body: request.body, referer: origin + "/" });
     requests.push({ method: request.method, route: url.pathname + url.search, dispatch, status: response.status });
+    if (action === "moderate" && request.method === "GET" && !dialog) pendingMarkup = response.body;
     return { status: response.status, url: destination, contentType: String(response.headers["content-type"]),
       body: response.body, headers: response.headers, redirect: "none" };
   } } });
@@ -90,7 +95,7 @@ export async function modcpPendingReplyInstalled({ origin, founder, observer, cr
   assert.deepEqual(first.items.map(item => item.id), before.pending.map(row => row.id));
   const offered = first.items.find(item => item.id === id);
   assert.equal(offered.author, "labmember");
-  assert.ok(offered.actions.includes("validate"));
+  assert.ok(offered.actions.includes(verdict));
   assert.equal(before.posts.find(row => row.pid === Number(id)).invisible, -2);
   assert.equal(before.pending.find(row => row.id === id).status, 0);
   async function publicOpen() {
@@ -121,7 +126,56 @@ export async function modcpPendingReplyInstalled({ origin, founder, observer, cr
   const publicBefore = await publicOpen();
   assert.deepEqual(publicBefore, { status: 200, opener: true, sibling: true, reply: false, originalReply: false, bystander: false });
   assert.deepEqual(observe(), before);
-  const execute = (page, confirmed) => panel.moderateQueue(page, id, "validate", reason, confirmed);
+  const execute = (page, confirmed) => panel.moderateQueue(page, id, verdict, reason, confirmed);
+  const controls = [];
+  async function ignoredRows() {
+    const path = `/forum.php?mod=modcp&action=moderate&op=replies&fid=${forumId}&filter=-3&posttableid=0`;
+    const response = await founder.request(path);
+    assert.equal(response.status, 200);
+    const filters = response.body.match(/<select\b[^>]*name="filter"[^>]*>[\s\S]*?<\/select>/)?.[0];
+    assert.ok(filters && /<option value="-3" selected="selected">Ignored Replies<\/option>/.test(filters),
+      "The independent list must select Ignored Replies");
+    const ids = [...response.body.matchAll(/id="pidcheck_(\d+)"/g)].map(([, selected]) => selected);
+    controls.push({ stage: "ignored-list", route: path, status: response.status, ids });
+    return ids;
+  }
+  if (verdict === "ignore") {
+    const row = new RegExp(String.raw`id="pid_${id}"[\s\S]*?<\/p>`).exec(pendingMarkup)?.[0];
+    assert.ok(row, "The pending page must offer the exact selected row");
+    const offeredLinks = new Map([...row.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>(Ignore|Reject)<\/a>/g)]
+      .map(([, url, label]) => [label, new URL(url.replaceAll("&amp;", "&"), origin)]));
+    for (const [label, action] of [["Ignore", "ignore"], ["Reject", "dismiss"]]) {
+      const target = offeredLinks.get(label);
+      assert.ok(target, `The stock row must offer ${label}`);
+      assert.equal(target.origin, origin);
+      assert.equal(target.pathname, "/forum.php");
+      assert.equal(target.hash, "");
+      assert.deepEqual(Object.fromEntries(target.searchParams), { mod: "modcp", action: "moderate", op: "replies",
+        posttableid: "0", "moderate[]": id, modact: action, filter: "0", dosubmit: "1" });
+      assert.equal(target.searchParams.size, 8);
+      assert.ok(pendingMarkup.includes(`onclick="modthreads('${action}'); return false;"`));
+    }
+    const start = requests.length;
+    expect(await panel.moderateQueue(first, id, "dismiss", reason, true), "invalid-input");
+    assert.equal(requests.length, start);
+    const reject = offeredLinks.get("Reject");
+    for (const [key, value] of Object.entries({ fid: forumId, infloat: "yes", handlekey: "mods", inajax: "1" })) {
+      reject.searchParams.set(key, value);
+    }
+    const dialog = await founder.request(reject.href);
+    assert.equal(dialog.status, 200);
+    assert.match(dialog.headers["content-type"], /^(?:text|application)\/xml\b/i);
+    const scope = dialog.body.match(/<form\b[^>]*id="moderateform"[^>]*>[\s\S]*?<\/form>/)?.[0];
+    assert.ok(scope && /name="modact" value="ignore"/.test(scope) &&
+      /name="posttableid" value="0"/.test(scope) && /name="filter" value="0"/.test(scope) &&
+      scope.includes(`name="moderate[]" value="${id}"`), "The stock Reject link must open the exact Ignore form");
+    const heading = /<em\b[^>]*id="return_mods"[^>]*>([\s\S]*?)<\/em>/.exec(dialog.body)?.[1].replace(/\s+/g, " ").trim();
+    assert.ok(heading?.startsWith("Ignore"), `The stock dialog heading is ${JSON.stringify(heading)}`);
+    controls.push({ stage: "reject-confirmation", route: reject.pathname + reject.search, status: dialog.status,
+      offeredStockChoices: { Ignore: "ignore", Reject: "dismiss" }, servedVerdict: "ignore", heading, id });
+    assert.deepEqual(await ignoredRows(), []);
+    assert.deepEqual(observe(), before);
+  }
   const dispatches = () => requests.filter(row => row.dispatch);
   const start = requests.length;
   expect(await execute(first, false), "not-confirmed");
@@ -142,18 +196,22 @@ export async function modcpPendingReplyInstalled({ origin, founder, observer, cr
   assert.equal(approved, false);
   expect(await execute(refreshed, true), "stale");
   const after = observe();
-  assert.deepEqual(after.pending, changed.pending.filter(row => row.id !== id));
+  assert.deepEqual(after.pending, verdict === "ignore"
+    ? changed.pending.map(row => row.id === id ? { ...row, status: 1 } : row)
+    : changed.pending.filter(row => row.id !== id));
   const reply = changed.posts.find(row => row.pid === Number(id));
   assert.equal(String(reply.tid), thread);
   assert.equal(reply.authorid, 2);
-  assert.deepEqual(after.threads, changed.threads.map(row => ({ ...row, replies: row.replies + 1,
-    lastpost: reply.dateline, lastposter: "labmember" })));
-  assert.deepEqual(after.posts, changed.posts.map(row => row.pid === Number(id) ? { ...row, invisible: 0 } : row));
+  assert.deepEqual(after.threads, verdict === "ignore" ? changed.threads :
+    changed.threads.map(row => ({ ...row, replies: row.replies + 1, lastpost: reply.dateline, lastposter: "labmember" })));
+  const invisible = verdict === "ignore" ? -3 : 0;
+  assert.deepEqual(after.posts, changed.posts.map(row => row.pid === Number(id) ? { ...row, invisible } : row));
   const resultPage = await read(1);
   assert.deepEqual(resultPage.items.map(item => item.id), [waiting]);
+  if (verdict === "ignore") assert.deepEqual(await ignoredRows(), [id]);
   const publicAfter = await publicOpen();
-  assert.deepEqual(publicAfter, { ...publicBefore, reply: true });
+  assert.deepEqual(publicAfter, { ...publicBefore, reply: verdict === "validate" });
   assert.equal(appAttempts, 0);
-  return { modcpPendingReply: { requests, appAttempts, before, changed, after, result, publicBefore, publicAfter,
-    ordinaryQueueStatus: outsideQueue.status } };
+  return { modcpPendingReply: { verdict, requests, appAttempts, before, changed, after, result, publicBefore, publicAfter,
+    ordinaryQueueStatus: outsideQueue.status, controls } };
 }
