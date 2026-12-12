@@ -51,11 +51,14 @@ export function activityTarget(
   const route = routeFor(nativeOnly ? clean(supplied).href : supplied.href);
   const tid = id(route?.url.searchParams.get("tid"));
   const postAction = ["rate", "report", "comment"].includes(choice.action);
+  const replyTo = choice.action === "comment" ? choice.replyTo : undefined;
   if (
     !route ||
     route.kind !== "thread" ||
     route.url.origin !== base.origin ||
     !tid ||
+    (replyTo !== undefined &&
+      (!nativeOnly || !id(replyTo?.commentId) || !Number.isSafeInteger(replyTo.page) || replyTo.page < 1)) ||
     (postAction
       ? !id(choice.postId)
       : !["recommend", "subtract"].includes(choice.action) ||
@@ -73,7 +76,9 @@ export function activityTarget(
   page.hash = "";
   if (!activityURL(page.href, base)) return null;
   return {
-    publicTarget: { ...choice },
+    publicTarget: choice.action === "comment" && replyTo
+      ? { ...choice, replyTo: Object.freeze({ ...replyTo }) }
+      : { ...choice },
     page,
     threadId: tid,
     ...(choice.postId !== undefined ? { postId: choice.postId } : {}),

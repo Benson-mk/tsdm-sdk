@@ -103,9 +103,13 @@ function validSubmission(
   if (!url || url.pathname !== (form === "report" ? "/misc.php" : "/forum.php"))
     return null;
   const q = url.searchParams;
+  const parent = target.publicTarget.action === "comment" ? target.publicTarget.replyTo : undefined;
   const required = {
     ...postParams[form],
     ...(form === "comment" ? { tid: threadId, pid: postId! } : {}),
+    ...(parent
+      ? { action: "commentreply", requireparent: parent.commentId, page: String(parent.page) }
+      : {}),
   };
   const permitted =
     form === "comment"
@@ -125,7 +129,8 @@ function validSubmission(
     names.some((n) => !Object.hasOwn(fields, n)) ||
     names.length !== Object.keys(fields).length ||
     fields.formhash !== authority.hash ||
-    (stockComment && fields.rpid !== "0")
+    (parent && !stockComment) ||
+    (stockComment && fields.rpid !== (parent?.commentId ?? "0"))
   )
     return null;
   // Some report deployments name the open handle per PID and the receipt generically.

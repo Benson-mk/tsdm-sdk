@@ -35,6 +35,7 @@ type Comment = Member & {
   time: Time;
   message: string;
   id?: string;
+  parentCommentId?: string;
   replyPostId?: string;
   canDelete?: boolean;
 };

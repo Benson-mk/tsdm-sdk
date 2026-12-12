@@ -823,6 +823,58 @@ if ($arguments[1] === 'enable-pm') {
             rows("SELECT uid, $target, fusername FROM %t WHERE uid IN (2, 3) ORDER BY uid, $target", $table, ['uid', $target]));
     };
     echo json_encode(['follow' => $edges('home_follow', 'followuid'), 'friend' => $edges('home_friend', 'fuid')], JSON_THROW_ON_ERROR);
+} elseif ($arguments[1] === 'toggle-exact-comments') {
+    require_once libfile('function/cache');
+    if (!in_array($arguments[2], ['0', '2'], true)) throw new InvalidArgumentException('Unexpected comment limit');
+    table_common_setting::t()->update_setting('commentnumber', $arguments[2]);
+    updatecache('setting');
+    echo '{}';
+} elseif ($arguments[1] === 'enable-exact-comment-scores') {
+    require_once libfile('function/cache');
+    table_common_setting::t()->update_setting('commentitem', '0'.chr(0).chr(0).chr(0)."Clarity\nDetail\nContext");
+    updatecache('setting');
+    echo '{}';
+} elseif ($arguments[1] === 'seed-exact-comment-sibling-parent') {
+    $parent = table_forum_postcomment::t()->insert([
+        'tid' => 14900, 'pid' => 14903, 'authorid' => 1, 'author' => 'labfounder',
+        'comment' => 'Disposable sibling parent', 'dateline' => TIMESTAMP,
+    ], true);
+    echo json_encode(['id' => (string)$parent], JSON_THROW_ON_ERROR);
+} elseif ($arguments[1] === 'fail-exact-comment-effects') {
+    $table = DB::table('forum_post');
+    DB::query("CREATE TRIGGER fixture_fail_exact_comment_effects BEFORE UPDATE ON `$table` FOR EACH ROW
+        BEGIN
+            IF OLD.pid = 14902 THEN
+                SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Disposable exact comment effect failure';
+            END IF;
+        END");
+    echo '{}';
+} elseif ($arguments[1] === 'prepare-exact-comment-race') {
+    $table = DB::table('forum_postcomment');
+    $barrier = DB::table('fixture_exact_comment_barrier');
+    DB::query("CREATE TABLE `$barrier` (id INT PRIMARY KEY) ENGINE=InnoDB");
+    DB::query("INSERT INTO `$barrier` VALUES (1)");
+    DB::query("CREATE TRIGGER fixture_exact_comment_race BEFORE INSERT ON `$table` FOR EACH ROW
+        BEGIN DECLARE waited INT;
+            IF NEW.exactparent IS NOT NULL THEN
+                SELECT id INTO waited FROM `$barrier` WHERE id = 1 FOR UPDATE;
+            END IF;
+        END");
+    echo '{}';
+} elseif ($arguments[1] === 'drop-exact-comment-race-parent') {
+    DB::delete('forum_postcomment', ['id' => 9002]);
+    echo '{}';
+} elseif ($arguments[1] === 'check-exact-comment-collision') {
+    // This is the stock predicate used when a forum post with the same numeric ID is deleted.
+    $legacy = table_forum_postcomment::t()->insert(['tid' => 14900, 'pid' => 14902, 'rpid' => 9003,
+        'author' => 'labthird', 'authorid' => 3, 'comment' => 'Legacy post-derived collision', 'dateline' => TIMESTAMP - 30], true);
+    table_forum_postcomment::t()->delete_by_rpid(9003);
+    $exact = rows('SELECT id, rpid, exactparent FROM %t WHERE tid = 14900 AND exactparent = 9003 ORDER BY id',
+        'forum_postcomment', ['rpid','exactparent']);
+    echo json_encode(['legacyRemoved' => !table_forum_postcomment::t()->fetch($legacy), 'exact' => $exact], JSON_THROW_ON_ERROR);
+} elseif ($arguments[1] === 'install-exact-comment-schema') {
+    DB::query('ALTER TABLE %t ADD COLUMN exactparent INT UNSIGNED NULL DEFAULT NULL', ['forum_postcomment']);
+    echo '{}';
 } elseif ($arguments[1] === 'seed-native-post-comment') {
     require_once libfile('function/cache');
     $settings = table_common_setting::t();

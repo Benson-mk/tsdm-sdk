@@ -47,10 +47,10 @@ export function deleteRaceLab(base, compose, project) {
       requests.push(request);
       return request;
     };
-    const release = async () => {
-      if (!holder.stdin.writableEnded) holder.stdin.end("ROLLBACK;\n");
+    const release = async ({ commit = false } = {}) => {
+      if (!holder.stdin.writableEnded) holder.stdin.end(commit ? "COMMIT;\n" : "ROLLBACK;\n");
       const [code] = await ended;
-      assert.equal(code, 0, "The fixture lock connection must roll back cleanly");
+      assert.equal(code, 0, "The fixture lock connection must close its transaction cleanly");
     };
     try {
       const held = once(lines, "line", { signal: AbortSignal.timeout(8000) });
@@ -73,6 +73,10 @@ export function deleteRaceLab(base, compose, project) {
   return {
     withHeldRecord,
     waitForEdge,
+    async disconnect(connectionId) {
+      assert.match(connectionId, /^[1-9]\d*$/);
+      await exec("docker", [...database, "-e", `KILL CONNECTION ${connectionId}`], { timeout: 5000 });
+    },
     async deadlocks() {
       const { stdout } = await exec("docker", [...database, "-e", "SHOW GLOBAL STATUS LIKE 'Innodb_deadlocks'"], { timeout: 5000 });
       const match = stdout.trim().match(/^Innodb_deadlocks\t(\d+)$/i);

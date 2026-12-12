@@ -1,7 +1,8 @@
 import type { ActivityFailure } from "./activity-read-types.js";
 
 export type ActivityTarget = { threadURL: string } & (
-  | { action: "rate" | "report" | "comment"; postId: string }
+  | { action: "rate" | "report"; postId: string }
+  | { action: "comment"; postId: string; replyTo?: Readonly<{ commentId: string; page: number }> }
   | { action: "recommend" | "subtract"; postId?: never }
 );
 export type ActivityIntent =
@@ -56,6 +57,7 @@ type Effect =
       delta?: number;
       index?: number;
       destination?: string;
+      comment?: { id: string; parentCommentId: string };
     }
   | { kind: "refused"; code: string; message: string }
   | { kind: "redrawn"; destination: string; message: string }

@@ -3,7 +3,11 @@ set -eu
 archive=$(cd "$(dirname "$1")" && pwd)/$(basename "$1")
 lab=$(cd "$(dirname "$0")" && pwd)
 base=$(cd "$lab/../../space-stock-lab" && pwd)
-(cd "$TSDM_DISCUZ_UPSTREAM" && shasum -a 256 -c "$base/stock.sha256" && shasum -a 256 -c "$lab/stock.sha256") >&2
+notice_pins=$lab/stock.sha256
+if [ "${TSDM_EXACT_NESTED_PATCHED:-0}" = 1 ]; then
+    notice_pins=$lab/../../../activity/exact-nested-comment/notice-candidate.sha256
+fi
+(cd "$TSDM_DISCUZ_UPSTREAM" && shasum -a 256 -c "$base/stock.sha256" && shasum -a 256 -c "$notice_pins") >&2
 compose=$lab/compose.yaml
 project=tsdm-native-quiet-$(openssl rand -hex 5)
 consumer=$(mktemp -d "${TMPDIR:-/tmp}/tsdm-native-quiet.XXXXXXXX")
@@ -82,9 +86,17 @@ if [ "${TSDM_NATIVE_STOCK_MODERATOR_COMMENT:-0}" = 1 ]; then
     export TSDM_NATIVE_ACCOUNT_CLEANUP_PATCH=0
     (cd "$TSDM_DISCUZ_UPSTREAM" && shasum -a 256 -c "$lab/moderator-comment.stock.sha256") >&2
 fi
+if [ "${TSDM_NATIVE_EXACT_NESTED_COMMENT:-0}" = 1 ]; then
+    test "${TSDM_NATIVE_STOCK_ACCOUNT_CLEANUP:-0}" = 1
+    export TSDM_NATIVE_STOCK_POST_COMMENT=1
+fi
 if [ "${TSDM_NATIVE_STOCK_POST_COMMENT:-0}" = 1 ]; then
     test "${TSDM_NATIVE_STOCK_ACCOUNT_CLEANUP:-0}" = 1
-    (cd "$TSDM_DISCUZ_UPSTREAM" && shasum -a 256 -c "$lab/post-comment.stock.sha256") >&2
+    comment_pins=$lab/post-comment.stock.sha256
+    if [ "${TSDM_EXACT_NESTED_PATCHED:-0}" = 1 ]; then
+        comment_pins=$lab/../../../activity/exact-nested-comment/candidate.sha256
+    fi
+    (cd "$TSDM_DISCUZ_UPSTREAM" && shasum -a 256 -c "$comment_pins") >&2
 fi
 if [ "${TSDM_NATIVE_STOCK_MENTIONS:-0}" = 1 ]; then
     test "${TSDM_NATIVE_STOCK_ACCOUNT_CLEANUP:-0}" = 1
@@ -225,6 +237,7 @@ printf '%s\n' '{"private":true,"type":"module"}' > package.json
 cp "$lab/consumer.mjs" "$lab/races.mjs" "$lab/notice-page-cases.mjs" "$lab/follow-cleanup-cases.mjs" "$lab/delnotice-cases.mjs" "$lab/delnotice-races.mjs" "$lab/call-notice-cases.mjs" "$lab/visit-comment-cases.mjs" "$lab/poke-ignore-cases.mjs" "$lab/poke-reply-cases.mjs" "$lab/poke-notice-sdk-cases.mjs" "$lab/expiry-cases.mjs" "$lab/account-cleanup-stock.mjs" "$lab/account-cleanup-races.mjs" "$base/https.mjs" .
 cp "$lab/member-clean-sdk-cases.mjs" "$lab/member-others-sdk-cases.mjs" "$lab/member-others-combined-cases.mjs" .
 cp "$lab/member-groups-live-cases.mjs" "$lab/member-restrictions-live-cases.mjs" "$lab/member-avatar-live-cases.mjs" "$lab/member-postcomments-live-cases.mjs" "$lab/member-credit-set-cases.mjs" "$lab/admin-reports-live-cases.mjs" "$lab/member-credit-reward-cases.mjs" "$lab/member-authored-posts-live-cases.mjs" .
+cp "$lab/native-exact-nested-comment-installed.mjs" .
 cp "$lab/native-post-comment-installed.mjs" "$lab/native-nested-comment-research.mjs" "$lab/native-report-roundtrip-installed.mjs" "$lab/native-single-rating-installed.mjs" "$lab/modcp-exact-recycle-installed.mjs" "$lab/modcp-post-bin-installed.mjs" "$lab/modcp-thread-bin-installed.mjs" "$lab/modcp-reports-installed.mjs" "$lab/modcp-authored-thread-installed.mjs" "$lab/modcp-pending-thread-installed.mjs" "$lab/modcp-pending-reply-installed.mjs" "$lab/modcp-registration-installed.mjs" "$lab/modcp-split-reply-installed.mjs" .
 cp "$lab/native-moderator-comment-installed.mjs" .
 cp "$lab/member-unarchive-research.mjs" .

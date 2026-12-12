@@ -1,0 +1,1779 @@
+{
+  "archiveSHA256": "796db038b06268a3899b96de3817d9f86f99ba6b14f38487a67a0c1687738c68",
+  "discuzCommit": "e5ccfa4cb134981ed7de1f7c0cd8f455224e213c",
+  "replaySHA256": {
+    "evidence/activity/exact-nested-comment/replay.sh": "fe1014ea16da07f9c75c4b0492caa47cc4b04a1282373b87d627b92d5e523720",
+    "evidence/activity/exact-nested-comment/discuz.patch": "7daacfd0e29ee059b1465e0b2e4a0b806ea8dbfa06720d699f2290c4ed6fcdfa",
+    "evidence/activity/exact-nested-comment/stock.sha256": "0a9d7a086ad2d30c9fe255712e449cf761b532015e6744550a176236e94e8629",
+    "evidence/activity/exact-nested-comment/candidate.sha256": "bc32556ecbdd06f2f5737242bdcb263e6c4ba4ce07006c6265c996fbee5d6a9f",
+    "evidence/activity/exact-nested-comment/notice-candidate.sha256": "c2424bc391cb8156b22d727682d23964b64effb3e0b4ad50553d08234f20fc3a",
+    "evidence/native-port/notice-cutoff/stock-lab/replay.sh": "05cc5482cd8e85bb188e2e34a51edfc6359de4c3fdc68b3b86d67721c8a6b291",
+    "evidence/native-port/notice-cutoff/stock-lab/consumer.mjs": "9830a3561e2858977a8a8fbb9eb123abe64fcdf153f5a183780830da3ded3dd8",
+    "evidence/native-port/notice-cutoff/stock-lab/delnotice-races.mjs": "b7dc56a1aa978194fbb944d9dc97b0a6f6086b27718312bf69aad217a1a5d215",
+    "evidence/native-port/notice-cutoff/stock-lab/account-cleanup-stock.mjs": "d63415e97a53c609e94906c81d23230d1870f7ed77efb311d772182ed46aad00",
+    "evidence/native-port/notice-cutoff/stock-lab/post-comment.stock.sha256": "563572e1b2a36b7dc042281286d387da16b8831c1703db0163bf8668c0f21724",
+    "evidence/native-port/notice-cutoff/stock-lab/poke-ignore-fixture.php": "5a84205b4b31371e6064f2153b2e38769c19e307524f6adae12ef6a87ca5300c",
+    "evidence/native-port/notice-cutoff/stock-lab/native-exact-nested-comment-installed.mjs": "76def73e823fbb8248b67ecc67d3ee164e5454ef1efb7a648b2935de952bdad3",
+    "evidence/native-port/notice-cutoff/stock-lab/native-post-comment-installed.mjs": "2a19d8bc847d89f22956ed2c626cd05ad37a6b46067c737bb3d690aeed4e47f2",
+    "evidence/native-port/notice-cutoff/stock-lab/native-nested-comment-research.mjs": "a82eaec66834b38963a20831316e949b9a057c22710b11a66dcd8ba10fac7c26"
+  },
+  "runs": {
+    "sql-only": {
+      "discuzCommit": "e5ccfa4cb134981ed7de1f7c0cd8f455224e213c",
+      "archiveSHA256": "796db038b06268a3899b96de3817d9f86f99ba6b14f38487a67a0c1687738c68",
+      "guardEnabled": false,
+      "cache": "sql-only",
+      "appAttempts": 0,
+      "sdkRequests": [
+        {
+          "memberId": "2",
+          "method": "GET",
+          "path": "/forum.php?mod=viewthread&tid=14900"
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "path": "/forum.php?mod=misc&action=commentmore&tid=14900&pid=14902&page=1&inajax=1"
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "path": "/forum.php?mod=misc&action=comment&tid=14900&pid=14902&rpid=9003&extra=&page=1&exactparent=1&infloat=yes&handlekey=comment&inajax=1&ajaxtarget=fwin_content_comment"
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "path": "/forum.php?mod=viewthread&tid=14900"
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "path": "/forum.php?mod=misc&action=commentmore&tid=14900&pid=14902&page=1&inajax=1"
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "path": "/forum.php?mod=misc&action=comment&tid=14900&pid=14902&rpid=9003&extra=&page=1&exactparent=1&infloat=yes&handlekey=comment&inajax=1&ajaxtarget=fwin_content_comment"
+        },
+        {
+          "memberId": "2",
+          "method": "POST",
+          "path": "/forum.php?mod=post&action=commentreply&comment=yes&requireparent=9003&tid=14900&pid=14902&extra=&page=1&commentsubmit=yes&infloat=yes&inajax=1",
+          "approvedParent": "9003"
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "path": "/forum.php?mod=viewthread&tid=14900"
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "path": "/forum.php?mod=misc&action=commentmore&tid=14900&pid=14902&page=2&inajax=1"
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "path": "/forum.php?mod=misc&action=comment&tid=14900&pid=14902&rpid=9002&extra=&page=2&exactparent=1&infloat=yes&handlekey=comment&inajax=1&ajaxtarget=fwin_content_comment"
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "path": "/forum.php?mod=viewthread&tid=14900"
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "path": "/forum.php?mod=misc&action=commentmore&tid=14900&pid=14902&page=2&inajax=1"
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "path": "/forum.php?mod=misc&action=comment&tid=14900&pid=14902&rpid=9002&extra=&page=2&exactparent=1&infloat=yes&handlekey=comment&inajax=1&ajaxtarget=fwin_content_comment"
+        },
+        {
+          "memberId": "2",
+          "method": "POST",
+          "path": "/forum.php?mod=post&action=commentreply&comment=yes&requireparent=9002&tid=14900&pid=14902&extra=&page=2&commentsubmit=yes&infloat=yes&inajax=1",
+          "approvedParent": "9002"
+        },
+        {
+          "memberId": "3",
+          "method": "GET",
+          "path": "/forum.php?mod=misc&action=commentmore&tid=14900&pid=14902&page=1&inajax=1"
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "path": "/forum.php?mod=viewthread&tid=14900"
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "path": "/forum.php?mod=misc&action=commentmore&tid=14900&pid=14902&page=3&inajax=1"
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "path": "/forum.php?mod=misc&action=comment&tid=14900&pid=14902&rpid=9001&extra=&page=3&exactparent=1&infloat=yes&handlekey=comment&inajax=1&ajaxtarget=fwin_content_comment"
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "path": "/forum.php?mod=viewthread&tid=14900"
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "path": "/forum.php?mod=misc&action=commentmore&tid=14900&pid=14902&page=3&inajax=1"
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "path": "/forum.php?mod=misc&action=comment&tid=14900&pid=14902&rpid=9001&extra=&page=3&exactparent=1&infloat=yes&handlekey=comment&inajax=1&ajaxtarget=fwin_content_comment"
+        },
+        {
+          "memberId": "2",
+          "method": "POST",
+          "path": "/forum.php?mod=post&action=commentreply&comment=yes&requireparent=9001&tid=14900&pid=14902&extra=&page=3&commentsubmit=yes&infloat=yes&inajax=1",
+          "approvedParent": "9001"
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "path": "/forum.php?mod=viewthread&tid=14900"
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "path": "/forum.php?mod=misc&action=commentmore&tid=14900&pid=14902&page=2&inajax=1"
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "path": "/forum.php?mod=misc&action=comment&tid=14900&pid=14902&rpid=9003&extra=&page=2&exactparent=1&infloat=yes&handlekey=comment&inajax=1&ajaxtarget=fwin_content_comment"
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "path": "/forum.php?mod=viewthread&tid=14900"
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "path": "/forum.php?mod=misc&action=commentmore&tid=14900&pid=14902&page=2&inajax=1"
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "path": "/forum.php?mod=misc&action=comment&tid=14900&pid=14902&rpid=9003&extra=&page=2&exactparent=1&infloat=yes&handlekey=comment&inajax=1&ajaxtarget=fwin_content_comment"
+        },
+        {
+          "memberId": "2",
+          "method": "POST",
+          "path": "/forum.php?mod=post&action=commentreply&comment=yes&requireparent=9003&tid=14900&pid=14902&extra=&page=2&commentsubmit=yes&infloat=yes&inajax=1",
+          "approvedParent": "9003"
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "path": "/forum.php?mod=viewthread&tid=14900"
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "path": "/forum.php?mod=misc&action=commentmore&tid=14900&pid=14902&page=3&inajax=1"
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "path": "/forum.php?mod=misc&action=comment&tid=14900&pid=14902&rpid=9002&extra=&page=3&exactparent=1&infloat=yes&handlekey=comment&inajax=1&ajaxtarget=fwin_content_comment"
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "path": "/forum.php?mod=viewthread&tid=14900"
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "path": "/forum.php?mod=misc&action=commentmore&tid=14900&pid=14902&page=3&inajax=1"
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "path": "/forum.php?mod=misc&action=comment&tid=14900&pid=14902&rpid=9002&extra=&page=3&exactparent=1&infloat=yes&handlekey=comment&inajax=1&ajaxtarget=fwin_content_comment"
+        },
+        {
+          "memberId": "2",
+          "method": "POST",
+          "path": "/forum.php?mod=post&action=commentreply&comment=yes&requireparent=9002&tid=14900&pid=14902&extra=&page=3&commentsubmit=yes&infloat=yes&inajax=1",
+          "approvedParent": "9002"
+        },
+        {
+          "memberId": "3",
+          "method": "GET",
+          "path": "/forum.php?mod=misc&action=commentmore&tid=14900&pid=14902&page=1&inajax=1"
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "path": "/forum.php?mod=viewthread&tid=14900"
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "path": "/forum.php?mod=misc&action=commentmore&tid=14900&pid=14902&page=1&inajax=1"
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "path": "/forum.php?mod=misc&action=comment&tid=14900&pid=14902&rpid=9008&extra=&page=1&exactparent=1&infloat=yes&handlekey=comment&inajax=1&ajaxtarget=fwin_content_comment"
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "path": "/forum.php?mod=viewthread&tid=14900"
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "path": "/forum.php?mod=misc&action=commentmore&tid=14900&pid=14902&page=1&inajax=1"
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "path": "/forum.php?mod=misc&action=comment&tid=14900&pid=14902&rpid=9008&extra=&page=1&exactparent=1&infloat=yes&handlekey=comment&inajax=1&ajaxtarget=fwin_content_comment"
+        },
+        {
+          "memberId": "2",
+          "method": "POST",
+          "path": "/forum.php?mod=post&action=commentreply&comment=yes&requireparent=9008&tid=14900&pid=14902&extra=&page=1&commentsubmit=yes&infloat=yes&inajax=1",
+          "approvedParent": "9008"
+        },
+        {
+          "memberId": "3",
+          "method": "GET",
+          "path": "/forum.php?mod=misc&action=commentmore&tid=14900&pid=14902&page=1&inajax=1"
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "path": "/forum.php?mod=viewthread&tid=14900"
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "path": "/forum.php?mod=misc&action=commentmore&tid=14900&pid=14902&page=1&inajax=1"
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "path": "/forum.php?mod=misc&action=comment&tid=14900&pid=14902&rpid=9009&extra=&page=1&exactparent=1&infloat=yes&handlekey=comment&inajax=1&ajaxtarget=fwin_content_comment"
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "path": "/forum.php?mod=viewthread&tid=14900"
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "path": "/forum.php?mod=misc&action=commentmore&tid=14900&pid=14902&page=1&inajax=1"
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "path": "/forum.php?mod=misc&action=comment&tid=14900&pid=14902&rpid=9009&extra=&page=1&exactparent=1&infloat=yes&handlekey=comment&inajax=1&ajaxtarget=fwin_content_comment"
+        },
+        {
+          "memberId": "2",
+          "method": "POST",
+          "path": "/forum.php?mod=post&action=commentreply&comment=yes&requireparent=9009&tid=14900&pid=14902&extra=&page=1&commentsubmit=yes&infloat=yes&inajax=1",
+          "approvedParent": "9009"
+        },
+        {
+          "memberId": "3",
+          "method": "GET",
+          "path": "/forum.php?mod=misc&action=commentmore&tid=14900&pid=14902&page=1&inajax=1"
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "path": "/forum.php?mod=viewthread&tid=14900"
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "path": "/forum.php?mod=misc&action=commentmore&tid=14900&pid=14902&page=1&inajax=1"
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "path": "/forum.php?mod=misc&action=comment&tid=14900&pid=14902&rpid=9009&extra=&page=1&exactparent=1&infloat=yes&handlekey=comment&inajax=1&ajaxtarget=fwin_content_comment"
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "path": "/forum.php?mod=viewthread&tid=14900"
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "path": "/forum.php?mod=misc&action=commentmore&tid=14900&pid=14902&page=1&inajax=1"
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "path": "/forum.php?mod=misc&action=comment&tid=14900&pid=14902&rpid=9009&extra=&page=1&exactparent=1&infloat=yes&handlekey=comment&inajax=1&ajaxtarget=fwin_content_comment"
+        },
+        {
+          "memberId": "2",
+          "method": "POST",
+          "path": "/forum.php?mod=post&action=commentreply&comment=yes&requireparent=09003&tid=14900&pid=14902&extra=&page=1&commentsubmit=yes&infloat=yes&inajax=1",
+          "approvedParent": "9009",
+          "fixture": "malformed-parent",
+          "status": 200
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "path": "/forum.php?mod=viewthread&tid=14900"
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "path": "/forum.php?mod=misc&action=commentmore&tid=14900&pid=14902&page=1&inajax=1"
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "path": "/forum.php?mod=misc&action=comment&tid=14900&pid=14902&rpid=9009&extra=&page=1&exactparent=1&infloat=yes&handlekey=comment&inajax=1&ajaxtarget=fwin_content_comment"
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "path": "/forum.php?mod=viewthread&tid=14900"
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "path": "/forum.php?mod=misc&action=commentmore&tid=14900&pid=14902&page=1&inajax=1"
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "path": "/forum.php?mod=misc&action=comment&tid=14900&pid=14902&rpid=9009&extra=&page=1&exactparent=1&infloat=yes&handlekey=comment&inajax=1&ajaxtarget=fwin_content_comment"
+        },
+        {
+          "memberId": "2",
+          "method": "POST",
+          "path": "/forum.php?mod=post&action=commentreply&comment=yes&requireparent=9011&tid=14900&pid=14902&extra=&page=1&commentsubmit=yes&infloat=yes&inajax=1",
+          "approvedParent": "9009",
+          "fixture": "cross-post-parent",
+          "status": 200
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "path": "/forum.php?mod=viewthread&tid=14900"
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "path": "/forum.php?mod=misc&action=commentmore&tid=14900&pid=14902&page=1&inajax=1"
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "path": "/forum.php?mod=misc&action=comment&tid=14900&pid=14902&rpid=9009&extra=&page=1&exactparent=1&infloat=yes&handlekey=comment&inajax=1&ajaxtarget=fwin_content_comment"
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "path": "/forum.php?mod=viewthread&tid=14900"
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "path": "/forum.php?mod=misc&action=commentmore&tid=14900&pid=14902&page=1&inajax=1"
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "path": "/forum.php?mod=misc&action=comment&tid=14900&pid=14902&rpid=9009&extra=&page=1&exactparent=1&infloat=yes&handlekey=comment&inajax=1&ajaxtarget=fwin_content_comment"
+        },
+        {
+          "memberId": "2",
+          "method": "POST",
+          "path": "/forum.php?mod=post&action=commentreply&comment=yes&requireparent=9010&tid=14900&pid=14902&extra=&page=1&commentsubmit=yes&infloat=yes&inajax=1",
+          "approvedParent": "9009",
+          "fixture": "score-aggregate-parent",
+          "status": 200
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "path": "/forum.php?mod=viewthread&tid=14900"
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "path": "/forum.php?mod=misc&action=commentmore&tid=14900&pid=14902&page=1&inajax=1"
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "path": "/forum.php?mod=misc&action=comment&tid=14900&pid=14902&rpid=9009&extra=&page=1&exactparent=1&infloat=yes&handlekey=comment&inajax=1&ajaxtarget=fwin_content_comment"
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "path": "/forum.php?mod=viewthread&tid=14900"
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "path": "/forum.php?mod=misc&action=commentmore&tid=14900&pid=14902&page=1&inajax=1"
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "path": "/forum.php?mod=misc&action=comment&tid=14900&pid=14902&rpid=9009&extra=&page=1&exactparent=1&infloat=yes&handlekey=comment&inajax=1&ajaxtarget=fwin_content_comment"
+        },
+        {
+          "memberId": "2",
+          "method": "POST",
+          "path": "/forum.php?mod=post&action=commentreply&comment=yes&requireparent=9009&tid=14900&pid=14902&extra=&page=1&commentsubmit=yes&infloat=yes&inajax=1",
+          "approvedParent": "9009",
+          "fixture": "database-disconnected",
+          "status": 503
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "path": "/forum.php?mod=viewthread&tid=14900"
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "path": "/forum.php?mod=misc&action=commentmore&tid=14900&pid=14902&page=1&inajax=1"
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "path": "/forum.php?mod=misc&action=comment&tid=14900&pid=14902&rpid=9009&extra=&page=1&exactparent=1&infloat=yes&handlekey=comment&inajax=1&ajaxtarget=fwin_content_comment"
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "path": "/forum.php?mod=viewthread&tid=14900"
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "path": "/forum.php?mod=misc&action=commentmore&tid=14900&pid=14902&page=1&inajax=1"
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "path": "/forum.php?mod=misc&action=comment&tid=14900&pid=14902&rpid=9009&extra=&page=1&exactparent=1&infloat=yes&handlekey=comment&inajax=1&ajaxtarget=fwin_content_comment"
+        },
+        {
+          "memberId": "2",
+          "method": "POST",
+          "path": "/forum.php?mod=post&action=commentreply&comment=yes&requireparent=9009&tid=14900&pid=14902&extra=&page=1&commentsubmit=yes&infloat=yes&inajax=1",
+          "approvedParent": "9009",
+          "fixture": "completed-response-lost",
+          "status": 200
+        },
+        {
+          "memberId": "3",
+          "method": "GET",
+          "path": "/forum.php?mod=misc&action=commentmore&tid=14900&pid=14902&page=1&inajax=1"
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "path": "/forum.php?mod=viewthread&tid=14900"
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "path": "/forum.php?mod=misc&action=commentmore&tid=14900&pid=14902&page=1&inajax=1"
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "path": "/forum.php?mod=misc&action=comment&tid=14900&pid=14902&rpid=9012&extra=&page=1&exactparent=1&infloat=yes&handlekey=comment&inajax=1&ajaxtarget=fwin_content_comment"
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "path": "/forum.php?mod=viewthread&tid=14900"
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "path": "/forum.php?mod=misc&action=commentmore&tid=14900&pid=14902&page=1&inajax=1"
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "path": "/forum.php?mod=misc&action=comment&tid=14900&pid=14902&rpid=9012&extra=&page=1&exactparent=1&infloat=yes&handlekey=comment&inajax=1&ajaxtarget=fwin_content_comment"
+        },
+        {
+          "memberId": "2",
+          "method": "POST",
+          "path": "/forum.php?mod=post&action=commentreply&comment=yes&requireparent=9012&tid=14900&pid=14902&extra=&page=1&commentsubmit=yes&infloat=yes&inajax=1",
+          "approvedParent": "9012",
+          "fixture": "post-insert-effects-failed",
+          "status": 503
+        },
+        {
+          "memberId": "3",
+          "method": "GET",
+          "path": "/forum.php?mod=misc&action=commentmore&tid=14900&pid=14902&page=1&inajax=1"
+        }
+      ],
+      "nativeOnlyRequests": 97,
+      "exactParentReadback": [
+        {
+          "id": "9004",
+          "parentCommentId": "9003"
+        },
+        {
+          "id": "9005",
+          "parentCommentId": "9002"
+        }
+      ],
+      "concurrentDeletionCommittedFirstRefusedWithoutMutation": true,
+      "mismatchedReceiptUncertainOnce": true,
+      "exactRowsSurvivedLegacyPostDeletion": true,
+      "lockObservation": {
+        "child": {
+          "id": "9008",
+          "parentCommentId": "9002"
+        },
+        "writerWaitedAtInsert": true,
+        "deletionWaitedOnParent": true,
+        "distinctConnections": true
+      },
+      "scoredNestedParent": {
+        "id": "9009",
+        "parentCommentId": "9008"
+      },
+      "scoredChildDistinguishedFromAggregate": true,
+      "disabledAtDispatchRefused": true,
+      "parentMetadataAbsentWithoutMarker": true,
+      "invalidParentsRefusedWithoutMutation": true,
+      "databaseDisconnectBeforeInsertUncertainWithoutEffects": true,
+      "lostResponseUncertainOnce": true,
+      "lostChildReadback": {
+        "id": "9012",
+        "parentCommentId": "9009"
+      },
+      "partialEffectReadback": {
+        "id": "9013",
+        "parentCommentId": "9012",
+        "stockEffectsUnchanged": true
+      }
+    },
+    "redis": {
+      "discuzCommit": "e5ccfa4cb134981ed7de1f7c0cd8f455224e213c",
+      "archiveSHA256": "796db038b06268a3899b96de3817d9f86f99ba6b14f38487a67a0c1687738c68",
+      "guardEnabled": true,
+      "cache": "redis",
+      "appAttempts": 0,
+      "sdkRequests": [
+        {
+          "memberId": "2",
+          "method": "GET",
+          "path": "/forum.php?mod=viewthread&tid=14900"
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "path": "/forum.php?mod=misc&action=commentmore&tid=14900&pid=14902&page=1&inajax=1"
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "path": "/forum.php?mod=misc&action=comment&tid=14900&pid=14902&rpid=9003&extra=&page=1&exactparent=1&infloat=yes&handlekey=comment&inajax=1&ajaxtarget=fwin_content_comment"
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "path": "/forum.php?mod=viewthread&tid=14900"
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "path": "/forum.php?mod=misc&action=commentmore&tid=14900&pid=14902&page=1&inajax=1"
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "path": "/forum.php?mod=misc&action=comment&tid=14900&pid=14902&rpid=9003&extra=&page=1&exactparent=1&infloat=yes&handlekey=comment&inajax=1&ajaxtarget=fwin_content_comment"
+        },
+        {
+          "memberId": "2",
+          "method": "POST",
+          "path": "/forum.php?mod=post&action=commentreply&comment=yes&requireparent=9003&tid=14900&pid=14902&extra=&page=1&commentsubmit=yes&infloat=yes&inajax=1",
+          "approvedParent": "9003"
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "path": "/forum.php?mod=viewthread&tid=14900"
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "path": "/forum.php?mod=misc&action=commentmore&tid=14900&pid=14902&page=2&inajax=1"
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "path": "/forum.php?mod=misc&action=comment&tid=14900&pid=14902&rpid=9002&extra=&page=2&exactparent=1&infloat=yes&handlekey=comment&inajax=1&ajaxtarget=fwin_content_comment"
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "path": "/forum.php?mod=viewthread&tid=14900"
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "path": "/forum.php?mod=misc&action=commentmore&tid=14900&pid=14902&page=2&inajax=1"
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "path": "/forum.php?mod=misc&action=comment&tid=14900&pid=14902&rpid=9002&extra=&page=2&exactparent=1&infloat=yes&handlekey=comment&inajax=1&ajaxtarget=fwin_content_comment"
+        },
+        {
+          "memberId": "2",
+          "method": "POST",
+          "path": "/forum.php?mod=post&action=commentreply&comment=yes&requireparent=9002&tid=14900&pid=14902&extra=&page=2&commentsubmit=yes&infloat=yes&inajax=1",
+          "approvedParent": "9002"
+        },
+        {
+          "memberId": "3",
+          "method": "GET",
+          "path": "/forum.php?mod=misc&action=commentmore&tid=14900&pid=14902&page=1&inajax=1"
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "path": "/forum.php?mod=viewthread&tid=14900"
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "path": "/forum.php?mod=misc&action=commentmore&tid=14900&pid=14902&page=3&inajax=1"
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "path": "/forum.php?mod=misc&action=comment&tid=14900&pid=14902&rpid=9001&extra=&page=3&exactparent=1&infloat=yes&handlekey=comment&inajax=1&ajaxtarget=fwin_content_comment"
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "path": "/forum.php?mod=viewthread&tid=14900"
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "path": "/forum.php?mod=misc&action=commentmore&tid=14900&pid=14902&page=3&inajax=1"
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "path": "/forum.php?mod=misc&action=comment&tid=14900&pid=14902&rpid=9001&extra=&page=3&exactparent=1&infloat=yes&handlekey=comment&inajax=1&ajaxtarget=fwin_content_comment"
+        },
+        {
+          "memberId": "2",
+          "method": "POST",
+          "path": "/forum.php?mod=post&action=commentreply&comment=yes&requireparent=9001&tid=14900&pid=14902&extra=&page=3&commentsubmit=yes&infloat=yes&inajax=1",
+          "approvedParent": "9001"
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "path": "/forum.php?mod=viewthread&tid=14900"
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "path": "/forum.php?mod=misc&action=commentmore&tid=14900&pid=14902&page=2&inajax=1"
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "path": "/forum.php?mod=misc&action=comment&tid=14900&pid=14902&rpid=9003&extra=&page=2&exactparent=1&infloat=yes&handlekey=comment&inajax=1&ajaxtarget=fwin_content_comment"
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "path": "/forum.php?mod=viewthread&tid=14900"
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "path": "/forum.php?mod=misc&action=commentmore&tid=14900&pid=14902&page=2&inajax=1"
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "path": "/forum.php?mod=misc&action=comment&tid=14900&pid=14902&rpid=9003&extra=&page=2&exactparent=1&infloat=yes&handlekey=comment&inajax=1&ajaxtarget=fwin_content_comment"
+        },
+        {
+          "memberId": "2",
+          "method": "POST",
+          "path": "/forum.php?mod=post&action=commentreply&comment=yes&requireparent=9003&tid=14900&pid=14902&extra=&page=2&commentsubmit=yes&infloat=yes&inajax=1",
+          "approvedParent": "9003"
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "path": "/forum.php?mod=viewthread&tid=14900"
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "path": "/forum.php?mod=misc&action=commentmore&tid=14900&pid=14902&page=3&inajax=1"
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "path": "/forum.php?mod=misc&action=comment&tid=14900&pid=14902&rpid=9002&extra=&page=3&exactparent=1&infloat=yes&handlekey=comment&inajax=1&ajaxtarget=fwin_content_comment"
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "path": "/forum.php?mod=viewthread&tid=14900"
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "path": "/forum.php?mod=misc&action=commentmore&tid=14900&pid=14902&page=3&inajax=1"
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "path": "/forum.php?mod=misc&action=comment&tid=14900&pid=14902&rpid=9002&extra=&page=3&exactparent=1&infloat=yes&handlekey=comment&inajax=1&ajaxtarget=fwin_content_comment"
+        },
+        {
+          "memberId": "2",
+          "method": "POST",
+          "path": "/forum.php?mod=post&action=commentreply&comment=yes&requireparent=9002&tid=14900&pid=14902&extra=&page=3&commentsubmit=yes&infloat=yes&inajax=1",
+          "approvedParent": "9002"
+        },
+        {
+          "memberId": "3",
+          "method": "GET",
+          "path": "/forum.php?mod=misc&action=commentmore&tid=14900&pid=14902&page=1&inajax=1"
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "path": "/forum.php?mod=viewthread&tid=14900"
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "path": "/forum.php?mod=misc&action=commentmore&tid=14900&pid=14902&page=1&inajax=1"
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "path": "/forum.php?mod=misc&action=comment&tid=14900&pid=14902&rpid=9008&extra=&page=1&exactparent=1&infloat=yes&handlekey=comment&inajax=1&ajaxtarget=fwin_content_comment"
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "path": "/forum.php?mod=viewthread&tid=14900"
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "path": "/forum.php?mod=misc&action=commentmore&tid=14900&pid=14902&page=1&inajax=1"
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "path": "/forum.php?mod=misc&action=comment&tid=14900&pid=14902&rpid=9008&extra=&page=1&exactparent=1&infloat=yes&handlekey=comment&inajax=1&ajaxtarget=fwin_content_comment"
+        },
+        {
+          "memberId": "2",
+          "method": "POST",
+          "path": "/forum.php?mod=post&action=commentreply&comment=yes&requireparent=9008&tid=14900&pid=14902&extra=&page=1&commentsubmit=yes&infloat=yes&inajax=1",
+          "approvedParent": "9008"
+        },
+        {
+          "memberId": "3",
+          "method": "GET",
+          "path": "/forum.php?mod=misc&action=commentmore&tid=14900&pid=14902&page=1&inajax=1"
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "path": "/forum.php?mod=viewthread&tid=14900"
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "path": "/forum.php?mod=misc&action=commentmore&tid=14900&pid=14902&page=1&inajax=1"
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "path": "/forum.php?mod=misc&action=comment&tid=14900&pid=14902&rpid=9009&extra=&page=1&exactparent=1&infloat=yes&handlekey=comment&inajax=1&ajaxtarget=fwin_content_comment"
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "path": "/forum.php?mod=viewthread&tid=14900"
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "path": "/forum.php?mod=misc&action=commentmore&tid=14900&pid=14902&page=1&inajax=1"
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "path": "/forum.php?mod=misc&action=comment&tid=14900&pid=14902&rpid=9009&extra=&page=1&exactparent=1&infloat=yes&handlekey=comment&inajax=1&ajaxtarget=fwin_content_comment"
+        },
+        {
+          "memberId": "2",
+          "method": "POST",
+          "path": "/forum.php?mod=post&action=commentreply&comment=yes&requireparent=9009&tid=14900&pid=14902&extra=&page=1&commentsubmit=yes&infloat=yes&inajax=1",
+          "approvedParent": "9009"
+        },
+        {
+          "memberId": "3",
+          "method": "GET",
+          "path": "/forum.php?mod=misc&action=commentmore&tid=14900&pid=14902&page=1&inajax=1"
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "path": "/forum.php?mod=viewthread&tid=14900"
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "path": "/forum.php?mod=misc&action=commentmore&tid=14900&pid=14902&page=1&inajax=1"
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "path": "/forum.php?mod=misc&action=comment&tid=14900&pid=14902&rpid=9009&extra=&page=1&exactparent=1&infloat=yes&handlekey=comment&inajax=1&ajaxtarget=fwin_content_comment"
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "path": "/forum.php?mod=viewthread&tid=14900"
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "path": "/forum.php?mod=misc&action=commentmore&tid=14900&pid=14902&page=1&inajax=1"
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "path": "/forum.php?mod=misc&action=comment&tid=14900&pid=14902&rpid=9009&extra=&page=1&exactparent=1&infloat=yes&handlekey=comment&inajax=1&ajaxtarget=fwin_content_comment"
+        },
+        {
+          "memberId": "2",
+          "method": "POST",
+          "path": "/forum.php?mod=post&action=commentreply&comment=yes&requireparent=09003&tid=14900&pid=14902&extra=&page=1&commentsubmit=yes&infloat=yes&inajax=1",
+          "approvedParent": "9009",
+          "fixture": "malformed-parent",
+          "status": 200
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "path": "/forum.php?mod=viewthread&tid=14900"
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "path": "/forum.php?mod=misc&action=commentmore&tid=14900&pid=14902&page=1&inajax=1"
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "path": "/forum.php?mod=misc&action=comment&tid=14900&pid=14902&rpid=9009&extra=&page=1&exactparent=1&infloat=yes&handlekey=comment&inajax=1&ajaxtarget=fwin_content_comment"
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "path": "/forum.php?mod=viewthread&tid=14900"
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "path": "/forum.php?mod=misc&action=commentmore&tid=14900&pid=14902&page=1&inajax=1"
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "path": "/forum.php?mod=misc&action=comment&tid=14900&pid=14902&rpid=9009&extra=&page=1&exactparent=1&infloat=yes&handlekey=comment&inajax=1&ajaxtarget=fwin_content_comment"
+        },
+        {
+          "memberId": "2",
+          "method": "POST",
+          "path": "/forum.php?mod=post&action=commentreply&comment=yes&requireparent=9011&tid=14900&pid=14902&extra=&page=1&commentsubmit=yes&infloat=yes&inajax=1",
+          "approvedParent": "9009",
+          "fixture": "cross-post-parent",
+          "status": 200
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "path": "/forum.php?mod=viewthread&tid=14900"
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "path": "/forum.php?mod=misc&action=commentmore&tid=14900&pid=14902&page=1&inajax=1"
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "path": "/forum.php?mod=misc&action=comment&tid=14900&pid=14902&rpid=9009&extra=&page=1&exactparent=1&infloat=yes&handlekey=comment&inajax=1&ajaxtarget=fwin_content_comment"
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "path": "/forum.php?mod=viewthread&tid=14900"
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "path": "/forum.php?mod=misc&action=commentmore&tid=14900&pid=14902&page=1&inajax=1"
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "path": "/forum.php?mod=misc&action=comment&tid=14900&pid=14902&rpid=9009&extra=&page=1&exactparent=1&infloat=yes&handlekey=comment&inajax=1&ajaxtarget=fwin_content_comment"
+        },
+        {
+          "memberId": "2",
+          "method": "POST",
+          "path": "/forum.php?mod=post&action=commentreply&comment=yes&requireparent=9010&tid=14900&pid=14902&extra=&page=1&commentsubmit=yes&infloat=yes&inajax=1",
+          "approvedParent": "9009",
+          "fixture": "score-aggregate-parent",
+          "status": 200
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "path": "/forum.php?mod=viewthread&tid=14900"
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "path": "/forum.php?mod=misc&action=commentmore&tid=14900&pid=14902&page=1&inajax=1"
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "path": "/forum.php?mod=misc&action=comment&tid=14900&pid=14902&rpid=9009&extra=&page=1&exactparent=1&infloat=yes&handlekey=comment&inajax=1&ajaxtarget=fwin_content_comment"
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "path": "/forum.php?mod=viewthread&tid=14900"
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "path": "/forum.php?mod=misc&action=commentmore&tid=14900&pid=14902&page=1&inajax=1"
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "path": "/forum.php?mod=misc&action=comment&tid=14900&pid=14902&rpid=9009&extra=&page=1&exactparent=1&infloat=yes&handlekey=comment&inajax=1&ajaxtarget=fwin_content_comment"
+        },
+        {
+          "memberId": "2",
+          "method": "POST",
+          "path": "/forum.php?mod=post&action=commentreply&comment=yes&requireparent=9009&tid=14900&pid=14902&extra=&page=1&commentsubmit=yes&infloat=yes&inajax=1",
+          "approvedParent": "9009",
+          "fixture": "database-disconnected",
+          "status": 503
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "path": "/forum.php?mod=viewthread&tid=14900"
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "path": "/forum.php?mod=misc&action=commentmore&tid=14900&pid=14902&page=1&inajax=1"
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "path": "/forum.php?mod=misc&action=comment&tid=14900&pid=14902&rpid=9009&extra=&page=1&exactparent=1&infloat=yes&handlekey=comment&inajax=1&ajaxtarget=fwin_content_comment"
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "path": "/forum.php?mod=viewthread&tid=14900"
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "path": "/forum.php?mod=misc&action=commentmore&tid=14900&pid=14902&page=1&inajax=1"
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "path": "/forum.php?mod=misc&action=comment&tid=14900&pid=14902&rpid=9009&extra=&page=1&exactparent=1&infloat=yes&handlekey=comment&inajax=1&ajaxtarget=fwin_content_comment"
+        },
+        {
+          "memberId": "2",
+          "method": "POST",
+          "path": "/forum.php?mod=post&action=commentreply&comment=yes&requireparent=9009&tid=14900&pid=14902&extra=&page=1&commentsubmit=yes&infloat=yes&inajax=1",
+          "approvedParent": "9009",
+          "fixture": "completed-response-lost",
+          "status": 200
+        },
+        {
+          "memberId": "3",
+          "method": "GET",
+          "path": "/forum.php?mod=misc&action=commentmore&tid=14900&pid=14902&page=1&inajax=1"
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "path": "/forum.php?mod=viewthread&tid=14900"
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "path": "/forum.php?mod=misc&action=commentmore&tid=14900&pid=14902&page=1&inajax=1"
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "path": "/forum.php?mod=misc&action=comment&tid=14900&pid=14902&rpid=9012&extra=&page=1&exactparent=1&infloat=yes&handlekey=comment&inajax=1&ajaxtarget=fwin_content_comment"
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "path": "/forum.php?mod=viewthread&tid=14900"
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "path": "/forum.php?mod=misc&action=commentmore&tid=14900&pid=14902&page=1&inajax=1"
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "path": "/forum.php?mod=misc&action=comment&tid=14900&pid=14902&rpid=9012&extra=&page=1&exactparent=1&infloat=yes&handlekey=comment&inajax=1&ajaxtarget=fwin_content_comment"
+        },
+        {
+          "memberId": "2",
+          "method": "POST",
+          "path": "/forum.php?mod=post&action=commentreply&comment=yes&requireparent=9012&tid=14900&pid=14902&extra=&page=1&commentsubmit=yes&infloat=yes&inajax=1",
+          "approvedParent": "9012",
+          "fixture": "post-insert-effects-failed",
+          "status": 503
+        },
+        {
+          "memberId": "3",
+          "method": "GET",
+          "path": "/forum.php?mod=misc&action=commentmore&tid=14900&pid=14902&page=1&inajax=1"
+        }
+      ],
+      "nativeOnlyRequests": 97,
+      "exactParentReadback": [
+        {
+          "id": "9004",
+          "parentCommentId": "9003"
+        },
+        {
+          "id": "9005",
+          "parentCommentId": "9002"
+        }
+      ],
+      "concurrentDeletionCommittedFirstRefusedWithoutMutation": true,
+      "mismatchedReceiptUncertainOnce": true,
+      "exactRowsSurvivedLegacyPostDeletion": true,
+      "lockObservation": {
+        "child": {
+          "id": "9008",
+          "parentCommentId": "9002"
+        },
+        "writerWaitedAtInsert": true,
+        "deletionWaitedOnParent": true,
+        "distinctConnections": true
+      },
+      "scoredNestedParent": {
+        "id": "9009",
+        "parentCommentId": "9008"
+      },
+      "scoredChildDistinguishedFromAggregate": true,
+      "disabledAtDispatchRefused": true,
+      "parentMetadataAbsentWithoutMarker": true,
+      "invalidParentsRefusedWithoutMutation": true,
+      "databaseDisconnectBeforeInsertUncertainWithoutEffects": true,
+      "lostResponseUncertainOnce": true,
+      "lostChildReadback": {
+        "id": "9012",
+        "parentCommentId": "9009"
+      },
+      "partialEffectReadback": {
+        "id": "9013",
+        "parentCommentId": "9012",
+        "stockEffectsUnchanged": true
+      }
+    }
+  },
+  "stockControls": {
+    "sql-only": {
+      "handoff": [
+        {
+          "memberId": "2",
+          "method": "GET",
+          "path": "/forum.php?mod=viewthread&tid=14900"
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "path": "/forum.php?mod=misc&action=commentmore&tid=14900&pid=14902&page=1&inajax=1"
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "path": "/forum.php?mod=misc&action=comment&tid=14900&pid=14902&rpid=9003&extra=&page=1&exactparent=1&infloat=yes&handlekey=comment&inajax=1&ajaxtarget=fwin_content_comment"
+        }
+      ],
+      "nested": {
+        "trace": [
+          {
+            "reader": "member",
+            "method": "GET",
+            "route": "/forum.php?mod=viewthread&tid=14900",
+            "status": 200
+          },
+          {
+            "reader": "member",
+            "method": "GET",
+            "route": "/forum.php?mod=misc&action=commentmore&tid=14900&pid=14902&page=1&inajax=1",
+            "status": 200
+          },
+          {
+            "reader": "member",
+            "method": "GET",
+            "route": "/forum.php?mod=misc&action=comment&tid=14900&pid=14902&rpid=9003&extra=&page=1&inajax=1&infloat=yes&handlekey=comment&ajaxtarget=fwin_content_comment",
+            "status": 200
+          },
+          {
+            "reader": "member",
+            "method": "POST",
+            "route": "/forum.php?mod=post&action=reply&comment=yes&tid=14900&pid=14902&extra=&page=1&commentsubmit=yes&infloat=yes&inajax=1",
+            "status": 200
+          },
+          {
+            "reader": "member",
+            "method": "GET",
+            "route": "/forum.php?mod=misc&action=commentmore&tid=14900&pid=14902&page=2&inajax=1",
+            "status": 200
+          },
+          {
+            "reader": "member",
+            "method": "GET",
+            "route": "/forum.php?mod=misc&action=comment&tid=14900&pid=14902&rpid=9002&extra=&page=2&inajax=1&infloat=yes&handlekey=comment&ajaxtarget=fwin_content_comment",
+            "status": 200
+          },
+          {
+            "reader": "member",
+            "method": "POST",
+            "route": "/forum.php?mod=post&action=reply&comment=yes&tid=14900&pid=14902&extra=&page=2&commentsubmit=yes&infloat=yes&inajax=1",
+            "status": 200
+          },
+          {
+            "reader": "installed-reader",
+            "method": "GET",
+            "route": "/forum.php?mod=misc&action=commentmore&tid=14900&pid=14902&page=1&inajax=1",
+            "status": 200
+          },
+          {
+            "reader": "independent-browser",
+            "method": "GET",
+            "route": "/forum.php?mod=misc&action=commentmore&tid=14900&pid=14902&page=1&inajax=1",
+            "status": 200
+          },
+          {
+            "reader": "member",
+            "method": "GET",
+            "route": "/forum.php?mod=misc&action=commentmore&tid=14900&pid=14902&page=3&inajax=1",
+            "status": 200
+          },
+          {
+            "reader": "member",
+            "method": "GET",
+            "route": "/forum.php?mod=misc&action=comment&tid=14900&pid=14902&rpid=9001&extra=&page=3&inajax=1&infloat=yes&handlekey=comment&ajaxtarget=fwin_content_comment",
+            "status": 200
+          },
+          {
+            "reader": "member",
+            "method": "POST",
+            "route": "/forum.php?mod=post&action=reply&comment=yes&tid=14900&pid=14902&extra=&page=3&commentsubmit=yes&infloat=yes&inajax=1",
+            "status": 200
+          },
+          {
+            "reader": "installed-reader",
+            "method": "GET",
+            "route": "/forum.php?mod=misc&action=commentmore&tid=14900&pid=14902&page=1&inajax=1",
+            "status": 200
+          }
+        ],
+        "storedEdges": [
+          {
+            "id": "9004",
+            "tid": 14900,
+            "pid": 14902,
+            "rpid": 9003,
+            "authorid": 2,
+            "comment": "Disposable nested comments with an identical visible reply"
+          },
+          {
+            "id": "9005",
+            "tid": 14900,
+            "pid": 14902,
+            "rpid": 9002,
+            "authorid": 2,
+            "comment": "Disposable nested comments with an identical visible reply"
+          },
+          {
+            "id": "9006",
+            "tid": 14900,
+            "pid": 14902,
+            "rpid": 0,
+            "authorid": 2,
+            "comment": "Disposable reply to a retired comment"
+          }
+        ]
+      },
+      "topLevel": {
+        "trace": [
+          {
+            "memberId": "2",
+            "method": "GET",
+            "route": "/forum.php?mod=viewthread&tid=14900",
+            "status": 200
+          },
+          {
+            "memberId": "2",
+            "method": "GET",
+            "route": "/forum.php?mod=misc&action=comment&tid=14900&pid=14902&extra=&page=1&infloat=yes&handlekey=comment&inajax=1&ajaxtarget=fwin_content_comment",
+            "status": 200
+          },
+          {
+            "memberId": "2",
+            "method": "GET",
+            "route": "/forum.php?mod=viewthread&tid=14900",
+            "status": 200
+          },
+          {
+            "memberId": "2",
+            "method": "GET",
+            "route": "/forum.php?mod=misc&action=comment&tid=14900&pid=14902&extra=&page=1&infloat=yes&handlekey=comment&inajax=1&ajaxtarget=fwin_content_comment",
+            "status": 200
+          },
+          {
+            "memberId": "3",
+            "method": "GET",
+            "route": "/forum.php?mod=misc&action=commentmore&tid=14900&pid=14902&page=1&inajax=1",
+            "status": 200
+          },
+          {
+            "memberId": "3",
+            "method": "GET",
+            "route": "/forum.php?mod=misc&action=commentmore&tid=14900&pid=14902&page=2&inajax=1",
+            "status": 200
+          },
+          {
+            "memberId": "1",
+            "method": "GET",
+            "route": "/forum.php?mod=misc&action=commentmore&tid=14900&pid=14902&page=1&inajax=1",
+            "status": 200
+          },
+          {
+            "memberId": "3",
+            "method": "GET",
+            "route": "/forum.php?mod=misc&action=commentmore&tid=14900&pid=14903&page=1&inajax=1",
+            "status": 200
+          },
+          {
+            "memberId": "3",
+            "method": "GET",
+            "route": "/forum.php?mod=misc&action=commentmore&tid=14900&pid=14902&page=1&inajax=1",
+            "status": 200
+          },
+          {
+            "memberId": "2",
+            "method": "GET",
+            "route": "/forum.php?mod=viewthread&tid=14900",
+            "status": 200
+          },
+          {
+            "memberId": "2",
+            "method": "GET",
+            "route": "/forum.php?mod=misc&action=comment&tid=14900&pid=14902&extra=&page=1&infloat=yes&handlekey=comment&inajax=1&ajaxtarget=fwin_content_comment",
+            "status": 200
+          },
+          {
+            "memberId": "2",
+            "method": "GET",
+            "route": "/forum.php?mod=viewthread&tid=14900",
+            "status": 200
+          },
+          {
+            "memberId": "2",
+            "method": "GET",
+            "route": "/forum.php?mod=misc&action=comment&tid=14900&pid=14902&extra=&page=1&infloat=yes&handlekey=comment&inajax=1&ajaxtarget=fwin_content_comment",
+            "status": 200
+          },
+          {
+            "memberId": "2",
+            "method": "POST",
+            "route": "/forum.php?mod=post&action=reply&comment=yes&tid=14900&pid=14902&extra=&page=1&commentsubmit=yes&infloat=yes&inajax=1",
+            "status": 200
+          },
+          {
+            "memberId": "3",
+            "method": "GET",
+            "route": "/forum.php?mod=misc&action=commentmore&tid=14900&pid=14902&page=1&inajax=1",
+            "status": 200
+          },
+          {
+            "memberId": "2",
+            "method": "GET",
+            "route": "/forum.php?mod=viewthread&tid=14900",
+            "status": 200
+          },
+          {
+            "memberId": "2",
+            "method": "GET",
+            "route": "/forum.php?mod=misc&action=comment&tid=14900&pid=14902&extra=&page=1&infloat=yes&handlekey=comment&inajax=1&ajaxtarget=fwin_content_comment",
+            "status": 200
+          },
+          {
+            "memberId": "2",
+            "method": "GET",
+            "route": "/forum.php?mod=viewthread&tid=14900",
+            "status": 200
+          },
+          {
+            "memberId": "2",
+            "method": "GET",
+            "route": "/forum.php?mod=misc&action=comment&tid=14900&pid=14902&extra=&page=1&infloat=yes&handlekey=comment&inajax=1&ajaxtarget=fwin_content_comment",
+            "status": 200
+          },
+          {
+            "memberId": "2",
+            "method": "POST",
+            "route": "/forum.php?mod=post&action=reply&comment=yes&tid=14900&pid=14902&extra=&page=1&commentsubmit=yes&infloat=yes&inajax=1",
+            "status": 200
+          },
+          {
+            "memberId": "3",
+            "method": "GET",
+            "route": "/forum.php?mod=misc&action=commentmore&tid=14900&pid=14902&page=1&inajax=1",
+            "status": 200
+          },
+          {
+            "memberId": "3",
+            "method": "GET",
+            "route": "/forum.php?mod=misc&action=commentmore&tid=14900&pid=14902&page=2&inajax=1",
+            "status": 200
+          },
+          {
+            "memberId": "3",
+            "method": "GET",
+            "route": "/forum.php?mod=misc&action=commentmore&tid=14900&pid=14902&page=3&inajax=1",
+            "status": 200
+          },
+          {
+            "memberId": "3",
+            "method": "GET",
+            "route": "/forum.php?mod=misc&action=commentmore&tid=14900&pid=14903&page=1&inajax=1",
+            "status": 200
+          },
+          {
+            "memberId": "2",
+            "method": "GET",
+            "route": "/forum.php?mod=viewthread&tid=14900",
+            "status": 200
+          },
+          {
+            "memberId": "2",
+            "method": "GET",
+            "route": "/forum.php?mod=misc&action=comment&tid=14900&pid=14902&extra=&page=1&infloat=yes&handlekey=comment&inajax=1&ajaxtarget=fwin_content_comment",
+            "status": 200
+          },
+          {
+            "memberId": "2",
+            "method": "GET",
+            "route": "/forum.php?mod=viewthread&tid=14900",
+            "status": 200
+          },
+          {
+            "memberId": "2",
+            "method": "GET",
+            "route": "/forum.php?mod=misc&action=comment&tid=14900&pid=14902&extra=&page=1&infloat=yes&handlekey=comment&inajax=1&ajaxtarget=fwin_content_comment",
+            "status": 200
+          },
+          {
+            "memberId": "2",
+            "method": "POST",
+            "route": "/forum.php?mod=post&action=reply&comment=yes&tid=14900&pid=14902&extra=&page=1&commentsubmit=yes&infloat=yes&inajax=1",
+            "status": 200
+          },
+          {
+            "memberId": "3",
+            "method": "GET",
+            "route": "/forum.php?mod=misc&action=commentmore&tid=14900&pid=14902&page=1&inajax=1",
+            "status": 200
+          }
+        ],
+        "appAttempts": 0
+      }
+    },
+    "redis": {
+      "handoff": [
+        {
+          "memberId": "2",
+          "method": "GET",
+          "path": "/forum.php?mod=viewthread&tid=14900"
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "path": "/forum.php?mod=misc&action=commentmore&tid=14900&pid=14902&page=1&inajax=1"
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "path": "/forum.php?mod=misc&action=comment&tid=14900&pid=14902&rpid=9003&extra=&page=1&exactparent=1&infloat=yes&handlekey=comment&inajax=1&ajaxtarget=fwin_content_comment"
+        }
+      ],
+      "nested": {
+        "trace": [
+          {
+            "reader": "member",
+            "method": "GET",
+            "route": "/forum.php?mod=viewthread&tid=14900",
+            "status": 200
+          },
+          {
+            "reader": "member",
+            "method": "GET",
+            "route": "/forum.php?mod=misc&action=commentmore&tid=14900&pid=14902&page=1&inajax=1",
+            "status": 200
+          },
+          {
+            "reader": "member",
+            "method": "GET",
+            "route": "/forum.php?mod=misc&action=comment&tid=14900&pid=14902&rpid=9003&extra=&page=1&inajax=1&infloat=yes&handlekey=comment&ajaxtarget=fwin_content_comment",
+            "status": 200
+          },
+          {
+            "reader": "member",
+            "method": "POST",
+            "route": "/forum.php?mod=post&action=reply&comment=yes&tid=14900&pid=14902&extra=&page=1&commentsubmit=yes&infloat=yes&inajax=1",
+            "status": 200
+          },
+          {
+            "reader": "member",
+            "method": "GET",
+            "route": "/forum.php?mod=misc&action=commentmore&tid=14900&pid=14902&page=2&inajax=1",
+            "status": 200
+          },
+          {
+            "reader": "member",
+            "method": "GET",
+            "route": "/forum.php?mod=misc&action=comment&tid=14900&pid=14902&rpid=9002&extra=&page=2&inajax=1&infloat=yes&handlekey=comment&ajaxtarget=fwin_content_comment",
+            "status": 200
+          },
+          {
+            "reader": "member",
+            "method": "POST",
+            "route": "/forum.php?mod=post&action=reply&comment=yes&tid=14900&pid=14902&extra=&page=2&commentsubmit=yes&infloat=yes&inajax=1",
+            "status": 200
+          },
+          {
+            "reader": "installed-reader",
+            "method": "GET",
+            "route": "/forum.php?mod=misc&action=commentmore&tid=14900&pid=14902&page=1&inajax=1",
+            "status": 200
+          },
+          {
+            "reader": "independent-browser",
+            "method": "GET",
+            "route": "/forum.php?mod=misc&action=commentmore&tid=14900&pid=14902&page=1&inajax=1",
+            "status": 200
+          },
+          {
+            "reader": "member",
+            "method": "GET",
+            "route": "/forum.php?mod=misc&action=commentmore&tid=14900&pid=14902&page=3&inajax=1",
+            "status": 200
+          },
+          {
+            "reader": "member",
+            "method": "GET",
+            "route": "/forum.php?mod=misc&action=comment&tid=14900&pid=14902&rpid=9001&extra=&page=3&inajax=1&infloat=yes&handlekey=comment&ajaxtarget=fwin_content_comment",
+            "status": 200
+          },
+          {
+            "reader": "member",
+            "method": "POST",
+            "route": "/forum.php?mod=post&action=reply&comment=yes&tid=14900&pid=14902&extra=&page=3&commentsubmit=yes&infloat=yes&inajax=1",
+            "status": 200
+          },
+          {
+            "reader": "installed-reader",
+            "method": "GET",
+            "route": "/forum.php?mod=misc&action=commentmore&tid=14900&pid=14902&page=1&inajax=1",
+            "status": 200
+          }
+        ],
+        "storedEdges": [
+          {
+            "id": "9004",
+            "tid": 14900,
+            "pid": 14902,
+            "rpid": 9003,
+            "authorid": 2,
+            "comment": "Disposable nested comments with an identical visible reply"
+          },
+          {
+            "id": "9005",
+            "tid": 14900,
+            "pid": 14902,
+            "rpid": 9002,
+            "authorid": 2,
+            "comment": "Disposable nested comments with an identical visible reply"
+          },
+          {
+            "id": "9006",
+            "tid": 14900,
+            "pid": 14902,
+            "rpid": 0,
+            "authorid": 2,
+            "comment": "Disposable reply to a retired comment"
+          }
+        ]
+      },
+      "topLevel": {
+        "trace": [
+          {
+            "memberId": "2",
+            "method": "GET",
+            "route": "/forum.php?mod=viewthread&tid=14900",
+            "status": 200
+          },
+          {
+            "memberId": "2",
+            "method": "GET",
+            "route": "/forum.php?mod=misc&action=comment&tid=14900&pid=14902&extra=&page=1&infloat=yes&handlekey=comment&inajax=1&ajaxtarget=fwin_content_comment",
+            "status": 200
+          },
+          {
+            "memberId": "2",
+            "method": "GET",
+            "route": "/forum.php?mod=viewthread&tid=14900",
+            "status": 200
+          },
+          {
+            "memberId": "2",
+            "method": "GET",
+            "route": "/forum.php?mod=misc&action=comment&tid=14900&pid=14902&extra=&page=1&infloat=yes&handlekey=comment&inajax=1&ajaxtarget=fwin_content_comment",
+            "status": 200
+          },
+          {
+            "memberId": "3",
+            "method": "GET",
+            "route": "/forum.php?mod=misc&action=commentmore&tid=14900&pid=14902&page=1&inajax=1",
+            "status": 200
+          },
+          {
+            "memberId": "3",
+            "method": "GET",
+            "route": "/forum.php?mod=misc&action=commentmore&tid=14900&pid=14902&page=2&inajax=1",
+            "status": 200
+          },
+          {
+            "memberId": "1",
+            "method": "GET",
+            "route": "/forum.php?mod=misc&action=commentmore&tid=14900&pid=14902&page=1&inajax=1",
+            "status": 200
+          },
+          {
+            "memberId": "3",
+            "method": "GET",
+            "route": "/forum.php?mod=misc&action=commentmore&tid=14900&pid=14903&page=1&inajax=1",
+            "status": 200
+          },
+          {
+            "memberId": "3",
+            "method": "GET",
+            "route": "/forum.php?mod=misc&action=commentmore&tid=14900&pid=14902&page=1&inajax=1",
+            "status": 200
+          },
+          {
+            "memberId": "2",
+            "method": "GET",
+            "route": "/forum.php?mod=viewthread&tid=14900",
+            "status": 200
+          },
+          {
+            "memberId": "2",
+            "method": "GET",
+            "route": "/forum.php?mod=misc&action=comment&tid=14900&pid=14902&extra=&page=1&infloat=yes&handlekey=comment&inajax=1&ajaxtarget=fwin_content_comment",
+            "status": 200
+          },
+          {
+            "memberId": "2",
+            "method": "GET",
+            "route": "/forum.php?mod=viewthread&tid=14900",
+            "status": 200
+          },
+          {
+            "memberId": "2",
+            "method": "GET",
+            "route": "/forum.php?mod=misc&action=comment&tid=14900&pid=14902&extra=&page=1&infloat=yes&handlekey=comment&inajax=1&ajaxtarget=fwin_content_comment",
+            "status": 200
+          },
+          {
+            "memberId": "2",
+            "method": "POST",
+            "route": "/forum.php?mod=post&action=reply&comment=yes&tid=14900&pid=14902&extra=&page=1&commentsubmit=yes&infloat=yes&inajax=1",
+            "status": 200
+          },
+          {
+            "memberId": "3",
+            "method": "GET",
+            "route": "/forum.php?mod=misc&action=commentmore&tid=14900&pid=14902&page=1&inajax=1",
+            "status": 200
+          },
+          {
+            "memberId": "2",
+            "method": "GET",
+            "route": "/forum.php?mod=viewthread&tid=14900",
+            "status": 200
+          },
+          {
+            "memberId": "2",
+            "method": "GET",
+            "route": "/forum.php?mod=misc&action=comment&tid=14900&pid=14902&extra=&page=1&infloat=yes&handlekey=comment&inajax=1&ajaxtarget=fwin_content_comment",
+            "status": 200
+          },
+          {
+            "memberId": "2",
+            "method": "GET",
+            "route": "/forum.php?mod=viewthread&tid=14900",
+            "status": 200
+          },
+          {
+            "memberId": "2",
+            "method": "GET",
+            "route": "/forum.php?mod=misc&action=comment&tid=14900&pid=14902&extra=&page=1&infloat=yes&handlekey=comment&inajax=1&ajaxtarget=fwin_content_comment",
+            "status": 200
+          },
+          {
+            "memberId": "2",
+            "method": "POST",
+            "route": "/forum.php?mod=post&action=reply&comment=yes&tid=14900&pid=14902&extra=&page=1&commentsubmit=yes&infloat=yes&inajax=1",
+            "status": 200
+          },
+          {
+            "memberId": "3",
+            "method": "GET",
+            "route": "/forum.php?mod=misc&action=commentmore&tid=14900&pid=14902&page=1&inajax=1",
+            "status": 200
+          },
+          {
+            "memberId": "3",
+            "method": "GET",
+            "route": "/forum.php?mod=misc&action=commentmore&tid=14900&pid=14902&page=2&inajax=1",
+            "status": 200
+          },
+          {
+            "memberId": "3",
+            "method": "GET",
+            "route": "/forum.php?mod=misc&action=commentmore&tid=14900&pid=14902&page=3&inajax=1",
+            "status": 200
+          },
+          {
+            "memberId": "3",
+            "method": "GET",
+            "route": "/forum.php?mod=misc&action=commentmore&tid=14900&pid=14903&page=1&inajax=1",
+            "status": 200
+          },
+          {
+            "memberId": "2",
+            "method": "GET",
+            "route": "/forum.php?mod=viewthread&tid=14900",
+            "status": 200
+          },
+          {
+            "memberId": "2",
+            "method": "GET",
+            "route": "/forum.php?mod=misc&action=comment&tid=14900&pid=14902&extra=&page=1&infloat=yes&handlekey=comment&inajax=1&ajaxtarget=fwin_content_comment",
+            "status": 200
+          },
+          {
+            "memberId": "2",
+            "method": "GET",
+            "route": "/forum.php?mod=viewthread&tid=14900",
+            "status": 200
+          },
+          {
+            "memberId": "2",
+            "method": "GET",
+            "route": "/forum.php?mod=misc&action=comment&tid=14900&pid=14902&extra=&page=1&infloat=yes&handlekey=comment&inajax=1&ajaxtarget=fwin_content_comment",
+            "status": 200
+          },
+          {
+            "memberId": "2",
+            "method": "POST",
+            "route": "/forum.php?mod=post&action=reply&comment=yes&tid=14900&pid=14902&extra=&page=1&commentsubmit=yes&infloat=yes&inajax=1",
+            "status": 200
+          },
+          {
+            "memberId": "3",
+            "method": "GET",
+            "route": "/forum.php?mod=misc&action=commentmore&tid=14900&pid=14902&page=1&inajax=1",
+            "status": 200
+          }
+        ],
+        "appAttempts": 0
+      }
+    }
+  },
+  "installedRegressions": {
+    "sdk": "passed",
+    "activity": "passed",
+    "activityFixtureCommit": "02df67e39ded906def5b868e8f8311ba735b316c",
+    "activityFixturesVerified": 33,
+    "activityChecks": 61,
+    "node": "v26.0.0",
+    "npm": "11.12.1"
+  }
+}

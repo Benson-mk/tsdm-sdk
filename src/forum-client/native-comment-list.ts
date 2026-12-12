@@ -71,16 +71,25 @@ function commentRow(row: Element, source: URL, target: CommentTarget, page: numb
   if (deletes.length && (deletes.length !== 1 || !deletionId || (replyId && deletionId !== replyId) ||
     attr(deletes[0]!, "href") !== "javascript:;" || !visibleLabel(deletes[0]))) return null;
   const id = replyId ?? deletionId;
+  const rawParent = row.attrs.find(({ name }) => name === "data-comment-parent")?.value;
+  const parentCommentId = positive(rawParent);
+  if (rawParent !== undefined && (!id || !parentCommentId || parentCommentId === id)) return null;
   const exactTime = one(elements(footer).filter(node => node.tagName === "span" && !hiddenInMarkup(node) && attr(node, "title")));
   const time = exactTime ? attr(exactTime, "title") : children(footer).filter(node => !element(node)).map(text).join("")
     .replace(/\s+IP\s*:[\s\S]*$/i, "").replace(/^\s*(?:Posted on|发表于|發表於)\s*/i, "").trim();
   const message = children(content).filter(node => node !== footer && !(element(node) && hasClass(node, "cm-to")))
     .map(node => element(node) ? node.tagName === "br" ? "\n" : visibleLabel(node) : text(node))
     .join("").split("\n").map(line => line.replace(/\s+/g, " ").trim()).filter(Boolean).join("\n");
-  return time && message ? { ...(id && { id }), memberId, name, time, message, canDelete: Boolean(deletionId) } : null;
+  return time && message
+    ? {
+        reply,
+        row: { ...(id && { id }), ...(parentCommentId && { parentCommentId }),
+          memberId, name, time, message, canDelete: Boolean(deletionId) },
+      }
+    : null;
 }
 
-export function nativeCommentList(html: string, url: URL, target: CommentTarget, page: number) {
+export function nativeCommentList(html: string, url: URL, target: CommentTarget, page: number, replyFor?: string) {
   const fragment = fragmentFrom(html);
   if (children(fragment).some(node => !element(node) && text(node).trim())) return null;
   const parts = elements(fragment);
@@ -96,11 +105,16 @@ export function nativeCommentList(html: string, url: URL, target: CommentTarget,
   const scores = summary && hasClass(summary, "pstl") && descendants(summary, node => hasClass(node, "cmstarv")).length
     ? aggregateScores(parts.shift()!) : undefined;
   if (scores === null || !parts.length) return null;
-  const rows: NonNullable<ReturnType<typeof commentRow>>[] = [];
+  const rows: NonNullable<ReturnType<typeof commentRow>>["row"][] = [];
+  let replyURL: URL | undefined;
   for (const part of parts) {
-    const row = commentRow(part, url, target, page);
+    const parsed = commentRow(part, url, target, page);
+    if (!parsed) return null;
+    const { row, reply } = parsed;
     if (!row || (row.id && rows.some(previous => previous.id === row.id))) return null;
+    if (replyFor && reply && row.id === replyFor) replyURL = reply;
     rows.push(row);
   }
-  return { ...context, rows, ...(pages === 1 && { count: rows.length }), ...(scores && { scores }) };
+  return { ...context, rows, ...(pages === 1 && { count: rows.length }), ...(scores && { scores }),
+    ...(replyURL && { replyURL }) };
 }

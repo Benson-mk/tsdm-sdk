@@ -1,5 +1,6 @@
 import { nativeModeratorCommentInstalled } from "./native-moderator-comment-installed.mjs";
 import { nativePostCommentInstalled } from "./native-post-comment-installed.mjs";
+import { nativeExactNestedCommentInstalled } from "./native-exact-nested-comment-installed.mjs";
 import { nativeNestedCommentResearch } from "./native-nested-comment-research.mjs";
 import { nativeMentionsInstalled } from "./native-mentions-installed.mjs";
 import { nativeFavoritesInstalled } from "./native-favorites-installed.mjs";
@@ -63,6 +64,9 @@ export async function accountCleanupBaseline({ origin, founder, member, observer
     return nativeModeratorCommentInstalled({ origin, founder, member, observer, state });
   }
   if (process.env.TSDM_NATIVE_STOCK_POST_COMMENT === "1") {
+    if (process.env.TSDM_NATIVE_EXACT_NESTED_COMMENT === "1") {
+      return nativeExactNestedCommentInstalled({ origin, member, observer, state, run, lab });
+    }
     if (process.env.TSDM_NATIVE_STOCK_NESTED_COMMENT === "1") {
       return nativeNestedCommentResearch({ origin, member, observer, state });
     }

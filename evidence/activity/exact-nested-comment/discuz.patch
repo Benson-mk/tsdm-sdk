@@ -1,0 +1,179 @@
+--- a/upload/source/app/forum/module/post.php
++++ b/upload/source/app/forum/module/post.php
+@@ -11,4 +11,18 @@
+ }
+ const NOROBOT = TRUE;
++
++// A separate action makes an unpatched server refuse instead of silently publishing at the root.
++$exact_comment_action = getgpc('action', 'G') === 'commentreply';
++if($exact_comment_action) {
++	$required_comment_parent = getgpc('requireparent', 'G');
++	if($_SERVER['REQUEST_METHOD'] !== 'POST' || !$_G['uid'] || !$_G['setting']['commentnumber'] ||
++			!is_string($required_comment_parent) ||
++			!preg_match('/\A[1-9][0-9]{0,9}\z/', $required_comment_parent) ||
++			getgpc('comment', 'G') !== 'yes' || getgpc('commentsubmit', 'P') !== 'true' ||
++			getgpc('rpid', 'P') !== $required_comment_parent) {
++		showmessage('postcomment_error');
++	}
++	$_GET['action'] = 'reply';
++}
+ 
+ cknewuser();
+--- a/upload/source/app/forum/child/misc/comment.php
++++ b/upload/source/app/forum/child/misc/comment.php
+@@ -57,4 +57,13 @@
+ 	}
+ }
++// The SDK requests the exact action when following a served Reply link.
++$exact_comment_parent = 0;
++if(getgpc('exactparent', 'G') === '1') {
++	if(!$_G['uid'] || !$rpid || (int)$reply_comment['tid'] !== (int)$post['tid'] ||
++			(int)$reply_comment['authorid'] < 0 || (int)$post['tid'] !== (int)$_G['tid']) {
++		showmessage('postcomment_error');
++	}
++	$exact_comment_parent = $rpid;
++}
+ $_GET['rpid'] = $rpid;
+ $_GET['reply_author'] = $reply_author;
+--- a/upload/template/default/forum/comment.php
++++ b/upload/template/default/forum/comment.php
+@@ -7,5 +7,5 @@
+ <!--{/if}-->
+ 
+-<form method="post" autocomplete="off" id="commentform" action="forum.php?mod=post&action=reply&comment=yes&tid=$post[tid]&pid=$_GET[pid]&extra=$extra{if !empty($_GET[page])}&page=$_GET[page]{/if}&commentsubmit=yes&infloat=yes" onsubmit="{if !empty($_GET['infloat'])}ajaxpost('commentform', 'return_$_GET['handlekey']', 'return_$_GET['handlekey']', 'onerror');return false;{/if}">
++<form method="post" autocomplete="off" id="commentform" action="forum.php?mod=post&action={if $exact_comment_parent}commentreply{else}reply{/if}&comment=yes{if $exact_comment_parent}&requireparent=$exact_comment_parent{/if}&tid=$post[tid]&pid=$_GET[pid]&extra=$extra{if !empty($_GET[page])}&page=$_GET[page]{/if}&commentsubmit=yes&infloat=yes" onsubmit="{if !empty($_GET['infloat'])}ajaxpost('commentform', 'return_$_GET['handlekey']', 'return_$_GET['handlekey']', 'onerror');return false;{/if}">
+ 	<div class="f_c">
+ 		<h3 class="flb">
+@@ -22,5 +22,5 @@
+ 			<div id="reply_notice" class="cm-replying">
+ 				<span class="cm-replying-text">{lang reply} <a class="cm-replying-author" href="home.php?mod=space&uid=$reply_authorid" target="_blank">@$reply_author</a></span>
+-				<a href="javascript:;" class="cm-replying-x" title="{lang cancel}" onclick="$('rpid').value='0';$('reply_notice').style.display='none';">&times;</a>
++				<!--{if !$exact_comment_parent}--><a href="javascript:;" class="cm-replying-x" title="{lang cancel}" onclick="$('rpid').value='0';$('reply_notice').style.display='none';">&times;</a><!--{/if}-->
+ 			</div>
+ 			<!--{/if}-->
+--- a/upload/source/app/forum/child/post/newreply.php
++++ b/upload/source/app/forum/child/post/newreply.php
+@@ -85,5 +85,8 @@
+ 	$rpid = !empty($_GET['rpid']) ? intval($_GET['rpid']) : 0;
+ 	$reply_authorid = 0;
+-	if($rpid) {
++	if($exact_comment_action && ((string)$rpid !== $required_comment_parent || (int)$post['tid'] !== (int)$_G['tid'])) {
++		showmessage('postcomment_error');
++	}
++	if($rpid && !$exact_comment_action) {
+ 		$reply_comment = table_forum_postcomment::t()->fetch($rpid);
+ 		if($reply_comment && $reply_comment['pid'] == $post['pid']) {
+@@ -93,5 +96,5 @@
+ 		}
+ 	}
+-	$pcid = table_forum_postcomment::t()->insert([
++	$comment_row = [
+ 		'tid' => $post['tid'],
+ 		'pid' => $post['pid'],
+@@ -104,5 +107,16 @@
+ 		'port' => $_G['remoteport'],
+ 		'rpid' => $rpid
+-	], true);
++	];
++	if($exact_comment_action) {
++		require_once DISCUZ_ROOT.'./source/app/forum/child/post/exactcommentparent.php';
++		$exact_comment = forum_insert_exact_comment_reply($comment_row);
++		if($exact_comment === null) {
++			showmessage('postcomment_error');
++		}
++		[$pcid, $reply_authorid] = $exact_comment;
++	} else {
++		$pcid = table_forum_postcomment::t()->insert($comment_row, true);
++	}
++	$inserted_comment_id = $pcid;
+ 	table_forum_post::t()->update_post('tid:'.$_G['tid'], $_GET['pid'], ['comment' => 1]);
+ 
+@@ -165,5 +179,9 @@
+ 	table_forum_postcache::t()->delete($post['pid']);
+ 
+-	showmessage('comment_add_succeed', "forum.php?mod=viewthread&tid={$post['tid']}&pid={$post['pid']}&page={$_GET['page']}&extra=$extra#pid{$post['pid']}", ['tid' => $post['tid'], 'pid' => $post['pid']]);
++	$comment_receipt = ['tid' => $post['tid'], 'pid' => $post['pid']];
++	if($exact_comment_action) {
++		$comment_receipt += ['pcid' => $inserted_comment_id, 'rpid' => $rpid];
++	}
++	showmessage('comment_add_succeed', "forum.php?mod=viewthread&tid={$post['tid']}&pid={$post['pid']}&page={$_GET['page']}&extra=$extra#pid{$post['pid']}", $comment_receipt);
+ }
+ 
+--- a/upload/template/default/forum/comment_more.php
++++ b/upload/template/default/forum/comment_more.php
+@@ -5,5 +5,5 @@
+ 	<!--{if $totalcomment}--><div class="pstl">$totalcomment</div><!--{/if}-->
+ 	<!--{loop $comments $comment}-->
+-		<div class="pstl cl">
++		<div class="pstl cl"{if !empty($comment[exactparent])} data-comment-parent="$comment[exactparent]"{/if}>
+ 			<div class="psta">
+ 				$comment[avatar]&nbsp;
+@@ -19,5 +19,5 @@
+ 				<!--{/if}-->
+ 				&nbsp;$comment[comment]&nbsp;
+-				<!--{if $comment[rpid] && empty($comment['reply_author'])}-->
++				<!--{if $comment[rpid] && empty($comment['exactparent']) && empty($comment['reply_author'])}-->
+ 					<a href="forum.php?mod=redirect&goto=findpost&pid=$comment[rpid]&ptid=$_G[tid]" class="xi2">{lang detail}</a>
+ 					<a href="forum.php?mod=post&action=reply&fid=$_G[fid]&tid=$_G[tid]&reppost=$comment[rpid]&extra=$_GET[extra]&page=$page{if $_GET[from]}&from=$_GET[from]{/if}" class="xi2" onclick="showWindow('reply', this.href)">{lang reply}</a>
+--- a/upload/source/class/table/table_forum_postcomment.php
++++ b/upload/source/class/table/table_forum_postcomment.php
+@@ -153,5 +153,5 @@
+ 			return false;
+ 		}
+-		return DB::delete($this->_table, DB::field('rpid', $rpids), null, $unbuffered);
++		return DB::delete($this->_table, DB::field('rpid', $rpids).' AND exactparent IS NULL', null, $unbuffered);
+ 	}
+ 
+--- /dev/null
++++ b/upload/source/app/forum/child/post/exactcommentparent.php
+@@ -0,0 +1,50 @@
++<?php
++
++if(!defined('IN_DISCUZ')) {
++	exit('Access Denied');
++}
++
++// Hold the row lock and insert on one primary connection without per-query retries.
++function forum_insert_exact_comment_reply(array $row): ?array {
++	$driver = DB::object();
++	if(get_class($driver) !== 'db_driver_mysqli' || $driver->map ||
++			!(($db = $driver->link[1] ?? null) instanceof mysqli) || !method_exists($db, 'execute_query')) {
++		return null;
++	}
++	$table = $driver->tablepre.'forum_postcomment';
++	if(!preg_match('/\A[[:alnum:]_]+\z/', $table)) {
++		return null;
++	}
++	$metadata = $db->execute_query('SELECT ENGINE, @@autocommit, @@in_transaction FROM information_schema.TABLES
++		WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ?', [$table]);
++	if(!$metadata || array_map('strval', array_values($metadata->fetch_row() ?? [])) !== ['InnoDB', '1', '0'] ||
++			!$db->begin_transaction()) {
++		return null;
++	}
++	$committed = false;
++	try {
++		$result = $db->execute_query("SELECT authorid FROM `$table` WHERE id = ? AND tid = ? AND pid = ?
++			AND authorid >= 0 FOR UPDATE", [$row['rpid'], $row['tid'], $row['pid']]);
++		if(!$result) {
++			throw new RuntimeException('Exact comment parent check failed');
++		}
++		$parent = $result->fetch_row();
++		if(!$parent) {
++			return null;
++		}
++		if(!$db->execute_query("INSERT INTO `$table` (tid, pid, author, authorid, dateline, comment, score, useip, port, rpid, exactparent)
++			VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)", [...array_values($row), $row['rpid']]) || !$db->insert_id) {
++			throw new RuntimeException('Exact comment insert failed');
++		}
++		$id = $db->insert_id;
++		if(!$db->commit()) {
++			throw new RuntimeException('Exact comment commit could not be verified');
++		}
++		$committed = true;
++		return [$id, (int)$parent[0]];
++	} finally {
++		if(!$committed) {
++			$db->rollback();
++		}
++	}
++}

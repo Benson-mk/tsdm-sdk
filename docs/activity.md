@@ -70,6 +70,8 @@ Call `prepareActivity({ action: "comment", threadURL, postId }, { representation
 
 Use `readActivity({ view: "comments", threadId, postId, page: 1 }, { representation: "native" })` and follow the returned pagination to verify the result independently. Stock pages expose comment IDs, visible authors, aggregate scores when present, and whether the viewer received a Delete control. The submission acknowledgement identifies the post. Use a fresh list read for the comment record, especially when the acknowledgement is uncertain. This workflow covers top-level comments on a post.
 
+On a forum with the exact comment parent extension, prepare a native comment with `replyTo: { commentId, page }`. Use the selected comment’s `id` and its current list page. The SDK opens the served Reply link, requires the exact parent action, and refreshes the form before sending. Its accepted callback includes `comment.id` and `comment.parentCommentId`. Read the native list independently and match both IDs. A typed parent can remain on the child after the parent is deleted. Older rows can lack typed parent information. Stock forms without exact parent enforcement return a forum handoff.
+
 ### Python `requests`
 
 The direct endpoints use the same forum session. Create a `requests.Session` with the intended forum cookies through your host's sign-in flow. The following functions take that session and an `origin` without a trailing slash. Supply IDs from the thread. Keep `allow_redirects=False` for both form reads and submissions.

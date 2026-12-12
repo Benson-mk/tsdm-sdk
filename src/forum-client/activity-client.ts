@@ -1,4 +1,5 @@
 import { answer, responseIssue } from "./activity-protocol.js";
+import { nativeCommentList } from "./native-comment-list.js";
 import { selectV4, v4StatusURL } from "./v4-selection.js";
 import {
   addWindow,
@@ -123,6 +124,25 @@ export function createActivityClient(options: ActivityClientOptions) {
       ? decodeActivityForm(opened.response, target, authority, owner.memberId, nativeOnly)
       : opened;
   }
+  async function bindCommentParent(target: Target, authority: Authority, owner: ActivitySession) {
+    const action = target.publicTarget;
+    if (action.action !== "comment" || !action.replyTo) return authority;
+    const { commentId, page } = action.replyTo;
+    const scope = { threadId: target.threadId, postId: action.postId };
+    const url = activityReadURL(origin, { view: "comments", ...scope, page }, true)!;
+    const result = await exchange(url, owner);
+    if (result.kind !== "response") return result;
+    const { response } = result;
+    const { html, data } = answer(response);
+    const issue = responseIssue(response, data);
+    if (issue) return issue;
+    const offered = response.status === 200 && /^(?:text|application)\/xml\b/i.test(response.contentType)
+      ? nativeCommentList(html, url, scope, page, commentId)?.replyURL
+      : undefined;
+    if (!offered) return null;
+    offered.searchParams.set("exactparent", "1");
+    return { ...authority, url: offered };
+  }
   async function refreshNativeForm(target: Target, owner: ActivitySession, prepared: ActivityForm) {
     const thread = await exchange(target.page, owner);
     if (thread.kind !== "response") return thread;
@@ -130,7 +150,10 @@ export function createActivityClient(options: ActivityClientOptions) {
     if (current && "kind" in current) return current;
     const changed = { kind: "invalid", message: "The forum form or its terms changed. Open and review it again." } as const;
     if (!current) return changed;
-    const form = await openForm(target, current, owner, true);
+    const scoped = await bindCommentParent(target, current, owner);
+    if (!scoped) return changed;
+    if ("kind" in scoped) return scoped;
+    const form = await openForm(target, scoped, owner, true);
     if (form && "kind" in form) return form;
     return form && JSON.stringify(form) === JSON.stringify(prepared) ? null : changed;
   }
@@ -248,6 +271,9 @@ export function createActivityClient(options: ActivityClientOptions) {
       } as const;
       if (!authority) return handoff;
       if ("kind" in authority) return authority;
+      authority = await bindCommentParent(target, authority, owner);
+      if (!authority) return handoff;
+      if ("kind" in authority) return authority;
       const publicTarget = Object.freeze({ ...target.publicTarget });
       if (authority.evaluation) {
         const url = new URL(authority.url);
@@ -318,7 +344,7 @@ export function createActivityClient(options: ActivityClientOptions) {
       const target = { ...entry.target.publicTarget };
       try {
         if (entry.nativeOnly && entry.form &&
-            (intent.action === "rate" || intent.action === "report" || entry.form.fields.rpid === "0")) {
+            (intent.action === "rate" || intent.action === "report" || entry.form.fields.rpid !== undefined)) {
           const changed = await refreshNativeForm(entry.target, entry.owner, entry.form);
           if (changed) return changed;
         }

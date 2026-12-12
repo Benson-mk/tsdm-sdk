@@ -282,21 +282,33 @@ function nativeReceipt(
   ) {
     const [, , raw, text, fields] = successes[0]!;
     const destination = continuation(unescape(raw!), target);
-    const identifiers = [...(fields ?? "").matchAll(/'(tid|pid)'\s*:\s*'(\d+)'/g)];
+    const identifiers = [...(fields ?? "").matchAll(/'(tid|pid|pcid|rpid)'\s*:\s*'(\d+)'/g)];
     const values = Object.fromEntries(identifiers.map((match) => [match[1], match[2]]));
     if ((raw && !destination) || !targetMatches(values, target)) return unknown;
     const message = unescape(text!);
     if (nativeOnly && action === "rate" && (!destination || new URL(destination).hash !== `#pid${postId}` ||
       !["Thank you for your participation, now redirecting to the pre-rating page", "感谢您的参与，现在将转入评分前页面",
         "感謝您的參與，現在將轉入評分前頁面"].includes(message))) return unknown;
-    if (nativeOnly && action === "comment" &&
-        (!destination || new URL(destination).hash !== `#pid${postId}` ||
-          identifiers.length !== 2 || values.tid !== target.threadId || values.pid !== postId ||
-          !["Post comment successful", "帖子点评成功", "帖子點評成功"].includes(message.trim()))) return unknown;
+    let comment: { id: string; parentCommentId: string } | undefined;
+    if (nativeOnly && action === "comment") {
+      const request = target.publicTarget;
+      const parent = request.action === "comment" ? request.replyTo?.commentId : undefined;
+      const child = id(values.pcid);
+      if (!destination || new URL(destination).hash !== `#pid${postId}` ||
+          identifiers.length !== (parent ? 4 : 2) ||
+          values.tid !== target.threadId || values.pid !== postId ||
+          !["Post comment successful", "帖子点评成功", "帖子點評成功"].includes(message.trim()))
+        return unknown;
+      if (parent) {
+        if (!child || child === parent || values.rpid !== parent) return unknown;
+        comment = { id: child, parentCommentId: parent };
+      }
+    }
     return {
       kind: "accepted",
       message,
       ...(destination ? { destination } : {}),
+      ...(comment && { comment }),
     };
   }
   if (failure || failures.length === 1)
