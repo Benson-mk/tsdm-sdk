@@ -406,17 +406,24 @@ if ($arguments[1] === 'enable-pm') {
     table_common_setting::t()->update_setting('report_reward', ['min' => -5, 'max' => 5]);
     table_common_setting::t()->update_setting('creditstrans', '1');
     updatecache('setting');
+    $modcp = ($arguments[2] ?? '') === 'modcp';
+    $fid = $modcp ? (int)DB::result_first("SELECT fid FROM %t WHERE type = 'forum' AND status = 1 ORDER BY fid LIMIT 1", ['forum_forum']) : 0;
+    if ($modcp && !$fid) throw new RuntimeException('The stock fixture has no forum board');
     foreach (['pending' => 800, 'resolved' => 900] as $scope => $base) {
         foreach (range(1, 24) as $index) {
             $id = $base + $index;
             $url = "https://report-target.invalid/$scope/$id";
+            if ($modcp && $id === 803) $url = '/forum.php?mod=redirect&goto=findpost&ptid=12100&pid=12103';
             $resolved = $scope === 'resolved';
             DB::insert('common_report', ['id' => $id, 'urlkey' => md5($url), 'url' => $url, 'message' => "Fixture report $id",
                 'uid' => 2, 'username' => 'labmember', 'num' => 1, 'dateline' => TIMESTAMP - 7 * 86400 + $index,
                 'opuid' => $resolved ? 1 : 0, 'opname' => $resolved ? 'labfounder' : '',
-                'optime' => $resolved ? TIMESTAMP - 6 * 86400 + $index : 0, 'opresult' => $resolved ? 'ignore' : '', 'fid' => 2 + $index % 2]);
+                'optime' => $resolved ? TIMESTAMP - 6 * 86400 + $index : 0, 'opresult' => $resolved ? 'ignore' : '', 'fid' => $modcp ? ($id === 824 ? 0 : $fid) : (2 + $index % 2)]);
         }
     }
+    echo $modcp ? json_encode(['fid' => $fid], JSON_THROW_ON_ERROR) : '{}';
+} elseif ($arguments[1] === 'change-native-modcp-report') {
+    DB::update('common_report', ['message' => $arguments[2]], ['id' => 803]);
     echo '{}';
 } elseif ($arguments[1] === 'move-native-report') {
     DB::update('common_report', ['opuid' => 1, 'opname' => 'labfounder', 'optime' => TIMESTAMP, 'opresult' => 'ignore'], ['id' => 801]);

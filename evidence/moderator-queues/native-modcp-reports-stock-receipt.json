@@ -1,0 +1,1551 @@
+{
+  "archiveSHA256": "2989b1140d6f25ace8fea8d3aeef2282f632af9e65c0158047e06fbd88690bc6",
+  "discuzCommit": "e5ccfa4cb134981ed7de1f7c0cd8f455224e213c",
+  "replaySHA256": {
+    "replay.sh": "bc5dacbcd635780c40e0405da5eaa0df967617a600524d7813905d9f680b3839",
+    "modcp-reports.stock.sha256": "57ba39924905771fd4671e486520170087934c7312be5aa69d31e4d97620ad07",
+    "modcp-reports-installed.mjs": "a25211450c7489eab3b73fcbe80c65831f4af244c343f5215db7bced005ccc46",
+    "poke-ignore-fixture.php": "3618c5a70d968c99f7b6e631a9204c8e8e4e0ea440bcb2265e5477f141222d7c",
+    "account-cleanup-stock.mjs": "68cfe3cf255f87653aa4e847fdb1a1668223c057c103715873a40f7ff68ab4fa"
+  },
+  "baseline": {
+    "archiveSHA256": "d95232ec50f9ade632fd15b1846693160aecaec7d8b49349fbe0f13e0315855b",
+    "failedAt": "initial report read attempted App representation"
+  },
+  "installed": {
+    "node": "v26.0.0",
+    "package": "0.2.1",
+    "typescript": "Version 6.0.3",
+    "packageCheck": "strict NodeNext, ES2023, types: [], noEmit",
+    "moderatorCases": 41,
+    "nativeSearchCases": 46,
+    "nativeReportCases": 43,
+    "nativeReportRequests": 155,
+    "nativeReportConsumerSHA256": "31543aef0d7a81fe3033ae3c5008977dd2500d38dd2961683ad59b3113bc70b4",
+    "pinnedLocalizationCases": [
+      "archived TSDM Chinese success text in a stock native notice",
+      "archived TSDM Chinese refusal text in a stock native notice"
+    ],
+    "acpRewardRegression": {
+      "cache": "sql-only",
+      "requestCount": 25,
+      "appAttempts": 0,
+      "reportPosts": 1,
+      "reportId": "803",
+      "ledger": [
+        {
+          "logid": 4,
+          "uid": 2,
+          "relatedid": 803,
+          "extcredits1": 5,
+          "extcredits2": 0
+        }
+      ],
+      "recipientReadback": [
+        {
+          "uid": 2,
+          "ids": [
+            "1",
+            "2"
+          ]
+        },
+        {
+          "uid": 3,
+          "ids": []
+        }
+      ]
+    }
+  },
+  "stock": {
+    "positive": {
+      "sql-only": {
+        "variant": "positive",
+        "requests": [
+          {
+            "member": "1",
+            "method": "GET",
+            "route": "/forum.php?mod=modcp&action=home",
+            "status": 200,
+            "effect": false,
+            "dispatch": null
+          },
+          {
+            "member": "1",
+            "method": "POST",
+            "route": "/forum.php?mod=modcp&action=login",
+            "status": 302,
+            "effect": true,
+            "dispatch": null
+          },
+          {
+            "member": "1",
+            "method": "GET",
+            "route": "/forum.php?mod=modcp&action=home",
+            "status": 200,
+            "effect": false,
+            "dispatch": null
+          },
+          {
+            "member": "1",
+            "method": "GET",
+            "route": "/forum.php?mod=modcp&action=report",
+            "status": 200,
+            "effect": false,
+            "dispatch": null
+          },
+          {
+            "member": "1",
+            "method": "GET",
+            "route": "/forum.php?mod=modcp&action=report",
+            "status": 200,
+            "effect": false,
+            "dispatch": null
+          },
+          {
+            "member": "1",
+            "method": "GET",
+            "route": "/forum.php?mod=modcp&action=report",
+            "status": 200,
+            "effect": false,
+            "dispatch": null
+          },
+          {
+            "member": "1",
+            "method": "GET",
+            "route": "/forum.php?mod=modcp&action=report&fid=2",
+            "status": 200,
+            "effect": false,
+            "dispatch": null
+          },
+          {
+            "member": "1",
+            "method": "GET",
+            "route": "/forum.php?mod=modcp&action=report",
+            "status": 200,
+            "effect": false,
+            "dispatch": null
+          },
+          {
+            "member": "1",
+            "method": "GET",
+            "route": "/forum.php?mod=modcp&action=report&fid=2&page=2",
+            "status": 200,
+            "effect": false,
+            "dispatch": null
+          },
+          {
+            "member": "1",
+            "method": "GET",
+            "route": "/forum.php?mod=modcp&action=report",
+            "status": 200,
+            "effect": false,
+            "dispatch": null
+          },
+          {
+            "member": "1",
+            "method": "GET",
+            "route": "/forum.php?mod=modcp&action=report&fid=2&page=2",
+            "status": 200,
+            "effect": false,
+            "dispatch": null
+          },
+          {
+            "member": "1",
+            "method": "GET",
+            "route": "/forum.php?mod=modcp&action=report",
+            "status": 200,
+            "effect": false,
+            "dispatch": null
+          },
+          {
+            "member": "1",
+            "method": "GET",
+            "route": "/forum.php?mod=modcp&action=report&fid=2&page=2",
+            "status": 200,
+            "effect": false,
+            "dispatch": null
+          },
+          {
+            "member": "1",
+            "method": "GET",
+            "route": "/forum.php?mod=modcp&action=report",
+            "status": 200,
+            "effect": false,
+            "dispatch": null
+          },
+          {
+            "member": "1",
+            "method": "GET",
+            "route": "/forum.php?mod=modcp&action=report&fid=2&page=2",
+            "status": 200,
+            "effect": false,
+            "dispatch": null
+          },
+          {
+            "member": "1",
+            "method": "POST",
+            "route": "/forum.php?mod=modcp&action=report&fid=2",
+            "status": 200,
+            "effect": true,
+            "dispatch": {
+              "id": "803",
+              "recipient": "2",
+              "credit": 5,
+              "message": "Disposable moderator reviewed this & followed up"
+            }
+          },
+          {
+            "member": "1",
+            "method": "GET",
+            "route": "/forum.php?mod=modcp&action=report&fid=2",
+            "status": 200,
+            "effect": false,
+            "dispatch": null
+          },
+          {
+            "member": "1",
+            "method": "GET",
+            "route": "/forum.php?mod=modcp&action=report&fid=2&page=2",
+            "status": 200,
+            "effect": false,
+            "dispatch": null
+          },
+          {
+            "member": "2",
+            "method": "GET",
+            "route": "/home.php?mod=space&do=notice",
+            "status": 200,
+            "effect": true,
+            "dispatch": null
+          },
+          {
+            "member": "3",
+            "method": "GET",
+            "route": "/home.php?mod=space&do=notice",
+            "status": 200,
+            "effect": true,
+            "dispatch": null
+          }
+        ],
+        "appAttempts": 0,
+        "selected": {
+          "id": "803",
+          "url": "/forum.php?mod=redirect&goto=findpost&ptid=12100&pid=12103",
+          "message": "Fixture reason changed after review",
+          "uid": 2,
+          "num": 1,
+          "dateline": 1796431203,
+          "opuid": 1,
+          "opname": "labfounder",
+          "optime": 1797036001,
+          "opresult": "1\t5",
+          "fid": 2
+        },
+        "unchangedReportRows": 47,
+        "selectedBoard": "2",
+        "formerPageSizes": [
+          20,
+          3
+        ],
+        "refusedChangedReason": true,
+        "rejectedUnconfirmedAndDuplicate": true,
+        "oneDispatch": true,
+        "pendingAbsent": "absent",
+        "balanceBefore": [
+          {
+            "uid": 1,
+            "extcredits1": 0,
+            "extcredits2": 2,
+            "extcredits3": 0
+          },
+          {
+            "uid": 2,
+            "extcredits1": 46,
+            "extcredits2": -5,
+            "extcredits3": 23
+          },
+          {
+            "uid": 3,
+            "extcredits1": 61,
+            "extcredits2": 8,
+            "extcredits3": 31
+          }
+        ],
+        "balanceAfter": [
+          {
+            "uid": 1,
+            "extcredits1": 0,
+            "extcredits2": 2,
+            "extcredits3": 0
+          },
+          {
+            "uid": 2,
+            "extcredits1": 51,
+            "extcredits2": -5,
+            "extcredits3": 23
+          },
+          {
+            "uid": 3,
+            "extcredits1": 61,
+            "extcredits2": 8,
+            "extcredits3": 31
+          }
+        ],
+        "ledger": [
+          {
+            "logid": 4,
+            "uid": 2,
+            "relatedid": 803,
+            "extcredits1": 5,
+            "extcredits2": 0
+          }
+        ],
+        "delivered": {
+          "id": "2",
+          "memberId": "2",
+          "message": "Disposable moderator reviewed this & followed up"
+        },
+        "bystanderNotices": 0,
+        "openingAcknowledged": true
+      },
+      "redis": {
+        "variant": "positive",
+        "requests": [
+          {
+            "member": "1",
+            "method": "GET",
+            "route": "/forum.php?mod=modcp&action=home",
+            "status": 200,
+            "effect": false,
+            "dispatch": null
+          },
+          {
+            "member": "1",
+            "method": "POST",
+            "route": "/forum.php?mod=modcp&action=login",
+            "status": 302,
+            "effect": true,
+            "dispatch": null
+          },
+          {
+            "member": "1",
+            "method": "GET",
+            "route": "/forum.php?mod=modcp&action=home",
+            "status": 200,
+            "effect": false,
+            "dispatch": null
+          },
+          {
+            "member": "1",
+            "method": "GET",
+            "route": "/forum.php?mod=modcp&action=report",
+            "status": 200,
+            "effect": false,
+            "dispatch": null
+          },
+          {
+            "member": "1",
+            "method": "GET",
+            "route": "/forum.php?mod=modcp&action=report",
+            "status": 200,
+            "effect": false,
+            "dispatch": null
+          },
+          {
+            "member": "1",
+            "method": "GET",
+            "route": "/forum.php?mod=modcp&action=report",
+            "status": 200,
+            "effect": false,
+            "dispatch": null
+          },
+          {
+            "member": "1",
+            "method": "GET",
+            "route": "/forum.php?mod=modcp&action=report&fid=2",
+            "status": 200,
+            "effect": false,
+            "dispatch": null
+          },
+          {
+            "member": "1",
+            "method": "GET",
+            "route": "/forum.php?mod=modcp&action=report",
+            "status": 200,
+            "effect": false,
+            "dispatch": null
+          },
+          {
+            "member": "1",
+            "method": "GET",
+            "route": "/forum.php?mod=modcp&action=report&fid=2&page=2",
+            "status": 200,
+            "effect": false,
+            "dispatch": null
+          },
+          {
+            "member": "1",
+            "method": "GET",
+            "route": "/forum.php?mod=modcp&action=report",
+            "status": 200,
+            "effect": false,
+            "dispatch": null
+          },
+          {
+            "member": "1",
+            "method": "GET",
+            "route": "/forum.php?mod=modcp&action=report&fid=2&page=2",
+            "status": 200,
+            "effect": false,
+            "dispatch": null
+          },
+          {
+            "member": "1",
+            "method": "GET",
+            "route": "/forum.php?mod=modcp&action=report",
+            "status": 200,
+            "effect": false,
+            "dispatch": null
+          },
+          {
+            "member": "1",
+            "method": "GET",
+            "route": "/forum.php?mod=modcp&action=report&fid=2&page=2",
+            "status": 200,
+            "effect": false,
+            "dispatch": null
+          },
+          {
+            "member": "1",
+            "method": "GET",
+            "route": "/forum.php?mod=modcp&action=report",
+            "status": 200,
+            "effect": false,
+            "dispatch": null
+          },
+          {
+            "member": "1",
+            "method": "GET",
+            "route": "/forum.php?mod=modcp&action=report&fid=2&page=2",
+            "status": 200,
+            "effect": false,
+            "dispatch": null
+          },
+          {
+            "member": "1",
+            "method": "POST",
+            "route": "/forum.php?mod=modcp&action=report&fid=2",
+            "status": 200,
+            "effect": true,
+            "dispatch": {
+              "id": "803",
+              "recipient": "2",
+              "credit": 5,
+              "message": "Disposable moderator reviewed this & followed up"
+            }
+          },
+          {
+            "member": "1",
+            "method": "GET",
+            "route": "/forum.php?mod=modcp&action=report&fid=2",
+            "status": 200,
+            "effect": false,
+            "dispatch": null
+          },
+          {
+            "member": "1",
+            "method": "GET",
+            "route": "/forum.php?mod=modcp&action=report&fid=2&page=2",
+            "status": 200,
+            "effect": false,
+            "dispatch": null
+          },
+          {
+            "member": "2",
+            "method": "GET",
+            "route": "/home.php?mod=space&do=notice",
+            "status": 200,
+            "effect": true,
+            "dispatch": null
+          },
+          {
+            "member": "3",
+            "method": "GET",
+            "route": "/home.php?mod=space&do=notice",
+            "status": 200,
+            "effect": true,
+            "dispatch": null
+          }
+        ],
+        "appAttempts": 0,
+        "selected": {
+          "id": "803",
+          "url": "/forum.php?mod=redirect&goto=findpost&ptid=12100&pid=12103",
+          "message": "Fixture reason changed after review",
+          "uid": 2,
+          "num": 1,
+          "dateline": 1796431203,
+          "opuid": 1,
+          "opname": "labfounder",
+          "optime": 1797036002,
+          "opresult": "1\t5",
+          "fid": 2
+        },
+        "unchangedReportRows": 47,
+        "selectedBoard": "2",
+        "formerPageSizes": [
+          20,
+          3
+        ],
+        "refusedChangedReason": true,
+        "rejectedUnconfirmedAndDuplicate": true,
+        "oneDispatch": true,
+        "pendingAbsent": "absent",
+        "balanceBefore": [
+          {
+            "uid": 1,
+            "extcredits1": 0,
+            "extcredits2": 2,
+            "extcredits3": 0
+          },
+          {
+            "uid": 2,
+            "extcredits1": 46,
+            "extcredits2": -5,
+            "extcredits3": 23
+          },
+          {
+            "uid": 3,
+            "extcredits1": 61,
+            "extcredits2": 8,
+            "extcredits3": 31
+          }
+        ],
+        "balanceAfter": [
+          {
+            "uid": 1,
+            "extcredits1": 0,
+            "extcredits2": 2,
+            "extcredits3": 0
+          },
+          {
+            "uid": 2,
+            "extcredits1": 51,
+            "extcredits2": -5,
+            "extcredits3": 23
+          },
+          {
+            "uid": 3,
+            "extcredits1": 61,
+            "extcredits2": 8,
+            "extcredits3": 31
+          }
+        ],
+        "ledger": [
+          {
+            "logid": 4,
+            "uid": 2,
+            "relatedid": 803,
+            "extcredits1": 5,
+            "extcredits2": 0
+          }
+        ],
+        "delivered": {
+          "id": "2",
+          "memberId": "2",
+          "message": "Disposable moderator reviewed this & followed up"
+        },
+        "bystanderNotices": 0,
+        "openingAcknowledged": true
+      }
+    },
+    "negative": {
+      "sql-only": {
+        "variant": "negative",
+        "requests": [
+          {
+            "member": "1",
+            "method": "GET",
+            "route": "/forum.php?mod=modcp&action=home",
+            "status": 200,
+            "effect": false,
+            "dispatch": null
+          },
+          {
+            "member": "1",
+            "method": "POST",
+            "route": "/forum.php?mod=modcp&action=login",
+            "status": 302,
+            "effect": true,
+            "dispatch": null
+          },
+          {
+            "member": "1",
+            "method": "GET",
+            "route": "/forum.php?mod=modcp&action=home",
+            "status": 200,
+            "effect": false,
+            "dispatch": null
+          },
+          {
+            "member": "1",
+            "method": "GET",
+            "route": "/forum.php?mod=modcp&action=report",
+            "status": 200,
+            "effect": false,
+            "dispatch": null
+          },
+          {
+            "member": "1",
+            "method": "GET",
+            "route": "/forum.php?mod=modcp&action=report",
+            "status": 200,
+            "effect": false,
+            "dispatch": null
+          },
+          {
+            "member": "1",
+            "method": "GET",
+            "route": "/forum.php?mod=modcp&action=report",
+            "status": 200,
+            "effect": false,
+            "dispatch": null
+          },
+          {
+            "member": "1",
+            "method": "GET",
+            "route": "/forum.php?mod=modcp&action=report&fid=2",
+            "status": 200,
+            "effect": false,
+            "dispatch": null
+          },
+          {
+            "member": "1",
+            "method": "GET",
+            "route": "/forum.php?mod=modcp&action=report",
+            "status": 200,
+            "effect": false,
+            "dispatch": null
+          },
+          {
+            "member": "1",
+            "method": "GET",
+            "route": "/forum.php?mod=modcp&action=report&fid=2&page=2",
+            "status": 200,
+            "effect": false,
+            "dispatch": null
+          },
+          {
+            "member": "1",
+            "method": "GET",
+            "route": "/forum.php?mod=modcp&action=report",
+            "status": 200,
+            "effect": false,
+            "dispatch": null
+          },
+          {
+            "member": "1",
+            "method": "GET",
+            "route": "/forum.php?mod=modcp&action=report&fid=2&page=2",
+            "status": 200,
+            "effect": false,
+            "dispatch": null
+          },
+          {
+            "member": "1",
+            "method": "GET",
+            "route": "/forum.php?mod=modcp&action=report",
+            "status": 200,
+            "effect": false,
+            "dispatch": null
+          },
+          {
+            "member": "1",
+            "method": "GET",
+            "route": "/forum.php?mod=modcp&action=report&fid=2&page=2",
+            "status": 200,
+            "effect": false,
+            "dispatch": null
+          },
+          {
+            "member": "1",
+            "method": "GET",
+            "route": "/forum.php?mod=modcp&action=report",
+            "status": 200,
+            "effect": false,
+            "dispatch": null
+          },
+          {
+            "member": "1",
+            "method": "GET",
+            "route": "/forum.php?mod=modcp&action=report&fid=2&page=2",
+            "status": 200,
+            "effect": false,
+            "dispatch": null
+          },
+          {
+            "member": "1",
+            "method": "POST",
+            "route": "/forum.php?mod=modcp&action=report&fid=2",
+            "status": 200,
+            "effect": true,
+            "dispatch": {
+              "id": "803",
+              "recipient": "2",
+              "credit": -5,
+              "message": ""
+            }
+          },
+          {
+            "member": "1",
+            "method": "GET",
+            "route": "/forum.php?mod=modcp&action=report&fid=2",
+            "status": 200,
+            "effect": false,
+            "dispatch": null
+          },
+          {
+            "member": "1",
+            "method": "GET",
+            "route": "/forum.php?mod=modcp&action=report&fid=2&page=2",
+            "status": 200,
+            "effect": false,
+            "dispatch": null
+          },
+          {
+            "member": "2",
+            "method": "GET",
+            "route": "/home.php?mod=space&do=notice",
+            "status": 200,
+            "effect": true,
+            "dispatch": null
+          },
+          {
+            "member": "3",
+            "method": "GET",
+            "route": "/home.php?mod=space&do=notice",
+            "status": 200,
+            "effect": true,
+            "dispatch": null
+          }
+        ],
+        "appAttempts": 0,
+        "selected": {
+          "id": "803",
+          "url": "/forum.php?mod=redirect&goto=findpost&ptid=12100&pid=12103",
+          "message": "Fixture reason changed after review",
+          "uid": 2,
+          "num": 1,
+          "dateline": 1796431269,
+          "opuid": 1,
+          "opname": "labfounder",
+          "optime": 1797036067,
+          "opresult": "1\t-5",
+          "fid": 2
+        },
+        "unchangedReportRows": 47,
+        "selectedBoard": "2",
+        "formerPageSizes": [
+          20,
+          3
+        ],
+        "refusedChangedReason": true,
+        "rejectedUnconfirmedAndDuplicate": true,
+        "oneDispatch": true,
+        "pendingAbsent": "absent",
+        "balanceBefore": [
+          {
+            "uid": 1,
+            "extcredits1": 0,
+            "extcredits2": 2,
+            "extcredits3": 0
+          },
+          {
+            "uid": 2,
+            "extcredits1": 46,
+            "extcredits2": -5,
+            "extcredits3": 23
+          },
+          {
+            "uid": 3,
+            "extcredits1": 61,
+            "extcredits2": 8,
+            "extcredits3": 31
+          }
+        ],
+        "balanceAfter": [
+          {
+            "uid": 1,
+            "extcredits1": 0,
+            "extcredits2": 2,
+            "extcredits3": 0
+          },
+          {
+            "uid": 2,
+            "extcredits1": 41,
+            "extcredits2": -5,
+            "extcredits3": 23
+          },
+          {
+            "uid": 3,
+            "extcredits1": 61,
+            "extcredits2": 8,
+            "extcredits3": 31
+          }
+        ],
+        "ledger": [
+          {
+            "logid": 4,
+            "uid": 2,
+            "relatedid": 803,
+            "extcredits1": -5,
+            "extcredits2": 0
+          }
+        ],
+        "delivered": {
+          "id": "2",
+          "memberId": "2",
+          "message": ""
+        },
+        "bystanderNotices": 0,
+        "openingAcknowledged": true
+      },
+      "redis": {
+        "variant": "negative",
+        "requests": [
+          {
+            "member": "1",
+            "method": "GET",
+            "route": "/forum.php?mod=modcp&action=home",
+            "status": 200,
+            "effect": false,
+            "dispatch": null
+          },
+          {
+            "member": "1",
+            "method": "POST",
+            "route": "/forum.php?mod=modcp&action=login",
+            "status": 302,
+            "effect": true,
+            "dispatch": null
+          },
+          {
+            "member": "1",
+            "method": "GET",
+            "route": "/forum.php?mod=modcp&action=home",
+            "status": 200,
+            "effect": false,
+            "dispatch": null
+          },
+          {
+            "member": "1",
+            "method": "GET",
+            "route": "/forum.php?mod=modcp&action=report",
+            "status": 200,
+            "effect": false,
+            "dispatch": null
+          },
+          {
+            "member": "1",
+            "method": "GET",
+            "route": "/forum.php?mod=modcp&action=report",
+            "status": 200,
+            "effect": false,
+            "dispatch": null
+          },
+          {
+            "member": "1",
+            "method": "GET",
+            "route": "/forum.php?mod=modcp&action=report",
+            "status": 200,
+            "effect": false,
+            "dispatch": null
+          },
+          {
+            "member": "1",
+            "method": "GET",
+            "route": "/forum.php?mod=modcp&action=report&fid=2",
+            "status": 200,
+            "effect": false,
+            "dispatch": null
+          },
+          {
+            "member": "1",
+            "method": "GET",
+            "route": "/forum.php?mod=modcp&action=report",
+            "status": 200,
+            "effect": false,
+            "dispatch": null
+          },
+          {
+            "member": "1",
+            "method": "GET",
+            "route": "/forum.php?mod=modcp&action=report&fid=2&page=2",
+            "status": 200,
+            "effect": false,
+            "dispatch": null
+          },
+          {
+            "member": "1",
+            "method": "GET",
+            "route": "/forum.php?mod=modcp&action=report",
+            "status": 200,
+            "effect": false,
+            "dispatch": null
+          },
+          {
+            "member": "1",
+            "method": "GET",
+            "route": "/forum.php?mod=modcp&action=report&fid=2&page=2",
+            "status": 200,
+            "effect": false,
+            "dispatch": null
+          },
+          {
+            "member": "1",
+            "method": "GET",
+            "route": "/forum.php?mod=modcp&action=report",
+            "status": 200,
+            "effect": false,
+            "dispatch": null
+          },
+          {
+            "member": "1",
+            "method": "GET",
+            "route": "/forum.php?mod=modcp&action=report&fid=2&page=2",
+            "status": 200,
+            "effect": false,
+            "dispatch": null
+          },
+          {
+            "member": "1",
+            "method": "GET",
+            "route": "/forum.php?mod=modcp&action=report",
+            "status": 200,
+            "effect": false,
+            "dispatch": null
+          },
+          {
+            "member": "1",
+            "method": "GET",
+            "route": "/forum.php?mod=modcp&action=report&fid=2&page=2",
+            "status": 200,
+            "effect": false,
+            "dispatch": null
+          },
+          {
+            "member": "1",
+            "method": "POST",
+            "route": "/forum.php?mod=modcp&action=report&fid=2",
+            "status": 200,
+            "effect": true,
+            "dispatch": {
+              "id": "803",
+              "recipient": "2",
+              "credit": -5,
+              "message": ""
+            }
+          },
+          {
+            "member": "1",
+            "method": "GET",
+            "route": "/forum.php?mod=modcp&action=report&fid=2",
+            "status": 200,
+            "effect": false,
+            "dispatch": null
+          },
+          {
+            "member": "1",
+            "method": "GET",
+            "route": "/forum.php?mod=modcp&action=report&fid=2&page=2",
+            "status": 200,
+            "effect": false,
+            "dispatch": null
+          },
+          {
+            "member": "2",
+            "method": "GET",
+            "route": "/home.php?mod=space&do=notice",
+            "status": 200,
+            "effect": true,
+            "dispatch": null
+          },
+          {
+            "member": "3",
+            "method": "GET",
+            "route": "/home.php?mod=space&do=notice",
+            "status": 200,
+            "effect": true,
+            "dispatch": null
+          }
+        ],
+        "appAttempts": 0,
+        "selected": {
+          "id": "803",
+          "url": "/forum.php?mod=redirect&goto=findpost&ptid=12100&pid=12103",
+          "message": "Fixture reason changed after review",
+          "uid": 2,
+          "num": 1,
+          "dateline": 1796431269,
+          "opuid": 1,
+          "opname": "labfounder",
+          "optime": 1797036067,
+          "opresult": "1\t-5",
+          "fid": 2
+        },
+        "unchangedReportRows": 47,
+        "selectedBoard": "2",
+        "formerPageSizes": [
+          20,
+          3
+        ],
+        "refusedChangedReason": true,
+        "rejectedUnconfirmedAndDuplicate": true,
+        "oneDispatch": true,
+        "pendingAbsent": "absent",
+        "balanceBefore": [
+          {
+            "uid": 1,
+            "extcredits1": 0,
+            "extcredits2": 2,
+            "extcredits3": 0
+          },
+          {
+            "uid": 2,
+            "extcredits1": 46,
+            "extcredits2": -5,
+            "extcredits3": 23
+          },
+          {
+            "uid": 3,
+            "extcredits1": 61,
+            "extcredits2": 8,
+            "extcredits3": 31
+          }
+        ],
+        "balanceAfter": [
+          {
+            "uid": 1,
+            "extcredits1": 0,
+            "extcredits2": 2,
+            "extcredits3": 0
+          },
+          {
+            "uid": 2,
+            "extcredits1": 41,
+            "extcredits2": -5,
+            "extcredits3": 23
+          },
+          {
+            "uid": 3,
+            "extcredits1": 61,
+            "extcredits2": 8,
+            "extcredits3": 31
+          }
+        ],
+        "ledger": [
+          {
+            "logid": 4,
+            "uid": 2,
+            "relatedid": 803,
+            "extcredits1": -5,
+            "extcredits2": 0
+          }
+        ],
+        "delivered": {
+          "id": "2",
+          "memberId": "2",
+          "message": ""
+        },
+        "bystanderNotices": 0,
+        "openingAcknowledged": true
+      }
+    },
+    "message": {
+      "sql-only": {
+        "variant": "message",
+        "requests": [
+          {
+            "member": "1",
+            "method": "GET",
+            "route": "/forum.php?mod=modcp&action=home",
+            "status": 200,
+            "effect": false,
+            "dispatch": null
+          },
+          {
+            "member": "1",
+            "method": "POST",
+            "route": "/forum.php?mod=modcp&action=login",
+            "status": 302,
+            "effect": true,
+            "dispatch": null
+          },
+          {
+            "member": "1",
+            "method": "GET",
+            "route": "/forum.php?mod=modcp&action=home",
+            "status": 200,
+            "effect": false,
+            "dispatch": null
+          },
+          {
+            "member": "1",
+            "method": "GET",
+            "route": "/forum.php?mod=modcp&action=report",
+            "status": 200,
+            "effect": false,
+            "dispatch": null
+          },
+          {
+            "member": "1",
+            "method": "GET",
+            "route": "/forum.php?mod=modcp&action=report",
+            "status": 200,
+            "effect": false,
+            "dispatch": null
+          },
+          {
+            "member": "1",
+            "method": "GET",
+            "route": "/forum.php?mod=modcp&action=report",
+            "status": 200,
+            "effect": false,
+            "dispatch": null
+          },
+          {
+            "member": "1",
+            "method": "GET",
+            "route": "/forum.php?mod=modcp&action=report&fid=2",
+            "status": 200,
+            "effect": false,
+            "dispatch": null
+          },
+          {
+            "member": "1",
+            "method": "GET",
+            "route": "/forum.php?mod=modcp&action=report",
+            "status": 200,
+            "effect": false,
+            "dispatch": null
+          },
+          {
+            "member": "1",
+            "method": "GET",
+            "route": "/forum.php?mod=modcp&action=report&fid=2&page=2",
+            "status": 200,
+            "effect": false,
+            "dispatch": null
+          },
+          {
+            "member": "1",
+            "method": "GET",
+            "route": "/forum.php?mod=modcp&action=report",
+            "status": 200,
+            "effect": false,
+            "dispatch": null
+          },
+          {
+            "member": "1",
+            "method": "GET",
+            "route": "/forum.php?mod=modcp&action=report&fid=2&page=2",
+            "status": 200,
+            "effect": false,
+            "dispatch": null
+          },
+          {
+            "member": "1",
+            "method": "GET",
+            "route": "/forum.php?mod=modcp&action=report",
+            "status": 200,
+            "effect": false,
+            "dispatch": null
+          },
+          {
+            "member": "1",
+            "method": "GET",
+            "route": "/forum.php?mod=modcp&action=report&fid=2&page=2",
+            "status": 200,
+            "effect": false,
+            "dispatch": null
+          },
+          {
+            "member": "1",
+            "method": "GET",
+            "route": "/forum.php?mod=modcp&action=report",
+            "status": 200,
+            "effect": false,
+            "dispatch": null
+          },
+          {
+            "member": "1",
+            "method": "GET",
+            "route": "/forum.php?mod=modcp&action=report&fid=2&page=2",
+            "status": 200,
+            "effect": false,
+            "dispatch": null
+          },
+          {
+            "member": "1",
+            "method": "POST",
+            "route": "/forum.php?mod=modcp&action=report&fid=2",
+            "status": 200,
+            "effect": true,
+            "dispatch": {
+              "id": "803",
+              "recipient": "2",
+              "credit": 0,
+              "message": "Disposable moderator sent this & applied no credit"
+            }
+          },
+          {
+            "member": "1",
+            "method": "GET",
+            "route": "/forum.php?mod=modcp&action=report&fid=2",
+            "status": 200,
+            "effect": false,
+            "dispatch": null
+          },
+          {
+            "member": "1",
+            "method": "GET",
+            "route": "/forum.php?mod=modcp&action=report&fid=2&page=2",
+            "status": 200,
+            "effect": false,
+            "dispatch": null
+          },
+          {
+            "member": "2",
+            "method": "GET",
+            "route": "/home.php?mod=space&do=notice",
+            "status": 200,
+            "effect": true,
+            "dispatch": null
+          },
+          {
+            "member": "3",
+            "method": "GET",
+            "route": "/home.php?mod=space&do=notice",
+            "status": 200,
+            "effect": true,
+            "dispatch": null
+          }
+        ],
+        "appAttempts": 0,
+        "selected": {
+          "id": "803",
+          "url": "/forum.php?mod=redirect&goto=findpost&ptid=12100&pid=12103",
+          "message": "Fixture reason changed after review",
+          "uid": 2,
+          "num": 1,
+          "dateline": 1796431269,
+          "opuid": 1,
+          "opname": "labfounder",
+          "optime": 1797036067,
+          "opresult": "ignore",
+          "fid": 2
+        },
+        "unchangedReportRows": 47,
+        "selectedBoard": "2",
+        "formerPageSizes": [
+          20,
+          3
+        ],
+        "refusedChangedReason": true,
+        "rejectedUnconfirmedAndDuplicate": true,
+        "oneDispatch": true,
+        "pendingAbsent": "absent",
+        "balanceBefore": [
+          {
+            "uid": 1,
+            "extcredits1": 0,
+            "extcredits2": 2,
+            "extcredits3": 0
+          },
+          {
+            "uid": 2,
+            "extcredits1": 46,
+            "extcredits2": -5,
+            "extcredits3": 23
+          },
+          {
+            "uid": 3,
+            "extcredits1": 61,
+            "extcredits2": 8,
+            "extcredits3": 31
+          }
+        ],
+        "balanceAfter": [
+          {
+            "uid": 1,
+            "extcredits1": 0,
+            "extcredits2": 2,
+            "extcredits3": 0
+          },
+          {
+            "uid": 2,
+            "extcredits1": 46,
+            "extcredits2": -5,
+            "extcredits3": 23
+          },
+          {
+            "uid": 3,
+            "extcredits1": 61,
+            "extcredits2": 8,
+            "extcredits3": 31
+          }
+        ],
+        "ledger": [],
+        "delivered": {
+          "id": "1",
+          "memberId": "2",
+          "message": "Disposable moderator sent this & applied no credit"
+        },
+        "bystanderNotices": 0,
+        "openingAcknowledged": true
+      },
+      "redis": {
+        "variant": "message",
+        "requests": [
+          {
+            "member": "1",
+            "method": "GET",
+            "route": "/forum.php?mod=modcp&action=home",
+            "status": 200,
+            "effect": false,
+            "dispatch": null
+          },
+          {
+            "member": "1",
+            "method": "POST",
+            "route": "/forum.php?mod=modcp&action=login",
+            "status": 302,
+            "effect": true,
+            "dispatch": null
+          },
+          {
+            "member": "1",
+            "method": "GET",
+            "route": "/forum.php?mod=modcp&action=home",
+            "status": 200,
+            "effect": false,
+            "dispatch": null
+          },
+          {
+            "member": "1",
+            "method": "GET",
+            "route": "/forum.php?mod=modcp&action=report",
+            "status": 200,
+            "effect": false,
+            "dispatch": null
+          },
+          {
+            "member": "1",
+            "method": "GET",
+            "route": "/forum.php?mod=modcp&action=report",
+            "status": 200,
+            "effect": false,
+            "dispatch": null
+          },
+          {
+            "member": "1",
+            "method": "GET",
+            "route": "/forum.php?mod=modcp&action=report",
+            "status": 200,
+            "effect": false,
+            "dispatch": null
+          },
+          {
+            "member": "1",
+            "method": "GET",
+            "route": "/forum.php?mod=modcp&action=report&fid=2",
+            "status": 200,
+            "effect": false,
+            "dispatch": null
+          },
+          {
+            "member": "1",
+            "method": "GET",
+            "route": "/forum.php?mod=modcp&action=report",
+            "status": 200,
+            "effect": false,
+            "dispatch": null
+          },
+          {
+            "member": "1",
+            "method": "GET",
+            "route": "/forum.php?mod=modcp&action=report&fid=2&page=2",
+            "status": 200,
+            "effect": false,
+            "dispatch": null
+          },
+          {
+            "member": "1",
+            "method": "GET",
+            "route": "/forum.php?mod=modcp&action=report",
+            "status": 200,
+            "effect": false,
+            "dispatch": null
+          },
+          {
+            "member": "1",
+            "method": "GET",
+            "route": "/forum.php?mod=modcp&action=report&fid=2&page=2",
+            "status": 200,
+            "effect": false,
+            "dispatch": null
+          },
+          {
+            "member": "1",
+            "method": "GET",
+            "route": "/forum.php?mod=modcp&action=report",
+            "status": 200,
+            "effect": false,
+            "dispatch": null
+          },
+          {
+            "member": "1",
+            "method": "GET",
+            "route": "/forum.php?mod=modcp&action=report&fid=2&page=2",
+            "status": 200,
+            "effect": false,
+            "dispatch": null
+          },
+          {
+            "member": "1",
+            "method": "GET",
+            "route": "/forum.php?mod=modcp&action=report",
+            "status": 200,
+            "effect": false,
+            "dispatch": null
+          },
+          {
+            "member": "1",
+            "method": "GET",
+            "route": "/forum.php?mod=modcp&action=report&fid=2&page=2",
+            "status": 200,
+            "effect": false,
+            "dispatch": null
+          },
+          {
+            "member": "1",
+            "method": "POST",
+            "route": "/forum.php?mod=modcp&action=report&fid=2",
+            "status": 200,
+            "effect": true,
+            "dispatch": {
+              "id": "803",
+              "recipient": "2",
+              "credit": 0,
+              "message": "Disposable moderator sent this & applied no credit"
+            }
+          },
+          {
+            "member": "1",
+            "method": "GET",
+            "route": "/forum.php?mod=modcp&action=report&fid=2",
+            "status": 200,
+            "effect": false,
+            "dispatch": null
+          },
+          {
+            "member": "1",
+            "method": "GET",
+            "route": "/forum.php?mod=modcp&action=report&fid=2&page=2",
+            "status": 200,
+            "effect": false,
+            "dispatch": null
+          },
+          {
+            "member": "2",
+            "method": "GET",
+            "route": "/home.php?mod=space&do=notice",
+            "status": 200,
+            "effect": true,
+            "dispatch": null
+          },
+          {
+            "member": "3",
+            "method": "GET",
+            "route": "/home.php?mod=space&do=notice",
+            "status": 200,
+            "effect": true,
+            "dispatch": null
+          }
+        ],
+        "appAttempts": 0,
+        "selected": {
+          "id": "803",
+          "url": "/forum.php?mod=redirect&goto=findpost&ptid=12100&pid=12103",
+          "message": "Fixture reason changed after review",
+          "uid": 2,
+          "num": 1,
+          "dateline": 1796431204,
+          "opuid": 1,
+          "opname": "labfounder",
+          "optime": 1797036002,
+          "opresult": "ignore",
+          "fid": 2
+        },
+        "unchangedReportRows": 47,
+        "selectedBoard": "2",
+        "formerPageSizes": [
+          20,
+          3
+        ],
+        "refusedChangedReason": true,
+        "rejectedUnconfirmedAndDuplicate": true,
+        "oneDispatch": true,
+        "pendingAbsent": "absent",
+        "balanceBefore": [
+          {
+            "uid": 1,
+            "extcredits1": 0,
+            "extcredits2": 2,
+            "extcredits3": 0
+          },
+          {
+            "uid": 2,
+            "extcredits1": 46,
+            "extcredits2": -5,
+            "extcredits3": 23
+          },
+          {
+            "uid": 3,
+            "extcredits1": 61,
+            "extcredits2": 8,
+            "extcredits3": 31
+          }
+        ],
+        "balanceAfter": [
+          {
+            "uid": 1,
+            "extcredits1": 0,
+            "extcredits2": 2,
+            "extcredits3": 0
+          },
+          {
+            "uid": 2,
+            "extcredits1": 46,
+            "extcredits2": -5,
+            "extcredits3": 23
+          },
+          {
+            "uid": 3,
+            "extcredits1": 61,
+            "extcredits2": 8,
+            "extcredits3": 31
+          }
+        ],
+        "ledger": [],
+        "delivered": {
+          "id": "1",
+          "memberId": "2",
+          "message": "Disposable moderator sent this & applied no credit"
+        },
+        "bystanderNotices": 0,
+        "openingAcknowledged": true
+      }
+    }
+  }
+}

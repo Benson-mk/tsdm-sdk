@@ -166,9 +166,17 @@ panel_request() (
 )
 ```
 
+## Native report resolution
+
+Open `readReports("0", 1, { representation: "native" })` to find the offered boards. Pass a listed board ID, the page number, and the same options to read its pending reports. Native pages show the offered credit currency and exact values when the form includes them.
+
+Pass the original page and one reviewed `ModeratorReportDecision` to `resolveReport`. With confirmation, the SDK refreshes the board selector and the reviewed row, compares its target, reporter, reason, and credit controls, then submits once using the current forum form. The page carries the choice of native representation. `pending: "absent"` means the forum returned the known success notice and the SDK found the report absent from a complete observed pending list for that board. The SDK scans up to the reviewed page number during readback. The forum can also notify a reporter and apply a configured credit change. Check those effects through independently authorized reads when needed.
+
 ## Administrator report deletion handoff
 
-A handoff is a selection for review. The administrator host opens its own privileged session through the forum's administrator API, checks that `adminreport` offers read and write access, and reads the pending or resolved reports. Match the handoff's origin, forum and report IDs against that response, then obtain a separate deletion confirmation. Deletion removes the report records. Use the current administrator form hash and a unique operation ID for the approved selection. Retain that ID if the effect remains uncertain, and read the administrator report lists before deciding what to do next.
+For a native handoff, open a separate native [administrator session](admin.md). Match the board and exact report IDs in the pending or resolved administrator list and review the physical deletion separately.
+
+A handoff is a selection for review. For the structured handoff, the administrator host opens its own privileged session through the forum's administrator API, checks that `adminreport` offers read and write access, and reads the pending or resolved reports. Match the handoff's origin, forum and report IDs against that response, then obtain a separate deletion confirmation. Deletion removes the report records. Use the current administrator form hash and a unique operation ID for the approved selection. Retain that ID if the effect remains uncertain, and read the administrator report lists before deciding what to do next.
 
 ### Python administrator request
 

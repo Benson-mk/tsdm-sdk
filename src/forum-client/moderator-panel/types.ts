@@ -134,7 +134,12 @@ export interface ModeratorReportsPage {
   readonly pages: number;
   readonly canResolve: boolean;
   readonly canDelete: false;
-  readonly reward: Readonly<{ min: number; max: number }> | null;
+  readonly reward: Readonly<{
+    min: number;
+    max: number;
+    values?: readonly number[];
+    currency?: string;
+  }> | null;
 }
 export interface ModeratorReportDecision {
   readonly id: string;
@@ -147,7 +152,7 @@ export type ModeratorReportsResult =
   | { kind: "reports"; page: ModeratorReportsPage };
 export type ModeratorReportResolution =
   | PanelFailure
-  | { kind: "acknowledged"; id: string; code: "modcp_report_success" };
+  | { kind: "acknowledged"; id: string; code: "modcp_report_success"; pending?: "absent" };
 
 export type ModeratorRecycleBinKind = "threads" | "posts";
 export type ModeratorRecycleMode = "auto" | "native";
@@ -234,7 +239,11 @@ export interface ModeratorPanelClient extends ModeratorSettings {
     reason: string,
     confirmed: boolean,
   ): Promise<ModeratorQueueOutcome>;
-  readReports(forumId?: string, page?: number): Promise<ModeratorReportsResult>;
+  readReports(
+    forumId?: string,
+    page?: number,
+    options?: NativeReadOptions,
+  ): Promise<ModeratorReportsResult>;
   resolveReport(
     page: ModeratorReportsPage,
     decision: ModeratorReportDecision,

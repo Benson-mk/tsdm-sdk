@@ -1,3 +1,4 @@
+import { modcpReportsInstalled } from "./modcp-reports-installed.mjs";
 import { modcpThreadBinInstalled } from "./modcp-thread-bin-installed.mjs";
 import { modcpPostBinInstalled } from "./modcp-post-bin-installed.mjs";
 import { nativeUnarchiveProbe } from "./member-unarchive-research.mjs";
@@ -27,6 +28,9 @@ export async function accountCleanupBaseline({ origin, founder, member, observer
   if (process.env.TSDM_NATIVE_STOCK_MODCP_EXACT_RECYCLE === "1") return modcpExactRecycleInstalled({ origin, founder, credentials, state });
   if (process.env.TSDM_NATIVE_STOCK_MODCP_POST_BIN === "1") return modcpPostBinInstalled({ founder, credentials, state });
   if (process.env.TSDM_NATIVE_STOCK_MODCP_THREAD_BIN === "1") return modcpThreadBinInstalled({ founder, credentials, state });
+  if (process.env.TSDM_NATIVE_STOCK_MODCP_REPORTS === "1") {
+    return modcpReportsInstalled({ origin, founder, member, observer, credentials, state, checkHeader });
+  }
   const trace = [], snapshots = {};
   function actionName(url) {
     const platform = url.searchParams.get("platform");
