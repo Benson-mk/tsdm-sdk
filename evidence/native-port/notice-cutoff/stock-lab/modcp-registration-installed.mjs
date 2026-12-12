@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { createModeratorPanelClient } from "tsdm-sdk";
+import { createAccountClient, createModeratorPanelClient } from "tsdm-sdk";
 
 // Failures: the wrong or ineligible member is selected, optional email is sent,
 // the pending list misstates a verdict, or local deletion removes the UCenter identity.
@@ -178,7 +178,152 @@ export async function modcpRegistrationInstalled({ origin, founder, observer, cr
   const missing = await observer.request(deletedPath);
   assert.match(missing.body, /Sorry, the specified user space does not exist/);
   controls.push({ route: deletedPath, status: missing.status, profileMissing: true });
+  const reentry = process.env.TSDM_NATIVE_STOCK_REGISTRATION_REENTRY === "1"
+    ? await resubmitRejectedApplicant({ origin, rejected, active, activeGroup, loginApplicant, state, observe,
+      pending: open, panel, expect, sendVerdict: candidate => { approved = candidate; }, dispatches })
+    : undefined;
   assert.equal(appAttempts, 0);
   return { modcpRegistration: { requests, controls, appAttempts, outsiderQueueStatus: outsiderQueue.status,
-    before, afterApprove, afterIgnore, afterDelete, refusedChangedApplication: true, outcomes } };
+    before, afterApprove, afterIgnore, afterDelete, refusedChangedApplication: true, outcomes,
+    ...(reentry && { reentry }) } };
+}
+
+// Failures: the wrong applicant's form is offered, an unapproved or stale review
+// posts, or a duplicate dispatch changes the application twice. A receipt can
+// also be misleading if the wrong pending row or member is changed in storage.
+async function resubmitRejectedApplicant({ origin, rejected, active, activeGroup, loginApplicant, state,
+  observe, pending, panel, expect, sendVerdict, dispatches }) {
+  const profilePath = "/home.php?mod=spacecp&ac=profile";
+  const submitPath = "/member.php?mod=regverify";
+  const message = "Revised application: I read the rules & can contribute <archive notes> + 中文";
+  const storedMessage = message.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;");
+  const trace = [];
+  const sessions = new Map([
+    ["rejected-applicant", await loginApplicant(rejected.name)],
+    ["active-applicant", await loginApplicant(active.name)],
+  ]);
+  let continuity = "rejected-applicant";
+  let appAttempts = 0;
+  let fault;
+  let approval = false;
+  let malformedAction = false;
+  const client = createAccountClient({ origin, session: () => continuity, transport: { async request(destination, request) {
+    const url = new URL(destination);
+    const route = url.pathname + url.search;
+    try {
+      if (/tsdmapp|tsdmform|tsdmv|nodoc/i.test(decodeURIComponent(url.href))) appAttempts++;
+      assert.equal(appAttempts, 0);
+      assert.equal(url.origin, origin);
+      assert.equal(request.session, continuity);
+      assert.equal(request.fresh, true);
+      if (request.method === "POST") {
+        assert.equal(approval, true, "The exact applicant and message require explicit approval");
+        approval = false;
+        assert.equal(continuity, "rejected-applicant");
+        assert.equal(route, submitPath);
+        assert.equal(request.effect, true);
+        assert.equal(request.headers?.Referer, origin + profilePath);
+        const form = new URLSearchParams(request.body);
+        assert.equal(form.size, 3);
+        assert.match(form.get("formhash"), /^[a-f0-9]{8}$/);
+        assert.equal(form.get("regmessagenew"), message);
+        assert.equal(form.get("verifysubmit"), "true");
+      } else {
+        assert.equal(request.method, "GET");
+        assert.equal(route, profilePath);
+        assert.equal(request.effect, false);
+        assert.equal(request.body, undefined);
+      }
+    } catch (error) { fault = error; throw error; }
+    const response = await sessions.get(request.session).request(route,
+      { method: request.method, body: request.body, referer: request.headers?.Referer });
+    trace.push({ method: request.method, route, session: request.session, status: response.status });
+    const body = malformedAction && request.method === "GET"
+      ? response.body.replace('action="member.php?mod=regverify"', 'action="member.php?mod=regverify&amp;tsdmform=1"')
+      : response.body;
+    return { status: response.status, url: destination, contentType: String(response.headers["content-type"]),
+      body, headers: response.headers, redirect: "none" };
+  } } });
+  function expectAccount(result, kind) {
+    if (fault) throw fault;
+    assert.equal(result.kind, kind, JSON.stringify({ result, trace }));
+    return result;
+  }
+  const open = async () => expectAccount(await client.openNativeRegistrationResubmission(rejected.id), "registration-resubmission-form");
+  const submit = (form, confirmed, value = message) => client.submitNativeRegistrationResubmission(form, value, confirmed);
+  const before = observe();
+  const rejectedRow = before.validations.find(row => row.uid === rejected.id);
+  assert.equal(rejectedRow.status, 1);
+  assert.ok(!(await pending()).items.some(row => row.id === rejected.id));
+
+  expectAccount(await client.openNativeRegistrationResubmission(active.id), "invalid");
+  continuity = "active-applicant";
+  expectAccount(await client.openNativeRegistrationResubmission(active.id), "resubmission-unavailable");
+  continuity = "rejected-applicant";
+  const old = await open();
+  assert.deepEqual(old, { kind: "registration-resubmission-form", memberId: rejected.id, remark: reason,
+    messageLabel: "Registration Reason", submitLabel: "Resubmit Application" });
+  const start = trace.length;
+  expectAccount(await submit(old, false), "not-confirmed");
+  expectAccount(await submit({ ...old }, true), "invalid");
+  expectAccount(await submit(old, true, "invalid\nmessage"), "invalid");
+  continuity = "active-applicant";
+  expectAccount(await submit(old, true), "session-changed");
+  continuity = "rejected-applicant";
+  assert.equal(trace.length, start);
+
+  state("change-native-modcp-registration", rejected.id, "A moderator revised the rejection reason", "remark");
+  expectAccount(await submit(old, true), "invalid");
+  assert.deepEqual(trace.slice(start).map(row => row.method), ["GET"]);
+  state("change-native-modcp-registration", rejected.id, rejectedRow.remark, "remark");
+  const staleAction = await open();
+  malformedAction = true;
+  expectAccount(await submit(staleAction, true), "invalid");
+  malformedAction = false;
+  assert.ok(trace.every(row => row.method === "GET"));
+  assert.deepEqual(observe(), before);
+
+  const form = await open();
+  const secondForm = await open();
+  const submitFrom = trace.length;
+  approval = true;
+  const first = submit(form, true);
+  expectAccount(await submit(form, true), "invalid");
+  expectAccount(await submit(secondForm, true), "invalid");
+  expectAccount(await first, "registration-resubmission-acknowledged");
+  expectAccount(await submit(form, true), "invalid");
+  assert.equal(approval, false);
+  assert.deepEqual(trace.slice(submitFrom).map(row => row.method), ["GET", "POST"]);
+  const after = observe();
+  const reentered = after.validations.find(row => row.uid === rejected.id);
+  assert.ok(reentered.submitdate > rejectedRow.submitdate);
+  assert.deepEqual(after, { ...before, validations: before.validations.map(row => row.uid === rejected.id ? {
+    ...row, status: 0, message: storedMessage, submittimes: row.submittimes + 1, submitdate: reentered.submitdate,
+  } : row) });
+  const reentryPage = await pending();
+  const row = reentryPage.items.find(row => row.id === rejected.id);
+  assert.equal(row.author, rejected.name);
+  // Stock escapes the stored application again when rendering the queue.
+  assert.equal(row.message, storedMessage);
+  assert.ok(row.actions.includes("validate"));
+  expectAccount(await client.openNativeRegistrationResubmission(rejected.id), "resubmission-unavailable");
+
+  const verdictCount = dispatches();
+  sendVerdict({ ...rejected, verdict: "validate" });
+  const review = expect(await panel.moderateQueue(reentryPage, rejected.id, "validate", reason, true), "completed");
+  assert.deepEqual(review.confirmedIds, [rejected.id]);
+  assert.equal(dispatches(), verdictCount + 1);
+  assert.ok(!(await pending()).items.some(item => item.id === rejected.id));
+  const reviewed = observe();
+  assert.deepEqual(reviewed, { ...after, validations: after.validations.filter(item => item.uid !== rejected.id),
+    members: after.members.map(member => member.uid === rejected.id ? { ...member, groupid: activeGroup, freeze: 0 } : member) });
+  const independent = await (await loginApplicant(rejected.name)).request(profilePath);
+  assert.equal(independent.status, 200);
+  assert.ok(independent.body.includes(`discuz_uid = '${rejected.id}'`));
+  assert.ok(!independent.body.includes('name="regmessagenew"'));
+  assert.equal(appAttempts, 0);
+  return { trace, appAttempts, before, after, reviewed, review, pendingRow: row,
+    independentProfile: { route: profilePath, status: independent.status, signedInUid: rejected.id, resubmission: false },
+    refusedBeforeDispatch: ["wrong-member", "declined", "copied-form", "multiline-message", "changed-session",
+      "changed-remark", "changed-action", "duplicate-approval", "concurrent-offer"] };
 }

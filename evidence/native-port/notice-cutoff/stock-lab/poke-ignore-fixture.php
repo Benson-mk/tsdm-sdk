@@ -286,14 +286,16 @@ if ($arguments[1] === 'enable-pm') {
 } elseif ($arguments[1] === 'change-native-modcp-registration') {
     $uid = (int)$arguments[2];
     if ($uid < 4 || $uid > 8) throw new InvalidArgumentException('Out-of-range registration fixture UID');
-    table_common_member_validate::t()->update($uid, ['message' => $arguments[3]]);
+    $field = $arguments[4] ?? 'message';
+    if (!in_array($field, ['message', 'remark'], true)) throw new InvalidArgumentException('Unexpected registration fixture field');
+    table_common_member_validate::t()->update($uid, [$field => $arguments[3]]);
     echo '{}';
 } elseif ($arguments[1] === 'observe-native-modcp-registration') {
     loaducenter();
     $members = rows('SELECT uid, username, groupid, adminid, freeze, status FROM %t WHERE uid BETWEEN 4 AND 8 ORDER BY uid',
         'common_member', ['groupid','adminid','freeze','status']);
-    $validations = rows('SELECT uid, status, admin, moddate, submittimes, message, remark FROM %t WHERE uid BETWEEN 4 AND 8 ORDER BY uid',
-        'common_member_validate', ['status','moddate','submittimes']);
+    $validations = rows('SELECT uid, status, admin, moddate, submitdate, submittimes, message, remark FROM %t WHERE uid BETWEEN 4 AND 8 ORDER BY uid',
+        'common_member_validate', ['status','moddate','submitdate','submittimes']);
     foreach ($members as &$member) $member['uid'] = (string)$member['uid'];
     unset($member);
     foreach ($validations as &$validation) $validation['uid'] = (string)$validation['uid'];

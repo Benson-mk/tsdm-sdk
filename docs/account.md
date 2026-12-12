@@ -148,6 +148,12 @@ After review, call `submitNativeRegistration(form, credentials, true)` with the 
 
 `browser` offers the validated link for layouts with extra controls or a different verification method. Open that destination privately because it includes the email address and registration hash.
 
+### Resubmit a rejected registration
+
+With the applicant signed in, call `openNativeRegistrationResubmission(memberId)` to read the moderator’s remark and the desktop forum’s offered fields. Show the remark and the revised single-line message to the applicant for approval. Pass the original form object and approved text to `submitNativeRegistrationResubmission(form, message, true)`. The SDK rereads the same member's form and compares its action, token and visible review. It allows one approved attempt per form. Forward the SDK's `Referer` on the native POST with the same cookie jar and retries disabled.
+
+`registration-resubmission-acknowledged` means the stock forum acknowledged the revision. An authorized moderator can verify the exact applicant and revised reason with `readQueue("members", "0", 1, { representation: "native" })`. `resubmission-unavailable` means the signed-in member’s profile supplies no form. Profile-form absence by itself does not establish that the revised application entered the moderator queue. After `uncertain`, check the outstanding application before approving another submission.
+
 ### Authorize an account change with an email code
 
 When the forum offers email as a security method, call `openNativeAccountEmailCode(memberId, change)` and review the returned masked mailbox. Call `sendNativeAccountEmailCode(form, true)` after approval. Its GET is effectful and includes a same-origin `Referer`. Forward that header, preserve the session and disable retries and redirect following. `account-email-code-acknowledged` describes the forum response. Use the code the member received in their inbox. Keep the send URL and verification code private.

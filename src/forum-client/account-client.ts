@@ -12,6 +12,7 @@ import {
 } from "./account-forms.js";
 import { attr, byId, descendants, documentFrom, fragmentFrom } from "./html.js";
 import { nativeRegistration } from "./account-registration.js";
+import { nativeRegistrationReview } from "./account-registration-review.js";
 import { nativeMailbox } from "./account-mailbox.js";
 import { nativeAccountEmailCode } from "./account-email-code.js";
 import { classifyReadFailure } from "./read-failure.js";
@@ -132,6 +133,17 @@ export type RegistrationContinuationResult = RegistrationContinuationForm | Acco
 export type RegistrationSubmitResult = AccountFailure | AccountEffectFailure | { readonly kind: "not-confirmed" } | {
   readonly kind: "registration-created" | "registration-account-reported";
   readonly identity: { readonly kind: "member"; readonly id: string; readonly name: string };
+};
+export interface RegistrationResubmissionForm {
+  readonly kind: "registration-resubmission-form";
+  readonly memberId: string;
+  readonly remark: string;
+  readonly messageLabel: string;
+  readonly submitLabel: string;
+}
+export type RegistrationResubmissionOpenResult = RegistrationResubmissionForm | AccountFailure | { kind: "resubmission-unavailable" };
+export type RegistrationResubmissionResult = AccountFailure | {
+  kind: "not-confirmed" | "uncertain" | "registration-resubmission-acknowledged";
 };
 export type AccountChange = "password" | "email" | "security-question";
 export interface AccountChangeField {
@@ -583,6 +595,8 @@ export function createAccountClient({
 
   return {
     ...nativeRegistration(base, session, (url, expected, body, referer) =>
+      request(url, expected, body !== undefined, body, undefined, referer)),
+    ...nativeRegistrationReview(base, session, (url, expected, body, referer) =>
       request(url, expected, body !== undefined, body, undefined, referer)),
     ...nativeMailbox(base, session, request),
     ...nativeAccountEmailCode(

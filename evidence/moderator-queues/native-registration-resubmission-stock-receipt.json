@@ -1,0 +1,441 @@
+{
+  "archiveSHA256": "6be07bf4f5543aac3bd7020bba5386c3263d2f73477654e9d9ea3687a34691f2",
+  "discuzCommit": "e5ccfa4cb134981ed7de1f7c0cd8f455224e213c",
+  "accountCleanupPatchEnabled": false,
+  "replaySHA256": {
+    "replay.sh": "3a31b950d25de19313d7366927351c812b141fc7dac1cf373b8777295761eee5",
+    "modcp-registration.stock.sha256": "b834b875b6a2fb33907be68b73908fd11c6d7dbf5bb7487811e3424978511035",
+    "modcp-registration-installed.mjs": "108c798c04a6a5dd6717af4657e6a068be2efc325920f4b1e6133ffb889105d6",
+    "poke-ignore-fixture.php": "c17eb9c2ae3860b8d7773415cec8de5f838784c66b35f0bf8b8f95dcd79df80f",
+    "account-cleanup-stock.mjs": "302f8b76790a4519bb69dd2ca750f69e4f436c527220be97a7fbb208c1ce6a98",
+    "consumer.mjs": "9830a3561e2858977a8a8fbb9eb123abe64fcdf153f5a183780830da3ded3dd8"
+  },
+  "stock": {
+    "sql-only": {
+      "noticeGuardConfigured": false,
+      "applicantRequests": 11,
+      "moderatorRequests": 30,
+      "moderatorReentryTrace": [
+        {
+          "method": "GET",
+          "route": "/forum.php?mod=modcp&action=moderate&op=members&filter=0",
+          "dispatch": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "route": "/forum.php?mod=modcp&action=moderate&op=members&filter=0",
+          "dispatch": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "route": "/forum.php?mod=modcp&action=moderate&op=members&filter=0",
+          "dispatch": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "route": "/forum.php?mod=modcp&action=moderate&op=members&moderate%5B%5D=5&modact=validate&filter=0&dosubmit=1&infloat=yes&handlekey=mods&inajax=1&ajaxtarget=fwin_content_mods",
+          "dispatch": null,
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "route": "/forum.php?mod=modcp&action=moderate&op=members&infloat=yes&inajax=1",
+          "dispatch": {
+            "id": "5",
+            "verdict": "validate"
+          },
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "route": "/forum.php?mod=modcp&action=moderate&op=members&filter=0",
+          "dispatch": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "route": "/forum.php?mod=modcp&action=moderate&op=members&filter=0",
+          "dispatch": null,
+          "status": 200
+        }
+      ],
+      "trace": [
+        {
+          "method": "GET",
+          "route": "/home.php?mod=spacecp&ac=profile",
+          "session": "rejected-applicant",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "route": "/home.php?mod=spacecp&ac=profile",
+          "session": "active-applicant",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "route": "/home.php?mod=spacecp&ac=profile",
+          "session": "rejected-applicant",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "route": "/home.php?mod=spacecp&ac=profile",
+          "session": "rejected-applicant",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "route": "/home.php?mod=spacecp&ac=profile",
+          "session": "rejected-applicant",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "route": "/home.php?mod=spacecp&ac=profile",
+          "session": "rejected-applicant",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "route": "/home.php?mod=spacecp&ac=profile",
+          "session": "rejected-applicant",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "route": "/home.php?mod=spacecp&ac=profile",
+          "session": "rejected-applicant",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "route": "/home.php?mod=spacecp&ac=profile",
+          "session": "rejected-applicant",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "route": "/member.php?mod=regverify",
+          "session": "rejected-applicant",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "route": "/home.php?mod=spacecp&ac=profile",
+          "session": "rejected-applicant",
+          "status": 200
+        }
+      ],
+      "appAttempts": 0,
+      "before": {
+        "member": {
+          "uid": "5",
+          "username": "labapply1",
+          "groupid": 8,
+          "adminid": 0,
+          "freeze": 0,
+          "status": 0
+        },
+        "validation": {
+          "uid": "5",
+          "status": 1,
+          "admin": "labfounder",
+          "moddate": 1797038387,
+          "submitdate": 1797038326,
+          "submittimes": 1,
+          "message": "Disposable application labapply1",
+          "remark": "Disposable application review &amp; exact decision"
+        },
+        "ucenterIdentityPresent": true
+      },
+      "after": {
+        "member": {
+          "uid": "5",
+          "username": "labapply1",
+          "groupid": 8,
+          "adminid": 0,
+          "freeze": 0,
+          "status": 0
+        },
+        "validation": {
+          "uid": "5",
+          "status": 0,
+          "admin": "labfounder",
+          "moddate": 1797038387,
+          "submitdate": 1797038389,
+          "submittimes": 2,
+          "message": "Revised application: I read the rules &amp; can contribute &lt;archive notes&gt; + 中文",
+          "remark": "Disposable application review &amp; exact decision"
+        },
+        "ucenterIdentityPresent": true
+      },
+      "reviewed": {
+        "member": {
+          "uid": "5",
+          "username": "labapply1",
+          "groupid": 10,
+          "adminid": 0,
+          "freeze": 0,
+          "status": 0
+        },
+        "validation": null,
+        "ucenterIdentityPresent": true
+      },
+      "review": {
+        "kind": "completed",
+        "confirmedIds": [
+          "5"
+        ],
+        "remainingIds": [],
+        "unknownIds": []
+      },
+      "pendingRow": {
+        "id": "5",
+        "title": "",
+        "author": "labapply1",
+        "authorId": null,
+        "message": "Revised application: I read the rules &amp; can contribute &lt;archive notes&gt; + 中文",
+        "actions": [
+          "validate",
+          "ignore",
+          "delete"
+        ]
+      },
+      "independentProfile": {
+        "route": "/home.php?mod=spacecp&ac=profile",
+        "status": 200,
+        "signedInUid": "5",
+        "resubmission": false
+      },
+      "refusedBeforeDispatch": [
+        "wrong-member",
+        "declined",
+        "copied-form",
+        "multiline-message",
+        "changed-session",
+        "changed-remark",
+        "changed-action",
+        "duplicate-approval",
+        "concurrent-offer"
+      ],
+      "untargetedStatePreserved": true
+    },
+    "redis": {
+      "noticeGuardConfigured": true,
+      "applicantRequests": 11,
+      "moderatorRequests": 30,
+      "moderatorReentryTrace": [
+        {
+          "method": "GET",
+          "route": "/forum.php?mod=modcp&action=moderate&op=members&filter=0",
+          "dispatch": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "route": "/forum.php?mod=modcp&action=moderate&op=members&filter=0",
+          "dispatch": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "route": "/forum.php?mod=modcp&action=moderate&op=members&filter=0",
+          "dispatch": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "route": "/forum.php?mod=modcp&action=moderate&op=members&moderate%5B%5D=5&modact=validate&filter=0&dosubmit=1&infloat=yes&handlekey=mods&inajax=1&ajaxtarget=fwin_content_mods",
+          "dispatch": null,
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "route": "/forum.php?mod=modcp&action=moderate&op=members&infloat=yes&inajax=1",
+          "dispatch": {
+            "id": "5",
+            "verdict": "validate"
+          },
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "route": "/forum.php?mod=modcp&action=moderate&op=members&filter=0",
+          "dispatch": null,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "route": "/forum.php?mod=modcp&action=moderate&op=members&filter=0",
+          "dispatch": null,
+          "status": 200
+        }
+      ],
+      "trace": [
+        {
+          "method": "GET",
+          "route": "/home.php?mod=spacecp&ac=profile",
+          "session": "rejected-applicant",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "route": "/home.php?mod=spacecp&ac=profile",
+          "session": "active-applicant",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "route": "/home.php?mod=spacecp&ac=profile",
+          "session": "rejected-applicant",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "route": "/home.php?mod=spacecp&ac=profile",
+          "session": "rejected-applicant",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "route": "/home.php?mod=spacecp&ac=profile",
+          "session": "rejected-applicant",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "route": "/home.php?mod=spacecp&ac=profile",
+          "session": "rejected-applicant",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "route": "/home.php?mod=spacecp&ac=profile",
+          "session": "rejected-applicant",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "route": "/home.php?mod=spacecp&ac=profile",
+          "session": "rejected-applicant",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "route": "/home.php?mod=spacecp&ac=profile",
+          "session": "rejected-applicant",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "route": "/member.php?mod=regverify",
+          "session": "rejected-applicant",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "route": "/home.php?mod=spacecp&ac=profile",
+          "session": "rejected-applicant",
+          "status": 200
+        }
+      ],
+      "appAttempts": 0,
+      "before": {
+        "member": {
+          "uid": "5",
+          "username": "labapply1",
+          "groupid": 8,
+          "adminid": 0,
+          "freeze": 0,
+          "status": 0
+        },
+        "validation": {
+          "uid": "5",
+          "status": 1,
+          "admin": "labfounder",
+          "moddate": 1797038387,
+          "submitdate": 1797038326,
+          "submittimes": 1,
+          "message": "Disposable application labapply1",
+          "remark": "Disposable application review &amp; exact decision"
+        },
+        "ucenterIdentityPresent": true
+      },
+      "after": {
+        "member": {
+          "uid": "5",
+          "username": "labapply1",
+          "groupid": 8,
+          "adminid": 0,
+          "freeze": 0,
+          "status": 0
+        },
+        "validation": {
+          "uid": "5",
+          "status": 0,
+          "admin": "labfounder",
+          "moddate": 1797038387,
+          "submitdate": 1797038389,
+          "submittimes": 2,
+          "message": "Revised application: I read the rules &amp; can contribute &lt;archive notes&gt; + 中文",
+          "remark": "Disposable application review &amp; exact decision"
+        },
+        "ucenterIdentityPresent": true
+      },
+      "reviewed": {
+        "member": {
+          "uid": "5",
+          "username": "labapply1",
+          "groupid": 10,
+          "adminid": 0,
+          "freeze": 0,
+          "status": 0
+        },
+        "validation": null,
+        "ucenterIdentityPresent": true
+      },
+      "review": {
+        "kind": "completed",
+        "confirmedIds": [
+          "5"
+        ],
+        "remainingIds": [],
+        "unknownIds": []
+      },
+      "pendingRow": {
+        "id": "5",
+        "title": "",
+        "author": "labapply1",
+        "authorId": null,
+        "message": "Revised application: I read the rules &amp; can contribute &lt;archive notes&gt; + 中文",
+        "actions": [
+          "validate",
+          "ignore",
+          "delete"
+        ]
+      },
+      "independentProfile": {
+        "route": "/home.php?mod=spacecp&ac=profile",
+        "status": 200,
+        "signedInUid": "5",
+        "resubmission": false
+      },
+      "refusedBeforeDispatch": [
+        "wrong-member",
+        "declined",
+        "copied-form",
+        "multiline-message",
+        "changed-session",
+        "changed-remark",
+        "changed-action",
+        "duplicate-approval",
+        "concurrent-offer"
+      ],
+      "untargetedStatePreserved": true
+    }
+  }
+}
