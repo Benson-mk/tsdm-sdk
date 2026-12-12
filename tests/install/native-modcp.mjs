@@ -252,6 +252,12 @@ await scenario("item still pending is reported as remaining", [open, open, inspe
   (client) => verifyDecision(client, "threads", "10", "validate", { kind: "redrawn", confirmedIds: [], remainingIds: ["101"], unknownIds: [] }));
 await scenario("remaining pages prevent an absence claim", [open, open, inspect, posted, reads(queue, queuePage({ target: "102", next: true }))],
   (client) => verifyDecision(client, "threads", "10", "validate", { kind: "uncertain", confirmedIds: [], remainingIds: [], unknownIds: ["101"] }));
+const recycle = `${modcp}&action=recyclebinpost&fid=10`;
+await scenario("native recycle-bin login keeps its mode through the follow-up", [reads(recycle, loginPage("10")), loginPost("10", "", { response: { status: 302 } }), reads(home, dashboard())], async (client) => {
+  const offered = await client.readRecycleBin("posts", "10", 1, "native");
+  outcome("panel-login")(offered);
+  outcome("dashboard")(await client.login(offered.form, password, true));
+});
 const upstream = process.env.TSDM_MODCP_UPSTREAM;
 if (upstream) {
   const hashes = {

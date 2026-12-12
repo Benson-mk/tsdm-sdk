@@ -1,0 +1,312 @@
+{
+  "archiveSHA256": "e23e66346dbf87c27106b34900664eb2ce49db8780c00605fa08b6a117fb9e18",
+  "discuzCommit": "e5ccfa4cb134981ed7de1f7c0cd8f455224e213c",
+  "replaySHA256": {
+    "replay.sh": "0d0ae69f37452b3233c08cefa3412facbf23fb5f50c9d9ca6befcb15aab0825e",
+    "modcp-post-bin.stock.sha256": "663f928cf86257cf7d9718258edf656a3bc1c2dfa25c8c671eb3ea5029a9d5cd",
+    "modcp-post-bin-installed.mjs": "9f13957601dad3d39f1bc09c5db86ea53439bacd521a472c30711ae1dee58381",
+    "poke-ignore-fixture.php": "0fddaa5fca2c6105b9d66ae4e4aac2106d0971905a22d64277f0af2eddc93004",
+    "account-cleanup-stock.mjs": "2c75ffc67e1423e2d80084292763c8b943e87129a5c5f5b1c52416db8751634e"
+  },
+  "baseline": {
+    "archiveSHA256": "07ad77a111b75337582da0ebfefca9e1ee2761b96447c6faf7dfea11368f3c47",
+    "failedAt": "panel login continuation attempted App representation"
+  },
+  "installed": {
+    "nativeQueueCases": 49,
+    "reportsCases": 43,
+    "nativeSearchCases": 46,
+    "moderatorCases": 41,
+    "nativeQueueConsumerSHA256": "ce9fe483564ef74f9497877f173f0e6f847bf7e05c67d06fdf7b2f0e47f3370d",
+    "packageCheck": "strict NodeNext, ES2023, types: [], noEmit",
+    "explicitSplitRegression": {
+      "cache": "sql-only",
+      "appAttempts": 0,
+      "requests": 20
+    }
+  },
+  "stock": {
+    "sql-only": {
+      "requests": [
+        {
+          "path": "/forum.php",
+          "query": {
+            "mod": "modcp",
+            "action": "recyclebinpost",
+            "fid": "2"
+          },
+          "status": 200,
+          "method": "GET",
+          "effect": false,
+          "dispatch": null
+        },
+        {
+          "path": "/forum.php",
+          "query": {
+            "mod": "modcp",
+            "action": "login"
+          },
+          "status": 302,
+          "method": "POST",
+          "effect": true,
+          "dispatch": null
+        },
+        {
+          "path": "/forum.php",
+          "query": {
+            "mod": "modcp",
+            "action": "home"
+          },
+          "status": 200,
+          "method": "GET",
+          "effect": false,
+          "dispatch": null
+        },
+        {
+          "path": "/forum.php",
+          "query": {
+            "mod": "modcp",
+            "action": "recyclebinpost",
+            "fid": "2"
+          },
+          "status": 200,
+          "method": "GET",
+          "effect": false,
+          "dispatch": null
+        },
+        {
+          "path": "/forum.php",
+          "query": {
+            "mod": "modcp",
+            "action": "recyclebinpost",
+            "op": "search"
+          },
+          "status": 200,
+          "method": "POST",
+          "effect": true,
+          "dispatch": null
+        },
+        {
+          "path": "/forum.php",
+          "query": {
+            "mod": "modcp",
+            "action": "recyclebinpost",
+            "fid": "2",
+            "posttableid": "0"
+          },
+          "status": 200,
+          "method": "GET",
+          "effect": false,
+          "dispatch": null
+        },
+        {
+          "path": "/forum.php",
+          "query": {
+            "mod": "modcp",
+            "action": "recyclebinpost",
+            "fid": "2",
+            "page": "1"
+          },
+          "status": 200,
+          "method": "POST",
+          "effect": true,
+          "dispatch": {
+            "id": "12102",
+            "op": "restore",
+            "slot": "0"
+          }
+        },
+        {
+          "path": "/forum.php",
+          "query": {
+            "mod": "modcp",
+            "action": "recyclebinpost",
+            "fid": "2",
+            "posttableid": "0"
+          },
+          "status": 200,
+          "method": "GET",
+          "effect": false,
+          "dispatch": null
+        }
+      ],
+      "restored": {
+        "kind": "completed",
+        "confirmedIds": [
+          "12102"
+        ],
+        "remainingIds": [],
+        "unknownIds": []
+      },
+      "appAttempts": 0,
+      "restoredReply": {
+        "before": {
+          "pid": 12102,
+          "tid": 12100,
+          "fid": 2,
+          "authorid": 2,
+          "first": 0,
+          "invisible": -5
+        },
+        "after": {
+          "pid": 12102,
+          "tid": 12100,
+          "fid": 2,
+          "authorid": 2,
+          "first": 0,
+          "invisible": 0
+        }
+      },
+      "unselectedPostsPreserved": true,
+      "authorReplyCredit": [
+        2,
+        3
+      ],
+      "parentReplyCount": [
+        22,
+        23
+      ]
+    },
+    "redis": {
+      "requests": [
+        {
+          "path": "/forum.php",
+          "query": {
+            "mod": "modcp",
+            "action": "recyclebinpost",
+            "fid": "2"
+          },
+          "status": 200,
+          "method": "GET",
+          "effect": false,
+          "dispatch": null
+        },
+        {
+          "path": "/forum.php",
+          "query": {
+            "mod": "modcp",
+            "action": "login"
+          },
+          "status": 302,
+          "method": "POST",
+          "effect": true,
+          "dispatch": null
+        },
+        {
+          "path": "/forum.php",
+          "query": {
+            "mod": "modcp",
+            "action": "home"
+          },
+          "status": 200,
+          "method": "GET",
+          "effect": false,
+          "dispatch": null
+        },
+        {
+          "path": "/forum.php",
+          "query": {
+            "mod": "modcp",
+            "action": "recyclebinpost",
+            "fid": "2"
+          },
+          "status": 200,
+          "method": "GET",
+          "effect": false,
+          "dispatch": null
+        },
+        {
+          "path": "/forum.php",
+          "query": {
+            "mod": "modcp",
+            "action": "recyclebinpost",
+            "op": "search"
+          },
+          "status": 200,
+          "method": "POST",
+          "effect": true,
+          "dispatch": null
+        },
+        {
+          "path": "/forum.php",
+          "query": {
+            "mod": "modcp",
+            "action": "recyclebinpost",
+            "fid": "2",
+            "posttableid": "0"
+          },
+          "status": 200,
+          "method": "GET",
+          "effect": false,
+          "dispatch": null
+        },
+        {
+          "path": "/forum.php",
+          "query": {
+            "mod": "modcp",
+            "action": "recyclebinpost",
+            "fid": "2",
+            "page": "1"
+          },
+          "status": 200,
+          "method": "POST",
+          "effect": true,
+          "dispatch": {
+            "id": "12102",
+            "op": "restore",
+            "slot": "0"
+          }
+        },
+        {
+          "path": "/forum.php",
+          "query": {
+            "mod": "modcp",
+            "action": "recyclebinpost",
+            "fid": "2",
+            "posttableid": "0"
+          },
+          "status": 200,
+          "method": "GET",
+          "effect": false,
+          "dispatch": null
+        }
+      ],
+      "restored": {
+        "kind": "completed",
+        "confirmedIds": [
+          "12102"
+        ],
+        "remainingIds": [],
+        "unknownIds": []
+      },
+      "appAttempts": 0,
+      "restoredReply": {
+        "before": {
+          "pid": 12102,
+          "tid": 12100,
+          "fid": 2,
+          "authorid": 2,
+          "first": 0,
+          "invisible": -5
+        },
+        "after": {
+          "pid": 12102,
+          "tid": 12100,
+          "fid": 2,
+          "authorid": 2,
+          "first": 0,
+          "invisible": 0
+        }
+      },
+      "unselectedPostsPreserved": true,
+      "authorReplyCredit": [
+        2,
+        3
+      ],
+      "parentReplyCount": [
+        22,
+        23
+      ]
+    }
+  }
+}
