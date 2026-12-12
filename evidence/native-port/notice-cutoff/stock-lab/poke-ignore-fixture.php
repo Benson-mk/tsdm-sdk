@@ -262,6 +262,12 @@ if ($arguments[1] === 'enable-pm') {
 } elseif ($arguments[1] === 'seed-native-modcp-pending-reply') {
     $fid = (int)DB::result_first("SELECT fid FROM %t WHERE type = 'forum' AND status = 1 ORDER BY fid LIMIT 1", ['forum_forum']);
     if (!$fid) throw new RuntimeException('The stock fixture has no forum board');
+    if (isset($arguments[2])) {
+        require_once libfile('function/cache');
+        if (!in_array($arguments[2], ['0', '1'], true)) throw new InvalidArgumentException('Invalid fixture recycle policy');
+        table_forum_forum::t()->update($fid, ['recyclebin' => (int)$arguments[2]]);
+        updatecache('forums');
+    }
     $tid = 14300;
     $time = TIMESTAMP - 60;
     $title = 'Disposable pending reply parent';
@@ -283,6 +289,9 @@ if ($arguments[1] === 'enable-pm') {
         if ($invisible === -2) DB::insert('forum_post_moderate', ['id' => $pid, 'status' => 0, 'dateline' => $time + $position]);
     }
     echo json_encode(['fid' => $fid], JSON_THROW_ON_ERROR);
+} elseif ($arguments[1] === 'read-native-modcp-reply-delete-policy') {
+    $recycle = DB::result_first('SELECT recyclebin FROM %t WHERE fid = %d', ['forum_forum', (int)$arguments[2]]);
+    echo json_encode(['recycle' => (int)$recycle], JSON_THROW_ON_ERROR);
 } elseif ($arguments[1] === 'change-native-modcp-pending-reply') {
     DB::update('forum_post', ['message' => $arguments[2]], ['pid' => 14303]);
     table_forum_post::t()->clear_cache(14303);

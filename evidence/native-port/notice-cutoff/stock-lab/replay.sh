@@ -83,6 +83,9 @@ fi
 if [ "${TSDM_NATIVE_STOCK_MODCP_PENDING_REPLY:-0}" = 1 ]; then
     test "${TSDM_NATIVE_STOCK_ACCOUNT_CLEANUP:-0}" = 1
     (cd "$TSDM_DISCUZ_UPSTREAM" && shasum -a 256 -c "$lab/modcp-pending-reply.stock.sha256") >&2
+    case "${TSDM_NATIVE_STOCK_MODCP_REPLY_VERDICT:-validate}" in
+      delete-*) (cd "$TSDM_DISCUZ_UPSTREAM" && shasum -a 256 -c "$lab/modcp-post-bin.stock.sha256") >&2 ;;
+    esac
 fi
 if [ "${TSDM_NATIVE_STOCK_MODCP_PENDING_THREAD:-0}" = 1 ]; then
     test "${TSDM_NATIVE_STOCK_ACCOUNT_CLEANUP:-0}" = 1

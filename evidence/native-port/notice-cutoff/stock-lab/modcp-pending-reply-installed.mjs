@@ -13,10 +13,12 @@ const modified = "Changed pending reply content after review";
 
 export async function modcpPendingReplyInstalled({ origin, founder, observer, credentials, state }) {
   const verdict = process.env.TSDM_NATIVE_STOCK_MODCP_REPLY_VERDICT ?? "validate";
-  assert.ok(["validate", "ignore"].includes(verdict), `Unknown native reply verdict ${verdict}`);
-  const reason = verdict === "ignore" ? "Disposable moderator ignored the exact pending reply" :
-    "Disposable moderator approved the exact pending reply";
-  const { fid } = state("seed-native-modcp-pending-reply");
+  assert.ok(["validate", "ignore", "delete-recycle", "delete-remove"].includes(verdict), `Unknown native reply verdict ${verdict}`);
+  const deletion = verdict.startsWith("delete-");
+  const policy = deletion ? (verdict === "delete-recycle" ? "1" : "0") : null;
+  const decision = deletion ? "delete" : verdict;
+  const reason = `Disposable native reply verdict ${verdict}`;
+  const { fid } = state("seed-native-modcp-pending-reply", ...(deletion ? [policy] : []));
   const forumId = String(fid);
   const observe = () => state("observe-native-modcp-pending-reply");
   const owner = Object.freeze({ memberId: "1", continuity: "disposable-pending-reply" });
@@ -40,7 +42,13 @@ export async function modcpPendingReplyInstalled({ origin, founder, observer, cr
       assert.equal(url.pathname, "/forum.php");
       assert.equal(params.size, new Set(params.keys()).size);
       assert.equal(params.get("mod"), "modcp");
-      assert.ok(["home", "login", "moderate"].includes(action));
+      assert.ok(["home", "login", "moderate", "recyclebinpost"].includes(action));
+      if (action === "recyclebinpost") {
+        assert.equal(policy, "1");
+        assert.equal(request.method, "GET");
+        assert.equal(request.effect, false);
+        assert.deepEqual(Object.fromEntries(params), { mod: "modcp", action: "recyclebinpost", fid: forumId, posttableid: "0" });
+      }
       assert.equal(request.fresh, true);
       assert.deepEqual(request.session, owner);
       if (action === "moderate") {
@@ -55,7 +63,7 @@ export async function modcpPendingReplyInstalled({ origin, founder, observer, cr
           assert.equal(fields.size, 8);
           assert.match(fields.get("formhash"), /^[a-f0-9]{8}$/);
           assert.deepEqual(Object.fromEntries([...fields].filter(([key]) => key !== "formhash")), {
-            filter: "0", modact: verdict, modsubmit: "1", handlekey: "mods", "moderate[]": id, posttableid: "0", reason,
+            filter: "0", modact: decision, modsubmit: "1", handlekey: "mods", "moderate[]": id, posttableid: "0", reason,
           });
           approved = false;
           dispatch = { id, reason };
@@ -66,7 +74,7 @@ export async function modcpPendingReplyInstalled({ origin, founder, observer, cr
           assert.equal(params.get("filter"), "0");
           if (dialog) {
             assert.equal(params.get("moderate[]"), id);
-            assert.equal(params.get("modact"), verdict);
+            assert.equal(params.get("modact"), decision);
             assert.equal(params.get("posttableid"), "0");
             assert.equal(params.get("inajax"), "1");
           } else {
@@ -95,7 +103,7 @@ export async function modcpPendingReplyInstalled({ origin, founder, observer, cr
   assert.deepEqual(first.items.map(item => item.id), before.pending.map(row => row.id));
   const offered = first.items.find(item => item.id === id);
   assert.equal(offered.author, "labmember");
-  assert.ok(offered.actions.includes(verdict));
+  assert.ok(offered.actions.includes(decision));
   assert.equal(before.posts.find(row => row.pid === Number(id)).invisible, -2);
   assert.equal(before.pending.find(row => row.id === id).status, 0);
   async function publicOpen() {
@@ -126,8 +134,19 @@ export async function modcpPendingReplyInstalled({ origin, founder, observer, cr
   const publicBefore = await publicOpen();
   assert.deepEqual(publicBefore, { status: 200, opener: true, sibling: true, reply: false, originalReply: false, bystander: false });
   assert.deepEqual(observe(), before);
-  const execute = (page, confirmed) => panel.moderateQueue(page, id, verdict, reason, confirmed);
+  const execute = (page, confirmed) => panel.moderateQueue(page, id, decision, reason, confirmed);
   const controls = [];
+  const readPolicy = () => state("read-native-modcp-reply-delete-policy", forumId);
+  async function binRows() {
+    const result = expect(await panel.readRecycleBin("posts", forumId, 1, "native", "0"), "recycle-bin");
+    assert.equal(result.page.hasNext, false);
+    assert.equal(result.page.postTableId, "0");
+    return result.page.items.map(row => ({ id: row.id, threadId: row.threadId, authorId: row.authorId }));
+  }
+  if (deletion) {
+    assert.deepEqual(readPolicy(), { recycle: Number(policy) });
+    if (policy === "1") assert.deepEqual(await binRows(), []);
+  }
   async function ignoredRows() {
     const path = `/forum.php?mod=modcp&action=moderate&op=replies&fid=${forumId}&filter=-3&posttableid=0`;
     const response = await founder.request(path);
@@ -188,6 +207,7 @@ export async function modcpPendingReplyInstalled({ origin, founder, observer, cr
   assert.deepEqual(observe(), changed);
   const refreshed = await read(1);
   assert.ok(refreshed.items.find(item => item.id === id).message.includes(modified));
+  if (deletion) assert.deepEqual(readPolicy(), { recycle: Number(policy) });
   approved = true;
   const result = await execute(refreshed, true);
   expect(result, "completed");
@@ -202,10 +222,19 @@ export async function modcpPendingReplyInstalled({ origin, founder, observer, cr
   const reply = changed.posts.find(row => row.pid === Number(id));
   assert.equal(String(reply.tid), thread);
   assert.equal(reply.authorid, 2);
-  assert.deepEqual(after.threads, verdict === "ignore" ? changed.threads :
-    changed.threads.map(row => ({ ...row, replies: row.replies + 1, lastpost: reply.dateline, lastposter: "labmember" })));
-  const invisible = verdict === "ignore" ? -3 : 0;
-  assert.deepEqual(after.posts, changed.posts.map(row => row.pid === Number(id) ? { ...row, invisible } : row));
+  assert.deepEqual(after.threads, verdict === "validate" ?
+    changed.threads.map(row => ({ ...row, replies: row.replies + 1, lastpost: reply.dateline, lastposter: "labmember" })) : changed.threads);
+  const invisible = verdict === "ignore" ? -3 : policy === "1" ? -5 : 0;
+  const expectedPosts = policy === "0" ? changed.posts.filter(row => row.pid !== Number(id)) :
+    changed.posts.map(row => row.pid === Number(id) ? { ...row, invisible } : row);
+  assert.deepEqual(after.posts, expectedPosts);
+  if (deletion) {
+    const verifiedPolicy = readPolicy();
+    assert.deepEqual(verifiedPolicy, { recycle: Number(policy) });
+    const bin = policy === "1" ? await binRows() : null;
+    if (bin) assert.deepEqual(bin, [{ id, threadId: thread, authorId: "2" }]);
+    controls.push({ stage: "delete-readback", policy: verifiedPolicy, ...(bin && { bin }) });
+  }
   const resultPage = await read(1);
   assert.deepEqual(resultPage.items.map(item => item.id), [waiting]);
   if (verdict === "ignore") assert.deepEqual(await ignoredRows(), [id]);
