@@ -13,12 +13,13 @@ export async function nativeOnlineRosterInstalled({ origin, member, observer, st
   assert.deepEqual(expectedFriends.map(row => row.id).sort(), ["5", "6"]);
   assert.ok(stored.friends.some(row => row.id === "30" && row.invisible));
   const redis = process.env.TSDM_NATIVE_NOTICE_REDIS === "1";
-  if (redis) {
+  const stockRedis = redis && process.env.TSDM_REDIS_FRIEND_COMPAT !== "1";
+  if (stockRedis) {
     assert.deepEqual(stored.wireFriends, []);
     assert.match(stored.redisRangeError, /compare (?:number with string|string with number)/i);
   } else {
     assert.deepEqual(stored.wireFriends.map(row => row.id).sort(), ["30", "5", "6"]);
-    assert.equal(stored.redisRangeError, null);
+    if (!redis) assert.equal(stored.redisRangeError, null);
   }
   const trace = [];
   let fault;
@@ -84,9 +85,9 @@ export async function nativeOnlineRosterInstalled({ origin, member, observer, st
   const friends = expect(await memberClient.readNativeOnlineMembers(online("2", "friends")), "native-online-members");
   assert.equal(friends.scope, "friends");
   assert.equal(friends.nextPage, null);
-  assert.deepEqual(friends.members.sort(compare), redis ? [] : expectedFriends.sort(compare));
+  assert.deepEqual(friends.members.sort(compare), stockRedis ? [] : expectedFriends.sort(compare));
   assert.ok(!friends.members.some(row => row.id === "30"));
-  assert.equal(hiddenFriendRowServed, !redis);
+  assert.equal(hiddenFriendRowServed, !stockRedis);
   const outsider = client(observer, "3");
   assert.deepEqual(expect(await outsider.readNativeOnlineMembers(online("3", "friends")), "native-online-members").members, []);
   expect(await outsider.readNativeOnlineMembers(online("2", "members")), "stale");

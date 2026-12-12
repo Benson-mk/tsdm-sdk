@@ -1,0 +1,5 @@
+--- a/upload/source/class/memory/memory_common_session.php
++++ b/upload/source/class/memory/memory_common_session.php
+@@ -257 +257 @@
+-		local start = ARGV[2]
++		local start = tonumber(ARGV[2])

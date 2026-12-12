@@ -1,0 +1,68 @@
+{
+  "unmodifiedFriendCandidates": 0,
+  "expectedFriendCandidates": 3,
+  "patchSHA256": "7fc43e23b1de806450d617b113ee768f7b8033408d269c3c276afd18dae818bd",
+  "patchedRun": {
+    "discuzCommit": "e5ccfa4cb134981ed7de1f7c0cd8f455224e213c",
+    "archiveSHA256": "32be809b4d434c61c7350ee051fa21b5766c14846fdef0ba2a76a5076febf543",
+    "guardEnabled": true,
+    "cache": "redis",
+    "appAttempts": 0,
+    "sdkRequests": [
+      {
+        "viewer": "2",
+        "path": "/home.php?mod=space&do=friend&view=online&type=member"
+      },
+      {
+        "viewer": "2",
+        "path": "/home.php?mod=space&do=friend&view=online&type=member&page=2"
+      },
+      {
+        "viewer": "2",
+        "path": "/home.php?mod=space&do=friend&view=online&type=friend"
+      },
+      {
+        "viewer": "3",
+        "path": "/home.php?mod=space&do=friend&view=online&type=friend"
+      },
+      {
+        "viewer": "3",
+        "path": "/home.php?mod=space&do=friend&view=online&type=member"
+      },
+      {
+        "viewer": "2",
+        "path": "/home.php?mod=space&do=friend&view=online&type=member",
+        "substitute": "next-owner"
+      },
+      {
+        "viewer": "2",
+        "path": "/home.php?mod=space&do=friend&view=online&type=friend",
+        "substitute": "active-scope"
+      },
+      {
+        "viewer": "2",
+        "path": "/home.php?mod=space&do=friend&view=online&type=friend",
+        "substitute": "projection"
+      }
+    ],
+    "nativeOnlyRequests": 8,
+    "postRequests": 0,
+    "cases": {
+      "memberPageSizes": [
+        24,
+        5
+      ],
+      "visibleSeedMembers": 26,
+      "visibleStoredFriends": 2,
+      "reportedFriends": 2,
+      "redisRangeError": true,
+      "hiddenFriendRowServed": true,
+      "hiddenFriendRowWithheld": true,
+      "explicitlyEmptyPage": true,
+      "staleAccountRefused": true,
+      "mismatchedContinuationRefused": true,
+      "mismatchedScopeRefused": true,
+      "projectionRefused": true
+    }
+  }
+}

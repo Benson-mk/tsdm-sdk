@@ -96,7 +96,12 @@ if [ "${TSDM_NATIVE_STOCK_FAVORITES:-0}" = 1 ]; then
 fi
 if [ "${TSDM_NATIVE_STOCK_ONLINE_ROSTER:-0}" = 1 ]; then
     test "${TSDM_NATIVE_STOCK_ACCOUNT_CLEANUP:-0}" = 1
-    (cd "$TSDM_DISCUZ_UPSTREAM" && shasum -a 256 -c "$lab/online-roster.stock.sha256") >&2
+    online_pins=online-roster.stock.sha256
+    if [ "${TSDM_REDIS_FRIEND_COMPAT:-0}" = 1 ]; then
+        test "${TSDM_NATIVE_NOTICE_REDIS:-0}" = 1
+        online_pins=online-redis-compat.stock.sha256
+    fi
+    (cd "$TSDM_DISCUZ_UPSTREAM" && shasum -a 256 -c "$lab/$online_pins") >&2
 fi
 if [ "${TSDM_NATIVE_STOCK_MEMBER_PROFILE:-0}" = 1 ]; then
     test "${TSDM_NATIVE_STOCK_ACCOUNT_CLEANUP:-0}" = 1

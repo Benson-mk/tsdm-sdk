@@ -30,6 +30,17 @@ node scripts/check-installed-members.mjs "$archive" --online
 npm run test:install -- "$archive"
 ```
 
+## Disposable Redis compatibility replay
+
+The unmodified Redis query fails the same friend expectation as before. On a copied forum tree, converting the Lua start offset to a number restores the three stored friend candidates. The unchanged installed SDK returns the two marked online and withholds the invisible friend. It still makes eight native HTTPS GETs and zero TSDMApp requests. The compatibility script verifies the original source pins, copies the forum, applies one line, and verifies the patched pins before starting the lab. [Patch](../native-port/notice-cutoff/stock-lab/online-redis-range.patch) · [Compatibility receipt](native-stock-online-redis-compat.json)
+
+```sh
+TSDM_DISCUZ_UPSTREAM=/path/to/pinned-discuz \
+  sh evidence/native-port/notice-cutoff/stock-lab/replay-online-redis-compat.sh dist/tsdm-sdk-0.2.1.tgz
+```
+
+This replay covers the two stored visible friends and the unmarked friend. TSDM’s deployed code and populated friend-roster result still need operator evidence.
+
 ## Trade-offs
 
 - The explicit reader requires the caller’s expected account and qualifies the active tab and offered continuation. Each GET sees the website’s current state. Paging can reflect users joining or leaving between calls. [Stock route][route] · [Roster template][template]
