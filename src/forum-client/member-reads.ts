@@ -88,6 +88,18 @@ export type FriendListResult =
       members: FriendEntry[];
       groups: FriendGroup[];
     });
+export interface NativeOnlineMembersQuery {
+  accountId: string;
+  scope?: "members" | "friends";
+  page?: number;
+}
+export type NativeOnlineMembersResult =
+  | DiscoveryFailure
+  | (ListView & {
+      kind: "native-online-members";
+      scope: NonNullable<NativeOnlineMembersQuery["scope"]>;
+      members: MemberIdentity[];
+    });
 export type FavoriteListResult =
   | DiscoveryFailure
   | (ListView & {
@@ -463,6 +475,103 @@ function favoritesFromPage(
 
 export function createMemberReads(origin: string, transport: ForumTransport) {
   return {
+    async readNativeOnlineMembers({
+      accountId,
+      scope = "members",
+      page = 1,
+    }: NativeOnlineMembersQuery): Promise<NativeOnlineMembersResult> {
+      const url = new URL("/home.php?mod=space&do=friend&view=online", origin);
+      if (
+        typeof accountId !== "string" ||
+        !positive(accountId) ||
+        !positive(page) ||
+        !["members", "friends"].includes(scope)
+      )
+        return invalid(url.href, "Use a valid account, online scope and page.");
+      url.searchParams.set("type", scope === "members" ? "member" : "friend");
+      if (page > 1) url.searchParams.set("page", String(page));
+
+      const scopedURL = (raw: string) => {
+        const candidate = target(raw, url.href, "/home.php", "space");
+        return candidate &&
+          candidate.href === clean(candidate).href &&
+          !candidate.searchParams.has("inajax") &&
+          ["do", "view", "type"].every(
+            (key) => candidate.searchParams.get(key) === url.searchParams.get(key),
+          ) &&
+          (!candidate.searchParams.has("uid") || candidate.searchParams.get("uid") === accountId)
+          ? candidate
+          : null;
+      };
+      const reply = await receiveNative(url, transport, (raw) => {
+        const actual = scopedURL(raw);
+        return !!actual && (actual.searchParams.get("page") ?? "1") === String(page);
+      });
+      if ("kind" in reply) return reply;
+      const { doc, context } = reply;
+      const refusal = actor(context, accountId);
+      if (refusal) return refusal;
+      const incomplete = () =>
+        failure(context, "incomplete", "The forum did not establish the requested online list.");
+      const root = byId(doc, "ct");
+      if (!root) return incomplete();
+      const main = first(root, (node) => hasClass(node, "mn")) ?? root;
+      const tab = first(main, (node) => node.tagName === "ul" && hasClass(node, "tb"));
+      const active = tab && descendants(tab, (node) => node.tagName === "li" && hasClass(node, "a"));
+      const link = active?.length === 1 && first(active[0]!, (node) => node.tagName === "a");
+      if (!link || !scopedURL(attr(link, "href"))) return incomplete();
+      const pagers = descendants(main, (node) => hasClass(node, "pg"));
+      if (
+        (page > 1 && !pagers.length) ||
+        pagers.some((pager) => label(first(pager, (node) => node.tagName === "strong")) !== String(page))
+      )
+        return incomplete();
+      const continuation = descendants(
+        main, (node) => node.tagName === "a" && hasClass(node, "nxt"),
+      );
+      if (continuation.some((node) =>
+        scopedURL(attr(node, "href"))?.searchParams.get("page") !== String(page + 1),
+      )) return incomplete();
+      const next = continuation.length ? page + 1 : null;
+
+      const list = byId(main, "friend_ul");
+      const rows = list ? descendants(list, (node) =>
+        node.tagName === "li" && node.parentNode !== null && hasClass(node.parentNode, "buddy"),
+      ) : [];
+      if (!rows.length) {
+        const empty = first(main, (node) =>
+          hasClass(node, "emp") &&
+          /^(?:No related user list|没有相关用户列表|沒有相關用戶列表)[.!。]?$/.test(visibleLabel(node)),
+        );
+        if (!empty || page !== 1 || next !== null) return incomplete();
+      }
+      const members = new Map<string, MemberIdentity>();
+      for (const row of rows) {
+        const id = /^friend_([1-9]\d*)_li$/.exec(attr(row, "id"))?.[1];
+        if (!id) return incomplete();
+        const avatar = first(row, (node) => hasClass(node, "avt"));
+        // Stock can include an invisible friend in this list with no online marker.
+        if (!avatar || !first(avatar, (node) => hasClass(node, "gol"))) continue;
+        const heading = first(row, (node) => node.tagName === "h4");
+        if (!heading) return incomplete();
+        const names = descendants(heading, (node) => {
+          if (node.tagName !== "a") return false;
+          const route = target(attr(node, "href"), url.href, "/home.php", "space");
+          return !!route && route.searchParams.get("uid") === id;
+        });
+        const identity = names.length === 1 && memberIdentity({ uid: id, username: visibleLabel(names[0]) });
+        if (!identity || members.has(identity.id)) return incomplete();
+        members.set(identity.id, identity);
+      }
+      return {
+        ...context,
+        kind: "native-online-members",
+        scope,
+        page,
+        nextPage: next,
+        members: [...members.values()],
+      };
+    },
     async readFriends(
       query: FriendQuery,
       { representation }: NativeReadOptions = {},

@@ -663,6 +663,47 @@ if ($arguments[1] === 'enable-pm') {
     unset($row);
     $notices = rows('SELECT id, uid FROM %t WHERE uid IN (1, 2, 3) ORDER BY id', 'home_notification', ['uid']);
     echo json_encode(['rows' => $counts, 'logs' => $logs, 'notices' => $notices], JSON_THROW_ON_ERROR);
+} elseif ($arguments[1] === 'seed-native-online-roster') {
+    require_once libfile('function/friend');
+    require_once libfile('function/cache');
+    table_common_setting::t()->update_setting('friendstatus', 1);
+    updatecache('setting');
+    $useMemory = !C::memory()->gotcluster && C::memory()->gotset &&
+        C::memory()->gothash && C::memory()->goteval && C::memory()->gotsortedset;
+    $session = $useMemory ? new memory_common_session() : C::t('common_session');
+    for ($uid = 4; $uid <= 30; $uid++) {
+        $name = sprintf('stockroster%02d', $uid);
+        table_common_member::t()->insert_user($uid, $name, md5(random_bytes(24)), $name.'@example.invalid', '127.0.0.1', 10,
+            ['credits' => array_fill(0, 9, 0), 'emailstatus' => 1, 'profile' => ['fields' => '{}']]);
+        $session->insert(['sid' => sprintf('r%05d', $uid), 'uid' => $uid, 'username' => $name, 'invisible' => (int)($uid === 30),
+            'ip' => '127.0.0.1', 'lastactivity' => TIMESTAMP - $uid - 60, 'groupid' => 10,
+            'action' => 0, 'lastolupdate' => 0, 'fid' => 0, 'tid' => 0]);
+    }
+    foreach ([5, 6, 30] as $friend) {
+        DB::insert('home_friend', ['uid' => 2, 'fuid' => $friend, 'fusername' => sprintf('stockroster%02d', $friend),
+            'gid' => 1, 'dateline' => TIMESTAMP - 60]);
+    }
+    friend_cache(2);
+    echo '{}';
+} elseif ($arguments[1] === 'observe-native-online-roster') {
+    require_once libfile('function/friend');
+    $session = new discuz_session();
+    $rows = static fn(array $entries): array => array_values(array_map(static fn(array $entry): array =>
+        ['id' => (string)$entry['uid'], 'name' => $entry['username'], 'invisible' => (bool)$entry['invisible']], $entries));
+    $eligible = static fn(array $entry): bool => (int)$entry['uid'] >= 4;
+    $members = $rows(array_filter($session->fetch_member(1, 0), $eligible));
+    $friendIds = array_column(rows('SELECT fuid FROM %t WHERE uid = 2 ORDER BY fuid', 'home_friend', ['fuid']), 'fuid');
+    $friends = array_values(array_filter($members, static fn(array $entry): bool => in_array((int)$entry['id'], $friendIds, true)));
+    $wireFriends = $rows($session->fetch_all_by_uid($friendIds, 0, 24));
+    $redisRangeError = null;
+    if (getenv('TSDM_NATIVE_NOTICE_REDIS') === '1') {
+        $redis = new Redis();
+        $redis->connect('redis');
+        $redis->eval('local start = ARGV[1]; return 0 >= start', ['0'], 0);
+        $redisRangeError = $redis->getLastError();
+        $redis->close();
+    }
+    echo json_encode(compact('members','friends','wireFriends','redisRangeError'), JSON_THROW_ON_ERROR);
 } elseif ($arguments[1] === 'seed-native-member-profile') {
     require_once libfile('function/cache');
     require_once libfile('function/friend');

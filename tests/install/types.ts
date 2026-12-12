@@ -9,6 +9,7 @@ import {
   type ContentNode,
   type ForumTransport,
   type HostResponse,
+  type NativeOnlineMembersResult,
   type ReadRetryAfter,
   type ThreadReadResult,
 } from "tsdm-sdk";
@@ -37,6 +38,16 @@ const board = await client.readBoard(
   { previews: true },
 );
 const homepage = await client.readHomepage();
+const roster: NativeOnlineMembersResult = await client.readNativeOnlineMembers({
+  accountId: "31",
+  scope: "friends",
+});
+if (roster.kind === "native-online-members") {
+  const memberId: string | undefined = roster.members[0]?.id;
+  void memberId;
+}
+// @ts-expect-error Selected UID lookup has no native online-list scope.
+void client.readNativeOnlineMembers({ accountId: "31", scope: "uids" });
 if (board.kind === "board") void board.board.threads[0]?.preview;
 if (
   board.kind === "site-challenge" ||

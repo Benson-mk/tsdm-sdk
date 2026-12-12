@@ -1,0 +1,140 @@
+{
+  "baseline": {
+    "archiveSHA256": "4308a522350e36ee064a2509065bbd2670c8a68ae61ee68d238f9b2ebe8e8e38",
+    "nativeExportPresent": false
+  },
+  "archiveSHA256": "32be809b4d434c61c7350ee051fa21b5766c14846fdef0ba2a76a5076febf543",
+  "discuzCommit": "e5ccfa4cb134981ed7de1f7c0cd8f455224e213c",
+  "replaySHA256": "dc59346337d43e9bc1e0d718d3ce814d4825fa5de601cd4b432f3249cf31fbaa",
+  "stockPinsSHA256": "c8f0168420a09263f99a5818aa8aa761405fcd883d7a6a219837f61a8ee28e5f",
+  "fixtureSHA256": "ce7f94f8a7bbe877f403e417bcdbdd9dfe2890ba986777aa04f9a38ab5b51f87",
+  "regression": {
+    "installedMemberScenarios": 11,
+    "pinnedFiles": 36,
+    "onlineObservations": 138
+  },
+  "runs": [
+    {
+      "guardEnabled": false,
+      "cache": "sql-only",
+      "appAttempts": 0,
+      "sdkRequests": [
+        {
+          "viewer": "2",
+          "path": "/home.php?mod=space&do=friend&view=online&type=member"
+        },
+        {
+          "viewer": "2",
+          "path": "/home.php?mod=space&do=friend&view=online&type=member&page=2"
+        },
+        {
+          "viewer": "2",
+          "path": "/home.php?mod=space&do=friend&view=online&type=friend"
+        },
+        {
+          "viewer": "3",
+          "path": "/home.php?mod=space&do=friend&view=online&type=friend"
+        },
+        {
+          "viewer": "3",
+          "path": "/home.php?mod=space&do=friend&view=online&type=member"
+        },
+        {
+          "viewer": "2",
+          "path": "/home.php?mod=space&do=friend&view=online&type=member",
+          "substitute": "next-owner"
+        },
+        {
+          "viewer": "2",
+          "path": "/home.php?mod=space&do=friend&view=online&type=friend",
+          "substitute": "active-scope"
+        },
+        {
+          "viewer": "2",
+          "path": "/home.php?mod=space&do=friend&view=online&type=friend",
+          "substitute": "projection"
+        }
+      ],
+      "nativeOnlyRequests": 8,
+      "postRequests": 0,
+      "cases": {
+        "memberPageSizes": [
+          24,
+          5
+        ],
+        "visibleSeedMembers": 26,
+        "visibleStoredFriends": 2,
+        "reportedFriends": 2,
+        "redisRangeError": false,
+        "hiddenFriendRowServed": true,
+        "hiddenFriendRowWithheld": true,
+        "explicitlyEmptyPage": true,
+        "staleAccountRefused": true,
+        "mismatchedContinuationRefused": true,
+        "mismatchedScopeRefused": true,
+        "projectionRefused": true
+      }
+    },
+    {
+      "guardEnabled": true,
+      "cache": "redis",
+      "appAttempts": 0,
+      "sdkRequests": [
+        {
+          "viewer": "2",
+          "path": "/home.php?mod=space&do=friend&view=online&type=member"
+        },
+        {
+          "viewer": "2",
+          "path": "/home.php?mod=space&do=friend&view=online&type=member&page=2"
+        },
+        {
+          "viewer": "2",
+          "path": "/home.php?mod=space&do=friend&view=online&type=friend"
+        },
+        {
+          "viewer": "3",
+          "path": "/home.php?mod=space&do=friend&view=online&type=friend"
+        },
+        {
+          "viewer": "3",
+          "path": "/home.php?mod=space&do=friend&view=online&type=member"
+        },
+        {
+          "viewer": "2",
+          "path": "/home.php?mod=space&do=friend&view=online&type=member",
+          "substitute": "next-owner"
+        },
+        {
+          "viewer": "2",
+          "path": "/home.php?mod=space&do=friend&view=online&type=friend",
+          "substitute": "active-scope"
+        },
+        {
+          "viewer": "2",
+          "path": "/home.php?mod=space&do=friend&view=online&type=friend",
+          "substitute": "projection"
+        }
+      ],
+      "nativeOnlyRequests": 8,
+      "postRequests": 0,
+      "cases": {
+        "memberPageSizes": [
+          24,
+          5
+        ],
+        "visibleSeedMembers": 26,
+        "visibleStoredFriends": 2,
+        "reportedFriends": 0,
+        "redisRangeError": true,
+        "hiddenFriendRowServed": false,
+        "hiddenFriendRowWithheld": true,
+        "explicitlyEmptyPage": true,
+        "staleAccountRefused": true,
+        "mismatchedContinuationRefused": true,
+        "mismatchedScopeRefused": true,
+        "projectionRefused": true
+      }
+    }
+  ]
+}

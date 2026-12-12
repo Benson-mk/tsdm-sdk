@@ -89,6 +89,8 @@ export function memberTools(
 
 ## Browse structured online members
 
+Use `forum.readNativeOnlineMembers({ accountId, scope: "members" })` for the website's member roster, or `scope: "friends"` for the signed-in member's online friends. Follow `nextPage` when the forum offers it. Each response identifies the viewer and active scope. Its member identities come from rows the forum marks online. This view supplies no selected-UID query, invisible roster, count metadata, or raw last-activity timestamps.
+
 Call `readOnlineMembers({ accountId })` on the signed-in Member Client. Every call reads fresh `status` and requires an `actions` array and `online: 1` for the expected viewer before requesting schema 79 for `scope: "members"`. The status and list must identify the same viewer, and both requests use the same host session. Use `nextPage` for a new call with the same account. Each page is an observation at request time, so members can move between pages as their activity changes. The visible `total`, when provided, must allow the returned rows and any advertised continuation. It is independent of the live counts.
 
 Use `scope: "friends"` for the viewer's visible online friends. Use `scope: "uids"` with `uids: ["204", "205"]` for a selected batch of 1–100 positive decimal ID strings. Only the `"members"` scope uses `page`. The SDK validates the whole batch before dispatch and uses a copy of the IDs for both the request and its response checks. A successful selected result can contain fewer IDs than requested. A missing UID means only that it is absent from the returned visible list. Its offline or hidden status remains unknown. Friends and selected-UID results have no paging fields.

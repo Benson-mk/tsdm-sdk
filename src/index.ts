@@ -400,6 +400,8 @@ export type {
   FavoriteQuery,
   FavoriteEntry,
   FavoriteListResult,
+  NativeOnlineMembersQuery,
+  NativeOnlineMembersResult,
 } from "./forum-client/member-reads.js";
 
 export { createNoticeClient } from "./forum-client/notice-client.js";
