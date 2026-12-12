@@ -80,6 +80,7 @@ export function nativeEditor(
   doc: Node,
   source: string,
   target: EditorTarget,
+  stockPollBoardControl = false,
 ): Editor | null {
   const form = editorForm(doc);
   if (!form || attr(form, "method").toLowerCase() !== "post") return null;
@@ -109,8 +110,16 @@ export function nativeEditor(
   )
     return null;
   const fields = active.flatMap(values);
-  if (!safeFields(fields)) return null;
-  const body = new URLSearchParams(fields);
+  const identities = new URLSearchParams(fields).getAll("fid");
+  const duplicateBoard = stockPollBoardControl && identities.length === 2 &&
+    identities.every((id) => id === target.boardId);
+  const boardField = fields.findIndex(([name]) => name === "fid");
+  // Both stock poll board controls are submitted. Validate their agreed identity once.
+  const checked = duplicateBoard
+    ? fields.filter(([name], index) => name !== "fid" || index === boardField)
+    : fields;
+  if (!safeFields(checked)) return null;
+  const body = new URLSearchParams(checked);
   for (const [key, expected] of [
     ["fid", target.boardId],
     ["tid", target.threadId],

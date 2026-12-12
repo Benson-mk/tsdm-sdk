@@ -64,6 +64,14 @@ Present the current settings and proposed changes to the owner. On approval, cal
 
 The edit journey uses ordinary native forum HTTPS requests. For its multipart POST, set the HTTP `Content-Type` header to the request’s `contentType` and send the supplied string `body` verbatim. Preserve `referer`, return `Location` as `location` on a redirect, and keep the transport from following redirects or retrying this POST. `edited` identifies the opening post after a fresh read confirms the values under the same account. The recognised deadline refusal returns `refused` with `reason: "debate_endtime_invalid"`. An `uncertain` result means the change may already have taken effect. Read the current editor state before asking the owner to approve another edit.
 
+## Edit an existing poll
+
+Call `openSpecialThreadEdit({ threadType: "poll", boardId, threadId, postId })` with the exact opening post. The returned `form.poll` lists options in served order, with `label` and `displayOrder` bound to each option ID. The fields `maxChoices`, `resultsAfterVoting` and `publicVoters` expose their offered values and whether the controls are writable. The raw `expiration` is review-only and reports `writable: false`. An absent field supplies no permission. A read-only label remains a successful form value when the option order changes.
+
+Submit approved changes through `editSpecialThread(form, changes)` on the same client. Set only the fields the caller intends to change. For example, `{ options: [{ id: "42", label: "Updated label", displayOrder: "1" }], maxChoices: "2" }` updates that existing option. The editor supports existing text options. It checks that the offered controls and owner still match before sending one native multipart POST. A fresh read must establish the resulting IDs, labels, order and settings before the result is `edited`.
+
+The expiration field is the raw offered value. Stock can round a near deadline to `0` and recalculate a nonzero interval from dispatch time. The SDK edits polls only when the native thread and editor together establish no expiry. A write with unresolved expiry returns `unsupported` with `reason: "unqualified-expiration"`. Use the forum editor for deliberate deadline changes.
+
 ## Direct HTTP preparation
 
 Set `FORUM_ORIGIN` to the forum origin and `FORUM_COOKIE` to the authenticated cookie header value. Set `READ_PATH` to the relative editor or thread path below, without a leading slash. Run either direct example with `APPROVE_SPECIAL` unset to capture the wire form. Inspect the viewer UID, board, thread, opening or selected reply, permission flags, and exact form destination. When the structured form is unavailable, open the native editor or thread under that account.

@@ -1,0 +1,611 @@
+{
+  "archiveSha256": "d50f46c750cb0564862a28b03645c04999027f1d978d3b13fa5a1e4796c40bf8",
+  "stockPin": "e5ccfa4cb134981ed7de1f7c0cd8f455224e213c",
+  "fixtureSha256": {
+    "stock.sha256": "a8b8e013da83f1bcd97daa750c5816fd66891d77211df1563d5de142611a65b7",
+    "stock-fixture.php": "6c56cb2e8ae5c19abe5a89381a30def119ad5f1e02e6f69c63da139723ee7707",
+    "stock-case.mjs": "478d856797fb346cc83ddd152d80741a5f4fca358f2dd344f9e6f5b8d9e1690c",
+    "configure.php": "06b73fd88e75750130a29f884194f9b5a075e852cd0f0ae0daa941fdf1406503",
+    "compose.yaml": "fcd37326720ed96051c2c4bb8fc327164b2ebd1a020e544362355202bb39624d",
+    "loopback.mjs": "f600817dfe5eaff4b1383b824b189637c53a1d32e54d61e91afa7caee9c2b184",
+    "loopback.php": "6907e015a767a7309a507776ffadc3124941a19118b0669eeb14b8fc59c66467"
+  },
+  "replay": "sh evidence/special-threads/poll-edit/stock-replay.sh SDK_TARBALL DEBATE_STOCK_LAB DISCUZ_CHECKOUT",
+  "attemptedTsdmAppRequests": 0,
+  "trace": [
+    {
+      "actor": "installer",
+      "method": "POST",
+      "path": "/install/index.php",
+      "mod": null,
+      "action": null,
+      "status": 200
+    },
+    {
+      "actor": "installer",
+      "method": "GET",
+      "path": "/install/index.php",
+      "mod": null,
+      "action": null,
+      "status": 200
+    },
+    {
+      "actor": "installer",
+      "method": "GET",
+      "path": "/misc.php",
+      "mod": "initsys",
+      "action": null,
+      "status": 200
+    },
+    {
+      "actor": "installer",
+      "method": "GET",
+      "path": "/install/index.php",
+      "mod": null,
+      "action": null,
+      "status": 200
+    },
+    {
+      "actor": "labfounder",
+      "method": "GET",
+      "path": "/member.php",
+      "mod": "logging",
+      "action": "login",
+      "status": 200
+    },
+    {
+      "actor": "labfounder",
+      "method": "POST",
+      "path": "/member.php",
+      "mod": "logging",
+      "action": "login",
+      "status": 200
+    },
+    {
+      "actor": "labmember",
+      "method": "GET",
+      "path": "/member.php",
+      "mod": "logging",
+      "action": "login",
+      "status": 200
+    },
+    {
+      "actor": "labmember",
+      "method": "POST",
+      "path": "/member.php",
+      "mod": "logging",
+      "action": "login",
+      "status": 200
+    },
+    {
+      "actor": "labfounder",
+      "method": "GET",
+      "path": "/forum.php",
+      "mod": "viewthread",
+      "action": null,
+      "status": 200
+    },
+    {
+      "actor": "labfounder",
+      "method": "GET",
+      "path": "/forum.php",
+      "mod": "post",
+      "action": "edit",
+      "status": 200
+    },
+    {
+      "actor": "labfounder",
+      "method": "GET",
+      "path": "/forum.php",
+      "mod": "viewthread",
+      "action": null,
+      "status": 200
+    },
+    {
+      "actor": "labfounder",
+      "method": "GET",
+      "path": "/forum.php",
+      "mod": "post",
+      "action": "edit",
+      "status": 200
+    },
+    {
+      "actor": "labfounder",
+      "method": "POST",
+      "path": "/forum.php",
+      "mod": "post",
+      "action": "edit",
+      "status": 301
+    },
+    {
+      "actor": "labfounder",
+      "method": "GET",
+      "path": "/forum.php",
+      "mod": "viewthread",
+      "action": null,
+      "status": 200
+    },
+    {
+      "actor": "labfounder",
+      "method": "GET",
+      "path": "/forum.php",
+      "mod": "post",
+      "action": "edit",
+      "status": 200
+    },
+    {
+      "actor": "labmember",
+      "method": "GET",
+      "path": "/forum.php",
+      "mod": "viewthread",
+      "action": null,
+      "status": 200
+    },
+    {
+      "actor": "labmember",
+      "method": "GET",
+      "path": "/forum.php",
+      "mod": "post",
+      "action": "edit",
+      "status": 200
+    },
+    {
+      "actor": "labmember",
+      "method": "GET",
+      "path": "/forum.php",
+      "mod": "viewthread",
+      "action": null,
+      "status": 200
+    },
+    {
+      "actor": "labmember",
+      "method": "GET",
+      "path": "/forum.php",
+      "mod": "post",
+      "action": "edit",
+      "status": 200
+    },
+    {
+      "actor": "labmember",
+      "method": "POST",
+      "path": "/forum.php",
+      "mod": "post",
+      "action": "edit",
+      "status": 301
+    },
+    {
+      "actor": "labmember",
+      "method": "GET",
+      "path": "/forum.php",
+      "mod": "viewthread",
+      "action": null,
+      "status": 200
+    },
+    {
+      "actor": "labmember",
+      "method": "GET",
+      "path": "/forum.php",
+      "mod": "post",
+      "action": "edit",
+      "status": 200
+    },
+    {
+      "actor": "labfounder",
+      "method": "GET",
+      "path": "/forum.php",
+      "mod": "viewthread",
+      "action": null,
+      "status": 200
+    },
+    {
+      "actor": "labfounder",
+      "method": "GET",
+      "path": "/forum.php",
+      "mod": "post",
+      "action": "edit",
+      "status": 200
+    }
+  ],
+  "sdkAttempts": [
+    {
+      "method": "GET",
+      "path": "/forum.php",
+      "query": {
+        "mod": "viewthread",
+        "tid": "18005"
+      },
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/forum.php",
+      "query": {
+        "mod": "post",
+        "action": "edit",
+        "fid": "2",
+        "tid": "18005",
+        "pid": "18105",
+        "page": "1"
+      },
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/forum.php",
+      "query": {
+        "mod": "viewthread",
+        "tid": "18005"
+      },
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/forum.php",
+      "query": {
+        "mod": "post",
+        "action": "edit",
+        "fid": "2",
+        "tid": "18005",
+        "pid": "18105",
+        "page": "1"
+      },
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/forum.php",
+      "query": {
+        "mod": "post",
+        "action": "edit",
+        "extra": "",
+        "editsubmit": "yes"
+      },
+      "fields": [
+        "formhash",
+        "posttime",
+        "delattachop",
+        "wysiwyg",
+        "fid",
+        "tid",
+        "pid",
+        "page",
+        "special",
+        "subject",
+        "polls",
+        "fid",
+        "polloptionid[501]",
+        "displayorder[501]",
+        "polloption[501]",
+        "pollimage[501]",
+        "polloptionid[502]",
+        "displayorder[502]",
+        "polloption[502]",
+        "pollimage[502]",
+        "polloptionid[503]",
+        "displayorder[503]",
+        "polloption[503]",
+        "pollimage[503]",
+        "displayorder[]",
+        "polloption[]",
+        "maxchoices",
+        "expiration",
+        "message",
+        "tags",
+        "parseurloff",
+        "editsubmit",
+        "save",
+        "visibilitypoll",
+        "overt"
+      ],
+      "status": 301,
+      "responseKind": "redirect"
+    },
+    {
+      "method": "GET",
+      "path": "/forum.php",
+      "query": {
+        "mod": "viewthread",
+        "tid": "18005"
+      },
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/forum.php",
+      "query": {
+        "mod": "post",
+        "action": "edit",
+        "fid": "2",
+        "tid": "18005",
+        "pid": "18105",
+        "page": "1"
+      },
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/forum.php",
+      "query": {
+        "mod": "viewthread",
+        "tid": "18006"
+      },
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/forum.php",
+      "query": {
+        "mod": "post",
+        "action": "edit",
+        "fid": "2",
+        "tid": "18006",
+        "pid": "18106",
+        "page": "1"
+      },
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/forum.php",
+      "query": {
+        "mod": "viewthread",
+        "tid": "18006"
+      },
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/forum.php",
+      "query": {
+        "mod": "post",
+        "action": "edit",
+        "fid": "2",
+        "tid": "18006",
+        "pid": "18106",
+        "page": "1"
+      },
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/forum.php",
+      "query": {
+        "mod": "post",
+        "action": "edit",
+        "extra": "",
+        "editsubmit": "yes"
+      },
+      "fields": [
+        "formhash",
+        "posttime",
+        "delattachop",
+        "wysiwyg",
+        "fid",
+        "tid",
+        "pid",
+        "page",
+        "special",
+        "subject",
+        "polls",
+        "fid",
+        "polloptionid[601]",
+        "displayorder[601]",
+        "polloption[601]",
+        "pollimage[601]",
+        "polloptionid[602]",
+        "displayorder[602]",
+        "polloption[602]",
+        "pollimage[602]",
+        "polloptionid[603]",
+        "displayorder[603]",
+        "polloption[603]",
+        "pollimage[603]",
+        "displayorder[]",
+        "polloption[]",
+        "maxchoices",
+        "expiration",
+        "message",
+        "parseurloff",
+        "editsubmit",
+        "save"
+      ],
+      "status": 301,
+      "responseKind": "redirect"
+    },
+    {
+      "method": "GET",
+      "path": "/forum.php",
+      "query": {
+        "mod": "viewthread",
+        "tid": "18006"
+      },
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/forum.php",
+      "query": {
+        "mod": "post",
+        "action": "edit",
+        "fid": "2",
+        "tid": "18006",
+        "pid": "18106",
+        "page": "1"
+      },
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/forum.php",
+      "query": {
+        "mod": "viewthread",
+        "tid": "18007"
+      },
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/forum.php",
+      "query": {
+        "mod": "post",
+        "action": "edit",
+        "fid": "2",
+        "tid": "18007",
+        "pid": "18107",
+        "page": "1"
+      },
+      "status": 200
+    }
+  ],
+  "publicOutcome": {
+    "editable": {
+      "options": [
+        {
+          "id": "501",
+          "labelSha256": "ac66d654dba2eee716a4f3fe9248ca17b543a2fde73ae6d55d7322471993ffd1",
+          "labelWritable": true,
+          "displayOrder": {
+            "value": "0",
+            "writable": true
+          }
+        },
+        {
+          "id": "502",
+          "labelSha256": "206b16770f1f7a6eeab74786ad3c033beb3aa0e0ec4943f39890fd528c54e445",
+          "labelWritable": true,
+          "displayOrder": {
+            "value": "1",
+            "writable": true
+          }
+        },
+        {
+          "id": "503",
+          "labelSha256": "55d63781de0ecc02c4188b2e689af9621f56d381f9494bd88343a2bf50d5ba2a",
+          "labelWritable": true,
+          "displayOrder": {
+            "value": "2",
+            "writable": true
+          }
+        }
+      ],
+      "expiration": {
+        "value": "0",
+        "writable": true
+      },
+      "maxChoices": {
+        "value": "2",
+        "writable": true
+      },
+      "resultsAfterVoting": {
+        "value": false,
+        "writable": true
+      },
+      "publicVoters": {
+        "value": false,
+        "writable": true
+      }
+    },
+    "edit": {
+      "kind": "edited",
+      "post": {
+        "threadId": "18005",
+        "postId": "18105",
+        "url": "https://forum.test/forum.php?mod=redirect&goto=findpost&ptid=18005&pid=18105"
+      }
+    },
+    "readonly": {
+      "options": [
+        {
+          "id": "601",
+          "labelSha256": "ac66d654dba2eee716a4f3fe9248ca17b543a2fde73ae6d55d7322471993ffd1",
+          "labelWritable": false,
+          "displayOrder": {
+            "value": "0",
+            "writable": true
+          }
+        },
+        {
+          "id": "602",
+          "labelSha256": "206b16770f1f7a6eeab74786ad3c033beb3aa0e0ec4943f39890fd528c54e445",
+          "labelWritable": false,
+          "displayOrder": {
+            "value": "1",
+            "writable": true
+          }
+        },
+        {
+          "id": "603",
+          "labelSha256": "55d63781de0ecc02c4188b2e689af9621f56d381f9494bd88343a2bf50d5ba2a",
+          "labelWritable": false,
+          "displayOrder": {
+            "value": "2",
+            "writable": true
+          }
+        }
+      ],
+      "expiration": {
+        "value": "0",
+        "writable": true
+      },
+      "maxChoices": {
+        "value": "2",
+        "writable": true
+      },
+      "resultsAfterVoting": {
+        "value": false,
+        "writable": true
+      },
+      "publicVoters": {
+        "value": false,
+        "writable": true
+      }
+    },
+    "relabel": {
+      "kind": "invalid-input"
+    },
+    "readonlyReorder": {
+      "kind": "edited",
+      "post": {
+        "threadId": "18006",
+        "postId": "18106",
+        "url": "https://forum.test/forum.php?mod=redirect&goto=findpost&ptid=18006&pid=18106"
+      }
+    },
+    "roundedZero": {
+      "kind": "unsupported",
+      "reason": "unqualified-expiration"
+    },
+    "storage": {
+      "optionIDs": [
+        "501",
+        "502",
+        "503"
+      ],
+      "optionOrderById": [
+        "0",
+        "-1",
+        "2"
+      ],
+      "labelSha256": "a0ba6bf6aa9d2ed4d8e7ed124dd7b683469ac37ca65d9e6d428ffb80902c376e",
+      "votesPreserved": true,
+      "openingPostPreserved": true,
+      "noExpiryPreserved": true,
+      "readonlyLabelsAndVotesPreserved": true,
+      "readonlyOptionOrderById": [
+        "0",
+        "-1",
+        "2"
+      ],
+      "timedPollPreserved": true,
+      "settings": {
+        "maxChoices": 3,
+        "resultsAfterVoting": true,
+        "publicVoters": true
+      },
+      "sqlMode": "",
+      "php": "8.4.28",
+      "redis": false
+    },
+    "verified": true
+  }
+}

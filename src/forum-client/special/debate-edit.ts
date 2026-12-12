@@ -28,8 +28,8 @@ import {
 import { writeOutcome } from "../posts/results.js";
 
 import type {
-  SpecialThreadEditForm,
-  SpecialThreadEditInput,
+  DebateEditForm,
+  DebateEditInput,
   SpecialThreadEditPreparation,
   SpecialThreadEditResult,
   SpecialThreadEditTarget,
@@ -73,7 +73,7 @@ const fieldNames = new Set([
 function debateEditor(
   doc: Node,
   source: string,
-  target: SpecialThreadEditTarget,
+  target: SpecialThreadEditTarget<"debate">,
 ) {
   const prepared = qualifiedSpecialEditor(doc, source, target, "5");
   if (!prepared) return null;
@@ -124,7 +124,7 @@ function debateEditor(
 }
 
 function selectedValues(
-  input: SpecialThreadEditInput,
+  input: DebateEditInput,
 ): Map<string, string> | null {
   if (!input || typeof input !== "object") return null;
   const changes = Object.entries(input);
@@ -179,7 +179,7 @@ function deadlineRefused(doc: Node) {
 export function createSpecialThreadEditor(options: PostClientOptions) {
   const host = noticeHost(options);
   const forms = new WeakMap<
-    SpecialThreadEditForm,
+    DebateEditForm,
     { editor: Editor; session: NoticeSession }
   >();
 
@@ -196,7 +196,7 @@ export function createSpecialThreadEditor(options: PostClientOptions) {
   }
 
   async function readOwnedEdit(
-    target: SpecialThreadEditTarget,
+    target: SpecialThreadEditTarget<"debate">,
     session: NoticeSession,
   ) {
     const source = query(`${host.origin}/forum.php`, {
@@ -222,8 +222,8 @@ export function createSpecialThreadEditor(options: PostClientOptions) {
   }
 
   async function openSpecialThreadEdit(
-    target: SpecialThreadEditTarget,
-  ): Promise<SpecialThreadEditPreparation> {
+    target: SpecialThreadEditTarget<"debate">,
+  ): Promise<SpecialThreadEditPreparation<DebateEditForm>> {
     if (
       target?.threadType !== "debate" ||
       ![target.boardId, target.threadId, target.postId].every(
@@ -248,8 +248,8 @@ export function createSpecialThreadEditor(options: PostClientOptions) {
   }
 
   async function editSpecialThread(
-    form: SpecialThreadEditForm,
-    input: SpecialThreadEditInput,
+    form: DebateEditForm,
+    input: DebateEditInput,
   ): Promise<SpecialThreadEditResult> {
     const ready = forms.get(form);
     if (!ready) return { kind: "invalid-input" };

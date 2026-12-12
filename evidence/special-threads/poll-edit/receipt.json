@@ -1,0 +1,528 @@
+{
+  "archiveSha256": "d50f46c750cb0564862a28b03645c04999027f1d978d3b13fa5a1e4796c40bf8",
+  "replaySha256": "08b1b814a0beda6c0db5968d8d47b027b138b27203a799d1145eab8827d83eac",
+  "node": "v26.0.0",
+  "nativeFixtures": {
+    "thread": "fa3f47915ed25776649afe6c25335004817e34602f2d832545952a1553628586",
+    "editor": "ce41f35b7d0f65b88838d4a4c423c0d5b7d796138183725790839313af342550",
+    "noExpiryThread": "5b7d8dd6883c2ac591c0286d3fe2d221db1677cf4946e29ce842d97cce7cd3e4",
+    "noExpiryEditor": "a1de6a6ae423cebccc6cb105a3b7ef3f4ec42d396bdb85167b4122765ac4d475",
+    "editedEditor": "d2c836d73376f507b2eecfea8872d3262c198df91acf1881e6233fcd180c0646",
+    "readOnlyThread": "4bb5884c18cc6a222dcaaaaaec01c123179dd39546317b716668171a7aad29b5",
+    "readOnlyEditor": "a2e3a4b38db9bba222a5a9057fed3519e0c5796097f517d465cb1214f10c871e",
+    "timedZeroThread": "35f8d9e5e500ac1816f16d309cd44832c751f3bf274ae0ab7eac0a5735736cb2",
+    "authoredPanel": "394e27acaf57723e24fa57915c328443d4d53ec8eb991f66546fb0030d7e4106",
+    "disabledAndOmitted": "07771b29e53c874740b6f9d10527d6d6377408c47becbea9ae443f331bb50f88"
+  },
+  "stock": {
+    "pin": "e5ccfa4cb134981ed7de1f7c0cd8f455224e213c",
+    "files": {
+      "template/default/forum/post.php": "2ae5c3d8e1bd119cbf0cccd1aef7c84674b24a86fa2b6b5dfec50399229dd3fd",
+      "template/default/forum/post_poll.php": "244735ff173e2703464a172ccc4ee117e9ecb45f6780bfe6b3d2a2ee1b7341f6",
+      "source/app/forum/extend/extend_thread_poll.php": "b65f17f1adc440e576d5cb2f10c8449b9f9bfe750020ddfabff72f617dfbbe92"
+    }
+  },
+  "cases": [
+    {
+      "name": "editable poll opens with tied option order and raw expiry",
+      "nativeTrace": {
+        "attemptedTsdmAppRequests": 0,
+        "attempts": [
+          {
+            "method": "GET",
+            "url": "https://poll.example.invalid/forum.php?mod=viewthread&tid=9600050",
+            "status": 200
+          },
+          {
+            "method": "GET",
+            "url": "https://poll.example.invalid/forum.php?mod=post&action=edit&fid=7&tid=9600050&pid=9700050&page=1",
+            "status": 200
+          }
+        ]
+      },
+      "publicOutcome": {
+        "kind": "post-form",
+        "options": [
+          {
+            "id": "2001",
+            "displayOrder": "0",
+            "labelSha256": "74d8c5015683fd9fa5e97c3db850ac794c133c8d884757bb526e522fe21e7206",
+            "labelWritable": true
+          },
+          {
+            "id": "2002",
+            "displayOrder": "0",
+            "labelSha256": "8572949383cffead09ed2784c56d8061a3a8dd3e99027d1752315ef1e081c15c",
+            "labelWritable": true
+          },
+          {
+            "id": "2003",
+            "displayOrder": "0",
+            "labelSha256": "d83da8079197e2a0e5f74538ea1b714ab738dccf5604123c9d561de16c763a37",
+            "labelWritable": true
+          },
+          {
+            "id": "2004",
+            "displayOrder": "1",
+            "labelSha256": "728351e40a2b9338ca9dfd713935b472a84262bd4ba75bcef3a5720d5e03d550",
+            "labelWritable": true
+          }
+        ],
+        "expiration": {
+          "value": "5",
+          "writable": true
+        },
+        "maxChoices": {
+          "value": "2",
+          "writable": true
+        },
+        "resultsAfterVoting": {
+          "value": false,
+          "writable": true
+        },
+        "publicVoters": {
+          "value": false,
+          "writable": true
+        }
+      }
+    },
+    {
+      "name": "approved label, order and settings with independent no-expiry evidence",
+      "nativeTrace": {
+        "attemptedTsdmAppRequests": 0,
+        "attempts": [
+          {
+            "method": "GET",
+            "url": "https://poll.example.invalid/forum.php?mod=viewthread&tid=9600050",
+            "status": 200
+          },
+          {
+            "method": "GET",
+            "url": "https://poll.example.invalid/forum.php?mod=post&action=edit&fid=7&tid=9600050&pid=9700050&page=1",
+            "status": 200
+          },
+          {
+            "method": "GET",
+            "url": "https://poll.example.invalid/forum.php?mod=viewthread&tid=9600050",
+            "status": 200
+          },
+          {
+            "method": "GET",
+            "url": "https://poll.example.invalid/forum.php?mod=post&action=edit&fid=7&tid=9600050&pid=9700050&page=1",
+            "status": 200
+          },
+          {
+            "method": "POST",
+            "url": "https://poll.example.invalid/forum.php?mod=post&action=edit&extra=&editsubmit=yes",
+            "status": 302
+          },
+          {
+            "method": "GET",
+            "url": "https://poll.example.invalid/forum.php?mod=viewthread&tid=9600050",
+            "status": 200
+          },
+          {
+            "method": "GET",
+            "url": "https://poll.example.invalid/forum.php?mod=post&action=edit&fid=7&tid=9600050&pid=9700050&page=1",
+            "status": 200
+          }
+        ]
+      },
+      "publicOutcome": {
+        "kind": "edited",
+        "post": {
+          "threadId": "9600050",
+          "postId": "9700050",
+          "url": "https://poll.example.invalid/forum.php?mod=redirect&goto=findpost&ptid=9600050&pid=9700050"
+        },
+        "submitted": {
+          "fieldNames": [
+            "formhash",
+            "posttime",
+            "delattachop",
+            "wysiwyg",
+            "fid",
+            "tid",
+            "pid",
+            "page",
+            "special",
+            "subject",
+            "polls",
+            "fid",
+            "polloptionid[2001]",
+            "displayorder[2001]",
+            "polloption[2001]",
+            "pollimage[2001]",
+            "polloptionid[2002]",
+            "displayorder[2002]",
+            "polloption[2002]",
+            "pollimage[2002]",
+            "polloptionid[2003]",
+            "displayorder[2003]",
+            "polloption[2003]",
+            "pollimage[2003]",
+            "polloptionid[2004]",
+            "displayorder[2004]",
+            "polloption[2004]",
+            "pollimage[2004]",
+            "displayorder[]",
+            "polloption[]",
+            "maxchoices",
+            "expiration",
+            "checkbox",
+            "message",
+            "save",
+            "editsubmit",
+            "visibilitypoll",
+            "overt"
+          ],
+          "optionIDs": [
+            "2001",
+            "2002",
+            "2003",
+            "2004"
+          ],
+          "expiration": "0",
+          "changedLabelSha256": "58d0962ee15d3ca609ed3b4f3f58a98951df084425dbaa0ad94330105e7d514e"
+        }
+      }
+    },
+    {
+      "name": "readonly labels are visible and a relabel never dispatches",
+      "nativeTrace": {
+        "attemptedTsdmAppRequests": 0,
+        "attempts": [
+          {
+            "method": "GET",
+            "url": "https://poll.example.invalid/forum.php?mod=viewthread&tid=9600010",
+            "status": 200
+          },
+          {
+            "method": "GET",
+            "url": "https://poll.example.invalid/forum.php?mod=post&action=edit&fid=2&tid=9600010&pid=9700012&page=1",
+            "status": 200
+          }
+        ]
+      },
+      "publicOutcome": {
+        "prepared": {
+          "options": [
+            {
+              "id": "1001",
+              "displayOrder": "0",
+              "labelSha256": "4655860b0bc7696de2c548979562fd51abe132d44e4b1876536243bd0453f596",
+              "labelWritable": false
+            },
+            {
+              "id": "1002",
+              "displayOrder": "1",
+              "labelSha256": "c596e1ec5fc357c2e6a4e77bdacfe3d2f5b5277231082f4c84b74b39e6af1267",
+              "labelWritable": false
+            },
+            {
+              "id": "1003",
+              "displayOrder": "2",
+              "labelSha256": "e82eac4450e0cfab1982a82661d2fa2bb0da1b5d7c8695ff3a0918589822cdad",
+              "labelWritable": false
+            }
+          ],
+          "expiration": {
+            "value": "3",
+            "writable": true
+          },
+          "maxChoices": {
+            "value": "2",
+            "writable": true
+          },
+          "resultsAfterVoting": {
+            "value": true,
+            "writable": true
+          },
+          "publicVoters": {
+            "value": true,
+            "writable": true
+          }
+        },
+        "edit": {
+          "kind": "invalid-input"
+        }
+      }
+    },
+    {
+      "name": "disabled controls are not writable and missing settings stay absent",
+      "nativeTrace": {
+        "attemptedTsdmAppRequests": 0,
+        "attempts": [
+          {
+            "method": "GET",
+            "url": "https://poll.example.invalid/forum.php?mod=viewthread&tid=9600050",
+            "status": 200
+          },
+          {
+            "method": "GET",
+            "url": "https://poll.example.invalid/forum.php?mod=post&action=edit&fid=7&tid=9600050&pid=9700050&page=1",
+            "status": 200
+          }
+        ]
+      },
+      "publicOutcome": {
+        "labelWritable": false,
+        "publicVoters": "absent",
+        "forbidden": {
+          "kind": "invalid-input"
+        },
+        "unrelated": {
+          "kind": "unsupported",
+          "reason": "unqualified-poll-fields"
+        }
+      }
+    },
+    {
+      "name": "nonzero offered expiry cannot be carried through an unrelated edit",
+      "nativeTrace": {
+        "attemptedTsdmAppRequests": 0,
+        "attempts": [
+          {
+            "method": "GET",
+            "url": "https://poll.example.invalid/forum.php?mod=viewthread&tid=9600050",
+            "status": 200
+          },
+          {
+            "method": "GET",
+            "url": "https://poll.example.invalid/forum.php?mod=post&action=edit&fid=7&tid=9600050&pid=9700050&page=1",
+            "status": 200
+          }
+        ]
+      },
+      "publicOutcome": {
+        "offeredExpiration": "5",
+        "result": {
+          "kind": "unsupported",
+          "reason": "unqualified-expiration"
+        }
+      }
+    },
+    {
+      "name": "rounded zero with an active countdown is unqualified",
+      "nativeTrace": {
+        "attemptedTsdmAppRequests": 0,
+        "attempts": [
+          {
+            "method": "GET",
+            "url": "https://poll.example.invalid/forum.php?mod=viewthread&tid=9600050",
+            "status": 200
+          },
+          {
+            "method": "GET",
+            "url": "https://poll.example.invalid/forum.php?mod=post&action=edit&fid=7&tid=9600050&pid=9700050&page=1",
+            "status": 200
+          }
+        ]
+      },
+      "publicOutcome": {
+        "offeredExpiration": "0",
+        "result": {
+          "kind": "unsupported",
+          "reason": "unqualified-expiration"
+        }
+      }
+    },
+    {
+      "name": "a poll form inside authored markup cannot qualify expiry",
+      "nativeTrace": {
+        "attemptedTsdmAppRequests": 0,
+        "attempts": [
+          {
+            "method": "GET",
+            "url": "https://poll.example.invalid/forum.php?mod=viewthread&tid=9600050",
+            "status": 200
+          },
+          {
+            "method": "GET",
+            "url": "https://poll.example.invalid/forum.php?mod=post&action=edit&fid=7&tid=9600050&pid=9700050&page=1",
+            "status": 200
+          }
+        ]
+      },
+      "publicOutcome": {
+        "offeredExpiration": "0",
+        "result": {
+          "kind": "unsupported",
+          "reason": "unqualified-expiration"
+        }
+      }
+    },
+    {
+      "name": "redirect without an observed option change stays uncertain",
+      "nativeTrace": {
+        "attemptedTsdmAppRequests": 0,
+        "attempts": [
+          {
+            "method": "GET",
+            "url": "https://poll.example.invalid/forum.php?mod=viewthread&tid=9600050",
+            "status": 200
+          },
+          {
+            "method": "GET",
+            "url": "https://poll.example.invalid/forum.php?mod=post&action=edit&fid=7&tid=9600050&pid=9700050&page=1",
+            "status": 200
+          },
+          {
+            "method": "GET",
+            "url": "https://poll.example.invalid/forum.php?mod=viewthread&tid=9600050",
+            "status": 200
+          },
+          {
+            "method": "GET",
+            "url": "https://poll.example.invalid/forum.php?mod=post&action=edit&fid=7&tid=9600050&pid=9700050&page=1",
+            "status": 200
+          },
+          {
+            "method": "POST",
+            "url": "https://poll.example.invalid/forum.php?mod=post&action=edit&extra=&editsubmit=yes",
+            "status": 302
+          },
+          {
+            "method": "GET",
+            "url": "https://poll.example.invalid/forum.php?mod=viewthread&tid=9600050",
+            "status": 200
+          },
+          {
+            "method": "GET",
+            "url": "https://poll.example.invalid/forum.php?mod=post&action=edit&fid=7&tid=9600050&pid=9700050&page=1",
+            "status": 200
+          }
+        ]
+      },
+      "publicOutcome": {
+        "kind": "uncertain"
+      }
+    },
+    {
+      "name": "lost response stays uncertain and gets no retry",
+      "nativeTrace": {
+        "attemptedTsdmAppRequests": 0,
+        "attempts": [
+          {
+            "method": "GET",
+            "url": "https://poll.example.invalid/forum.php?mod=viewthread&tid=9600050",
+            "status": 200
+          },
+          {
+            "method": "GET",
+            "url": "https://poll.example.invalid/forum.php?mod=post&action=edit&fid=7&tid=9600050&pid=9700050&page=1",
+            "status": 200
+          },
+          {
+            "method": "GET",
+            "url": "https://poll.example.invalid/forum.php?mod=viewthread&tid=9600050",
+            "status": 200
+          },
+          {
+            "method": "GET",
+            "url": "https://poll.example.invalid/forum.php?mod=post&action=edit&fid=7&tid=9600050&pid=9700050&page=1",
+            "status": 200
+          },
+          {
+            "method": "POST",
+            "url": "https://poll.example.invalid/forum.php?mod=post&action=edit&extra=&editsubmit=yes",
+            "status": "response lost"
+          }
+        ]
+      },
+      "publicOutcome": {
+        "kind": "uncertain"
+      }
+    },
+    {
+      "name": "conflicting native board identity is refused",
+      "nativeTrace": {
+        "attemptedTsdmAppRequests": 0,
+        "attempts": [
+          {
+            "method": "GET",
+            "url": "https://poll.example.invalid/forum.php?mod=viewthread&tid=9600050",
+            "status": 200
+          },
+          {
+            "method": "GET",
+            "url": "https://poll.example.invalid/forum.php?mod=post&action=edit&fid=7&tid=9600050&pid=9700050&page=1",
+            "status": 200
+          }
+        ]
+      },
+      "publicOutcome": {
+        "kind": "browser-handoff",
+        "destination": "https://poll.example.invalid/forum.php?mod=post&action=edit&fid=7&tid=9600050&pid=9700050"
+      }
+    }
+  ],
+  "offlineAppReference": {
+    "pin": "b071aa4ec93502458f0988ff2a5febff811a62e7",
+    "fixtures": [
+      {
+        "file": "post_v16_edit_poll_editable.json",
+        "sha256": "e3b334092e98aa0ee5b998dfa527dfc2aaabdd4b77c9807c38d7a4ae653fd0d4",
+        "options": [
+          {
+            "id": "2001",
+            "displayOrder": "0",
+            "labelSha256": "74d8c5015683fd9fa5e97c3db850ac794c133c8d884757bb526e522fe21e7206",
+            "labelWritable": true
+          },
+          {
+            "id": "2002",
+            "displayOrder": "0",
+            "labelSha256": "8572949383cffead09ed2784c56d8061a3a8dd3e99027d1752315ef1e081c15c",
+            "labelWritable": true
+          },
+          {
+            "id": "2003",
+            "displayOrder": "0",
+            "labelSha256": "d83da8079197e2a0e5f74538ea1b714ab738dccf5604123c9d561de16c763a37",
+            "labelWritable": true
+          },
+          {
+            "id": "2004",
+            "displayOrder": "1",
+            "labelSha256": "728351e40a2b9338ca9dfd713935b472a84262bd4ba75bcef3a5720d5e03d550",
+            "labelWritable": true
+          }
+        ],
+        "expiration": "5",
+        "maxChoices": "2",
+        "resultsAfterVoting": false,
+        "publicVoters": false
+      },
+      {
+        "file": "post_v16_edit_poll.json",
+        "sha256": "76e0be9f2395f17e6e9b7ad72039a78b065b9141763fa1609b546d7d9fb587b4",
+        "options": [
+          {
+            "id": "1001",
+            "displayOrder": "0",
+            "labelSha256": "4655860b0bc7696de2c548979562fd51abe132d44e4b1876536243bd0453f596",
+            "labelWritable": false
+          },
+          {
+            "id": "1002",
+            "displayOrder": "1",
+            "labelSha256": "c596e1ec5fc357c2e6a4e77bdacfe3d2f5b5277231082f4c84b74b39e6af1267",
+            "labelWritable": false
+          },
+          {
+            "id": "1003",
+            "displayOrder": "2",
+            "labelSha256": "e82eac4450e0cfab1982a82661d2fa2bb0da1b5d7c8695ff3a0918589822cdad",
+            "labelWritable": false
+          }
+        ],
+        "expiration": "3",
+        "maxChoices": "2",
+        "resultsAfterVoting": true,
+        "publicVoters": true
+      }
+    ]
+  },
+  "replay": "node evidence/special-threads/poll-edit/replay.mjs SDK_TARBALL APP_FIXTURE_DIR DISCUZ_UPLOAD_DIR"
+}

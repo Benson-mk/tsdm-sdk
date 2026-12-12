@@ -504,6 +504,13 @@ export type {
 export { createSpecialThreadClient } from "./forum-client/special/client.js";
 export type {
   DebateEditFields,
+  DebateEditForm,
+  DebateEditInput,
+  PollEditControl,
+  PollEditFields,
+  PollEditForm,
+  PollEditInput,
+  PollEditOption,
   SpecialThreadEditForm,
   SpecialThreadEditInput,
   SpecialThreadEditPreparation,

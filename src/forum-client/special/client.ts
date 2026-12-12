@@ -23,8 +23,17 @@ export type {
   SpecialActionTarget,
 } from "./participation.js";
 import { createSpecialThreadEditor } from "./debate-edit.js";
+import { createPollThreadEditor } from "./poll-edit.js";
+import type { DebateEditForm, DebateEditInput, PollEditForm, PollEditInput, SpecialThreadEditForm, SpecialThreadEditInput, SpecialThreadEditPreparation, SpecialThreadEditResult, SpecialThreadEditTarget } from "./types.js";
 export type {
   DebateEditFields,
+  DebateEditForm,
+  DebateEditInput,
+  PollEditControl,
+  PollEditFields,
+  PollEditForm,
+  PollEditInput,
+  PollEditOption,
   SpecialThreadEditForm,
   SpecialThreadEditInput,
   SpecialThreadEditPreparation,
@@ -121,9 +130,28 @@ export function createSpecialThreadClient(options: SpecialThreadClientOptions) {
       ? clients[threadType].checkPostVerification(form, kind, answer)
       : { kind: "inconclusive" as const };
   }
+  const debateEditor = createSpecialThreadEditor(editorOptions);
+  const pollEditor = createPollThreadEditor(editorOptions);
+  function openSpecialThreadEdit(target: SpecialThreadEditTarget<"debate">): Promise<SpecialThreadEditPreparation<DebateEditForm>>;
+  function openSpecialThreadEdit(target: SpecialThreadEditTarget<"poll">): Promise<SpecialThreadEditPreparation<PollEditForm>>;
+  function openSpecialThreadEdit(target: SpecialThreadEditTarget): Promise<SpecialThreadEditPreparation>;
+  function openSpecialThreadEdit(target: SpecialThreadEditTarget) {
+    return target?.threadType === "poll"
+      ? pollEditor.openPollEdit({ ...target, threadType: "poll" })
+      : debateEditor.openSpecialThreadEdit(target as SpecialThreadEditTarget<"debate">);
+  }
+  function editSpecialThread(form: DebateEditForm, input: DebateEditInput): Promise<SpecialThreadEditResult>;
+  function editSpecialThread(form: PollEditForm, input: PollEditInput): Promise<SpecialThreadEditResult>;
+  function editSpecialThread(form: SpecialThreadEditForm, input: SpecialThreadEditInput): Promise<SpecialThreadEditResult>;
+  function editSpecialThread(form: SpecialThreadEditForm, input: SpecialThreadEditInput) {
+    return form?.target?.threadType === "poll"
+      ? pollEditor.editPoll(form as PollEditForm, input as PollEditInput)
+      : debateEditor.editSpecialThread(form as DebateEditForm, input as DebateEditInput);
+  }
   return {
     ...createSpecialParticipation(options, editorOptions),
-    ...createSpecialThreadEditor(editorOptions),
+    openSpecialThreadEdit,
+    editSpecialThread,
     openSpecialThread,
     createSpecialThread,
     refreshSpecialVerification,

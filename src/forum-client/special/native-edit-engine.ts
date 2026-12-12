@@ -1,0 +1,123 @@
+import { nativeIdentity } from "../account-forms.js";
+import type { Node } from "../html.js";
+import type { NoticeHost, NoticeSession } from "../notice-transport.js";
+import type { PostClientOptions } from "../posts/client.js";
+import { editorURL, query, type Editor, type Pair } from "../posts/forms.js";
+import { documentBody } from "../posts/native.js";
+import { multipartEdit, openingPost } from "../posts/native-special-edit.js";
+import { writeOutcome } from "../posts/results.js";
+import type {
+  SpecialThreadEditResult,
+  SpecialThreadEditTarget,
+} from "./types.js";
+
+async function nativePage(
+  host: NoticeHost,
+  url: string,
+  session: NoticeSession,
+) {
+  const result = await host.request(url, session);
+  if (result.kind !== "response") return result;
+  const { status, body, contentType } = result.response;
+  if ([401, 403, 429].includes(status)) return { kind: "refused" } as const;
+  const doc =
+    status === 200 &&
+    /^text\/html(?:;|$)/i.test(contentType) &&
+    documentBody(body, null);
+  if (!doc) return { kind: "invalid-response" } as const;
+  if (nativeIdentity(body, new URL(url)) !== session.memberId)
+    return { kind: "session-changed" } as const;
+  return { kind: "page", doc } as const;
+}
+
+export async function readOwnedSpecialEdit<
+  Target extends SpecialThreadEditTarget,
+  State,
+>(
+  host: NoticeHost,
+  target: Target,
+  session: NoticeSession,
+  readEditor: (
+    doc: Node,
+    editURL: string,
+    target: Target,
+    thread: Node,
+    threadURL: string,
+  ) => State | null,
+) {
+  const source = query(`${host.origin}/forum.php`, {
+    mod: "viewthread",
+    tid: target.threadId,
+  });
+  const handoff = {
+    kind: "browser-handoff",
+    destination: editorURL(host.origin, target),
+  } as const;
+  const thread = await nativePage(host, source, session);
+  if (thread.kind !== "page") return thread;
+  const opening = openingPost(thread.doc, source, target);
+  if (!opening?.editURL || opening.authorId !== session.memberId)
+    return handoff;
+  const { editURL } = opening;
+  const page = await nativePage(host, editURL, session);
+  if (page.kind !== "page") return page;
+  const state = readEditor(page.doc, editURL, target, thread.doc, source);
+  return state ? ({ kind: "qualified", state, editURL } as const) : handoff;
+}
+
+export async function submitOwnedSpecialEdit(
+  options: PostClientOptions,
+  host: NoticeHost,
+  session: NoticeSession,
+  target: SpecialThreadEditTarget,
+  ready: { editor: Editor; editURL: string; fields: Pair[] },
+  confirms: () => Promise<boolean>,
+): Promise<SpecialThreadEditResult> {
+  if (!host.current(session)) return { kind: "session-changed" };
+  const { editor, editURL, fields } = ready;
+  const { body, contentType } = multipartEdit(fields);
+  let response;
+  try {
+    response = await options.transport.request(editor.url, {
+      method: "POST",
+      fresh: true,
+      session,
+      body,
+      contentType,
+      referer: editURL,
+    });
+  } catch {
+    return { kind: "uncertain" };
+  }
+  if (
+    !host.current(session) ||
+    response.url !== editor.url ||
+    response.redirect !== "none" ||
+    /json/i.test(response.contentType) ||
+    /^\s*[{[]/.test(response.body)
+  )
+    return { kind: "uncertain" };
+  // A special edit hook can change storage before a later validation fails.
+  const result = writeOutcome(response, editor.url, session.memberId);
+  if (result.kind !== "candidate") return { kind: "uncertain" };
+  const { threadId, postId } = target;
+  const queryPost = result.destination.searchParams.getAll("pid");
+  const hash = result.destination.hash;
+  if (
+    result.threadId !== threadId ||
+    queryPost.length > 1 ||
+    (queryPost.length === 1 && queryPost[0] !== postId) ||
+    (hash && hash !== `#pid${postId}`) ||
+    (!queryPost.length && !hash) ||
+    !(await confirms())
+  )
+    return { kind: "uncertain" };
+  return {
+    kind: "edited",
+    post: {
+      threadId,
+      postId,
+      url: `${host.origin}/forum.php?mod=redirect&goto=findpost&ptid=${threadId}&pid=${postId}`,
+    },
+  };
+}

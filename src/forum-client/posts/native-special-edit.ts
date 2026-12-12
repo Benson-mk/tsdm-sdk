@@ -147,7 +147,8 @@ export function qualifiedSpecialEditor(
     descendants(doc, (node) => attr(node, "form") === "postform").length
   )
     return null;
-  const editor = nativeEditor(doc, source, target);
+  const stockPoll = special === "1";
+  const editor = nativeEditor(doc, source, target, stockPoll);
   if (
     !editor?.subject ||
     editor.scheduledDate !== undefined ||
@@ -171,14 +172,13 @@ export function qualifiedSpecialEditor(
   };
   for (const [name, value] of Object.entries(identity)) {
     const matches = descendants(form, (node) => attr(node, "name") === name);
-    const control = matches[0];
+    const successful = fields.getAll(name);
+    const expected = stockPoll && name === "fid" && matches.length === 2 ? 2 : 1;
     if (
-      matches.length !== 1 ||
-      !control ||
-      control.tagName !== "input" ||
-      attr(control, "type").toLowerCase() !== "hidden" ||
-      fields.getAll(name).length !== 1 ||
-      fields.get(name) !== value
+      matches.length !== expected ||
+      matches.some((control) => control.tagName !== "input" || attr(control, "type").toLowerCase() !== "hidden") ||
+      successful.length !== expected ||
+      successful.some((item) => item !== value)
     )
       return null;
   }
