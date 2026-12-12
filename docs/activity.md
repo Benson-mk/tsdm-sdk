@@ -52,6 +52,12 @@ For `rate`, send `{action: "rate", scores: {score6: 12}, reason: "…", notify: 
 
 `accepted` means the forum supplied an operation-specific acknowledgement. `refused` carries an explicit forum or permission verdict. `redrawn` means the forum returned the form again and the host can show the supplied choices and request fresh confirmation. A `handoff` provides a same-origin thread destination to show the user. A handoff after dispatch has `effect: "unknown"`. `unknown` means the action may already have taken effect. Keep the returned `target` and `intent` with the attempted action. The SDK consumes a prepared action on dispatch. Before any further attempt, inspect the applicable history or use the native forum and obtain fresh permission and confirmation. A read can show visible ratings or comments, and report status may remain private. A change in evaluation index alone can also reflect other users' evaluations.
 
+### Rate a single post through the native forum
+
+Pass `{ representation: "native" }` to `prepareActivity({ action: "rate", threadURL, postId }, options)`. Review `ratingRecipient`, the signed score range and daily allowance in `rating`, the possible debit indicated by `selfDeduct`, and `notifyDefault` and `notifyRequired`. Pass the original preparation and the approved `rate` intent to `submitActivity`. With `notifyRequired`, approve `notify: true` to match the forum’s mandatory author notification. The SDK refreshes the same post and form and stops when the review changes.
+
+Read the exact post’s ledger with `readActivity({ view: "ratings", threadId, postId }, { representation: "native" })` before and after submission. The latter is an independent check of the displayed rater, signed scores, credit labels and units, times and reason. A native acknowledgement concerns the rating request. Verify balances, counters, and delivered notifications separately when those effects matter. The batch-rating plugin has its own persistent batch and item records.
+
 ### Python `requests`
 
 The direct endpoints use the same forum session. Create a `requests.Session` with the intended forum cookies through your host's sign-in flow. The following functions take that session and an `origin` without a trailing slash. Supply IDs from the thread. Keep `allow_redirects=False` for both form reads and submissions.

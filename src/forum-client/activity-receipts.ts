@@ -108,8 +108,10 @@ export function activityReceipt(
   target: Target,
   memberId: string,
   returnURL: string,
+  nativeOnly = false,
 ): ActivityVerdict {
   const { data, doc, failure } = answer(response);
+  if (nativeOnly && /json/i.test(response.contentType)) return unknown;
   const {
     publicTarget: { action },
     postId,
@@ -201,7 +203,7 @@ export function activityReceipt(
       return refused(message, code);
     return unknown;
   }
-  return nativeReceipt(doc, failure, target, returnURL);
+  return nativeReceipt(doc, failure, target, returnURL, nativeOnly);
 }
 
 function nativeReceipt(
@@ -209,6 +211,7 @@ function nativeReceipt(
   failure: string,
   target: Target,
   returnURL: string,
+  nativeOnly = false,
 ): ActivityVerdict {
   const {
     publicTarget: { action },
@@ -289,9 +292,13 @@ function nativeReceipt(
       ]),
     );
     if ((raw && !destination) || !targetMatches(values, target)) return unknown;
+    const message = unescape(text!);
+    if (nativeOnly && action === "rate" && (!destination || new URL(destination).hash !== `#pid${postId}` ||
+      !["Thank you for your participation, now redirecting to the pre-rating page", "感谢您的参与，现在将转入评分前页面",
+        "感謝您的參與，現在將轉入評分前頁面"].includes(message))) return unknown;
     return {
       kind: "accepted",
-      message: unescape(text!),
+      message,
       ...(destination ? { destination } : {}),
     };
   }

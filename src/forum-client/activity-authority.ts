@@ -1,7 +1,9 @@
+import { nativeIdentity } from "./account-forms.js";
 import {
   attr,
   byId,
   descendants,
+  hiddenInMarkup,
   documentFrom,
   hasClass,
   label,
@@ -17,8 +19,9 @@ import {
   string,
 } from "./activity-protocol.js";
 import { accountFrom, decodeThread } from "./read-thread.js";
+import { clean } from "./discovery/shared.js";
 import { numericId } from "./notice-transport.js";
-import { routeFor } from "./routes.js";
+import { routeFor, safeURL } from "./routes.js";
 import type { ActivityFailure } from "./activity-read-types.js";
 import type { ActivityTarget, PreparedActivity } from "./activity-effects.js";
 import type { HostResponse } from "./types.js";
@@ -34,14 +37,18 @@ export type Authority = {
   hash: string;
   boardId?: string;
   evaluation?: PreparedActivity["evaluation"];
+  ratingRecipient?: NonNullable<PreparedActivity["ratingRecipient"]>;
 };
 const refused = (message: string) =>
   ({ kind: "refused", code: "permission", message }) as const;
 export function activityTarget(
   base: URL,
   choice: ActivityTarget,
+  nativeOnly = false,
 ): Target | null {
-  const route = routeFor(choice.threadURL);
+  const supplied = safeURL(choice.threadURL);
+  if (!supplied) return null;
+  const route = routeFor(nativeOnly ? clean(supplied).href : supplied.href);
   const tid = id(route?.url.searchParams.get("tid"));
   const postAction = ["rate", "report", "comment"].includes(choice.action);
   if (
@@ -124,8 +131,11 @@ export function activityAuthority(
   target: Target,
   response: HostResponse,
   memberId: string,
+  nativeOnly = false,
 ): Authority | ActivityFailure | null {
-  const { data, doc, failure } = answer(response);
+  const { data, doc, failure, html } = answer(response);
+  if (nativeOnly && /json/i.test(response.contentType))
+    return { kind: "invalid", message: "The forum returned an App activity projection." };
   if (data?.uid !== undefined && numericId(data.uid) !== memberId)
     return {
       kind: "session-changed",
@@ -209,9 +219,10 @@ export function activityAuthority(
         return { url, hash, ...(boardId ? { boardId } : {}) };
     }
   }
-  const read = decodeThread(response, page.href);
-  if (read.kind !== "thread") return null;
-  if (read.account.kind !== "member" || read.account.id !== memberId)
+  const read = decodeThread(response, page.href, nativeOnly);
+  if (read.kind !== "thread" || read.thread.id !== threadId) return null;
+  if (nativeOnly ? nativeIdentity(html, page) !== memberId :
+      read.account.kind !== "member" || read.account.id !== memberId)
     return {
       kind: "session-changed",
       message: "The native thread member could not be verified.",
@@ -256,9 +267,14 @@ export function activityAuthority(
       )
     : [];
   const commentLink = commentLinks.length === 1 ? commentLinks[0] : undefined;
+  const openingControls = nativeOnly && action === "rate" && wrapper ? descendants(wrapper, node =>
+    node.tagName === "a" && attr(node, "id") === "ak_rate" && forumControl(node) && !hiddenInMarkup(node)) : [];
+  if (openingControls.length > 1) return null;
+  const openingRate = openingControls[0] && /^showWindow\('rate',\s*'([^']+)',\s*'get',\s*-1\);return false;?$/.exec(
+    attr(openingControls[0], "onclick"))?.[1];
   const raw =
     action === "rate"
-      ? post?.rateURL
+      ? post?.rateURL ?? openingRate
       : action === "report"
         ? post?.reportURL
         : commentLink && attr(commentLink, "href");
@@ -266,20 +282,27 @@ export function activityAuthority(
   const boardId = report ? id(report.searchParams.get("fid")) : null;
   const url = post && offeredURL(raw, target, boardId ?? undefined);
   if (!url) return refused("The forum did not offer this post action.");
+  const ratingRecipient = nativeOnly && action === "rate" && post?.authorId && post.author
+    ? { memberId: post.authorId, name: post.author }
+    : undefined;
+  if (nativeOnly && action === "rate" && (!ratingRecipient || ratingRecipient.memberId === memberId))
+    return refused("The forum did not offer an eligible rating recipient.");
   const hashes = new Set(
     descendants(
       nativeDoc,
       (n) =>
         n.tagName === "input" &&
         attr(n, "name") === "formhash" &&
-        attr(n, "type") === "hidden",
+        attr(n, "type") === "hidden" && (!nativeOnly || forumControl(n)),
     )
       .map((n) => attr(n, "value"))
       .filter(Boolean),
   );
   if (hashes.size !== 1) return null;
   const [hash] = hashes;
-  const header = accountFrom(nativeDoc, response.url);
-  if (header.kind !== "member" || header.id !== memberId) return null;
-  return { url, hash: hash!, ...(boardId ? { boardId } : {}) };
+  if (!nativeOnly) {
+    const header = accountFrom(nativeDoc, response.url);
+    if (header.kind !== "member" || header.id !== memberId) return null;
+  }
+  return { url, hash: hash!, ...(boardId ? { boardId } : {}), ...(ratingRecipient && { ratingRecipient }) };
 }

@@ -22,6 +22,7 @@ import {
 import { accountFrom } from "./read-thread.js";
 import { parseNativeRatingForm } from "./rating.js";
 import { reportReasonsFrom } from "./report.js";
+import { safeURL } from "./routes.js";
 import { numericId } from "./notice-transport.js";
 import type { Authority, Target } from "./activity-authority.js";
 import type { ActivityFailure } from "./activity-read-types.js";
@@ -37,7 +38,7 @@ type Form = {
   url: URL;
   fields: Record<string, string>;
   choices: Omit<PreparedActivity, "target">;
-  notify?: { name: string; value: string };
+  notify?: { name: string; value: string; required?: true };
 };
 export type ActivityForm = Form;
 const postParams = {
@@ -311,6 +312,7 @@ function native(
   response: HostResponse,
   target: Target,
   authority: Authority,
+  nativeOnly: boolean,
 ): Form | null {
   const action = target.publicTarget.action;
   const forms = descendants(doc, (n) => n.tagName === "form");
@@ -326,7 +328,14 @@ function native(
       url: authority.url.href,
       threadId: target.threadId,
       postId: target.postId!,
-    });
+    }, nativeOnly);
+    if (nativeOnly) {
+      const referer = safeURL(parsed.fields.referer ?? "", target.page.href);
+      if (!referer || referer.origin !== target.page.origin || referer.pathname !== "/forum.php" ||
+          referer.searchParams.get("mod") !== "viewthread" || referer.searchParams.get("tid") !== target.threadId ||
+          referer.hash !== `#pid${target.postId}` || referer.searchParams.size !== 3 ||
+          !/^\d+$/.test(referer.searchParams.get("page") ?? "")) return null;
+    }
     const { reason: _reason, sendreasonpm, ...staticFields } = parsed.fields;
     const fields = Object.fromEntries(
       Object.entries(staticFields).filter(([k]) => !/^score\d+$/.test(k)),
@@ -340,8 +349,11 @@ function native(
             rating: parsed.scores,
             reasons: parsed.reasons,
             notifyDefault: parsed.notify,
+            ...(nativeOnly && { selfDeduct: parsed.selfDeduct }),
+            ...(parsed.notifyRequired && { notifyRequired: true }),
+            ...(authority.ratingRecipient && { ratingRecipient: authority.ratingRecipient }),
           },
-          notify: { name: "sendreasonpm", value: sendreasonpm! },
+          notify: { name: "sendreasonpm", value: sendreasonpm!, ...(parsed.notifyRequired && { required: true }) },
         }
       : null;
   }
@@ -416,8 +428,11 @@ export function decodeActivityForm(
   target: Target,
   authority: Authority,
   memberId: string,
+  nativeOnly = false,
 ): Form | ActivityFailure | null {
   const { data, doc, failure } = answer(response);
+  if (nativeOnly && /json/i.test(response.contentType))
+    return { kind: "invalid", message: "The forum returned an App form projection." };
   const issue = responseIssue(response, data);
   if (issue) return issue;
   if (data?.uid !== undefined && numericId(data.uid) !== memberId)
@@ -457,7 +472,7 @@ export function decodeActivityForm(
       (data.schema !== 13 || data.kind !== "page" || data.ok !== 1)
     )
       return null;
-    return native(doc, response, target, authority);
+    return native(doc, response, target, authority, nativeOnly);
   } catch {
     return null;
   }
@@ -497,7 +512,8 @@ export function activityBody(form: Form, intent: ActivityIntent) {
     }
     if (credits.every((c) => fields[c.name] === "0")) return null;
     fields.reason = intent.reason;
-    if (intent.notify) fields[form.notify.name] = form.notify.value;
+    if (form.notify.required && !intent.notify) return null;
+    if (intent.notify && !form.notify.required) fields[form.notify.name] = form.notify.value;
   } else if (intent.action === "report" || intent.action === "comment") {
     if (
       typeof intent.message !== "string" ||

@@ -16,6 +16,7 @@ import { safeURL } from "./routes.js";
 import {
   activityAuthority,
   activityTarget,
+  type Authority,
   type Target,
 } from "./activity-authority.js";
 import {
@@ -31,7 +32,7 @@ import type {
   ActivityTarget,
   PreparedActivity,
 } from "./activity-effects.js";
-import type { HostResponse } from "./types.js";
+import type { HostResponse, NativeReadOptions } from "./types.js";
 
 export type ActivitySession = NoticeSession;
 export type ActivityRequest = {
@@ -109,6 +110,30 @@ export function createActivityClient(options: ActivityClientOptions) {
       } as const;
     return { kind: "response", response } as const;
   }
+  async function openForm(target: Target, authority: Authority, owner: ActivitySession, nativeOnly: boolean) {
+    const window = new URL(authority.url);
+    const handle = target.publicTarget.action === "report" ? `miscreport${target.postId}` : target.publicTarget.action;
+    addWindow(window, handle);
+    if (!nativeOnly) {
+      window.searchParams.set("tsdmapp", "json");
+      window.searchParams.set("tsdmform", "1");
+    }
+    const opened = await exchange(window, owner);
+    return opened.kind === "response"
+      ? decodeActivityForm(opened.response, target, authority, owner.memberId, nativeOnly)
+      : opened;
+  }
+  async function refreshRating(target: Target, owner: ActivitySession, prepared: ActivityForm) {
+    const thread = await exchange(target.page, owner);
+    if (thread.kind !== "response") return thread;
+    const current = activityAuthority(target, thread.response, owner.memberId, true);
+    if (current && "kind" in current) return current;
+    const changed = { kind: "invalid", message: "The rating form or terms changed. Reopen rating before approval." } as const;
+    if (!current) return changed;
+    const form = await openForm(target, current, owner, true);
+    if (form && "kind" in form) return form;
+    return form && JSON.stringify(form) === JSON.stringify(prepared) ? null : changed;
+  }
   const prepared = new WeakMap<
     PreparedActivity,
     {
@@ -117,12 +142,14 @@ export function createActivityClient(options: ActivityClientOptions) {
       url: URL;
       form?: ActivityForm;
       returnURL: string;
+      nativeOnly: boolean;
     }
   >();
   const pending = new Set<string>();
   return {
     async readActivity(
       query: ActivityQuery,
+      { representation }: NativeReadOptions = {},
     ): Promise<ActivityRead | ActivityFailure> {
       const target = { ...query };
       const owner = session();
@@ -135,8 +162,9 @@ export function createActivityClient(options: ActivityClientOptions) {
       if (!first)
         return { kind: "invalid", message: "Invalid activity target." };
       const native = activityReadURL(origin, target, true)!;
-      const capability = threadListCapability(target.view);
-      let structured = first.href !== native.href;
+      const nativeOnly = representation === "native";
+      const capability = nativeOnly ? null : threadListCapability(target.view);
+      let structured = !nativeOnly && first.href !== native.href;
       if (capability) {
         const url = v4StatusURL(origin.origin);
         const status = await exchange(new URL(url), owner);
@@ -166,6 +194,7 @@ export function createActivityClient(options: ActivityClientOptions) {
           result.response,
           url,
           owner.memberId,
+          nativeOnly,
         );
         if (decoded) return decoded;
       }
@@ -176,8 +205,10 @@ export function createActivityClient(options: ActivityClientOptions) {
     },
     async prepareActivity(
       choice: ActivityTarget,
+      { representation }: NativeReadOptions = {},
     ): Promise<ActivityPreparation> {
-      const target = activityTarget(origin, choice);
+      const nativeOnly = representation === "native";
+      const target = activityTarget(origin, choice, nativeOnly);
       if (!target)
         return { kind: "invalid", message: "Invalid activity target." };
       const owner = session();
@@ -196,11 +227,11 @@ export function createActivityClient(options: ActivityClientOptions) {
         ? `${target.page.href}#pid${target.postId}`
         : target.page.href;
       const thread = new URL(target.page);
-      thread.searchParams.set("tsdmapp", "json");
+      if (!nativeOnly) thread.searchParams.set("tsdmapp", "json");
       const first = await exchange(thread, owner);
       if (first.kind !== "response") return first;
-      let authority = activityAuthority(target, first.response, owner.memberId);
-      if (!authority) {
+      let authority = activityAuthority(target, first.response, owner.memberId, nativeOnly);
+      if (!authority && !nativeOnly) {
         const fallback = await exchange(target.page, owner);
         if (fallback.kind !== "response") return fallback;
         authority = activityAuthority(
@@ -220,30 +251,15 @@ export function createActivityClient(options: ActivityClientOptions) {
       const publicTarget = Object.freeze({ ...target.publicTarget });
       if (authority.evaluation) {
         const url = new URL(authority.url);
-        url.searchParams.set("tsdmapp", "json");
+        if (!nativeOnly) url.searchParams.set("tsdmapp", "json");
         const result: PreparedActivity = Object.freeze({
           target: publicTarget,
           evaluation: { ...authority.evaluation },
         });
-        prepared.set(result, { owner, target, url, returnURL });
+        prepared.set(result, { owner, target, url, returnURL, nativeOnly });
         return { kind: "prepared", prepared: result };
       }
-      const window = new URL(authority.url);
-      const handle =
-        target.publicTarget.action === "report"
-          ? `miscreport${target.postId}`
-          : target.publicTarget.action;
-      addWindow(window, handle);
-      window.searchParams.set("tsdmapp", "json");
-      window.searchParams.set("tsdmform", "1");
-      const opened = await exchange(window, owner);
-      if (opened.kind !== "response") return opened;
-      const form = decodeActivityForm(
-        opened.response,
-        target,
-        authority,
-        owner.memberId,
-      );
+      const form = await openForm(target, authority, owner, nativeOnly);
       if (!form) return handoff;
       if ("kind" in form) return form;
       // Present a copy. Only the saved form can authorize submission.
@@ -254,7 +270,9 @@ export function createActivityClient(options: ActivityClientOptions) {
         target: publicTarget,
         ...choices,
       });
-      prepared.set(result, { owner, target, url: form.url, form, returnURL });
+      const destination = new URL(form.url);
+      if (nativeOnly) destination.searchParams.delete("tsdmapp");
+      prepared.set(result, { owner, target, url: destination, form, returnURL, nativeOnly });
       return { kind: "prepared", prepared: result };
     },
     async submitActivity(
@@ -299,6 +317,10 @@ export function createActivityClient(options: ActivityClientOptions) {
       prepared.delete(preparation);
       const target = { ...entry.target.publicTarget };
       try {
+        if (entry.nativeOnly && entry.form && intent.action === "rate") {
+          const changed = await refreshRating(entry.target, entry.owner, entry.form);
+          if (changed) return changed;
+        }
         const result = await exchange(entry.url, entry.owner, true, body);
         if (result.kind === "response")
           return {
@@ -307,6 +329,7 @@ export function createActivityClient(options: ActivityClientOptions) {
               entry.target,
               entry.owner.memberId,
               entry.returnURL,
+              entry.nativeOnly,
             ),
             target,
             intent,

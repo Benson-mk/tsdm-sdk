@@ -36,7 +36,9 @@ export interface PreparedActivity {
   readonly target: ActivityTarget;
   readonly rating?: ActivityRatingChoice[];
   readonly reasons?: string[];
+  readonly ratingRecipient?: Readonly<{ memberId: string; name: string }>;
   readonly notifyDefault?: boolean;
+  readonly notifyRequired?: true;
   readonly selfDeduct?: boolean;
   readonly commentItems?: ActivityCommentItem[];
   readonly maxLength?: number;

@@ -259,6 +259,58 @@ if ($arguments[1] === 'enable-pm') {
             'lastposter' => 'labmember'], ['tid' => $base]);
     }
     echo '{}';
+} elseif ($arguments[1] === 'seed-native-single-rating') {
+    require_once libfile('function/cache');
+    $fid = (int)DB::result_first("SELECT fid FROM %t WHERE type = 'forum' AND status = 1 ORDER BY fid LIMIT 1", ['forum_forum']);
+    if (!$fid) throw new RuntimeException('The stock fixture has no forum board');
+    $settings = table_common_setting::t();
+    $credits = $settings->fetch_setting('extcredits', true);
+    $credits[1]['unit'] = 'points';
+    $credits[2]['unit'] = 'stars';
+    $group = (int)DB::result_first('SELECT groupid FROM %t WHERE uid = 2', ['common_member']);
+    // Keep an eligible group while the stock handler recalculates both members' points.
+    $groupCredit = (int)DB::result_first('SELECT creditshigher FROM %t WHERE groupid = %d', ['common_usergroup', $group]);
+    $settings->update_batch(['extcredits' => $credits, 'dupkarmarate' => 0, 'karmaratelimit' => 0, 'creditsformula' => (string)$groupCredit]);
+    DB::update('common_usergroup_field', ['raterange' => "1\t1\t-8\t8\t20\n2\t0\t-5\t7\t12", 'reasonpm' => 0], ['groupid' => $group]);
+    DB::update('common_member_count', ['extcredits1' => 30, 'extcredits2' => 8], ['uid' => 2]);
+    DB::update('common_member_count', ['extcredits1' => 25, 'extcredits2' => 8], ['uid' => 3]);
+    table_common_member_count::t()->clear_cache(2);
+    table_common_member_count::t()->clear_cache(3);
+    updatecache(['setting','usergroups']);
+    $tid = 14600;
+    $title = 'Disposable native rating thread';
+    $time = TIMESTAMP - 60;
+    DB::insert('forum_thread', ['tid' => $tid, 'fid' => $fid, 'posttableid' => 0, 'authorid' => 3,
+        'author' => 'labthird', 'subject' => $title, 'dateline' => $time, 'lastpost' => $time + 3,
+        'lastposter' => 'labthird', 'displayorder' => 0, 'maxposition' => 3, 'replies' => 2]);
+    foreach (['Disposable rated thread opening', 'Disposable rated reply', 'Disposable unrated sibling'] as $index => $message) {
+        $position = $index + 1;
+        DB::insert('forum_post', ['pid' => $tid + $position, 'fid' => $fid, 'tid' => $tid, 'position' => $position,
+            'first' => $index === 0 ? 1 : 0, 'authorid' => 3, 'author' => 'labthird', 'subject' => $title, 'message' => $message,
+            'premsg' => '', 'bestanswer' => 0, 'dateline' => $time + $position, 'invisible' => 0]);
+    }
+    DB::insert('forum_ratelog', ['pid' => 14602, 'uid' => 1, 'username' => 'labfounder', 'extcredits' => 2,
+        'dateline' => $time, 'score' => 2, 'reason' => 'Disposable bystander rating']);
+    echo json_encode(['fid' => $fid, 'group' => $group], JSON_THROW_ON_ERROR);
+} elseif ($arguments[1] === 'require-native-rating-notice') {
+    require_once libfile('function/cache');
+    $group = (int)DB::result_first('SELECT groupid FROM %t WHERE uid = 2', ['common_member']);
+    DB::update('common_usergroup_field', ['reasonpm' => 3], ['groupid' => $group]);
+    updatecache('usergroups');
+    echo '{}';
+} elseif ($arguments[1] === 'observe-native-single-rating') {
+    $balances = rows('SELECT uid, extcredits1, extcredits2 FROM %t WHERE uid IN (1, 2, 3) ORDER BY uid',
+        'common_member_count', ['uid','extcredits1','extcredits2']);
+    $thread = rows('SELECT tid, rate FROM %t WHERE tid = 14600', 'forum_thread', ['tid','rate']);
+    $posts = rows('SELECT pid, authorid, rate, ratetimes FROM %t WHERE tid = 14600 ORDER BY pid',
+        'forum_post', ['pid','authorid','rate','ratetimes']);
+    $ratings = rows('SELECT pid, uid, extcredits, score, reason, dateline FROM %t WHERE pid BETWEEN 14601 AND 14603 ORDER BY pid, uid, extcredits',
+        'forum_ratelog', ['pid','uid','extcredits','score','dateline']);
+    $creditLog = rows('SELECT uid, operation, relatedid, extcredits1, extcredits2 FROM %t WHERE relatedid BETWEEN 14601 AND 14603 ORDER BY relatedid, uid',
+        'common_credit_log', ['uid','relatedid','extcredits1','extcredits2']);
+    $notices = rows("SELECT id, uid, authorid, note FROM %t WHERE `type` = 'rate' ORDER BY id", 'home_notification', ['uid','authorid']);
+    $raterGroup = (int)DB::result_first('SELECT groupid FROM %t WHERE uid = 2', ['common_member']);
+    echo json_encode(compact('balances','thread','posts','ratings','creditLog','notices','raterGroup'), JSON_THROW_ON_ERROR);
 } elseif ($arguments[1] === 'seed-native-modcp-registration') {
     require_once libfile('function/cache');
     loaducenter();

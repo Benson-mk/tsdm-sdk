@@ -389,15 +389,15 @@ function native(
   if (
     q.view === "ratings" &&
     byId(doc, "return_viewratings") &&
-    headers.join("|") === "积分|用户名|时间|理由"
+    ["积分|用户名|时间|理由", "積分|用戶名|時間|理由", "Credits|Username|Time|Reason"].includes(headers.join("|"))
   )
     return {
       kind: "ratings",
       rows: entries.map(([score, actor, time, reason]) => {
-        const parts = requireValue(/^(.+?)\s+([+-]?\d+)$/.exec(label(score)));
+        const parts = requireValue(/^(.+?)\s+([+-]?\d+)(?:\s+([^\d].*))?$/.exec(label(score)));
         return {
           ...requireValue(person(actor!, url)),
-          credit: { title: parts[1]! },
+          credit: { title: parts[1]!, ...(parts[3] && { unit: parts[3] }) },
           score: num(Number(parts[2])),
           time: label(time),
           reason: label(reason),
@@ -451,8 +451,11 @@ export function decodeActivityRead(
   response: HostResponse,
   url: URL,
   viewerId: string,
+  nativeOnly = false,
 ): ActivityRead | ActivityFailure | null {
   const { data, doc, failure } = answer(response);
+  if (nativeOnly && /json/i.test(response.contentType))
+    return { kind: "invalid", message: "The forum returned an App activity projection." };
   const context = { sourceURL: url.href, viewerId, target: q };
   if (data?.uid !== undefined && numericId(data.uid) !== viewerId)
     return {
@@ -482,7 +485,9 @@ export function decodeActivityRead(
   if (
     q.view === "ratings" &&
     (code === "thread_rate_log_nonexistence" ||
-      /指定帖子在近一年内没有评分记录/.test(failure))
+      /指定帖子在近一年内没有评分记录|Sorry, the specified post has no rating records in the past year/.test(failure) ||
+      (nativeOnly && descendants(doc, node => node.tagName === "script" &&
+        children(node).some(part => "value" in part && /errorhandle_viewratings\('(?:Sorry, the specified post has no rating records in the past year|抱歉，指定帖子在近一年内没有评分记录)'/.test(part.value))).length === 1))
   )
     return { ...context, kind: "ratings", rows: [], count: 0 };
   if (q.view === "warnings" && /指定帖子没有警告记录/.test(failure))

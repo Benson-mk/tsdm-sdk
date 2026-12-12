@@ -5,6 +5,7 @@ import {
   descendants,
   documentFrom,
   hasClass,
+  hiddenInMarkup,
   label,
   safeURL,
   type Node,
@@ -60,6 +61,7 @@ function document(response: HostResponse): Node {
 export function parseNativeRatingForm(
   response: HostResponse,
   target: Pick<RatingTarget, "url" | "threadId" | "postId">,
+  stock = false,
 ) {
   returned(response, target, "rate");
   const doc = document(response),
@@ -107,7 +109,8 @@ export function parseNativeRatingForm(
     const name = attr(n, "name");
     if (!name) continue;
     if (
-      controlDisabled(n) ||
+      (controlDisabled(n) && !(stock && name === "sendreasonpm" && n.attrs.some(a => a.name === "checked"))) ||
+      (stock && n.attrs.some(a => ["form", "formaction", "formenctype", "formmethod", "formtarget"].includes(a.name))) ||
       Object.hasOwn(fields, name) ||
       !/^(?:formhash|tid|pid|referer|handlekey|reason|sendreasonpm|ratesubmit|score\d+)$/.test(
         name,
@@ -196,6 +199,9 @@ export function parseNativeRatingForm(
     fields.ratesubmit !== "true"
   )
     throw Error("The rating choices are incomplete.");
+  const chargeNotice = stock && descendants(form, node => node.tagName === "div" && hasClass(node, "c"))
+    .flatMap(node => children(node)).find(node => "tagName" in node && node.tagName === "div" &&
+      hasClass(node, "xg1") && !hiddenInMarkup(node));
   return {
     url: u.href,
     fields,
@@ -204,6 +210,8 @@ export function parseNativeRatingForm(
       (list) => descendants(list, (n) => n.tagName === "li").map(label),
     ),
     notify: notify.attrs.some((a) => a.name === "checked"),
+    notifyRequired: stock && controlDisabled(notify),
+    selfDeduct: Boolean(chargeNotice && label(chargeNotice)),
     notice: label(descendants(form, (n) => hasClass(n, "alert_info"))[0]),
   };
 }

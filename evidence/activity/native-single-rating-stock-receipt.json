@@ -1,0 +1,1037 @@
+{
+  "archiveSHA256": "89133d7ce408098a2afab03d6d929065880bfb01f28b88b7b6ce2397741d7a06",
+  "discuzCommit": "e5ccfa4cb134981ed7de1f7c0cd8f455224e213c",
+  "accountCleanupPatchEnabled": false,
+  "replaySHA256": {
+    "replay.sh": "bf397090b5c87969ddc04af96b193bc195451e65b6484ca0235694c3eb8b9f27",
+    "single-rating.stock.sha256": "904eee388e3f8b3b65efa0da4a869fb411f0c6bfbca13d76822d426892eaa2c9",
+    "native-single-rating-installed.mjs": "1336965726dde7c17204ab519602eb1a7c87032370410757a659aea86f7f7cf7",
+    "poke-ignore-fixture.php": "469606de225933f2a092450cff4bb7803fc86168e066b625f0122317202ac6af",
+    "account-cleanup-stock.mjs": "bc3e61c5df4545d386c9ae514cbc28dca90da89551be0cca177ba9f99ff924bc",
+    "consumer.mjs": "9830a3561e2858977a8a8fbb9eb123abe64fcdf153f5a183780830da3ded3dd8"
+  },
+  "stock": {
+    "sql-only": {
+      "noticeGuardConfigured": false,
+      "sdkRequests": 19,
+      "requests": [
+        {
+          "memberId": "3",
+          "method": "GET",
+          "route": "/forum.php?mod=misc&action=viewratings&tid=14600&pid=14602&infloat=yes&handlekey=viewratings&inajax=1&ajaxtarget=fwin_content_viewratings",
+          "status": 200
+        },
+        {
+          "memberId": "3",
+          "method": "GET",
+          "route": "/forum.php?mod=misc&action=viewratings&tid=14600&pid=14601&infloat=yes&handlekey=viewratings&inajax=1&ajaxtarget=fwin_content_viewratings",
+          "status": 200
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "route": "/forum.php?mod=viewthread&tid=14600",
+          "status": 200
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "route": "/forum.php?mod=misc&action=rate&tid=14600&pid=14602&infloat=yes&handlekey=rate&inajax=1&ajaxtarget=fwin_content_rate",
+          "status": 200
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "route": "/forum.php?mod=viewthread&tid=14600",
+          "status": 200
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "route": "/forum.php?mod=misc&action=rate&tid=14600&pid=14602&infloat=yes&handlekey=rate&inajax=1&ajaxtarget=fwin_content_rate",
+          "status": 200
+        },
+        {
+          "memberId": "2",
+          "method": "POST",
+          "route": "/forum.php?mod=misc&action=rate&ratesubmit=yes&infloat=yes&inajax=1",
+          "status": 200
+        },
+        {
+          "memberId": "3",
+          "method": "GET",
+          "route": "/forum.php?mod=misc&action=viewratings&tid=14600&pid=14602&infloat=yes&handlekey=viewratings&inajax=1&ajaxtarget=fwin_content_viewratings",
+          "status": 200
+        },
+        {
+          "memberId": "3",
+          "method": "GET",
+          "route": "/forum.php?mod=misc&action=viewratings&tid=14600&pid=14603&infloat=yes&handlekey=viewratings&inajax=1&ajaxtarget=fwin_content_viewratings",
+          "status": 200
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "route": "/forum.php?mod=viewthread&tid=14600",
+          "status": 200
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "route": "/forum.php?mod=misc&action=rate&tid=14600&pid=14601&infloat=yes&handlekey=rate&inajax=1&ajaxtarget=fwin_content_rate",
+          "status": 200
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "route": "/forum.php?mod=viewthread&tid=14600",
+          "status": 200
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "route": "/forum.php?mod=misc&action=rate&tid=14600&pid=14601&infloat=yes&handlekey=rate&inajax=1&ajaxtarget=fwin_content_rate",
+          "status": 200
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "route": "/forum.php?mod=viewthread&tid=14600",
+          "status": 200
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "route": "/forum.php?mod=misc&action=rate&tid=14600&pid=14601&infloat=yes&handlekey=rate&inajax=1&ajaxtarget=fwin_content_rate",
+          "status": 200
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "route": "/forum.php?mod=viewthread&tid=14600",
+          "status": 200
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "route": "/forum.php?mod=misc&action=rate&tid=14600&pid=14601&infloat=yes&handlekey=rate&inajax=1&ajaxtarget=fwin_content_rate",
+          "status": 200
+        },
+        {
+          "memberId": "2",
+          "method": "POST",
+          "route": "/forum.php?mod=misc&action=rate&ratesubmit=yes&infloat=yes&inajax=1",
+          "status": 200
+        },
+        {
+          "memberId": "3",
+          "method": "GET",
+          "route": "/forum.php?mod=misc&action=viewratings&tid=14600&pid=14601&infloat=yes&handlekey=viewratings&inajax=1&ajaxtarget=fwin_content_viewratings",
+          "status": 200
+        }
+      ],
+      "before": {
+        "balances": [
+          {
+            "uid": 1,
+            "extcredits1": 0,
+            "extcredits2": 2
+          },
+          {
+            "uid": 2,
+            "extcredits1": 30,
+            "extcredits2": 8
+          },
+          {
+            "uid": 3,
+            "extcredits1": 25,
+            "extcredits2": 8
+          }
+        ],
+        "postFigures": [
+          {
+            "pid": 14601,
+            "authorid": 3,
+            "rate": 0,
+            "ratetimes": 0
+          },
+          {
+            "pid": 14602,
+            "authorid": 3,
+            "rate": 0,
+            "ratetimes": 0
+          },
+          {
+            "pid": 14603,
+            "authorid": 3,
+            "rate": 0,
+            "ratetimes": 0
+          }
+        ],
+        "thread": [
+          {
+            "tid": 14600,
+            "rate": 0
+          }
+        ],
+        "persistedRatings": [
+          {
+            "pid": 14602,
+            "uid": 1,
+            "extcredits": 2,
+            "score": 2,
+            "reason": "Disposable bystander rating",
+            "dateline": 1797039079
+          }
+        ],
+        "creditLog": [],
+        "notices": [],
+        "raterGroup": 10
+      },
+      "afterReply": {
+        "balances": [
+          {
+            "uid": 1,
+            "extcredits1": 0,
+            "extcredits2": 2
+          },
+          {
+            "uid": 2,
+            "extcredits1": 26,
+            "extcredits2": 8
+          },
+          {
+            "uid": 3,
+            "extcredits1": 29,
+            "extcredits2": 5
+          }
+        ],
+        "postFigures": [
+          {
+            "pid": 14601,
+            "authorid": 3,
+            "rate": 0,
+            "ratetimes": 0
+          },
+          {
+            "pid": 14602,
+            "authorid": 3,
+            "rate": 1,
+            "ratetimes": 4
+          },
+          {
+            "pid": 14603,
+            "authorid": 3,
+            "rate": 0,
+            "ratetimes": 0
+          }
+        ],
+        "thread": [
+          {
+            "tid": 14600,
+            "rate": 0
+          }
+        ],
+        "persistedRatings": [
+          {
+            "pid": 14602,
+            "uid": 1,
+            "extcredits": 2,
+            "score": 2,
+            "reason": "Disposable bystander rating",
+            "dateline": 1797039079
+          },
+          {
+            "pid": 14602,
+            "uid": 2,
+            "extcredits": 1,
+            "score": 4,
+            "reason": "Disposable exact reply rating",
+            "dateline": 1797039139
+          },
+          {
+            "pid": 14602,
+            "uid": 2,
+            "extcredits": 2,
+            "score": -3,
+            "reason": "Disposable exact reply rating",
+            "dateline": 1797039139
+          }
+        ],
+        "creditLog": [
+          {
+            "uid": 2,
+            "operation": "RSC",
+            "relatedid": 14602,
+            "extcredits1": -4,
+            "extcredits2": 0
+          },
+          {
+            "uid": 3,
+            "operation": "PRC",
+            "relatedid": 14602,
+            "extcredits1": 4,
+            "extcredits2": -3
+          }
+        ],
+        "notices": [],
+        "raterGroup": 10
+      },
+      "final": {
+        "balances": [
+          {
+            "uid": 1,
+            "extcredits1": 0,
+            "extcredits2": 2
+          },
+          {
+            "uid": 2,
+            "extcredits1": 26,
+            "extcredits2": 8
+          },
+          {
+            "uid": 3,
+            "extcredits1": 29,
+            "extcredits2": 7
+          }
+        ],
+        "postFigures": [
+          {
+            "pid": 14601,
+            "authorid": 3,
+            "rate": 2,
+            "ratetimes": 2
+          },
+          {
+            "pid": 14602,
+            "authorid": 3,
+            "rate": 1,
+            "ratetimes": 4
+          },
+          {
+            "pid": 14603,
+            "authorid": 3,
+            "rate": 0,
+            "ratetimes": 0
+          }
+        ],
+        "thread": [
+          {
+            "tid": 14600,
+            "rate": 1
+          }
+        ],
+        "persistedRatings": [
+          {
+            "pid": 14601,
+            "uid": 2,
+            "extcredits": 2,
+            "score": 2,
+            "reason": "Disposable exact opening rating",
+            "dateline": 1797039140
+          },
+          {
+            "pid": 14602,
+            "uid": 1,
+            "extcredits": 2,
+            "score": 2,
+            "reason": "Disposable bystander rating",
+            "dateline": 1797039079
+          },
+          {
+            "pid": 14602,
+            "uid": 2,
+            "extcredits": 1,
+            "score": 4,
+            "reason": "Disposable exact reply rating",
+            "dateline": 1797039139
+          },
+          {
+            "pid": 14602,
+            "uid": 2,
+            "extcredits": 2,
+            "score": -3,
+            "reason": "Disposable exact reply rating",
+            "dateline": 1797039139
+          }
+        ],
+        "creditLog": [
+          {
+            "uid": 3,
+            "operation": "PRC",
+            "relatedid": 14601,
+            "extcredits1": 0,
+            "extcredits2": 2
+          },
+          {
+            "uid": 2,
+            "operation": "RSC",
+            "relatedid": 14602,
+            "extcredits1": -4,
+            "extcredits2": 0
+          },
+          {
+            "uid": 3,
+            "operation": "PRC",
+            "relatedid": 14602,
+            "extcredits1": 4,
+            "extcredits2": -3
+          }
+        ],
+        "notices": [
+          {
+            "uid": 3,
+            "actor": 2,
+            "note": "Your post in the thread <a href=\"forum.php?mod=redirect&goto=findpost&pid=14601&ptid=14600\" target=\"_blank\">Disposable native rating thread</a> was rated Reputation +2 stars by <a href=\"home.php?mod=space&uid=2\">labmember</a> <div class=\"quote\"><blockquote>Disposable exact opening rating</blockquote></div>"
+          }
+        ],
+        "raterGroup": 10
+      },
+      "scope": {
+        "fid": 2,
+        "group": 10
+      },
+      "appAttempts": 0,
+      "replyBefore": {
+        "sourceURL": "https://forum.test/forum.php?mod=misc&action=viewratings&tid=14600&pid=14602&infloat=yes&handlekey=viewratings&inajax=1&ajaxtarget=fwin_content_viewratings",
+        "viewerId": "3",
+        "target": {
+          "view": "ratings",
+          "threadId": "14600",
+          "postId": "14602"
+        },
+        "kind": "ratings",
+        "rows": [
+          {
+            "memberId": "1",
+            "name": "labfounder",
+            "credit": {
+              "title": "Reputation",
+              "unit": "stars"
+            },
+            "score": 2,
+            "time": "60 secsago",
+            "reason": "Disposable bystander rating"
+          }
+        ]
+      },
+      "replyAfter": {
+        "sourceURL": "https://forum.test/forum.php?mod=misc&action=viewratings&tid=14600&pid=14602&infloat=yes&handlekey=viewratings&inajax=1&ajaxtarget=fwin_content_viewratings",
+        "viewerId": "3",
+        "target": {
+          "view": "ratings",
+          "threadId": "14600",
+          "postId": "14602"
+        },
+        "kind": "ratings",
+        "rows": [
+          {
+            "memberId": "2",
+            "name": "labmember",
+            "credit": {
+              "title": "Reputation",
+              "unit": "stars"
+            },
+            "score": -3,
+            "time": "Just now",
+            "reason": "Disposable exact reply rating"
+          },
+          {
+            "memberId": "2",
+            "name": "labmember",
+            "credit": {
+              "title": "Money",
+              "unit": "points"
+            },
+            "score": 4,
+            "time": "Just now",
+            "reason": "Disposable exact reply rating"
+          },
+          {
+            "memberId": "1",
+            "name": "labfounder",
+            "credit": {
+              "title": "Reputation",
+              "unit": "stars"
+            },
+            "score": 2,
+            "time": "60 secsago",
+            "reason": "Disposable bystander rating"
+          }
+        ]
+      },
+      "openingAfter": {
+        "sourceURL": "https://forum.test/forum.php?mod=misc&action=viewratings&tid=14600&pid=14601&infloat=yes&handlekey=viewratings&inajax=1&ajaxtarget=fwin_content_viewratings",
+        "viewerId": "3",
+        "target": {
+          "view": "ratings",
+          "threadId": "14600",
+          "postId": "14601"
+        },
+        "kind": "ratings",
+        "rows": [
+          {
+            "memberId": "2",
+            "name": "labmember",
+            "credit": {
+              "title": "Reputation",
+              "unit": "stars"
+            },
+            "score": 2,
+            "time": "Just now",
+            "reason": "Disposable exact opening rating"
+          }
+        ]
+      },
+      "replyResult": {
+        "kind": "accepted",
+        "message": "Thank you for your participation, now redirecting to the pre-rating page",
+        "destination": "https://forum.test/forum.php?mod=viewthread&tid=14600&page=0#pid14602",
+        "target": {
+          "action": "rate",
+          "threadURL": "https://forum.test/forum.php?mod=viewthread&tid=14600",
+          "postId": "14602"
+        },
+        "intent": {
+          "action": "rate",
+          "scores": {
+            "score1": 4,
+            "score2": -3
+          },
+          "reason": "Disposable exact reply rating",
+          "notify": false
+        }
+      },
+      "openerResult": {
+        "kind": "accepted",
+        "message": "Thank you for your participation, now redirecting to the pre-rating page",
+        "destination": "https://forum.test/forum.php?mod=viewthread&tid=14600&page=0#pid14601",
+        "target": {
+          "action": "rate",
+          "threadURL": "https://forum.test/forum.php?mod=viewthread&tid=14600",
+          "postId": "14601"
+        },
+        "intent": {
+          "action": "rate",
+          "scores": {
+            "score2": 2
+          },
+          "reason": "Disposable exact opening rating",
+          "notify": true
+        }
+      },
+      "refusedStaleNoticePolicy": true
+    },
+    "redis": {
+      "noticeGuardConfigured": true,
+      "sdkRequests": 19,
+      "requests": [
+        {
+          "memberId": "3",
+          "method": "GET",
+          "route": "/forum.php?mod=misc&action=viewratings&tid=14600&pid=14602&infloat=yes&handlekey=viewratings&inajax=1&ajaxtarget=fwin_content_viewratings",
+          "status": 200
+        },
+        {
+          "memberId": "3",
+          "method": "GET",
+          "route": "/forum.php?mod=misc&action=viewratings&tid=14600&pid=14601&infloat=yes&handlekey=viewratings&inajax=1&ajaxtarget=fwin_content_viewratings",
+          "status": 200
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "route": "/forum.php?mod=viewthread&tid=14600",
+          "status": 200
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "route": "/forum.php?mod=misc&action=rate&tid=14600&pid=14602&infloat=yes&handlekey=rate&inajax=1&ajaxtarget=fwin_content_rate",
+          "status": 200
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "route": "/forum.php?mod=viewthread&tid=14600",
+          "status": 200
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "route": "/forum.php?mod=misc&action=rate&tid=14600&pid=14602&infloat=yes&handlekey=rate&inajax=1&ajaxtarget=fwin_content_rate",
+          "status": 200
+        },
+        {
+          "memberId": "2",
+          "method": "POST",
+          "route": "/forum.php?mod=misc&action=rate&ratesubmit=yes&infloat=yes&inajax=1",
+          "status": 200
+        },
+        {
+          "memberId": "3",
+          "method": "GET",
+          "route": "/forum.php?mod=misc&action=viewratings&tid=14600&pid=14602&infloat=yes&handlekey=viewratings&inajax=1&ajaxtarget=fwin_content_viewratings",
+          "status": 200
+        },
+        {
+          "memberId": "3",
+          "method": "GET",
+          "route": "/forum.php?mod=misc&action=viewratings&tid=14600&pid=14603&infloat=yes&handlekey=viewratings&inajax=1&ajaxtarget=fwin_content_viewratings",
+          "status": 200
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "route": "/forum.php?mod=viewthread&tid=14600",
+          "status": 200
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "route": "/forum.php?mod=misc&action=rate&tid=14600&pid=14601&infloat=yes&handlekey=rate&inajax=1&ajaxtarget=fwin_content_rate",
+          "status": 200
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "route": "/forum.php?mod=viewthread&tid=14600",
+          "status": 200
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "route": "/forum.php?mod=misc&action=rate&tid=14600&pid=14601&infloat=yes&handlekey=rate&inajax=1&ajaxtarget=fwin_content_rate",
+          "status": 200
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "route": "/forum.php?mod=viewthread&tid=14600",
+          "status": 200
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "route": "/forum.php?mod=misc&action=rate&tid=14600&pid=14601&infloat=yes&handlekey=rate&inajax=1&ajaxtarget=fwin_content_rate",
+          "status": 200
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "route": "/forum.php?mod=viewthread&tid=14600",
+          "status": 200
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "route": "/forum.php?mod=misc&action=rate&tid=14600&pid=14601&infloat=yes&handlekey=rate&inajax=1&ajaxtarget=fwin_content_rate",
+          "status": 200
+        },
+        {
+          "memberId": "2",
+          "method": "POST",
+          "route": "/forum.php?mod=misc&action=rate&ratesubmit=yes&infloat=yes&inajax=1",
+          "status": 200
+        },
+        {
+          "memberId": "3",
+          "method": "GET",
+          "route": "/forum.php?mod=misc&action=viewratings&tid=14600&pid=14601&infloat=yes&handlekey=viewratings&inajax=1&ajaxtarget=fwin_content_viewratings",
+          "status": 200
+        }
+      ],
+      "before": {
+        "balances": [
+          {
+            "uid": 1,
+            "extcredits1": 0,
+            "extcredits2": 2
+          },
+          {
+            "uid": 2,
+            "extcredits1": 30,
+            "extcredits2": 8
+          },
+          {
+            "uid": 3,
+            "extcredits1": 25,
+            "extcredits2": 8
+          }
+        ],
+        "postFigures": [
+          {
+            "pid": 14601,
+            "authorid": 3,
+            "rate": 0,
+            "ratetimes": 0
+          },
+          {
+            "pid": 14602,
+            "authorid": 3,
+            "rate": 0,
+            "ratetimes": 0
+          },
+          {
+            "pid": 14603,
+            "authorid": 3,
+            "rate": 0,
+            "ratetimes": 0
+          }
+        ],
+        "thread": [
+          {
+            "tid": 14600,
+            "rate": 0
+          }
+        ],
+        "persistedRatings": [
+          {
+            "pid": 14602,
+            "uid": 1,
+            "extcredits": 2,
+            "score": 2,
+            "reason": "Disposable bystander rating",
+            "dateline": 1797039081
+          }
+        ],
+        "creditLog": [],
+        "notices": [],
+        "raterGroup": 10
+      },
+      "afterReply": {
+        "balances": [
+          {
+            "uid": 1,
+            "extcredits1": 0,
+            "extcredits2": 2
+          },
+          {
+            "uid": 2,
+            "extcredits1": 26,
+            "extcredits2": 8
+          },
+          {
+            "uid": 3,
+            "extcredits1": 29,
+            "extcredits2": 5
+          }
+        ],
+        "postFigures": [
+          {
+            "pid": 14601,
+            "authorid": 3,
+            "rate": 0,
+            "ratetimes": 0
+          },
+          {
+            "pid": 14602,
+            "authorid": 3,
+            "rate": 1,
+            "ratetimes": 4
+          },
+          {
+            "pid": 14603,
+            "authorid": 3,
+            "rate": 0,
+            "ratetimes": 0
+          }
+        ],
+        "thread": [
+          {
+            "tid": 14600,
+            "rate": 0
+          }
+        ],
+        "persistedRatings": [
+          {
+            "pid": 14602,
+            "uid": 1,
+            "extcredits": 2,
+            "score": 2,
+            "reason": "Disposable bystander rating",
+            "dateline": 1797039081
+          },
+          {
+            "pid": 14602,
+            "uid": 2,
+            "extcredits": 1,
+            "score": 4,
+            "reason": "Disposable exact reply rating",
+            "dateline": 1797039141
+          },
+          {
+            "pid": 14602,
+            "uid": 2,
+            "extcredits": 2,
+            "score": -3,
+            "reason": "Disposable exact reply rating",
+            "dateline": 1797039141
+          }
+        ],
+        "creditLog": [
+          {
+            "uid": 2,
+            "operation": "RSC",
+            "relatedid": 14602,
+            "extcredits1": -4,
+            "extcredits2": 0
+          },
+          {
+            "uid": 3,
+            "operation": "PRC",
+            "relatedid": 14602,
+            "extcredits1": 4,
+            "extcredits2": -3
+          }
+        ],
+        "notices": [],
+        "raterGroup": 10
+      },
+      "final": {
+        "balances": [
+          {
+            "uid": 1,
+            "extcredits1": 0,
+            "extcredits2": 2
+          },
+          {
+            "uid": 2,
+            "extcredits1": 26,
+            "extcredits2": 8
+          },
+          {
+            "uid": 3,
+            "extcredits1": 29,
+            "extcredits2": 7
+          }
+        ],
+        "postFigures": [
+          {
+            "pid": 14601,
+            "authorid": 3,
+            "rate": 2,
+            "ratetimes": 2
+          },
+          {
+            "pid": 14602,
+            "authorid": 3,
+            "rate": 1,
+            "ratetimes": 4
+          },
+          {
+            "pid": 14603,
+            "authorid": 3,
+            "rate": 0,
+            "ratetimes": 0
+          }
+        ],
+        "thread": [
+          {
+            "tid": 14600,
+            "rate": 1
+          }
+        ],
+        "persistedRatings": [
+          {
+            "pid": 14601,
+            "uid": 2,
+            "extcredits": 2,
+            "score": 2,
+            "reason": "Disposable exact opening rating",
+            "dateline": 1797039142
+          },
+          {
+            "pid": 14602,
+            "uid": 1,
+            "extcredits": 2,
+            "score": 2,
+            "reason": "Disposable bystander rating",
+            "dateline": 1797039081
+          },
+          {
+            "pid": 14602,
+            "uid": 2,
+            "extcredits": 1,
+            "score": 4,
+            "reason": "Disposable exact reply rating",
+            "dateline": 1797039141
+          },
+          {
+            "pid": 14602,
+            "uid": 2,
+            "extcredits": 2,
+            "score": -3,
+            "reason": "Disposable exact reply rating",
+            "dateline": 1797039141
+          }
+        ],
+        "creditLog": [
+          {
+            "uid": 3,
+            "operation": "PRC",
+            "relatedid": 14601,
+            "extcredits1": 0,
+            "extcredits2": 2
+          },
+          {
+            "uid": 2,
+            "operation": "RSC",
+            "relatedid": 14602,
+            "extcredits1": -4,
+            "extcredits2": 0
+          },
+          {
+            "uid": 3,
+            "operation": "PRC",
+            "relatedid": 14602,
+            "extcredits1": 4,
+            "extcredits2": -3
+          }
+        ],
+        "notices": [
+          {
+            "uid": 3,
+            "actor": 2,
+            "note": "Your post in the thread <a href=\"forum.php?mod=redirect&goto=findpost&pid=14601&ptid=14600\" target=\"_blank\">Disposable native rating thread</a> was rated Reputation +2 stars by <a href=\"home.php?mod=space&uid=2\">labmember</a> <div class=\"quote\"><blockquote>Disposable exact opening rating</blockquote></div>"
+          }
+        ],
+        "raterGroup": 10
+      },
+      "scope": {
+        "fid": 2,
+        "group": 10
+      },
+      "appAttempts": 0,
+      "replyBefore": {
+        "sourceURL": "https://forum.test/forum.php?mod=misc&action=viewratings&tid=14600&pid=14602&infloat=yes&handlekey=viewratings&inajax=1&ajaxtarget=fwin_content_viewratings",
+        "viewerId": "3",
+        "target": {
+          "view": "ratings",
+          "threadId": "14600",
+          "postId": "14602"
+        },
+        "kind": "ratings",
+        "rows": [
+          {
+            "memberId": "1",
+            "name": "labfounder",
+            "credit": {
+              "title": "Reputation",
+              "unit": "stars"
+            },
+            "score": 2,
+            "time": "60 secsago",
+            "reason": "Disposable bystander rating"
+          }
+        ]
+      },
+      "replyAfter": {
+        "sourceURL": "https://forum.test/forum.php?mod=misc&action=viewratings&tid=14600&pid=14602&infloat=yes&handlekey=viewratings&inajax=1&ajaxtarget=fwin_content_viewratings",
+        "viewerId": "3",
+        "target": {
+          "view": "ratings",
+          "threadId": "14600",
+          "postId": "14602"
+        },
+        "kind": "ratings",
+        "rows": [
+          {
+            "memberId": "2",
+            "name": "labmember",
+            "credit": {
+              "title": "Reputation",
+              "unit": "stars"
+            },
+            "score": -3,
+            "time": "1 secago",
+            "reason": "Disposable exact reply rating"
+          },
+          {
+            "memberId": "2",
+            "name": "labmember",
+            "credit": {
+              "title": "Money",
+              "unit": "points"
+            },
+            "score": 4,
+            "time": "1 secago",
+            "reason": "Disposable exact reply rating"
+          },
+          {
+            "memberId": "1",
+            "name": "labfounder",
+            "credit": {
+              "title": "Reputation",
+              "unit": "stars"
+            },
+            "score": 2,
+            "time": "1 minago",
+            "reason": "Disposable bystander rating"
+          }
+        ]
+      },
+      "openingAfter": {
+        "sourceURL": "https://forum.test/forum.php?mod=misc&action=viewratings&tid=14600&pid=14601&infloat=yes&handlekey=viewratings&inajax=1&ajaxtarget=fwin_content_viewratings",
+        "viewerId": "3",
+        "target": {
+          "view": "ratings",
+          "threadId": "14600",
+          "postId": "14601"
+        },
+        "kind": "ratings",
+        "rows": [
+          {
+            "memberId": "2",
+            "name": "labmember",
+            "credit": {
+              "title": "Reputation",
+              "unit": "stars"
+            },
+            "score": 2,
+            "time": "Just now",
+            "reason": "Disposable exact opening rating"
+          }
+        ]
+      },
+      "replyResult": {
+        "kind": "accepted",
+        "message": "Thank you for your participation, now redirecting to the pre-rating page",
+        "destination": "https://forum.test/forum.php?mod=viewthread&tid=14600&page=0#pid14602",
+        "target": {
+          "action": "rate",
+          "threadURL": "https://forum.test/forum.php?mod=viewthread&tid=14600",
+          "postId": "14602"
+        },
+        "intent": {
+          "action": "rate",
+          "scores": {
+            "score1": 4,
+            "score2": -3
+          },
+          "reason": "Disposable exact reply rating",
+          "notify": false
+        }
+      },
+      "openerResult": {
+        "kind": "accepted",
+        "message": "Thank you for your participation, now redirecting to the pre-rating page",
+        "destination": "https://forum.test/forum.php?mod=viewthread&tid=14600&page=0#pid14601",
+        "target": {
+          "action": "rate",
+          "threadURL": "https://forum.test/forum.php?mod=viewthread&tid=14600",
+          "postId": "14601"
+        },
+        "intent": {
+          "action": "rate",
+          "scores": {
+            "score2": 2
+          },
+          "reason": "Disposable exact opening rating",
+          "notify": true
+        }
+      },
+      "refusedStaleNoticePolicy": true
+    }
+  }
+}
