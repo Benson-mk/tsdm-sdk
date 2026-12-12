@@ -179,6 +179,20 @@ await read(
   ],
 );
 {
+  const j = journey("31", replay("post_comment/more_moderator.xml"));
+  const result = await j.client.readActivity({
+    view: "comments", threadId: "1234567", postId: "11263", page: 2,
+  }, { representation: "native" });
+  check("archived native comment list", [
+    result.kind, result.page, result.pages, result.hasNext,
+    result.rows?.map(row => [row.id, row.memberId, row.canDelete]),
+  ], ["comments", 2, 2, false, [["14", "38", true], ["13", "37", true], ["12", "31", true]]]);
+  check("archived native comment request", j.requests.map(({ url, method, effect }) =>
+    [method, effect, url.pathname + url.search]),
+  [route("action=commentmore&tid=1234567&pid=11263&page=2&inajax=1")]);
+  j.end();
+}
+{
   const j = journey(
     "31",
     response({

@@ -1,3 +1,4 @@
+import { nativeCommentList } from "./native-comment-list.js";
 import {
   attr,
   byId,
@@ -453,7 +454,7 @@ export function decodeActivityRead(
   viewerId: string,
   nativeOnly = false,
 ): ActivityRead | ActivityFailure | null {
-  const { data, doc, failure } = answer(response);
+  const { data, doc, failure, html } = answer(response);
   if (nativeOnly && /json/i.test(response.contentType))
     return { kind: "invalid", message: "The forum returned an App activity projection." };
   const context = { sourceURL: url.href, viewerId, target: q };
@@ -511,6 +512,10 @@ export function decodeActivityRead(
       !["off", "action", "unknown"].includes(string(data.error)))
   )
     return { kind: "refused", code, message };
+  if (nativeOnly && q.view === "comments") {
+    const list = /^(?:text|application)\/xml\b/i.test(response.contentType) && nativeCommentList(html, url, q, q.page);
+    return list ? { ...context, ...list } : { kind: "invalid", message: "The forum did not establish the requested comment page." };
+  }
   let view: View | null = null;
   try {
     if (data && numericId(data.uid) === viewerId) view = structured(q, data);

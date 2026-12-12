@@ -317,7 +317,8 @@ export function createActivityClient(options: ActivityClientOptions) {
       prepared.delete(preparation);
       const target = { ...entry.target.publicTarget };
       try {
-        if (entry.nativeOnly && entry.form && (intent.action === "rate" || intent.action === "report")) {
+        if (entry.nativeOnly && entry.form &&
+            (intent.action === "rate" || intent.action === "report" || entry.form.fields.rpid === "0")) {
           const changed = await refreshNativeForm(entry.target, entry.owner, entry.form);
           if (changed) return changed;
         }

@@ -64,6 +64,12 @@ Pass `{ representation: "native" }` to `prepareActivity({ action: "report", thre
 
 The native filing receipt acknowledges the request without revealing the report record to the reporting member. An authorized moderator can verify the exact PID and reason in `readReports(forumId, 1, { representation: "native" })`. Stock may aggregate reports for the same floor and retain the first reporter as the resolution recipient. The moderator should reread the combined reason and resolve the current row through the native panel. [Native report resolution](moderator-queues.md#native-report-resolution)
 
+### Comment on a post through the native forum
+
+Call `prepareActivity({ action: "comment", threadURL, postId }, { representation: "native" })`. Review the returned `commentItems` and text limit. After approval, pass the preparation to `submitActivity` with the exact message and selected item values. Omit an item or pass `""` to abstain. Pass `"0"` to choose the lowest offered score. The SDK refreshes the stock form before dispatch and includes the forum’s score markup in the stored text budget.
+
+Use `readActivity({ view: "comments", threadId, postId, page: 1 }, { representation: "native" })` and follow the returned pagination to verify the result independently. Stock pages expose comment IDs, visible authors, aggregate scores when present, and whether the viewer received a Delete control. The submission acknowledgement identifies the post. Use a fresh list read for the comment record, especially when the acknowledgement is uncertain. This workflow covers top-level comments on a post.
+
 ### Python `requests`
 
 The direct endpoints use the same forum session. Create a `requests.Session` with the intended forum cookies through your host's sign-in flow. The following functions take that session and an `origin` without a trailing slash. Supply IDs from the thread. Keep `allow_redirects=False` for both form reads and submissions.

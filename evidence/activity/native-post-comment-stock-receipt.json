@@ -1,0 +1,1096 @@
+{
+  "archiveSHA256": "a7097d3b10f40e129b3867a7765f62a55da609f285eebafc859fd4ad28182e52",
+  "discuzCommit": "e5ccfa4cb134981ed7de1f7c0cd8f455224e213c",
+  "accountCleanupPatchEnabled": false,
+  "replaySHA256": {
+    "replay.sh": "54342145957471b116c46089fe021a57b15371d33806cc5f64d45ca3a5982d96",
+    "post-comment.stock.sha256": "563572e1b2a36b7dc042281286d387da16b8831c1703db0163bf8668c0f21724",
+    "native-post-comment-installed.mjs": "2a19d8bc847d89f22956ed2c626cd05ad37a6b46067c737bb3d690aeed4e47f2",
+    "poke-ignore-fixture.php": "dcfff45f97af8f5f95e6bba427b29295ea2142749357eeb849beb813e9009e09",
+    "account-cleanup-stock.mjs": "1b19c166e62d4f9dcc7df4bdb7fcf962e7db1c1d37085bce4bcb2761757f298e",
+    "consumer.mjs": "9830a3561e2858977a8a8fbb9eb123abe64fcdf153f5a183780830da3ded3dd8"
+  },
+  "stock": {
+    "sql-only": {
+      "noticeGuardConfigured": false,
+      "sdkRequests": 30,
+      "appAttempts": 0,
+      "requests": [
+        {
+          "memberId": "2",
+          "method": "GET",
+          "route": "/forum.php?mod=viewthread&tid=14900",
+          "status": 200
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "route": "/forum.php?mod=misc&action=comment&tid=14900&pid=14902&extra=&page=1&infloat=yes&handlekey=comment&inajax=1&ajaxtarget=fwin_content_comment",
+          "status": 200
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "route": "/forum.php?mod=viewthread&tid=14900",
+          "status": 200
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "route": "/forum.php?mod=misc&action=comment&tid=14900&pid=14902&extra=&page=1&infloat=yes&handlekey=comment&inajax=1&ajaxtarget=fwin_content_comment",
+          "status": 200
+        },
+        {
+          "memberId": "3",
+          "method": "GET",
+          "route": "/forum.php?mod=misc&action=commentmore&tid=14900&pid=14902&page=1&inajax=1",
+          "status": 200
+        },
+        {
+          "memberId": "3",
+          "method": "GET",
+          "route": "/forum.php?mod=misc&action=commentmore&tid=14900&pid=14902&page=2&inajax=1",
+          "status": 200
+        },
+        {
+          "memberId": "1",
+          "method": "GET",
+          "route": "/forum.php?mod=misc&action=commentmore&tid=14900&pid=14902&page=1&inajax=1",
+          "status": 200
+        },
+        {
+          "memberId": "3",
+          "method": "GET",
+          "route": "/forum.php?mod=misc&action=commentmore&tid=14900&pid=14903&page=1&inajax=1",
+          "status": 200
+        },
+        {
+          "memberId": "3",
+          "method": "GET",
+          "route": "/forum.php?mod=misc&action=commentmore&tid=14900&pid=14902&page=1&inajax=1",
+          "status": 200
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "route": "/forum.php?mod=viewthread&tid=14900",
+          "status": 200
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "route": "/forum.php?mod=misc&action=comment&tid=14900&pid=14902&extra=&page=1&infloat=yes&handlekey=comment&inajax=1&ajaxtarget=fwin_content_comment",
+          "status": 200
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "route": "/forum.php?mod=viewthread&tid=14900",
+          "status": 200
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "route": "/forum.php?mod=misc&action=comment&tid=14900&pid=14902&extra=&page=1&infloat=yes&handlekey=comment&inajax=1&ajaxtarget=fwin_content_comment",
+          "status": 200
+        },
+        {
+          "memberId": "2",
+          "method": "POST",
+          "route": "/forum.php?mod=post&action=reply&comment=yes&tid=14900&pid=14902&extra=&page=1&commentsubmit=yes&infloat=yes&inajax=1",
+          "status": 200
+        },
+        {
+          "memberId": "3",
+          "method": "GET",
+          "route": "/forum.php?mod=misc&action=commentmore&tid=14900&pid=14902&page=1&inajax=1",
+          "status": 200
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "route": "/forum.php?mod=viewthread&tid=14900",
+          "status": 200
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "route": "/forum.php?mod=misc&action=comment&tid=14900&pid=14902&extra=&page=1&infloat=yes&handlekey=comment&inajax=1&ajaxtarget=fwin_content_comment",
+          "status": 200
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "route": "/forum.php?mod=viewthread&tid=14900",
+          "status": 200
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "route": "/forum.php?mod=misc&action=comment&tid=14900&pid=14902&extra=&page=1&infloat=yes&handlekey=comment&inajax=1&ajaxtarget=fwin_content_comment",
+          "status": 200
+        },
+        {
+          "memberId": "2",
+          "method": "POST",
+          "route": "/forum.php?mod=post&action=reply&comment=yes&tid=14900&pid=14902&extra=&page=1&commentsubmit=yes&infloat=yes&inajax=1",
+          "status": 200
+        },
+        {
+          "memberId": "3",
+          "method": "GET",
+          "route": "/forum.php?mod=misc&action=commentmore&tid=14900&pid=14902&page=1&inajax=1",
+          "status": 200
+        },
+        {
+          "memberId": "3",
+          "method": "GET",
+          "route": "/forum.php?mod=misc&action=commentmore&tid=14900&pid=14902&page=2&inajax=1",
+          "status": 200
+        },
+        {
+          "memberId": "3",
+          "method": "GET",
+          "route": "/forum.php?mod=misc&action=commentmore&tid=14900&pid=14902&page=3&inajax=1",
+          "status": 200
+        },
+        {
+          "memberId": "3",
+          "method": "GET",
+          "route": "/forum.php?mod=misc&action=commentmore&tid=14900&pid=14903&page=1&inajax=1",
+          "status": 200
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "route": "/forum.php?mod=viewthread&tid=14900",
+          "status": 200
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "route": "/forum.php?mod=misc&action=comment&tid=14900&pid=14902&extra=&page=1&infloat=yes&handlekey=comment&inajax=1&ajaxtarget=fwin_content_comment",
+          "status": 200
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "route": "/forum.php?mod=viewthread&tid=14900",
+          "status": 200
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "route": "/forum.php?mod=misc&action=comment&tid=14900&pid=14902&extra=&page=1&infloat=yes&handlekey=comment&inajax=1&ajaxtarget=fwin_content_comment",
+          "status": 200
+        },
+        {
+          "memberId": "2",
+          "method": "POST",
+          "route": "/forum.php?mod=post&action=reply&comment=yes&tid=14900&pid=14902&extra=&page=1&commentsubmit=yes&infloat=yes&inajax=1",
+          "status": 200
+        },
+        {
+          "memberId": "3",
+          "method": "GET",
+          "route": "/forum.php?mod=misc&action=commentmore&tid=14900&pid=14902&page=1&inajax=1",
+          "status": 200
+        }
+      ]
+    },
+    "redis": {
+      "noticeGuardConfigured": true,
+      "sdkRequests": 30,
+      "appAttempts": 0,
+      "requests": [
+        {
+          "memberId": "2",
+          "method": "GET",
+          "route": "/forum.php?mod=viewthread&tid=14900",
+          "status": 200
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "route": "/forum.php?mod=misc&action=comment&tid=14900&pid=14902&extra=&page=1&infloat=yes&handlekey=comment&inajax=1&ajaxtarget=fwin_content_comment",
+          "status": 200
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "route": "/forum.php?mod=viewthread&tid=14900",
+          "status": 200
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "route": "/forum.php?mod=misc&action=comment&tid=14900&pid=14902&extra=&page=1&infloat=yes&handlekey=comment&inajax=1&ajaxtarget=fwin_content_comment",
+          "status": 200
+        },
+        {
+          "memberId": "3",
+          "method": "GET",
+          "route": "/forum.php?mod=misc&action=commentmore&tid=14900&pid=14902&page=1&inajax=1",
+          "status": 200
+        },
+        {
+          "memberId": "3",
+          "method": "GET",
+          "route": "/forum.php?mod=misc&action=commentmore&tid=14900&pid=14902&page=2&inajax=1",
+          "status": 200
+        },
+        {
+          "memberId": "1",
+          "method": "GET",
+          "route": "/forum.php?mod=misc&action=commentmore&tid=14900&pid=14902&page=1&inajax=1",
+          "status": 200
+        },
+        {
+          "memberId": "3",
+          "method": "GET",
+          "route": "/forum.php?mod=misc&action=commentmore&tid=14900&pid=14903&page=1&inajax=1",
+          "status": 200
+        },
+        {
+          "memberId": "3",
+          "method": "GET",
+          "route": "/forum.php?mod=misc&action=commentmore&tid=14900&pid=14902&page=1&inajax=1",
+          "status": 200
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "route": "/forum.php?mod=viewthread&tid=14900",
+          "status": 200
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "route": "/forum.php?mod=misc&action=comment&tid=14900&pid=14902&extra=&page=1&infloat=yes&handlekey=comment&inajax=1&ajaxtarget=fwin_content_comment",
+          "status": 200
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "route": "/forum.php?mod=viewthread&tid=14900",
+          "status": 200
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "route": "/forum.php?mod=misc&action=comment&tid=14900&pid=14902&extra=&page=1&infloat=yes&handlekey=comment&inajax=1&ajaxtarget=fwin_content_comment",
+          "status": 200
+        },
+        {
+          "memberId": "2",
+          "method": "POST",
+          "route": "/forum.php?mod=post&action=reply&comment=yes&tid=14900&pid=14902&extra=&page=1&commentsubmit=yes&infloat=yes&inajax=1",
+          "status": 200
+        },
+        {
+          "memberId": "3",
+          "method": "GET",
+          "route": "/forum.php?mod=misc&action=commentmore&tid=14900&pid=14902&page=1&inajax=1",
+          "status": 200
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "route": "/forum.php?mod=viewthread&tid=14900",
+          "status": 200
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "route": "/forum.php?mod=misc&action=comment&tid=14900&pid=14902&extra=&page=1&infloat=yes&handlekey=comment&inajax=1&ajaxtarget=fwin_content_comment",
+          "status": 200
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "route": "/forum.php?mod=viewthread&tid=14900",
+          "status": 200
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "route": "/forum.php?mod=misc&action=comment&tid=14900&pid=14902&extra=&page=1&infloat=yes&handlekey=comment&inajax=1&ajaxtarget=fwin_content_comment",
+          "status": 200
+        },
+        {
+          "memberId": "2",
+          "method": "POST",
+          "route": "/forum.php?mod=post&action=reply&comment=yes&tid=14900&pid=14902&extra=&page=1&commentsubmit=yes&infloat=yes&inajax=1",
+          "status": 200
+        },
+        {
+          "memberId": "3",
+          "method": "GET",
+          "route": "/forum.php?mod=misc&action=commentmore&tid=14900&pid=14902&page=1&inajax=1",
+          "status": 200
+        },
+        {
+          "memberId": "3",
+          "method": "GET",
+          "route": "/forum.php?mod=misc&action=commentmore&tid=14900&pid=14902&page=2&inajax=1",
+          "status": 200
+        },
+        {
+          "memberId": "3",
+          "method": "GET",
+          "route": "/forum.php?mod=misc&action=commentmore&tid=14900&pid=14902&page=3&inajax=1",
+          "status": 200
+        },
+        {
+          "memberId": "3",
+          "method": "GET",
+          "route": "/forum.php?mod=misc&action=commentmore&tid=14900&pid=14903&page=1&inajax=1",
+          "status": 200
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "route": "/forum.php?mod=viewthread&tid=14900",
+          "status": 200
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "route": "/forum.php?mod=misc&action=comment&tid=14900&pid=14902&extra=&page=1&infloat=yes&handlekey=comment&inajax=1&ajaxtarget=fwin_content_comment",
+          "status": 200
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "route": "/forum.php?mod=viewthread&tid=14900",
+          "status": 200
+        },
+        {
+          "memberId": "2",
+          "method": "GET",
+          "route": "/forum.php?mod=misc&action=comment&tid=14900&pid=14902&extra=&page=1&infloat=yes&handlekey=comment&inajax=1&ajaxtarget=fwin_content_comment",
+          "status": 200
+        },
+        {
+          "memberId": "2",
+          "method": "POST",
+          "route": "/forum.php?mod=post&action=reply&comment=yes&tid=14900&pid=14902&extra=&page=1&commentsubmit=yes&infloat=yes&inajax=1",
+          "status": 200
+        },
+        {
+          "memberId": "3",
+          "method": "GET",
+          "route": "/forum.php?mod=misc&action=commentmore&tid=14900&pid=14902&page=1&inajax=1",
+          "status": 200
+        }
+      ]
+    }
+  },
+  "installedRegressions": {
+    "sdk": "strict NodeNext, ES2023, types: [], noEmit",
+    "activity": 61,
+    "moderation": 110,
+    "activityFixtureCommit": "02df67e39ded906def5b868e8f8311ba735b316c",
+    "node": "v26.0.0",
+    "npm": "11.12.1"
+  },
+  "observationsVerifiedInBothRuns": {
+    "scope": {
+      "fid": 2,
+      "group": 10
+    },
+    "before": {
+      "posts": [
+        {
+          "pid": 14901,
+          "authorid": 3,
+          "comment": 0,
+          "invisible": 0,
+          "message": "Disposable comment opener"
+        },
+        {
+          "pid": 14902,
+          "authorid": 3,
+          "comment": 1,
+          "invisible": 0,
+          "message": "Disposable commented reply"
+        },
+        {
+          "pid": 14903,
+          "authorid": 2,
+          "comment": 0,
+          "invisible": 0,
+          "message": "Disposable untouched reply"
+        }
+      ],
+      "thread": [
+        {
+          "tid": 14900,
+          "replies": 2,
+          "comments": 3
+        }
+      ],
+      "notices": [],
+      "credits": [
+        {
+          "uid": 1,
+          "extcredits1": 0,
+          "extcredits2": 2,
+          "posts": 0
+        },
+        {
+          "uid": 2,
+          "extcredits1": 0,
+          "extcredits2": 2,
+          "posts": 0
+        },
+        {
+          "uid": 3,
+          "extcredits1": 0,
+          "extcredits2": 2,
+          "posts": 0
+        }
+      ],
+      "comments": [
+        {
+          "id": "9001",
+          "tid": 14900,
+          "pid": 14902,
+          "author": "labfounder",
+          "authorid": 1,
+          "score": 0,
+          "rpid": 0,
+          "comment": "Disposable old comment 1"
+        },
+        {
+          "id": "9002",
+          "tid": 14900,
+          "pid": 14902,
+          "author": "labfounder",
+          "authorid": 1,
+          "score": 0,
+          "rpid": 0,
+          "comment": "Disposable old comment 2"
+        },
+        {
+          "id": "9003",
+          "tid": 14900,
+          "pid": 14902,
+          "author": "labfounder",
+          "authorid": 1,
+          "score": 0,
+          "rpid": 0,
+          "comment": "Disposable old comment 3"
+        }
+      ]
+    },
+    "initialPages": [
+      {
+        "page": 1,
+        "pages": 2,
+        "hasNext": true,
+        "rows": [
+          {
+            "id": "9003",
+            "memberId": "1",
+            "name": "labfounder",
+            "message": "Disposable old comment 3",
+            "canDelete": false
+          },
+          {
+            "id": "9002",
+            "memberId": "1",
+            "name": "labfounder",
+            "message": "Disposable old comment 2",
+            "canDelete": false
+          }
+        ]
+      },
+      {
+        "page": 2,
+        "pages": 2,
+        "hasNext": false,
+        "rows": [
+          {
+            "id": "9001",
+            "memberId": "1",
+            "name": "labfounder",
+            "message": "Disposable old comment 1",
+            "canDelete": false
+          }
+        ]
+      }
+    ],
+    "scoredReceipt": {
+      "kind": "accepted",
+      "message": "Post comment successful ",
+      "destination": "https://forum.fixture/forum.php?mod=viewthread&tid=14900&pid=14902&page=1&extra=#pid14902",
+      "target": {
+        "action": "comment",
+        "threadURL": "https://forum.fixture/forum.php?mod=viewthread&tid=14900",
+        "postId": "14902"
+      },
+      "intent": {
+        "action": "comment",
+        "message": "Disposable exact comment & detail",
+        "items": {
+          "commentitem[Clarity]": "4",
+          "commentitem[Detail]": "0"
+        }
+      }
+    },
+    "afterScore": {
+      "posts": [
+        {
+          "pid": 14901,
+          "authorid": 3,
+          "comment": 0,
+          "invisible": 0,
+          "message": "Disposable comment opener"
+        },
+        {
+          "pid": 14902,
+          "authorid": 3,
+          "comment": 1,
+          "invisible": 0,
+          "message": "Disposable commented reply"
+        },
+        {
+          "pid": 14903,
+          "authorid": 2,
+          "comment": 0,
+          "invisible": 0,
+          "message": "Disposable untouched reply"
+        }
+      ],
+      "thread": [
+        {
+          "tid": 14900,
+          "replies": 2,
+          "comments": 4
+        }
+      ],
+      "notices": [
+        {
+          "id": "1",
+          "uid": 3,
+          "authorid": 2,
+          "new": 1,
+          "from_id": 14900,
+          "from_idtype": "pcomment",
+          "note": "<a href=\"home.php?mod=space&uid=2\">labmember</a> commented on the post you made in the thread <a href=\"forum.php?mod=viewthread&tid=14900\" target=\"_blank\">Disposable native post-comment thread</a> &nbsp; <a href=\"forum.php?mod=redirect&goto=findpost&pid=14902&ptid=14900\" target=\"_blank\" class=\"lit\">View &rsaquo;</a>"
+        }
+      ],
+      "credits": [
+        {
+          "uid": 1,
+          "extcredits1": 0,
+          "extcredits2": 2,
+          "posts": 0
+        },
+        {
+          "uid": 2,
+          "extcredits1": 0,
+          "extcredits2": 3,
+          "posts": 1
+        },
+        {
+          "uid": 3,
+          "extcredits1": 0,
+          "extcredits2": 2,
+          "posts": 0
+        }
+      ],
+      "comments": [
+        {
+          "id": "9001",
+          "tid": 14900,
+          "pid": 14902,
+          "author": "labfounder",
+          "authorid": 1,
+          "score": 0,
+          "rpid": 0,
+          "comment": "Disposable old comment 1"
+        },
+        {
+          "id": "9002",
+          "tid": 14900,
+          "pid": 14902,
+          "author": "labfounder",
+          "authorid": 1,
+          "score": 0,
+          "rpid": 0,
+          "comment": "Disposable old comment 2"
+        },
+        {
+          "id": "9003",
+          "tid": 14900,
+          "pid": 14902,
+          "author": "labfounder",
+          "authorid": 1,
+          "score": 0,
+          "rpid": 0,
+          "comment": "Disposable old comment 3"
+        },
+        {
+          "id": "9004",
+          "tid": 14900,
+          "pid": 14902,
+          "author": "labmember",
+          "authorid": 2,
+          "score": 1,
+          "rpid": 0,
+          "comment": "Clarity: <i>4</i> Detail: <i>0</i> <br />Disposable exact comment &amp; detail"
+        },
+        {
+          "id": "9005",
+          "tid": 14900,
+          "pid": 14902,
+          "author": "",
+          "authorid": -1,
+          "score": 0,
+          "rpid": 0,
+          "comment": "Clarity: <i>4</i> Detail: <i>0</i> "
+        }
+      ]
+    },
+    "scorePage": {
+      "page": 1,
+      "pages": 2,
+      "hasNext": true,
+      "scores": [
+        {
+          "name": "Clarity",
+          "score": 4
+        },
+        {
+          "name": "Detail",
+          "score": 0
+        }
+      ],
+      "rows": [
+        {
+          "id": "9004",
+          "memberId": "2",
+          "name": "labmember",
+          "message": "Clarity: 4 Detail: 0\nDisposable exact comment & detail",
+          "canDelete": false
+        },
+        {
+          "id": "9003",
+          "memberId": "1",
+          "name": "labfounder",
+          "message": "Disposable old comment 3",
+          "canDelete": false
+        }
+      ]
+    },
+    "plainReceipt": {
+      "kind": "accepted",
+      "message": "Post comment successful ",
+      "destination": "https://forum.fixture/forum.php?mod=viewthread&tid=14900&pid=14902&page=1&extra=#pid14902",
+      "target": {
+        "action": "comment",
+        "threadURL": "https://forum.fixture/forum.php?mod=viewthread&tid=14900",
+        "postId": "14902"
+      },
+      "intent": {
+        "action": "comment",
+        "message": "Disposable plain follow-up",
+        "items": {}
+      }
+    },
+    "afterPlain": {
+      "posts": [
+        {
+          "pid": 14901,
+          "authorid": 3,
+          "comment": 0,
+          "invisible": 0,
+          "message": "Disposable comment opener"
+        },
+        {
+          "pid": 14902,
+          "authorid": 3,
+          "comment": 1,
+          "invisible": 0,
+          "message": "Disposable commented reply"
+        },
+        {
+          "pid": 14903,
+          "authorid": 2,
+          "comment": 0,
+          "invisible": 0,
+          "message": "Disposable untouched reply"
+        }
+      ],
+      "thread": [
+        {
+          "tid": 14900,
+          "replies": 2,
+          "comments": 5
+        }
+      ],
+      "notices": [
+        {
+          "id": "1",
+          "uid": 3,
+          "authorid": 2,
+          "new": 1,
+          "from_id": 14900,
+          "from_idtype": "pcomment",
+          "note": "<a href=\"home.php?mod=space&uid=2\">labmember</a> commented on the post you made in the thread <a href=\"forum.php?mod=viewthread&tid=14900\" target=\"_blank\">Disposable native post-comment thread</a> &nbsp; <a href=\"forum.php?mod=redirect&goto=findpost&pid=14902&ptid=14900\" target=\"_blank\" class=\"lit\">View &rsaquo;</a>"
+        }
+      ],
+      "credits": [
+        {
+          "uid": 1,
+          "extcredits1": 0,
+          "extcredits2": 2,
+          "posts": 0
+        },
+        {
+          "uid": 2,
+          "extcredits1": 0,
+          "extcredits2": 4,
+          "posts": 2
+        },
+        {
+          "uid": 3,
+          "extcredits1": 0,
+          "extcredits2": 2,
+          "posts": 0
+        }
+      ],
+      "comments": [
+        {
+          "id": "9001",
+          "tid": 14900,
+          "pid": 14902,
+          "author": "labfounder",
+          "authorid": 1,
+          "score": 0,
+          "rpid": 0,
+          "comment": "Disposable old comment 1"
+        },
+        {
+          "id": "9002",
+          "tid": 14900,
+          "pid": 14902,
+          "author": "labfounder",
+          "authorid": 1,
+          "score": 0,
+          "rpid": 0,
+          "comment": "Disposable old comment 2"
+        },
+        {
+          "id": "9003",
+          "tid": 14900,
+          "pid": 14902,
+          "author": "labfounder",
+          "authorid": 1,
+          "score": 0,
+          "rpid": 0,
+          "comment": "Disposable old comment 3"
+        },
+        {
+          "id": "9004",
+          "tid": 14900,
+          "pid": 14902,
+          "author": "labmember",
+          "authorid": 2,
+          "score": 1,
+          "rpid": 0,
+          "comment": "Clarity: <i>4</i> Detail: <i>0</i> <br />Disposable exact comment &amp; detail"
+        },
+        {
+          "id": "9005",
+          "tid": 14900,
+          "pid": 14902,
+          "author": "",
+          "authorid": -1,
+          "score": 0,
+          "rpid": 0,
+          "comment": "Clarity: <i>4</i> Detail: <i>0</i> "
+        },
+        {
+          "id": "9006",
+          "tid": 14900,
+          "pid": 14902,
+          "author": "labmember",
+          "authorid": 2,
+          "score": 0,
+          "rpid": 0,
+          "comment": "Disposable plain follow-up"
+        }
+      ]
+    },
+    "plainPages": [
+      {
+        "page": 1,
+        "pages": 3,
+        "hasNext": true,
+        "scores": [
+          {
+            "name": "Clarity",
+            "score": 4
+          },
+          {
+            "name": "Detail",
+            "score": 0
+          }
+        ],
+        "rows": [
+          {
+            "id": "9006",
+            "memberId": "2",
+            "name": "labmember",
+            "message": "Disposable plain follow-up",
+            "canDelete": false
+          },
+          {
+            "id": "9004",
+            "memberId": "2",
+            "name": "labmember",
+            "message": "Clarity: 4 Detail: 0\nDisposable exact comment & detail",
+            "canDelete": false
+          }
+        ]
+      },
+      {
+        "page": 2,
+        "pages": 3,
+        "hasNext": true,
+        "scores": [
+          {
+            "name": "Clarity",
+            "score": 4
+          },
+          {
+            "name": "Detail",
+            "score": 0
+          }
+        ],
+        "rows": [
+          {
+            "id": "9003",
+            "memberId": "1",
+            "name": "labfounder",
+            "message": "Disposable old comment 3",
+            "canDelete": false
+          },
+          {
+            "id": "9002",
+            "memberId": "1",
+            "name": "labfounder",
+            "message": "Disposable old comment 2",
+            "canDelete": false
+          }
+        ]
+      },
+      {
+        "page": 3,
+        "pages": 3,
+        "hasNext": false,
+        "scores": [
+          {
+            "name": "Clarity",
+            "score": 4
+          },
+          {
+            "name": "Detail",
+            "score": 0
+          }
+        ],
+        "rows": [
+          {
+            "id": "9001",
+            "memberId": "1",
+            "name": "labfounder",
+            "message": "Disposable old comment 1",
+            "canDelete": false
+          }
+        ]
+      }
+    ],
+    "unknownReceipt": {
+      "kind": "unknown",
+      "message": "The forum may have applied this action. The response did not establish its effect.",
+      "target": {
+        "action": "comment",
+        "threadURL": "https://forum.fixture/forum.php?mod=viewthread&tid=14900",
+        "postId": "14902"
+      },
+      "intent": {
+        "action": "comment",
+        "message": "Disposable comment with conflicting acknowledgement"
+      }
+    },
+    "afterUnknown": {
+      "posts": [
+        {
+          "pid": 14901,
+          "authorid": 3,
+          "comment": 0,
+          "invisible": 0,
+          "message": "Disposable comment opener"
+        },
+        {
+          "pid": 14902,
+          "authorid": 3,
+          "comment": 1,
+          "invisible": 0,
+          "message": "Disposable commented reply"
+        },
+        {
+          "pid": 14903,
+          "authorid": 2,
+          "comment": 0,
+          "invisible": 0,
+          "message": "Disposable untouched reply"
+        }
+      ],
+      "thread": [
+        {
+          "tid": 14900,
+          "replies": 2,
+          "comments": 6
+        }
+      ],
+      "notices": [
+        {
+          "id": "1",
+          "uid": 3,
+          "authorid": 2,
+          "new": 1,
+          "from_id": 14900,
+          "from_idtype": "pcomment",
+          "note": "<a href=\"home.php?mod=space&uid=2\">labmember</a> commented on the post you made in the thread <a href=\"forum.php?mod=viewthread&tid=14900\" target=\"_blank\">Disposable native post-comment thread</a> &nbsp; <a href=\"forum.php?mod=redirect&goto=findpost&pid=14902&ptid=14900\" target=\"_blank\" class=\"lit\">View &rsaquo;</a>"
+        }
+      ],
+      "credits": [
+        {
+          "uid": 1,
+          "extcredits1": 0,
+          "extcredits2": 2,
+          "posts": 0
+        },
+        {
+          "uid": 2,
+          "extcredits1": 0,
+          "extcredits2": 5,
+          "posts": 3
+        },
+        {
+          "uid": 3,
+          "extcredits1": 0,
+          "extcredits2": 2,
+          "posts": 0
+        }
+      ],
+      "comments": [
+        {
+          "id": "9001",
+          "tid": 14900,
+          "pid": 14902,
+          "author": "labfounder",
+          "authorid": 1,
+          "score": 0,
+          "rpid": 0,
+          "comment": "Disposable old comment 1"
+        },
+        {
+          "id": "9002",
+          "tid": 14900,
+          "pid": 14902,
+          "author": "labfounder",
+          "authorid": 1,
+          "score": 0,
+          "rpid": 0,
+          "comment": "Disposable old comment 2"
+        },
+        {
+          "id": "9003",
+          "tid": 14900,
+          "pid": 14902,
+          "author": "labfounder",
+          "authorid": 1,
+          "score": 0,
+          "rpid": 0,
+          "comment": "Disposable old comment 3"
+        },
+        {
+          "id": "9004",
+          "tid": 14900,
+          "pid": 14902,
+          "author": "labmember",
+          "authorid": 2,
+          "score": 1,
+          "rpid": 0,
+          "comment": "Clarity: <i>4</i> Detail: <i>0</i> <br />Disposable exact comment &amp; detail"
+        },
+        {
+          "id": "9005",
+          "tid": 14900,
+          "pid": 14902,
+          "author": "",
+          "authorid": -1,
+          "score": 0,
+          "rpid": 0,
+          "comment": "Clarity: <i>4</i> Detail: <i>0</i> "
+        },
+        {
+          "id": "9006",
+          "tid": 14900,
+          "pid": 14902,
+          "author": "labmember",
+          "authorid": 2,
+          "score": 0,
+          "rpid": 0,
+          "comment": "Disposable plain follow-up"
+        },
+        {
+          "id": "9007",
+          "tid": 14900,
+          "pid": 14902,
+          "author": "labmember",
+          "authorid": 2,
+          "score": 0,
+          "rpid": 0,
+          "comment": "Disposable comment with conflicting acknowledgement"
+        }
+      ]
+    },
+    "unknownPage": {
+      "page": 1,
+      "pages": 3,
+      "hasNext": true,
+      "scores": [
+        {
+          "name": "Clarity",
+          "score": 4
+        },
+        {
+          "name": "Detail",
+          "score": 0
+        }
+      ],
+      "rows": [
+        {
+          "id": "9007",
+          "memberId": "2",
+          "name": "labmember",
+          "message": "Disposable comment with conflicting acknowledgement",
+          "canDelete": false
+        },
+        {
+          "id": "9006",
+          "memberId": "2",
+          "name": "labmember",
+          "message": "Disposable plain follow-up",
+          "canDelete": false
+        }
+      ]
+    }
+  }
+}

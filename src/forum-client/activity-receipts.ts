@@ -282,17 +282,17 @@ function nativeReceipt(
   ) {
     const [, , raw, text, fields] = successes[0]!;
     const destination = continuation(unescape(raw!), target);
-    const values = Object.fromEntries(
-      [...(fields ?? "").matchAll(/'(tid|pid)'\s*:\s*'(\d+)'/g)].map((m) => [
-        m[1],
-        m[2],
-      ]),
-    );
+    const identifiers = [...(fields ?? "").matchAll(/'(tid|pid)'\s*:\s*'(\d+)'/g)];
+    const values = Object.fromEntries(identifiers.map((match) => [match[1], match[2]]));
     if ((raw && !destination) || !targetMatches(values, target)) return unknown;
     const message = unescape(text!);
     if (nativeOnly && action === "rate" && (!destination || new URL(destination).hash !== `#pid${postId}` ||
       !["Thank you for your participation, now redirecting to the pre-rating page", "感谢您的参与，现在将转入评分前页面",
         "感謝您的參與，現在將轉入評分前頁面"].includes(message))) return unknown;
+    if (nativeOnly && action === "comment" &&
+        (!destination || new URL(destination).hash !== `#pid${postId}` ||
+          identifiers.length !== 2 || values.tid !== target.threadId || values.pid !== postId ||
+          !["Post comment successful", "帖子点评成功", "帖子點評成功"].includes(message.trim()))) return unknown;
     return {
       kind: "accepted",
       message,

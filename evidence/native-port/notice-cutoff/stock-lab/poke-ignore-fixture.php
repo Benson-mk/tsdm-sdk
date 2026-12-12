@@ -663,6 +663,45 @@ if ($arguments[1] === 'enable-pm') {
     unset($row);
     $notices = rows('SELECT id, uid FROM %t WHERE uid IN (1, 2, 3) ORDER BY id', 'home_notification', ['uid']);
     echo json_encode(['rows' => $counts, 'logs' => $logs, 'notices' => $notices], JSON_THROW_ON_ERROR);
+} elseif ($arguments[1] === 'seed-native-post-comment') {
+    require_once libfile('function/cache');
+    $settings = table_common_setting::t();
+    $group = (int)DB::result_first('SELECT groupid FROM %t WHERE uid = 2', ['common_member']);
+    $groupCredit = (int)DB::result_first('SELECT creditshigher FROM %t WHERE groupid = %d', ['common_usergroup', $group]);
+    $settings->update_batch(['allowpostcomment' => [1], 'commentnumber' => 2, 'commentfirstpost' => 1, 'commentpostself' => 0,
+        'commentitem' => '0'.chr(0).chr(0).chr(0)."Clarity\nDetail\nContext", 'floodctrl' => 0, 'creditsformula' => (string)$groupCredit]);
+    DB::update('common_usergroup_field', ['allowcommentpost' => 3, 'allowcommentitem' => 1], ['groupid' => $group]);
+    updatecache(['setting','usergroups']);
+    $fid = (int)DB::result_first("SELECT fid FROM %t WHERE type = 'forum' AND status = 1 ORDER BY fid LIMIT 1", ['forum_forum']);
+    if (!$fid) throw new RuntimeException('The stock fixture has no forum board');
+    $tid = 14900;
+    $title = 'Disposable native post-comment thread';
+    $time = TIMESTAMP - 60;
+    DB::insert('forum_thread', ['tid' => $tid, 'fid' => $fid, 'posttableid' => 0, 'authorid' => 3,
+        'author' => 'labthird', 'subject' => $title, 'dateline' => $time, 'lastpost' => $time + 3,
+        'lastposter' => 'labmember', 'displayorder' => 0, 'maxposition' => 3, 'replies' => 2, 'comments' => 3]);
+    foreach (['Disposable comment opener', 'Disposable commented reply', 'Disposable untouched reply'] as $index => $message) {
+        $position = $index + 1;
+        DB::insert('forum_post', ['pid' => $tid + $position, 'fid' => $fid, 'tid' => $tid, 'position' => $position,
+            'first' => $index === 0 ? 1 : 0, 'authorid' => $index === 2 ? 2 : 3, 'author' => $index === 2 ? 'labmember' : 'labthird',
+            'subject' => $title, 'message' => $message, 'comment' => $index === 1 ? 1 : 0, 'premsg' => '', 'bestanswer' => 0,
+            'dateline' => $time + $position, 'invisible' => 0]);
+    }
+    foreach (range(1,3) as $index) {
+        DB::insert('forum_postcomment', ['id' => 9000 + $index, 'tid' => $tid, 'pid' => 14902, 'authorid' => 1,
+            'author' => 'labfounder', 'comment' => 'Disposable old comment '.$index, 'dateline' => $time + $index]);
+    }
+    echo json_encode(['fid' => $fid, 'group' => $group], JSON_THROW_ON_ERROR);
+} elseif ($arguments[1] === 'observe-native-post-comment') {
+    $comments = rows('SELECT id, tid, pid, author, authorid, score, rpid, dateline, comment FROM %t WHERE tid = 14900 ORDER BY id',
+        'forum_postcomment', ['tid','pid','authorid','score','rpid','dateline']);
+    $posts = rows('SELECT pid, authorid, comment, invisible, message FROM %t WHERE tid = 14900 ORDER BY pid', 'forum_post', ['pid','authorid','comment','invisible']);
+    $thread = rows('SELECT tid, replies, comments FROM %t WHERE tid = 14900', 'forum_thread', ['tid','replies','comments']);
+    $notices = rows("SELECT id, uid, authorid, `new`, from_id, from_idtype, note FROM %t WHERE `type` = 'pcomment' ORDER BY id",
+        'home_notification', ['uid','authorid','new','from_id']);
+    $credits = rows('SELECT uid, extcredits1, extcredits2, posts FROM %t WHERE uid IN (1, 2, 3) ORDER BY uid',
+        'common_member_count', ['uid','extcredits1','extcredits2','posts']);
+    echo json_encode(compact('comments','posts','thread','notices','credits'), JSON_THROW_ON_ERROR);
 } elseif ($arguments[1] === 'seed-native-report-roundtrip') {
     require_once libfile('function/cache');
     $settings = table_common_setting::t();

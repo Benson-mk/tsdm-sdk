@@ -4,6 +4,7 @@ import {
   children,
   controlDisabled,
   descendants,
+  fragmentFrom,
   hasClass,
   label,
   type Node,
@@ -88,6 +89,7 @@ function validSubmission(
   fields: Record<string, string>,
   target: Target,
   authority: Authority,
+  stockComment = false,
 ) {
   const {
     publicTarget: { action },
@@ -118,11 +120,12 @@ function validSubmission(
     )
   )
     return null;
-  const names = requiredFields[form];
+  const names = stockComment ? [...requiredFields[form], "rpid"] : requiredFields[form];
   if (
     names.some((n) => !Object.hasOwn(fields, n)) ||
     names.length !== Object.keys(fields).length ||
-    fields.formhash !== authority.hash
+    fields.formhash !== authority.hash ||
+    (stockComment && fields.rpid !== "0")
   )
     return null;
   // Some report deployments name the open handle per PID and the receipt generically.
@@ -307,6 +310,65 @@ function scriptText(doc: Node) {
       .join(""),
   );
 }
+function stockCommentChoices(form: Node): ActivityCommentItem[] | null {
+  const scripts = scriptText(form).filter(script => /itemdiv|commentitem\[|itemstar/.test(script));
+  if (!scripts.length) return [];
+  const script = scripts[0]!;
+  if (scripts.length !== 1 || !byId(form, "itemdiv") ||
+      !/var items = itemrow = itemcmm = '';/.test(script) ||
+      !/\$\('itemdiv'\)\.innerHTML = items;/.test(script)) return null;
+
+  // Interpret only the stock literal assignments for fields, labels and stars.
+  const items = new Map<string, ActivityCommentItem>();
+  const labels = new Map<string, string>();
+  const stars: { index: string; value: string; label: string }[] = [];
+  for (const source of script.split(/\r?\n|(?<=;)\s*(?=(?:items|itemrow|itemstar)\b)/)) {
+    const line = source.trim();
+    const input = /^items \+= '(<input type="hidden" id="itemc_(\d+)" name="commentitem\[[^"'\\<>]+\]" value="" \/> ?)';$/.exec(line);
+    if (input) {
+      const field = descendants(fragmentFrom(input[1]!), node => node.tagName === "input")[0];
+      const index = input[2]!;
+      const name = field ? attr(field, "name") : "";
+      if (!/^commentitem\[[^\[\]]+\]$/.test(name) || items.has(index)) return null;
+      items.set(index, { name, label: "", defaultValue: "", choices: [] });
+      continue;
+    }
+    const caption = /^itemrow = '(<span id="itemt_(\d+)" [^'\\]+<\/span>)';$/.exec(line);
+    if (caption) {
+      const node = byId(fragmentFrom(caption[1]!), `itemt_${caption[2]}`);
+      const title = label(node);
+      if (!title || !node || attr(node, "onclick") !== `itemdisable(${caption[2]})` || labels.has(caption[2]!))
+        return null;
+      labels.set(caption[2]!, title);
+      continue;
+    }
+    const star = /^itemstar \+= '(<em class="itms_([0-5])" onclick="itemclk\((\d+), [0-5]\)" [^'\\]+><\/em>)';$/.exec(line);
+    if (star) {
+      const node = descendants(fragmentFrom(star[1]!), item => item.tagName === "em")[0];
+      const [value, index] = [star[2]!, star[3]!];
+      const title = node ? attr(node, "title") : "";
+      const suffix = `(${value})`;
+      if (!node || attr(node, "onclick") !== `itemclk(${index}, ${value})` ||
+          !title.endsWith(suffix) || !title.slice(0, -suffix.length).trim()) return null;
+      stars.push({ index, value, label: title.slice(0, -suffix.length).trim() });
+      continue;
+    }
+    if (/commentitem\[|itemt_\d|itemclk\(|itemc_\d/i.test(line)) return null;
+  }
+  if (!items.size || items.size !== labels.size || new Set([...items.values()].map(item => item.name)).size !== items.size)
+    return null;
+  for (const { index, ...option } of stars) {
+    const item = items.get(index);
+    if (!item || option.value !== String(item.choices.length)) return null;
+    item.choices.push(option);
+  }
+  for (const [index, item] of items) {
+    const title = labels.get(index);
+    if (!title || item.choices.length !== 6) return null;
+    item.label = title;
+  }
+  return [...items.values()];
+}
 function native(
   doc: Node,
   response: HostResponse,
@@ -379,6 +441,7 @@ function native(
   const hidden = controls.filter(
     (n) => n.tagName === "input" && attr(n, "type") === "hidden",
   );
+  const stockComment = !report && hidden.some(node => attr(node, "name") === "rpid");
   const messages = controls.filter(
     (n) => n.tagName === "textarea" && attr(n, "name") === "message",
   );
@@ -389,7 +452,7 @@ function native(
   );
   if (
     controls.some(controlDisabled) ||
-    (nativeOnly && report && controls.some(node =>
+    (nativeOnly && controls.some(node =>
       node.attrs.some(({name}) => ["form", "formaction", "formmethod", "formenctype", "formtarget"].includes(name)))) ||
     messages.length !== 1 ||
     buttons.length !== 1 ||
@@ -398,7 +461,7 @@ function native(
     return null;
   for (const control of hidden) {
     const name = attr(control, "name");
-    if (!requiredFields[action].includes(name) || Object.hasOwn(fields, name))
+    if ((!requiredFields[action].includes(name) && !(stockComment && name === "rpid")) || Object.hasOwn(fields, name))
       return null;
     fields[name] = attr(control, "value");
   }
@@ -412,7 +475,7 @@ function native(
   )
     return null;
   if (!report) fields.commentsubmit = attr(button, "value");
-  const url = validSubmission(attr(form, "action"), fields, target, authority);
+  const url = validSubmission(attr(form, "action"), fields, target, authority, stockComment);
   if (!url) return null;
   if (report) {
     const scripts = scriptText(doc).filter((s) => /var reasons\s*=/.test(s));
@@ -420,8 +483,9 @@ function native(
     return { url, fields, choices: { reasons, maxLength: 200 } };
   }
   const maxLength = Number(label(byId(doc, "checklen")));
-  return Number.isSafeInteger(maxLength) && maxLength > 0
-    ? { url, fields, choices: { commentItems: [], maxLength } }
+  const commentItems = stockComment ? stockCommentChoices(form) : [];
+  return Number.isSafeInteger(maxLength) && maxLength > 0 && commentItems
+    ? { url, fields, choices: { commentItems, maxLength } }
     : null;
 }
 
@@ -534,6 +598,7 @@ export function activityBody(form: Form, intent: ActivityIntent) {
         )
       )
         return null;
+      let scorePrefix = "";
       for (const item of items) {
         const choice = Object.hasOwn(supplied, item.name)
           ? supplied[item.name]!
@@ -541,7 +606,13 @@ export function activityBody(form: Form, intent: ActivityIntent) {
         if (choice !== "" && !item.choices.some((o) => o.value === choice))
           return null;
         fields[item.name] = choice;
+        if (choice !== "" && Object.hasOwn(form.fields, "rpid")) {
+          scorePrefix += `${item.name.slice("commentitem[".length, -1)}: <i>${choice}</i> `;
+        }
       }
+      // The stock writer includes score markup in its stored comment limit.
+      if (scorePrefix &&
+          forumUnits(`${scorePrefix}<br />${intent.message}`) > (form.choices.maxLength ?? 0)) return null;
     }
   }
   return new URLSearchParams(fields).toString();
